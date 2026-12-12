@@ -1,0 +1,90 @@
+[
+  {
+    "command": "view.style",
+    "params": {
+      "style": "shaded"
+    }
+  },
+  {
+    "command": "results.deformed",
+    "params": {
+      "step": "Torque",
+      "show": false
+    }
+  },
+  {
+    "command": "results.contour",
+    "params": {
+      "step": "Torque",
+      "field": "von_mises",
+      "bands": 20,
+      "range": {
+        "min": 0,
+        "max": 2.21
+      }
+    }
+  },
+  {
+    "command": "view.image.save",
+    "params": {
+      "path": "stress.png",
+      "size": [
+        1500,
+        1200
+      ],
+      "camera": {
+        "yaw": -90,
+        "pitch": -89,
+        "fit": true
+      }
+    }
+  },
+  {
+    "command": "view.image.save",
+    "params": {
+      "path": "shoulder.png",
+      "size": [
+        1500,
+        1200
+      ],
+      "camera": {
+        "yaw": -90,
+        "pitch": -82,
+        "target": [
+          11,
+          16,
+          6
+        ],
+        "distance": 64,
+        "fov": 32
+      }
+    }
+  },
+  {
+    "command": "results.contour",
+    "params": {
+      "step": "Torque",
+      "field": "displacement",
+      "bands": 20,
+      "range": {
+        "min": 0,
+        "max": 0.053
+      }
+    }
+  },
+  {
+    "command": "view.image.save",
+    "params": {
+      "path": "motion.png",
+      "size": [
+        1500,
+        1200
+      ],
+      "camera": {
+        "yaw": -90,
+        "pitch": -89,
+        "fit": true
+      }
+    }
+  }
+]

@@ -8,7 +8,20 @@ Preserve the user's design constraints unless explicitly changed.
 - Aim below $60 for one unit using whole packs. Prefer Amazon and fast shipping to the destination. Separate supplied items, taxes and freight. Never present old prices as current.
 - Keep replies concise. Report evidence, assumptions and unresolved constraints.
 
+## Documents
+
+Use the arXiv-style LaTeX layout in docs/j65.sty for new and revised reports.
+Lead with the result. Include only necessary evidence, assumptions and limits.
+Keep Markdown instructions brief. Rebuild reports with `python tools/review.py`.
+Use `--solve` only to replay the fixed P08 case. Geometry changes require new inputs.
+
 ## Workflow
+
+Before building custom tools, always check installed capabilities, current
+official documentation, the SolidCraft Workshop and maintained upstream
+projects. Verify release compatibility and test the relevant operation on
+a copy. Reuse a maintained tool where it meets the need. Document any gap
+and check with the user before writing a replacement solver or plugin.
 
 For actual print jobs, after a successful production slice run
 `python tools/print_status.py sliced "<output file>"`. After a confirmed
@@ -18,10 +31,20 @@ slices and failed or uncertain transfers. These hooks only record events.
 Never resend a job to fix a tracking error.
 
 Use the existing SolidCraft session and native MCP for visual edits and inspection.
+Use SolidCraft's native MCP or CLI for CAD, assemblies, exploded views, sections,
+animations and renders. Use FieldCraft for structural FEA and SolidCraft's
+TopOpt plugin for topology studies. See variants/Compact65/fea/README.md.
+Check geometry and load mapping for every revision. Never reuse a fixed
+mesh on a changed design or promote an optimization without validation.
+Use Blender or another external renderer only when the user explicitly requests
+an external renderer or a higher-end, more computationally expensive render.
+A request for better visuals alone stays in SolidCraft. Avoid unnecessary
+rendering dependencies and duplicate assets in the repository.
+
 Graphite is the baseline in variants/Graphite/J65-Graphite.sc and Print/.
 Use python check.py --review for fast saved-file motion checks without collisions.
 Rebuild after generator changes. Use python variants/rebuild.py --release before
-promotion and follow docs/README.txt. Keep external renders optional.
+promotion and follow docs/README.txt.
 
 1. Read README.md and docs/README.txt. Run python check.py from this directory before and after edits. It checks recorded results, not live geometry. If a tool is absent, describe exactly which checks remain.
 2. cad/make.py generates cad/J65.csv and cad/J65.json with cad/palette.py. Numeric topology, profile seams, hole patterns, crank, motion links and firmware ratio must agree. Rev E is 65 lobes, 66 lands, 0.60 mm eccentricity, 0.18 mm relief. Match P01, P04, P07 and P08. Do not mix earlier revisions.

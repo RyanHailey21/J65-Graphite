@@ -44,6 +44,16 @@ Keep reproducible changes in the generator and palette.
 | `python variants/rebuild.py --release` | Regenerate STEP, interference, meshes, trials, engineering and slicing reports |
 | `python tools/package_print.py` | Verify and package the matched print set under build/ |
 
+### Compact65 experiment
+
+[Design review](variants/Compact65/views/Compact65-review.pdf) · [P08 stress](variants/Compact65/fea/P08-stress.pdf) · [Reproduction notes](variants/Compact65/README.md)
+
+| Command | Result |
+| --- | --- |
+| `python tools/review.py` | Rebuild both reports from saved evidence with pdfLaTeX |
+| `python tools/review.py --solve` | Replay the fixed FieldCraft case and verify the solution before refreshing figures and reports |
+| `python variants/Compact65/compare.py --release` | Build both designs under `build/` and run the geometry screen and both slice comparisons |
+
 See [rebuild notes](docs/README.txt) for dependencies and commissioning.
 The [hardware estimate](purchasing/Amazon-US-2026-12-11.csv) from December 11,
 2026 was $89.14 for whole packs, above the $60 goal. Supplied motor, tools,

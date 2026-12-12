@@ -1,0 +1,8 @@
+P09 six aligned axle holes and lands, six tie positions verified
+P11 six aligned axle holes and lands, six tie positions verified
+Nominal model clearances in mm, before manufacturing error
+Axle endplay / roller stack endplay 0.3 0.4
+Minimum embedment past plate face at either axial stop 3.85
+Minimum column radial gap at nominal orbit 1.1
+Disc axial gaps, rear and front 0.5 0.5
+Output shift relative to Rev E -4

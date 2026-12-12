@@ -1,41 +1,66 @@
 """Record production print events or read the current lab jobs once."""
+
 import argparse
 import hashlib
 import re
-from pathlib import Path
-import subprocess
 import shutil
+import subprocess
 from datetime import datetime
+from pathlib import Path
 
 report = Path(__file__).resolve().parents[1] / "Print" / "STATUS.md"
-jobs = {
-    "kate": "J65-Graphite-P01-Smooth-PLA-Kate.gcode",
-    "steve": "J65-Graphite-P04-PLA-Steve.gcode",
-    "saed": "J65-Graphite-P03-P10-PLA-Saed.gcode",
-}
+
+
+def latest_jobs(rows):
+    """Index the last confirmed transfer per printer, including pre-log plates."""
+    jobs = {}
+    for i, row in enumerate(rows):
+        cells = [part.strip() for part in row.strip("|").split("|")]
+        if (
+            len(cells) == 6
+            and "operator report" not in cells[4]
+            and (match := re.search(r"<!-- job: (.+?) -->", cells[1]))
+        ):
+            jobs[cells[0].casefold()] = (match[1], i, 3)
+        if len(cells) == 8 and cells[3] == "Sent":
+            jobs[cells[4].casefold()] = (cells[1].strip("`"), i, 2)
+    return jobs
 
 
 def update(markdown, output, stamp):
     rows = markdown.splitlines()
+    jobs = latest_jobs(rows)
     matched = set()
     for line in output.splitlines():
-        fields = line.split()
+        fields = line.split(maxsplit=5)
         if len(fields) != 6:
             continue
         printer, state, _, _, progress, filename = fields
-        if jobs.get(printer) != filename:
+        printer = printer.casefold()
+        if printer not in jobs:
             continue
-        if state not in {"Printing", "Paused", "Pausing", "Cancelling", "Operational", "Error", "Starting", "Finishing"}:
+        expected, i, columns = jobs[printer]
+        if expected != filename:
+            continue
+        if state not in {
+            "Printing",
+            "Paused",
+            "Pausing",
+            "Cancelling",
+            "Operational",
+            "Error",
+            "Starting",
+            "Finishing",
+        }:
             continue
         if progress != "-" and not (progress.endswith("%") and progress[:-1].isdigit()):
             continue
         if state == "Operational":
             state = "Idle, verify outcome"
-        for i, row in enumerate(rows):
-            if row.startswith(f"| {printer.title()} |"):
-                rows[i] = row.rsplit("|", 3)[0] + f"| {state} {progress} | {stamp} |"
-                matched.add(printer)
-                break
+        reading = f"{state} {progress}".removesuffix(" -")
+        separator = " | " if columns == 3 else " at "
+        rows[i] = rows[i].rsplit("|", columns)[0] + f"| {reading}{separator}{stamp} |"
+        matched.add(printer)
     return "\n".join(rows) + "\n", matched
 
 
@@ -47,27 +72,41 @@ def record(markdown, event, path, printer, stamp):
         raise ValueError("Expected a sliced G-code file")
     if not re.fullmatch(r"[\w .()+-]+", path.name):
         raise ValueError("Use a simple shareable filename")
-    if (event == "sent" or printer is not None) and not re.fullmatch(r"[\w .-]+", printer or ""):
+    if (event == "sent" or printer is not None) and not re.fullmatch(
+        r"[\w .-]+", printer or ""
+    ):
         raise ValueError("Use --printer with a printer nickname")
 
     digest = hashlib.sha256()
     with path.open("rb") as stream:
         header = stream.read(65536)
         digest.update(header)
+        tail = b""
         for block in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(block)
+            tail = (tail + block)[-65536:]
     if not header:
         raise ValueError("Empty slice")
-    text = header.decode("utf-8", errors="ignore") if path.suffix.lower() == ".gcode" else ""
-    duration = re.search(r"(?m)^; estimated printing time \(normal mode\) = ([0-9dhms .]+)", text)
-    weight = re.search(r"(?m)^; total filament weight \[g\] : ([0-9.]+)", text)
+    # OrcaSlicer stores estimates in the footer, Bambu Studio in the header.
+    text = (
+        (header + tail).decode("utf-8", errors="ignore")
+        if path.suffix.lower() == ".gcode"
+        else ""
+    )
+    duration = re.search(
+        r"(?m)^; estimated printing time \(normal mode\) = ([0-9dhms .]+)", text
+    )
+    weight = re.search(
+        r"(?m)^; total filament (?:weight|used) \[g\] [:=] ([0-9.]+)", text
+    )
     estimate = duration[1].strip() if duration else "-"
     grams = weight[1] + " g" if weight else "-"
     before, after = markdown.split(marker)
     details = f"| `{path.name}` | {digest.hexdigest()[:12]} | {event.title()} | {printer or '-'} | {estimate} | {grams} |"
-    if before.rstrip().endswith(details):
+    last = before.rstrip().rpartition("\n")[2]
+    if last.rsplit("|", 2)[0].endswith(details[:-1]):
         return markdown
-    return f"{before}| {stamp} {details}\n{marker}{after}"
+    return f"{before}| {stamp} {details} - |\n{marker}{after}"
 
 
 def refresh(old, stamp):
@@ -78,8 +117,11 @@ def refresh(old, stamp):
         [cli, "status", "--octoprint"], text=True, timeout=45
     )
     new, matched = update(old, output, stamp)
-    for printer in jobs:
-        print(printer, "matched" if printer in matched else "unverified, kept previous reading")
+    for printer in latest_jobs(old.splitlines()):
+        print(
+            printer,
+            "matched" if printer in matched else "unverified, kept previous reading",
+        )
     if not matched:
         raise SystemExit(1)
     return new

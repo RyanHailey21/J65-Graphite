@@ -8,26 +8,38 @@ This mixed-material prototype has no verified load rating.
 
 | Printer | Parts | Slicer time | PLA | Last observed | Checked (local UTC offset) |
 | --- | --- | ---: | ---: | --- | --- |
-| Kate | [P01 smooth housing](../variants/Smooth/P01.stl) | 15h 01m | 167.72 g | Printing 0% | 2026-12-11 23:00 -0600 |
-| Steve | [P04 cover](P04.stl) | 7h 13m | 92.94 g | Printing 0% | 2026-12-11 23:00 -0600 |
-| Saed | [P03 sensor mount](P03.stl) + [P10 arm](P10.stl) | 2h 14m | 26.93 g | Printing 4% | 2026-12-11 23:00 -0600 |
+| Kate | [P01 smooth housing](../variants/Smooth/P01.stl) <!-- job: J65-Graphite-P01-Smooth-PLA-Kate.gcode --> | 15h 01m | 167.72 g | Printing 86% | 2026-12-12 11:08 -0600 |
+| Steve | [P04 cover](P04.stl) | 7h 13m | 92.94 g | Finished (operator report) | 2026-12-12 11:08 -0600 |
+| Saed | [P03 sensor mount](P03.stl) + [P10 arm](P10.stl) | 2h 14m | 26.93 g | Finished (operator report) | 2026-12-12 11:08 -0600 |
 
 Ender-3 S1 Pro, 0.4 mm nozzle, 0.28 mm layers, four walls and 15% gyroid.
 The three plates total 287.59 g of PLA by slicer estimate.
 
 Run `python tools/print_status.py` from the repo root on the lab network
-with the printer CLI installed. This refreshes matching jobs only. Readings
+with the printer CLI installed. This checks the latest sent filename per printer and the original Kate plate. Readings
 are snapshots. A rounded 100% reading or idle printer does not confirm success.
 Record collection, defects and reprints below.
 
-## PETG at home
+## PETG on Steve
+
+P02, P06 and P07 started together on December 12. Estimated 38.18 g and 3h 28m.
+Prototype settings use 0.28 mm layers, three walls and 15% gyroid.
 
 - [ ] [P02 motor cradle](P02.stl)
 - [ ] [P06 magnet boss](P06.stl)
 - [ ] [P07 eccentric](P07.stl)
+
+## PLA bridge on Saed
+
+- [ ] [P11 bridge](P11.stl) started December 12 at 12:17 PM Central for fit testing.
+
+## PETG at home
+
+Use K1SE-P08-PETG.gcode and K2-P09-PETG.gcode. The previous combined K2 plate includes P11 and is superseded.
+
 - [ ] [P08 cycloidal disc](P08.stl)
 - [ ] [P09 output carrier](P09.stl)
-- [ ] [P11 bridge](P11.stl)
+
 
 ## Print events
 
@@ -43,10 +55,18 @@ python tools/print_status.py sent P08.gcode --printer Home
 These commands update this file locally. Sent means the transfer succeeded.
 The printer readings above are separate, on-demand snapshots.
 
-| Local time | File | Revision | Event | Printer | Estimate | Filament |
-| --- | --- | --- | --- | --- | --- | --- |
+| Local time | File | Revision | Event | Printer | Estimate | Filament | Last observed |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-12 11:10 -0600 | `J65-Graphite-P02-P06-P07-PETG-Steve.gcode` | f6810d3ceeb7 | Sliced | - | 3h 28m 14s | 38.18 g | - |
+| 2026-12-12 11:11 -0600 | `J65-Graphite-P02-P06-P07-PETG-Steve.gcode` | f6810d3ceeb7 | Sent | Steve | 3h 28m 14s | 38.18 g | - |
+| 2026-12-12 11:17 -0600 | `K1SE-P08-PETG.gcode` | ccb9478c7c51 | Sliced | K1 SE | 2h 20m 58s | 88.05 g | - |
+| 2026-12-12 11:17 -0600 | `K2-P09-P11-PETG.gcode` | f5119a61d0d9 | Sliced | K2 | 2h 43m 14s | 86.62 g | - |
+| 2026-12-12 12:17 -0600 | `J65-Graphite-P11-PLA-Saed.gcode` | b1bbdc0855ce | Sliced | Saed | 2h 49m 14s | 33.35 g | - |
+| 2026-12-12 12:17 -0600 | `J65-Graphite-P11-PLA-Saed.gcode` | b1bbdc0855ce | Sent | Saed | 2h 49m 14s | 33.35 g | - |
+| 2026-12-12 12:17 -0600 | `K2-P09-PETG.gcode` | 187e8ded7a8b | Sliced | K2 | 1h 52m 11s | 53.16 g | - |
 <!-- end print events -->
 
 ## Inspection log
 
-No parts collected or inspected yet.
+- Dec 12, morning. Operator confirmed P04, P03 and P10 finished. Fit and inspection pending.
+- P01 showed wavy lines near the bottom during printing. Check base flatness, wall alignment and pin seats after cooling.
