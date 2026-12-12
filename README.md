@@ -2,7 +2,17 @@
 
 [Print instructions](Print/README.md) · [Pin gauge](Print/trials/Pin-fit.stl) · [SolidCraft](variants/Graphite/J65-Graphite.sc) · [STEP](cad/J65.step) · [Finish options](variants/Graphite/README.md)
 
-![Graphite assembly](variants/Graphite/Graphite.png)
+[30-second team video](media/J65-Graphite-Assembly.mp4) · [Exploded animation](media/Exploded.gif) · [SolidCraft render](media/Graphite-SolidCraft.png)
+
+![Graphite assembly](media/Graphite-SolidCraft.png)
+
+In SolidCraft, show the **Axial stack** exploded view and select the saved
+**Assembly overview** camera. Return to assembled placement and the home
+camera before playing **Joint**. The nine groups illustrate how the parts
+fit together. See the print instructions for physical assembly.
+
+The native ray-traced exterior image hides the 30 internal 625ZZ bearings
+to fit the renderer's triangle budget. The model includes all 156 bodies.
 
 **Start with the three fit trials.** The [Print folder](Print/) contains the full
 matched set of 10 production meshes. Graphite has 66 steel track pins, six
@@ -25,6 +35,7 @@ Keep reproducible changes in the generator and palette.
 
 | Command from the repository root | Scope |
 | --- | --- |
+| `python tools/team_video.py` | Rebuild the MP4 and GIF in build/ using SolidCraft CLI and FFmpeg with libass and libx264. Set FFMPEG to the executable if needed. |
 | `python check.py` | Offline generator, appearance, recorded evidence, mesh hashes and firmware checks |
 | `python check.py --review` | SolidCraft timeline and 41 poses on the saved assembly, without collisions |
 | `python check.py --live` | Full interference sweep plus offline checks |

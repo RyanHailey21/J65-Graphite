@@ -9416,6 +9416,476 @@
     "color": "#F16A25",
     "name": "Home index"
    }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "parent": "Frame",
+    "activate": false,
+    "name": "Sensor - Frame"
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "component": "Sensor - Frame",
+    "bodies": [
+     "P03 Rear sensor",
+     "Rear sensor screw 0",
+     "Rear sensor screw 1",
+     "Motor PCB",
+     "Motor AS5600"
+    ]
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "parent": "Crank",
+    "activate": false,
+    "name": "Sensor - Crank"
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "component": "Sensor - Crank",
+    "bodies": [
+     "P06 Magnet boss",
+     "Motor magnet"
+    ]
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "parent": "Frame",
+    "activate": false,
+    "name": "Motor - Frame"
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "component": "Motor - Frame",
+    "bodies": [
+     "P02 Motor cradle",
+     "Cradle screw 0",
+     "Cradle screw 1",
+     "Cradle screw 2",
+     "5010 stator",
+     "Motor base screw 0",
+     "Motor base screw 1",
+     "Motor base screw 2",
+     "Motor base screw 3"
+    ]
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "parent": "Crank",
+    "activate": false,
+    "name": "Motor - Crank"
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "component": "Motor - Crank",
+    "bodies": [
+     "5010 bell",
+     "Rotor shaft",
+     "Rear shaft end"
+    ]
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "parent": "Crank",
+    "activate": false,
+    "name": "Cam - Crank"
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "component": "Cam - Crank",
+    "bodies": [
+     "P07 Eccentric",
+     "Bell screw 0",
+     "Bell screw 1",
+     "Bell screw 2",
+     "Bell screw 3",
+     "6005 crank inner"
+    ]
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "parent": "Frame",
+    "activate": false,
+    "name": "Case - Frame"
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "component": "Case - Frame",
+    "bodies": [
+     "P01 Track",
+     "Track dowel 01",
+     "Track dowel 02",
+     "Track dowel 03",
+     "Track dowel 04",
+     "Track dowel 05",
+     "Track dowel 06",
+     "Track dowel 07",
+     "Track dowel 08",
+     "Track dowel 09",
+     "Track dowel 10",
+     "Track dowel 11",
+     "Track dowel 12",
+     "Track dowel 13",
+     "Track dowel 14",
+     "Track dowel 15",
+     "Track dowel 16",
+     "Track dowel 17",
+     "Track dowel 18",
+     "Track dowel 19",
+     "Track dowel 20",
+     "Track dowel 21",
+     "Track dowel 22",
+     "Track dowel 23",
+     "Track dowel 24",
+     "Track dowel 25",
+     "Track dowel 26",
+     "Track dowel 27",
+     "Track dowel 28",
+     "Track dowel 29",
+     "Track dowel 30",
+     "Track dowel 31",
+     "Track dowel 32",
+     "Track dowel 33",
+     "Track dowel 34",
+     "Track dowel 35",
+     "Track dowel 36",
+     "Track dowel 37",
+     "Track dowel 38",
+     "Track dowel 39",
+     "Track dowel 40",
+     "Track dowel 41",
+     "Track dowel 42",
+     "Track dowel 43",
+     "Track dowel 44",
+     "Track dowel 45",
+     "Track dowel 46",
+     "Track dowel 47",
+     "Track dowel 48",
+     "Track dowel 49",
+     "Track dowel 50",
+     "Track dowel 51",
+     "Track dowel 52",
+     "Track dowel 53",
+     "Track dowel 54",
+     "Track dowel 55",
+     "Track dowel 56",
+     "Track dowel 57",
+     "Track dowel 58",
+     "Track dowel 59",
+     "Track dowel 60",
+     "Track dowel 61",
+     "Track dowel 62",
+     "Track dowel 63",
+     "Track dowel 64",
+     "Track dowel 65",
+     "Track dowel 66",
+     "6005 crank outer"
+    ]
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "parent": "Load",
+    "activate": false,
+    "name": "Bridge - Load"
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "component": "Bridge - Load",
+    "bodies": [
+     "Follower axle 1",
+     "625ZZ roller 1-1",
+     "625ZZ roller 1-2",
+     "625ZZ roller 1-3",
+     "625ZZ roller 1-4",
+     "625ZZ roller 1-5",
+     "Follower axle 2",
+     "625ZZ roller 2-1",
+     "625ZZ roller 2-2",
+     "625ZZ roller 2-3",
+     "625ZZ roller 2-4",
+     "625ZZ roller 2-5",
+     "Follower axle 3",
+     "625ZZ roller 3-1",
+     "625ZZ roller 3-2",
+     "625ZZ roller 3-3",
+     "625ZZ roller 3-4",
+     "625ZZ roller 3-5",
+     "Follower axle 4",
+     "625ZZ roller 4-1",
+     "625ZZ roller 4-2",
+     "625ZZ roller 4-3",
+     "625ZZ roller 4-4",
+     "625ZZ roller 4-5",
+     "Follower axle 5",
+     "625ZZ roller 5-1",
+     "625ZZ roller 5-2",
+     "625ZZ roller 5-3",
+     "625ZZ roller 5-4",
+     "625ZZ roller 5-5",
+     "Follower axle 6",
+     "625ZZ roller 6-1",
+     "625ZZ roller 6-2",
+     "625ZZ roller 6-3",
+     "625ZZ roller 6-4",
+     "625ZZ roller 6-5",
+     "P11 Axle bridge"
+    ]
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "parent": "Crank",
+    "activate": false,
+    "name": "Cycloid - Crank"
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "component": "Cycloid - Crank",
+    "bodies": [
+     "6005 inner"
+    ]
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "parent": "Disc",
+    "activate": false,
+    "name": "Cycloid - Disc"
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "component": "Cycloid - Disc",
+    "bodies": [
+     "P08 Cycloid",
+     "6005 outer"
+    ]
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "parent": "Load",
+    "activate": false,
+    "name": "Carrier - Load"
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "component": "Carrier - Load",
+    "bodies": [
+     "P09 Output",
+     "Bridge screw 0",
+     "Bridge screw 1",
+     "Bridge screw 2",
+     "Bridge screw 3",
+     "Bridge screw 4",
+     "Bridge screw 5",
+     "6005 out inner 0",
+     "6005 out inner 1"
+    ]
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "parent": "Frame",
+    "activate": false,
+    "name": "Cover - Frame"
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "component": "Cover - Frame",
+    "bodies": [
+     "P04 Front race",
+     "Shell screw 0",
+     "Shell screw 1",
+     "Shell screw 2",
+     "Shell screw 3",
+     "Shell screw 4",
+     "Shell screw 5",
+     "6005 out outer 0",
+     "6005 out outer 1"
+    ]
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "parent": "Load",
+    "activate": false,
+    "name": "Arm - Load"
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "component": "Arm - Load",
+    "bodies": [
+     "P10 Robot link",
+     "Link screw 0",
+     "Link screw 1",
+     "Link screw 2",
+     "Link screw 3"
+    ]
+   }
+  },
+  {
+   "command": "explode.create",
+   "params": {
+    "name": "Axial stack",
+    "moves": [
+     {
+      "occurrence": "Sensor - Frame:1",
+      "translate": [
+       0,
+       0,
+       -335
+      ]
+     },
+     {
+      "occurrence": "Sensor - Crank:1",
+      "translate": [
+       0,
+       0,
+       -335
+      ]
+     },
+     {
+      "occurrence": "Motor - Frame:1",
+      "translate": [
+       0,
+       0,
+       -265
+      ]
+     },
+     {
+      "occurrence": "Motor - Crank:1",
+      "translate": [
+       0,
+       0,
+       -265
+      ]
+     },
+     {
+      "occurrence": "Cam - Crank:1",
+      "translate": [
+       0,
+       0,
+       -196
+      ]
+     },
+     {
+      "occurrence": "Case - Frame:1",
+      "translate": [
+       0,
+       0,
+       -90
+      ]
+     },
+     {
+      "occurrence": "Bridge - Load:1",
+      "translate": [
+       0,
+       0,
+       22
+      ]
+     },
+     {
+      "occurrence": "Cycloid - Crank:1",
+      "translate": [
+       0,
+       0,
+       122
+      ]
+     },
+     {
+      "occurrence": "Cycloid - Disc:1",
+      "translate": [
+       0,
+       0,
+       122
+      ]
+     },
+     {
+      "occurrence": "Carrier - Load:1",
+      "translate": [
+       0,
+       0,
+       216
+      ]
+     },
+     {
+      "occurrence": "Cover - Frame:1",
+      "translate": [
+       0,
+       0,
+       307
+      ]
+     },
+     {
+      "occurrence": "Arm - Load:1",
+      "translate": [
+       0,
+       0,
+       381
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "command": "view.save",
+   "params": {
+    "name": "Assembly overview",
+    "camera": {
+     "target": [
+      0,
+      0,
+      96
+     ],
+     "yaw": -0.64,
+     "pitch": 0.45,
+     "roll": 1.570796,
+     "distance": 1920,
+     "fov": 0.19
+    }
+   }
   }
  ]
 }

@@ -53,3 +53,42 @@ def signature(add,body):
           (4.5,-2.7),(4.5,-4.5),(9.3,-4.5),(10.8,-3),(10.8,-.4),(9.4,1),(6.3,1),
           (6.3,2.7),(10.7,2.7)]
     engrave(add,body,94.36,[[[x*.75,y*.48] for x,y in loop] for loop in (j,six,eye,five)],'J65 • recessed signature')
+
+
+# Millimetres along Z in the saved exploded view. Keep each body under
+# its original motion group, including the two races of a shared bearing.
+layers=[
+ ('Sensor',-335,('P03 ','Rear sensor','Motor PCB','Motor AS5600','Motor magnet','P06 ')),
+ ('Motor',-265,('P02 ','Cradle screw','5010 ','Motor base','Rotor shaft','Rear shaft')),
+ ('Cam',-196,('P07 ','Bell screw','6005 crank inner')),
+ ('Case',-90,('P01 ','Track dowel','6005 crank outer')),
+ ('Bridge',22,('P11 ','625ZZ','Follower axle')),
+ ('Cycloid',122,('P08 ','6005 inner','6005 outer')),
+ ('Carrier',216,('P09 ','Bridge screw','6005 out inner')),
+ ('Cover',307,('P04 ','6005 out outer','Shell screw')),
+ ('Arm',381,('P10 ','Link screw'))]
+
+def presentation(add, commands):
+    groups = {}
+    for step in commands:
+        params = step['params']
+        if step['command'] == 'component.create':
+            parent = params['name']
+        body = params.get('body_name')
+        if body:
+            matches = [name for name, _, prefixes in layers if body.startswith(prefixes)]
+            if len(matches) != 1:
+                raise ValueError(f"Expected one exploded group for {body}")
+            groups.setdefault((matches[0], parent), []).append(body)
+    moves = []
+    for group, z, _ in layers:
+        for (layer, parent), bodies in groups.items():
+            if layer != group:
+                continue
+            key = f"{group} - {parent}"
+            add('component.create', parent=parent, activate=False, name=key)
+            add('component.move_bodies', component=key, bodies=bodies)
+            moves.append(dict(occurrence=key+':1', translate=[0,0,z]))
+    add('explode.create', name='Axial stack', moves=moves)
+    add('view.save', name='Assembly overview',
+        camera=dict(target=[0,0,96], yaw=-.64, pitch=.45, roll=1.570796, distance=1920, fov=.19))

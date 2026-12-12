@@ -85,7 +85,12 @@ with tempfile.TemporaryDirectory() as tmp:
                 require(body not in expected, "duplicate appearance " + body)
                 expected[body] = rgb
     with zipfile.ZipFile(assembly) as model:
-        appearance = json.loads(model.read("document.json"))["appearances"]
+        design = json.loads(model.read("document.json"))
+        views = {v["name"]: v for v in design["assembly"]["exploded"]}
+        require("Axial stack" in views and len({move[1][2] for move in views["Axial stack"]["moves"]}) == 9,
+                "missing exploded groups")
+        require(any(v["name"] == "Assembly overview" for v in design["named_views"]), "missing assembly camera")
+        appearance = design["appearances"]
         looks = appearance["bodies"]
         actual = [(f["body"], f["point"], f["look"]["color"]) for f in appearance["faces"]]
         require(len(markings) == 5 and sorted(markings) == sorted(actual), "link signature and home indices")
@@ -115,7 +120,7 @@ fw = (root/"Controller/src/main.cpp").read_text(encoding="utf-8")
 require("Wire1" not in fw and "loadRaw" not in fw and "CENTER_RAW" not in fw, "obsolete load sensor")
 require('!strcmp(line,"HOME")' in fw and "!joint.homed()" in fw, "manual home interlock")
 require("RATIO=65;" in (root/"Controller/src/JointReference.h").read_text(), "reduction ratio")
-for flag in ( "METER_VERIFIED=false;", "POWER_STAGE=false;", "IQ_MAX=0.5f;"):
+for flag in ("METER_VERIFIED=false;", "POWER_STAGE=false;", "IQ_MAX=0.5f;"):
     require(flag in fw, "review firmware default " + flag)
 print("PASS  Inventory, recorded slice counts and firmware defaults")
 require(limits(.5, 1.3) == (2.6, 2.6) and limits(.2, 1.3) == (6.5, 4.9)

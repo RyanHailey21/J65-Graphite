@@ -6,3 +6,5 @@
 *.png binary
 *.sh text eol=lf
 *.step -text
+*.mp4 binary
+*.gif binary

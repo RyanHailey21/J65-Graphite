@@ -259,4 +259,5 @@ if graphite:
  add('appearance.assign',body='P10 Robot link',faces=[[-3.75,.96,94.36],[0,1.68,94.36],[6,1.68,94.36]],color='#202831',name='Graphite signature')
  add('appearance.assign',body='P10 Robot link',faces=[[12,0,94.36]],color='#FFF2D8',name='Link index')
  add('appearance.assign',body='P04 Front race',faces=[[27,0,83.36]],color='#F16A25',name='Home index')
+ style.presentation(add,c)
 json.dump(dict(commands=c),open('cad/J65.json','w'),indent=1)
