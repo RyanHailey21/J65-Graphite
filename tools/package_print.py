@@ -22,7 +22,7 @@ if __name__ == "__main__":
     if args.refresh:
         manifest.write_text(mesh_manifest(), encoding="ascii", newline="\n")
     subprocess.run([sys.executable, root/"check.py"], cwd=root, check=True)
-    files = [*sorted((root/"Print").rglob("*.stl")), root/"Print/README.md",
+    files = [*sorted((root/"Print").rglob("*.stl")), root/"Print/README.md", root/"Controller/README.md", root/"Controller/Home.png",
              root/"purchasing/Amazon-US-2026-12-11.csv", root/"reports/Slice-estimates.csv",
              root/"variants/Graphite/Graphite.png", manifest]
     target = root/"build/J65-Graphite-print.zip"

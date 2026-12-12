@@ -4,8 +4,7 @@
 45 => Making infill
 65 => Searching support spots
 69 => Alert if supports needed
-70 => Generating support material
 89 => Calculating overhanging perimeters
 88 => Generating skirt and brim
-90 => Exporting G-code to tests/P05.gcode
-Slicing result exported to tests\P05.gcode
+90 => Exporting G-code to slice\P10.gcode
+Slicing result exported to slice\P10.gcode

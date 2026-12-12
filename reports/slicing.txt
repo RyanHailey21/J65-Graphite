@@ -1,14 +1,13 @@
-P05 resliced
-P10 resliced
-Trial-P01 resliced
-P03 resliced
-P02 resliced
+P01 byte-identical STL, reused dual-encoder slice
+P02 byte-identical STL, reused dual-encoder slice
+P03 byte-identical STL, reused dual-encoder slice
 P04 resliced
-P01 resliced
-P08 byte-identical STL, reused centered slice
-P07 byte-identical STL, reused centered slice
-Trial-P08 byte-identical STL, reused centered slice
-P06 byte-identical STL, reused centered slice
-P09 byte-identical STL, reused centered slice
-P11 byte-identical STL, reused centered slice
-Pin-fit byte-identical STL, reused centered slice
+P06 byte-identical STL, reused dual-encoder slice
+P07 byte-identical STL, reused dual-encoder slice
+P08 byte-identical STL, reused dual-encoder slice
+P09 byte-identical STL, reused dual-encoder slice
+P10 resliced
+P11 byte-identical STL, reused dual-encoder slice
+Pin-fit byte-identical STL, reused dual-encoder slice
+Trial-P01 byte-identical STL, reused dual-encoder slice
+Trial-P08 byte-identical STL, reused dual-encoder slice

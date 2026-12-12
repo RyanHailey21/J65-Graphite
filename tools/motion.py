@@ -1,7 +1,7 @@
 """Shared Rev E invariants for native review and release checks."""
 from math import cos, degrees, radians, sin, atan2
 
-BODY_COUNTS = dict(stock=53, rollers=89, hybrid=155, supported=162, centered=162, graphite=162)
+BODY_COUNTS = dict(stock=53, rollers=89, hybrid=155, supported=162, centered=162, graphite=156)
 
 
 def check_pose(frame, index):

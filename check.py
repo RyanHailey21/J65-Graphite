@@ -88,18 +88,21 @@ with tempfile.TemporaryDirectory() as tmp:
         appearance = json.loads(model.read("document.json"))["appearances"]
         looks = appearance["bodies"]
         actual = [(f["body"], f["point"], f["look"]["color"]) for f in appearance["faces"]]
-        require(len(markings) == 3 and sorted(markings) == sorted(actual), "J65 cap markings")
+        require(len(markings) == 5 and sorted(markings) == sorted(actual), "link signature and home indices")
     names = {body["name"] for body in parse(root/"reports/measure.json")["bodies"]}
-    require(len(names) == 162 and set(expected) == names, "appearance coverage")
+    require(len(names) == 156 and set(expected) == names, "appearance coverage")
+    require({"Motor AS5600","Motor magnet","Motor PCB"} <= names and
+            not any(n.startswith(("Load ", "P05 ", "Arm screw")) for n in names),
+            "motor-only encoder inventory")
     require(expected == {name: v["color"] for name, v in looks.items()}, "native colors differ from palette")
-    print("PASS  Native appearances on 162 bodies and three cap markings")
+    print("PASS  Native appearances on 156 bodies, one encoder and two home indices")
     poses = rows(d/"reports/Sweep.csv")[1:]
     require(len(poses)==41 and all(p[4:]==["0"]*3 for p in poses), "motion report")
     print("PASS  Generator, torque table and", "live CAD replay" if args.live else "recorded motion replay")
 meshes = rows(root/"reports/Print-check.csv")[1:]
-require(len(meshes)==11 and all(p[5]=="0" and (root/"Print"/(p[0]+".stl")).is_file() for p in meshes), "mesh inventory or recorded edges")
+require(len(meshes)==10 and all(p[5]=="0" and (root/"Print"/(p[0]+".stl")).is_file() for p in meshes), "mesh inventory or recorded edges")
 paths = {p[0]:p for p in rows(root/"reports/Slice-estimates.csv")[1:]}
-parts = {f"P{i:02d}" for i in range(1,12)}
+parts = {f"P{i:02d}" for i in range(1,12) if i != 5}
 trials = {"Pin-fit", "Trial-P01", "Trial-P08"}
 require({m[0] for m in meshes} == parts and set(paths) == parts | trials, "Graphite slice inventory")
 require({f.stem for f in (root/"Print/trials").glob("*.stl")} == trials, "trial meshes")
@@ -109,7 +112,10 @@ for prefix in ("", "Trial-"):
     require(paths[prefix+"P01"][3]=="66" and paths[prefix+"P08"][3]=="65", "slice counts")
     require(abs(float(paths[prefix+"P08"][4])-1.2)<.02,"lobe rise")
 fw = (root/"Controller/src/main.cpp").read_text(encoding="utf-8")
-for flag in ("RATIO=65;", "METER_VERIFIED=false;", "POWER_STAGE=false;", "IQ_MAX=0.5f;", "CENTER_RAW=-1;"):
+require("Wire1" not in fw and "loadRaw" not in fw and "CENTER_RAW" not in fw, "obsolete load sensor")
+require('!strcmp(line,"HOME")' in fw and "!joint.homed()" in fw, "manual home interlock")
+require("RATIO=65;" in (root/"Controller/src/JointReference.h").read_text(), "reduction ratio")
+for flag in ( "METER_VERIFIED=false;", "POWER_STAGE=false;", "IQ_MAX=0.5f;"):
     require(flag in fw, "review firmware default " + flag)
 print("PASS  Inventory, recorded slice counts and firmware defaults")
 require(limits(.5, 1.3) == (2.6, 2.6) and limits(.2, 1.3) == (6.5, 4.9)

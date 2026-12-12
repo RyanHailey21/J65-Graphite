@@ -6,7 +6,6 @@ FINISHES = {
     'P02':('Motor cradle','#424B55'),
     'P03':('Rear cap','#222A33'),
     'P04':('Titanium grey','#75818B'),
-    'P05':('Sensor bridge','#333C48'),
     'P06':('Magnet seat','#38404B'),
     'P07':('Eccentric','#D96029'),
     'P08':('Disc','#D39436'),
@@ -53,4 +52,4 @@ def signature(add,body):
     five=[(10.7,4.5),(4.5,4.5),(4.5,-.7),(8.4,-.7),(9,-1.3),(9,-2.1),(8.4,-2.7),
           (4.5,-2.7),(4.5,-4.5),(9.3,-4.5),(10.8,-3),(10.8,-.4),(9.4,1),(6.3,1),
           (6.3,2.7),(10.7,2.7)]
-    engrave(add,body,102.96,[j,six,eye,five],'J65 • recessed signature')
+    engrave(add,body,94.36,[[[x*.75,y*.48] for x,y in loop] for loop in (j,six,eye,five)],'J65 • recessed signature')

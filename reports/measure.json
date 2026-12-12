@@ -3322,7 +3322,7 @@
       "volume_mm3": 45.0
     },
     {
-      "area_mm2": 38719.18716383406,
+      "area_mm2": 37263.661794796986,
       "bbox": {
         "max": [
           66.00000000000001,
@@ -3336,32 +3336,32 @@
         ]
       },
       "center_of_mass": [
-        2.3665554944314584,
-        7.696914184520617e-13,
-        61.536210731092105
+        0.0054993859565800485,
+        2.4257047625430784e-13,
+        60.947561461277004
       ],
       "closed": true,
       "density_g_cm3": 1.29,
-      "edges": 387,
+      "edges": 366,
       "face_types": {
         "cone": 9,
-        "cylinder": 23,
-        "plane": 123
+        "cylinder": 17,
+        "plane": 120
       },
-      "faces": 155,
+      "faces": 146,
       "kernel": {
-        "edges": 387,
-        "faces": 155,
+        "edges": 366,
+        "faces": 146,
         "shells": 1,
-        "vertices": 255
+        "vertices": 241
       },
-      "mass_g": 144.5725825485159,
+      "mass_g": 137.74176154080916,
       "material": "Default",
       "measured_by": "smlib",
       "name": "P04 Front race",
       "notes": [],
-      "vertices": 255,
-      "volume_mm3": 112071.76941745418
+      "vertices": 241,
+      "volume_mm3": 106776.55933396058
     },
     {
       "area_mm2": 288.1535838910391,
@@ -3608,210 +3608,6 @@
       "notes": [],
       "vertices": 16,
       "volume_mm3": 175.78166237134383
-    },
-    {
-      "area_mm2": 5094.966297954418,
-      "bbox": {
-        "max": [
-          56.0,
-          17.25,
-          103.60000000000018
-        ],
-        "min": [
-          -17.25,
-          -17.250000000000007,
-          84.0
-        ]
-      },
-      "center_of_mass": [
-        28.321085133484488,
-        0.0017901349769582527,
-        97.69742563867307
-      ],
-      "closed": true,
-      "density_g_cm3": 1.29,
-      "edges": 230,
-      "face_types": {
-        "cone": 9,
-        "cylinder": 11,
-        "plane": 68
-      },
-      "faces": 88,
-      "kernel": {
-        "edges": 235,
-        "faces": 90,
-        "shells": 1,
-        "vertices": 151
-      },
-      "mass_g": 12.103505645494666,
-      "material": "Default",
-      "measured_by": "smlib",
-      "name": "P05 Sensor arm",
-      "notes": [],
-      "vertices": 148,
-      "volume_mm3": 9382.562515887337
-    },
-    {
-      "area_mm2": 312.1867676910008,
-      "bbox": {
-        "max": [
-          52.75000000000001,
-          -3.249999999999999,
-          106.60000000000001
-        ],
-        "min": [
-          47.25,
-          -8.750000000000002,
-          78.6
-        ]
-      },
-      "center_of_mass": [
-        50.0,
-        -6.0,
-        95.71473531283529
-      ],
-      "closed": true,
-      "density_g_cm3": 1.29,
-      "edges": 24,
-      "face_types": {
-        "cylinder": 2,
-        "plane": 10
-      },
-      "faces": 12,
-      "kernel": {
-        "edges": 24,
-        "faces": 12,
-        "shells": 1,
-        "vertices": 16
-      },
-      "mass_g": 0.24652263398652685,
-      "material": "Default",
-      "measured_by": "smlib",
-      "name": "Arm screw 0",
-      "notes": [],
-      "vertices": 16,
-      "volume_mm3": 191.10281704381924
-    },
-    {
-      "area_mm2": 312.18676769100074,
-      "bbox": {
-        "max": [
-          52.75000000000001,
-          8.750000000000002,
-          106.60000000000001
-        ],
-        "min": [
-          47.25,
-          3.249999999999999,
-          78.6
-        ]
-      },
-      "center_of_mass": [
-        50.0,
-        6.0,
-        95.71473531283529
-      ],
-      "closed": true,
-      "density_g_cm3": 1.29,
-      "edges": 24,
-      "face_types": {
-        "cylinder": 2,
-        "plane": 10
-      },
-      "faces": 12,
-      "kernel": {
-        "edges": 24,
-        "faces": 12,
-        "shells": 1,
-        "vertices": 16
-      },
-      "mass_g": 0.2465226339865266,
-      "material": "Default",
-      "measured_by": "smlib",
-      "name": "Arm screw 1",
-      "notes": [],
-      "vertices": 16,
-      "volume_mm3": 191.10281704381907
-    },
-    {
-      "area_mm2": 1205.1999999999994,
-      "bbox": {
-        "max": [
-          11.5,
-          11.5,
-          99.6
-        ],
-        "min": [
-          -11.5,
-          -11.5,
-          98.0
-        ]
-      },
-      "center_of_mass": [
-        0.0,
-        0.0,
-        98.80000000000001
-      ],
-      "closed": true,
-      "density_g_cm3": 1.29,
-      "edges": 12,
-      "face_types": {
-        "plane": 6
-      },
-      "faces": 6,
-      "kernel": {
-        "edges": 12,
-        "faces": 6,
-        "shells": 1,
-        "vertices": 8
-      },
-      "mass_g": 1.091856000000006,
-      "material": "Default",
-      "measured_by": "smlib",
-      "name": "Load PCB",
-      "notes": [],
-      "vertices": 8,
-      "volume_mm3": 846.4000000000045
-    },
-    {
-      "area_mm2": 93.0,
-      "bbox": {
-        "max": [
-          2.5,
-          3.0,
-          98.0
-        ],
-        "min": [
-          -2.5,
-          -3.0,
-          96.5
-        ]
-      },
-      "center_of_mass": [
-        -1.949058198786386e-16,
-        0.0,
-        97.25
-      ],
-      "closed": true,
-      "density_g_cm3": 1.29,
-      "edges": 12,
-      "face_types": {
-        "plane": 6
-      },
-      "faces": 6,
-      "kernel": {
-        "edges": 12,
-        "faces": 6,
-        "shells": 1,
-        "vertices": 8
-      },
-      "mass_g": 0.058050000000000004,
-      "material": "Default",
-      "measured_by": "smlib",
-      "name": "Load AS5600",
-      "notes": [],
-      "vertices": 8,
-      "volume_mm3": 45.0
     },
     {
       "area_mm2": 4629.749385632011,
@@ -6398,7 +6194,7 @@
       "volume_mm3": 5654.8667764616275
     },
     {
-      "area_mm2": 9898.918345644108,
+      "area_mm2": 9907.253412976026,
       "bbox": {
         "max": [
           17.000000000000007,
@@ -6412,32 +6208,32 @@
         ]
       },
       "center_of_mass": [
-        -41.15564450001928,
-        -1.1946449078565142e-14,
-        89.92142329192752
+        -41.08194376779292,
+        0.00011587343764427316,
+        89.92733592194583
       ],
       "closed": true,
       "density_g_cm3": 1.29,
-      "edges": 82,
+      "edges": 232,
       "face_types": {
         "cone": 9,
-        "cylinder": 18,
-        "plane": 11
+        "cylinder": 17,
+        "plane": 66
       },
-      "faces": 38,
+      "faces": 92,
       "kernel": {
-        "edges": 87,
-        "faces": 40,
+        "edges": 237,
+        "faces": 94,
         "shells": 1,
-        "vertices": 54
+        "vertices": 154
       },
-      "mass_g": 32.25080986292622,
+      "mass_g": 32.31147635095195,
       "material": "Default",
       "measured_by": "smlib",
       "name": "P10 Robot link",
       "notes": [],
-      "vertices": 51,
-      "volume_mm3": 25000.627800717997
+      "vertices": 151,
+      "volume_mm3": 25047.65608600926
     },
     {
       "area_mm2": 240.08721629111528,
@@ -6602,57 +6398,16 @@
       "notes": [],
       "vertices": 16,
       "volume_mm3": 145.139353026393
-    },
-    {
-      "area_mm2": 103.67255756846316,
-      "bbox": {
-        "max": [
-          2.9999999999999996,
-          3.0,
-          95.00000000000001
-        ],
-        "min": [
-          -2.999999999999999,
-          -3.0,
-          92.49999999999999
-        ]
-      },
-      "center_of_mass": [
-        -4.333494441303704e-16,
-        -3.9912746857288894e-16,
-        93.75
-      ],
-      "closed": true,
-      "density_g_cm3": 1.29,
-      "edges": 3,
-      "face_types": {
-        "cylinder": 1,
-        "plane": 2
-      },
-      "faces": 3,
-      "kernel": {
-        "edges": 3,
-        "faces": 3,
-        "shells": 1,
-        "vertices": 2
-      },
-      "mass_g": 0.09118472677044366,
-      "material": "Default",
-      "measured_by": "smlib",
-      "name": "Load magnet",
-      "notes": [],
-      "vertices": 2,
-      "volume_mm3": 70.68583470577028
     }
   ],
-  "body_count": 162,
+  "body_count": 156,
   "total": {
-    "area_mm2": 336003.7721244303,
-    "edges": 3412,
-    "faces": 1680,
-    "mass_g": 1126.503991070643,
+    "area_mm2": 327435.3694318203,
+    "edges": 3236,
+    "faces": 1598,
+    "mass_g": 1105.8961949107238,
     "open_bodies_skipped": 0,
-    "vertices": 2261,
-    "volume_mm3": 873258.9078066968
+    "vertices": 2149,
+    "volume_mm3": 857283.8720238138
   }
 }

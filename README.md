@@ -5,13 +5,18 @@
 ![Graphite assembly](variants/Graphite/Graphite.png)
 
 **Start with the three fit trials.** The [Print folder](Print/) contains the full
-matched set of 11 production meshes. Graphite has 66 steel track pins, six
+matched set of 10 production meshes. Graphite has 66 steel track pins, six
 axles supported at both ends and a centered eccentric bearing. Keep old
 versions separate. The original printed-contact design is in commit c375209.
 
-The motor AS5600 gives rotor angle for commutation. The output AS5600 reads
-the arm directly through gearbox play and flex. The controller compares the
-two readings during motion. Power remains inhibited.
+[Manual homing and firmware](Controller/README.md) · Graphite uses one
+motor AS5600. Align the P04 and P10 triangles by hand, hold still and send
+`HOME` after every reset. Joint position is an estimate. This configuration
+cannot detect gearbox slip. Power remains inhibited.
+
+Upgrading from the two-encoder baseline `7648928` requires replacing P04
+and P10. Omit P05, the output board and magnet, and both M3 × 25 screws.
+The historical AS5600 pack below supplies one spare.
 
 ## Iterate in SolidCraft
 
@@ -60,4 +65,5 @@ would still exceed the 4.9 A guard at 55% efficiency. The current proxy assumes 
 phase-current and torque conventions. Check actual torque per amp, peak excursions and
 thermal limits separately. Record board revision, shunt, amplifier, measured channel
 slopes, offsets, polarity, phase mapping and protection checks with each test.
-Follow guide pages 3–4 for independent hold and stroke qualification.
+Use independent instrumentation for hold and stroke qualification. The old
+guide's output encoder, centering and serial instructions are obsolete.

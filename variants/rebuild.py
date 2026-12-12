@@ -56,7 +56,7 @@ run(py,root/"tools/validate.py","--variant",args.variant,log="Results.txt")
 run(py,root/"variants/gauge.py",log="gauge.log")
 for mesh in sorted((out/"Print").rglob("*.stl")):
     part = mesh.stem
-    support = part in ("P01","P04","P09") or (args.variant == "graphite" and part == "P05")
+    support = part in ("P01","P04","P09")
     opts = ["--support-material"] if support else []
     if part in ("P06","P07","P08","P09","P10","P11"):
         opts.extend(["--fill-density","100%","--fill-pattern","rectilinear"])

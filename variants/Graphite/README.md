@@ -4,11 +4,11 @@
 
 ![J65 Graphite studio rendering](Graphite.png)
 
-The 48 shallow flutes end before the rim. A paired bevel makes the split between
-housing and cover visible. The round sensor bridge follows the output hub, leaving
-the orange link as the main visual cue for motion. Recessed 10° marks cover
-the sampled arc. They are visual references only. Use encoder feedback for
-position and keep the existing travel limits.
+The orange P10 link carries the J65 engraving and one of two opposing
+home marks. The fixed triangle is on the P04 bearing tower. Align them
+looking down the shaft before [manual homing](../../Controller/README.md).
+The recessed 10° scale is a visual aid. The motor encoder cannot sense
+the arm directly.
 
 ## Print and finish
 
@@ -21,9 +21,8 @@ to the centered design on the right.
 | --- | --- | --- |
 | P01 | Fluted housing with a beveled base | Dark graphite |
 | P02 and P03 | Chamfered motor cradle and rounded rear sensor mount | Dark graphite |
-| P04 | Beveled rim, rounded pedestal and 21 engraved marks | Satin grey |
-| P05 | Circular cap with a 0.64 mm deep J65 mark | Graphite with ivory paint fill |
-| P10 | Blended hub and beveled openings | Signal orange |
+| P04 | Beveled rim, fixed home triangle and 21 engraved ticks | Satin grey |
+| P10 | Blended hub, home triangle and recessed J65 signature | Signal orange |
 
 One spool is enough at the analysis settings. Use a single PETG color for the
 lowest material cost. For the studio finish use colored stock on hand or
@@ -32,18 +31,14 @@ fastener interfaces, magnets, sensor pads and moving contact surfaces. The
 renders show smooth surfaces. STL files carry shape only. Color, paint,
 layer texture and support cleanup depend on the actual build.
 
-The PrusaSlicer 2.9.7 estimate with the 0.4 mm analysis profile is 880.28 g
-for production parts and 913.94 g including fit trials. Use the exported
-orientations, 60% gyroid on P01–P05 and solid P06–P11. Review supports on
-P01, P04, P05 and P09. The P05 marked face is down. An unsupported slice
-flagged long bridges. The supported slice cleared the warning. Check the
-first layers of the mark, especially the center of the 6. Clean the recess
-before adding optional paint. Use your own printer and PETG profile.
+PrusaSlicer 2.9.7 estimated 862.68 g for the ten production parts and
+896.34 g including three trials. P05 is retired. Supports were used on
+P01, P04 and P09. Use your calibrated PETG machine profile.
 
 ## Verification
 
 [The mesh check](../../reports/Finish.txt) measures the 48 flutes, index spacing and
-three recessed glyphs on the exported parts. Flute depth is 0.85 mm and nominal
+the two home marks and three recessed glyphs on the exported parts. Flute depth is 0.85 mm and nominal
 radial wall to the steel track seats is at least 5.09 mm in the fluted band.
 [STEP checks](../../reports/Disc.txt) verify the bearing pocket and four motor screw
 passages. The [motion sweep](../../reports/Sweep.csv) covers 41 unloaded poses.

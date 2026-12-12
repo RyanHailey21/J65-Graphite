@@ -58,11 +58,14 @@ for path in sorted(Path('geo').glob('*.stl')):
     me.materials.append(palette[code])
     for poly in me.polygons:poly.use_smooth=True
     me.set_sharp_from_angle(angle=.39)
-    if name.startswith('P05') and not mono:
-        me.materials.append(ivory)
+    if name.startswith(('P04','P10')) and not mono:
+        link=name.startswith('P10')
+        me.materials.append(ivory if link else finish('Home','F16A25',0,.42))
+        me.materials.append(finish('Ink','202831',0,.42))
         for poly in me.polygons:
-            if abs(poly.center.z-102.96)<.001 and poly.normal.z>.99:poly.material_index=1
-assert len(colors)==162
+            if abs(poly.center.z-(94.36 if link else 83.36))<.001 and poly.normal.z>.99:
+                poly.material_index=2 if link and poly.center.x<10 else 1
+assert len(colors)==156
 b.ops.mesh.primitive_plane_add(size=6000,location=(0,0,-45.61))
 ground=b.context.object
 ground.data.materials.append(finish('Ground','D1D5D9',0,.68))

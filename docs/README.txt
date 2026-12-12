@@ -4,7 +4,7 @@ Use Print/README.md for Graphite fit trials, production and assembly.
 The earlier J65-guide.pdf is retained for commissioning and controller
 references only. Its mechanical drawings, print list and prices are obsolete.
 Use variants/Graphite/J65-Graphite.sc and select the Joint study.
-Keep the supplied 5010 360 KV motor, four 6005ZZ and both AS5600 encoders.
+Keep the supplied 5010 360 KV motor, four 6005ZZ and one motor AS5600.
 
 Run python check.py before and after changes. Use python check.py --review
 for fast saved-file review. Python 3.10+ and SolidCraft CLI suffice.
@@ -16,8 +16,10 @@ Run python tools/package_print.py --refresh after reviewing replacement meshes.
 Run python check.py again. Never send generic analysis G-code to a printer.
 
 Use PlatformIO in Controller (pio run). The environment name j79 is inherited.
-RATIO=65 in main.cpp. Both compile checks passed. Power disabled by default.
-Read pages 3 and 4 before wiring. Run python tools/test-duty.py FILE.csv per
+RATIO=65 in JointReference.h. Power disabled by default.
+Use Controller/README.md for homing and telemetry. Ignore the older PDF’s
+second encoder, wiring and center calibration. Measure arm angle externally.
+Run python tools/test-duty.py FILE.csv per
 one-direction hold. tests/Test-log.csv is a blank template.
 Reference links
 Amazon ASIN links and observed pack prices are in purchasing/Amazon-US-2026-12-11.csv.

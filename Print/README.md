@@ -1,8 +1,8 @@
 # J65 Graphite · Print the fit trials first
 
-Use the 14 STLs in this folder as a matched set. Print one of each, in millimeters
+Use the 13 STLs in this folder as a matched set. Print one of each, in millimeters
 at 100% scale, flat in the exported orientation. Use a calibrated PETG machine
-profile with a 0.4 mm nozzle. Allow about 914 g including trials, plus purge,
+profile with a 0.4 mm nozzle. Allow about 896 g including trials, plus purge,
 supports beyond the estimate and any reprints. Check each sliced preview.
 
 ## Fit trials · about 34 g total
@@ -17,19 +17,23 @@ supports beyond the estimate and any reprints. Check each sliced preview.
 3. Resolve tight fits, loose pins or binding before printing the full housing.
    Do not scale the whole assembly to adjust one bore.
 
-## Production · about 880 g
+## Production · about 863 g
 
 Analysis used six perimeters, 0.16 mm layers and a 0.20 mm first layer.
 Use your slicer's PETG temperatures and printer settings.
 
 | Parts | Infill | Support and cleanup |
 | --- | --- | --- |
-| P01 through P05 | 60% gyroid | Enable supports on P01, P04 and P05. Keep seats clean. |
+| P01 through P04 | 60% gyroid | Enable supports on P01 and P04. Keep seats clean. |
 | P06 through P11 | 100% rectilinear | Support P09 under the raised lands. Print P11 columns up. |
 
-P05 prints lettering down. The unsupported slice warned of long bridges.
-Check the center of the 6 and clear support from the recess. Color is optional.
-Keep coatings off fits and running surfaces.
+**P05 is retired.** If upgrading from Graphite 7648928, print only P04
+and P10. Omit the old sensor arm, its two M3 × 25 screws, the output
+AS5600 board and its magnet. Keep P03, P06 and the motor sensor assembly.
+
+Print P10 with lettering up. Clear the opposing triangular marks on P04
+and P10. A contrasting paint fill makes them easier to align. Keep
+coatings off fits and running surfaces.
 
 ## Assembly checks with power isolated
 
@@ -48,10 +52,15 @@ Keep coatings off fits and running surfaces.
   clearance, full travel by hand, and retention. Stop for binding, cracking,
   loose pins or plate separation. The 5 N·m continuous target remains unverified.
 
-M3 cut lengths measured under the head, including three fixture screws.
+At midstroke the short end of P10 points to the fixed P04 triangle.
+Look down the shaft and align the triangle tips. Use the
+[manual home instructions](../Controller/README.md) after every reset.
 
-| Length in mm | 6 | 8 | 16 | 20 | 22 | 25 | 40 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Quantity | 4 | 4 | 9 | 6 | 6 | 2 | 3 |
+M3 lengths under the head. The 32 screws include three 16 mm fixture
+screws in addition to the 29 in the assembly.
+
+| Length in mm | 6 | 8 | 16 | 20 | 22 | 40 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Quantity | 4 | 4 | 9 | 6 | 6 | 3 |
 
 [Hardware list](../purchasing/Amazon-US-2026-12-11.csv) · [Slice estimates](../reports/Slice-estimates.csv)
