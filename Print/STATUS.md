@@ -8,7 +8,7 @@ This mixed-material prototype has no verified load rating.
 
 | Printer | Parts | Slicer time | PLA | Last observed | Checked (local UTC offset) |
 | --- | --- | ---: | ---: | --- | --- |
-| Kate | [P01 smooth housing](../variants/Smooth/P01.stl) <!-- job: J65-Graphite-P01-Smooth-PLA-Kate.gcode --> | 15h 01m | 167.72 g | Idle, verify outcome 100% | 2026-12-12 14:34 -0600 |
+| Kate | [P01 smooth housing](../variants/Smooth/P01.stl) <!-- job: J65-Graphite-P01-Smooth-PLA-Kate.gcode --> | 15h 01m | 167.72 g | Idle, verify outcome 100% | 2026-12-12 14:37 -0600 |
 | Steve | [P04 cover](P04.stl) | 7h 13m | 92.94 g | Finished (operator report) | 2026-12-12 11:08 -0600 |
 | Saed | [P03 sensor mount](P03.stl) + [P10 arm](P10.stl) | 2h 14m | 26.93 g | Finished (operator report) | 2026-12-12 11:08 -0600 |
 
@@ -63,10 +63,10 @@ The printer readings above are separate, on-demand snapshots.
 | 2026-12-12 11:17 -0600 | `K1SE-P08-PETG.gcode` | ccb9478c7c51 | Sliced | K1 SE | 2h 20m 58s | 88.05 g | - |
 | 2026-12-12 11:17 -0600 | `K2-P09-P11-PETG.gcode` | f5119a61d0d9 | Sliced | K2 | 2h 43m 14s | 86.62 g | - |
 | 2026-12-12 12:17 -0600 | `J65-Graphite-P11-PLA-Saed.gcode` | b1bbdc0855ce | Sliced | Saed | 2h 49m 14s | 33.35 g | - |
-| 2026-12-12 12:17 -0600 | `J65-Graphite-P11-PLA-Saed.gcode` | b1bbdc0855ce | Sent | Saed | 2h 49m 14s | 33.35 g | Printing 74% at 2026-12-12 14:34 -0600 |
+| 2026-12-12 12:17 -0600 | `J65-Graphite-P11-PLA-Saed.gcode` | b1bbdc0855ce | Sent | Saed | 2h 49m 14s | 33.35 g | Printing 77% at 2026-12-12 14:37 -0600 |
 | 2026-12-12 12:17 -0600 | `K2-P09-PETG.gcode` | 187e8ded7a8b | Sliced | K2 | 1h 52m 11s | 53.16 g | - |
 | 2026-12-12 14:33 -0600 | `J65-Graphite-P08-P09-PETG-Steve.gcode` | 809f31738120 | Sliced | - | 11h 40m 35s | 140.54 g | - |
-| 2026-12-12 14:34 -0600 | `J65-Graphite-P08-P09-PETG-Steve.gcode` | 809f31738120 | Sent | Steve | 11h 40m 35s | 140.54 g | Printing 0% at 2026-12-12 14:34 -0600 |
+| 2026-12-12 14:34 -0600 | `J65-Graphite-P08-P09-PETG-Steve.gcode` | 809f31738120 | Sent | Steve | 11h 40m 35s | 140.54 g | Printing 0% at 2026-12-12 14:37 -0600 |
 <!-- end print events -->
 
 ## Inspection log
