@@ -1,69 +1,39 @@
-# J65 · PETG robot actuator
+# J65 Graphite · 65:1 PETG robot joint
 
-Open [J65.sc](J65.sc) in SolidCraft and select the **Joint** motion study.
-This Rev E prototype is unqualified. Motor power is inhibited.
+[Print instructions](Print/README.md) · [Pin gauge](Print/trials/Pin-fit.stl) · [SolidCraft](variants/Graphite/J65-Graphite.sc) · [STEP](cad/J65.step) · [Finish options](variants/Graphite/README.md)
 
-![SolidCraft assembly showing part colors](docs/preview.png)
+![Graphite assembly](variants/Graphite/Graphite.png)
 
-## Iterate from this folder
+**Start with the three fit trials.** The [Print folder](Print/) contains the full
+matched set of 11 production meshes. Graphite has 66 steel track pins, six
+axles supported at both ends and a centered eccentric bearing. Keep old
+versions separate. The original printed-contact design is in commit c375209.
 
-| Command | Result |
+The motor AS5600 gives rotor angle for commutation. The output AS5600 reads
+the arm directly through gearbox play and flex. The controller compares the
+two readings during motion. Power remains inhibited.
+
+## Iterate in SolidCraft
+
+Use the existing Graphite tab and **Joint** study. Save before CLI review.
+Keep reproducible changes in the generator and palette.
+
+| Command from the repository root | Scope |
 | --- | --- |
-| `python cad/iterate.py paint` | Apply [palette.py](cad/palette.py) to the saved assembly. Check that only appearances changed. |
-| `python cad/iterate.py rebuild` | Regenerate from [make.py](cad/make.py), including appearances. |
-| `python check.py` | Compare the saved assembly colors, generator, recorded motion, print reports and firmware defaults. |
-| `python check.py --live` | Also replay 41 poses of the saved assembly with SolidCraft CLI. |
-| `python headroom.py` | Compare controller sensing options offline. |
+| `python check.py` | Offline generator, appearance, recorded evidence, mesh hashes and firmware checks |
+| `python check.py --review` | SolidCraft timeline and 41 poses on the saved assembly, without collisions |
+| `python check.py --live` | Full interference sweep plus offline checks |
+| `python cad/iterate.py paint` | Stage appearance edits under build/ and verify geometry is unchanged |
+| `python variants/rebuild.py` | Stage a fresh Graphite assembly and check its motion |
+| `python variants/rebuild.py --release` | Regenerate STEP, interference, meshes, trials, engineering and slicing reports |
+| `python tools/package_print.py` | Verify and package the matched print set under build/ |
 
-The first two commands write a native model, STEP, recipe, measurements and preview under
-`build/paint/` or `build/rebuild/`. Each run replaces that mode’s prior preview.
-Save edits in SolidCraft before iterating. Review the staged model before promotion.
-For paint changes, close the affected files and copy the staged J65.sc, cad/J65.json,
-cad/J65.step, cad/J65.csv, reports/measure.json and docs/preview.png to their matching
-paths here. Run the live check. Geometry changes also require the full verification
-sequence in [the rebuild notes](docs/README.txt) in a working copy.
-
-The live check samples −100° through +100° in 5° steps, 53 bodies per pose,
-65:1 counterrotation and 0.60 mm orbit. The unloaded sweep does not extend permitted travel.
-Print and slice checks use recorded reports.
-
-## Part colors
-
-| Stationary parts | Drive and output |
-| --- | --- |
-| P01 · midnight blue track | P06 · violet magnet boss |
-| P02 · slate motor cradle | P07 · vermilion eccentric |
-| P03 · sea green rear sensor mount | P08 · amber cycloid |
-| P04 · ocean blue front race | P09 · cobalt output |
-| P05 · turquoise sensor arm | P10 · orange robot link |
-
-Hardware shares finishes by family. Colors identify parts only. Existing print meshes,
-[guide](docs/J65-guide.pdf) and [exploded render](docs/J65-exploded.png) retain their original presentation.
-
-## Project map
-
-| Folder | Contents |
-| --- | --- |
-| [cad](cad/) | Generator, palette, SolidCraft recipe, parameters and STEP |
-| [Print](Print/) | Ten part meshes, trial coupons under trials/ and analysis profile |
-| [Controller](Controller/) | PlatformIO firmware and vendored SimpleFOC |
-| [tests](tests/) | Joint study script and blank hold log |
-| [reports](reports/) | Measurements, motion, loads, print checks and historical logs |
-| [tools](tools/) | Validation, printing, rendering, documentation and BOM scripts |
-| [purchasing](purchasing/) | Historical parts list and workbook |
-| [docs](docs/) | Guide, rebuild notes and images |
-
-Use Python 3.10+ for checks. Geometry tools use [requirements.txt](requirements.txt)
-with Python 3.12. Run scripts from this directory. Keep generic analysis G-code off printers.
-
-## Open engineering decisions
-
-Confirm the motor interfaces and actual controller sensing range before buying.
-The previous five-pack subtotal of $59.36 assumes supplied motor and consumables, excluding tax and shipping.
-Delivery to the destination and availability need rechecking. The 10 mΩ, gain 50 version fails the current screen.
-At 65% assumed efficiency the target needs about 4.46 A. Confirm torque constant, continuous current,
-cooling, wear and output play experimentally. Record real measurements separately from estimates.
-
+See [rebuild notes](docs/README.txt) for dependencies and commissioning.
+The [hardware estimate](purchasing/Amazon-US-2026-12-11.csv) from December 11,
+2026 was $89.14 for whole packs, above the $60 goal. Supplied motor, tools,
+consumables other than PETG, taxes and freight are separate. Verify prices,
+delivery and controller headroom before ordering. Continuous 5 N·m duty
+and physical fit remain unverified.
 
 ## Controller selection
 

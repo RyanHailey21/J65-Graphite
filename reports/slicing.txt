@@ -1,0 +1,14 @@
+P05 resliced
+P10 resliced
+Trial-P01 resliced
+P03 resliced
+P02 resliced
+P04 resliced
+P01 resliced
+P08 byte-identical STL, reused centered slice
+P07 byte-identical STL, reused centered slice
+Trial-P08 byte-identical STL, reused centered slice
+P06 byte-identical STL, reused centered slice
+P09 byte-identical STL, reused centered slice
+P11 byte-identical STL, reused centered slice
+Pin-fit byte-identical STL, reused centered slice

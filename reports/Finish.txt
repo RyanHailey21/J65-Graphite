@@ -1,0 +1,4 @@
+P01 flute count and root radius mm 48 65.15
+Nominal radial web to track socket mm 5.09
+P04 engraved arc, positions and spacing deg 21 10.0
+P05 letter count and heights mm 3 [9.0, 9.0, 9.0]

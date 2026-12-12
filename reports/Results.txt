@@ -1,13 +1,16 @@
+Disc, followers and eccentric bearing midplane mm 32.5
+Crank bearing to eccentric bearing center span mm 26.5
+graphite 162 closed bodies
 41 CAD poses verified
-720 crank positions, 66 lands, sampled minimum profile gap mm 0.17999999999997485
+720 crank positions, 66 lands, sampled minimum profile gap mm 0.17999999999997707
 Pin radial margin, bore web, outside web mm 0.20000000000000073 5.699999999999999 9.419999999999998
-One tangential pin N / bending MPa at 13 mm / tip load bending MPa 131.57894736842104 4.253729975729111 8.507459951458221
+One stack N / support spacing mm / centered peak MPa / center deflection mm 131.57894736842104 31 83.09563344587377 0.013791865931171796
+Ideal projected pressure MPa at each 4 mm seat, centered load 3.289473684210526
 Land force N at favorable arm, inverse local disc radius 1/mm 129.25109078955234 0.02416569703089046
-Width mm, Hertz stress proxy MPa 25 32.60379177154144
-Width mm, Hertz stress proxy MPa 12.5 46.10872450810221
-Width mm, Hertz stress proxy MPa 6.25 65.20758354308288
+Width mm, Hertz stress proxy MPa 25 45.90678282041903
+Width mm, Hertz stress proxy MPa 12.5 64.9219948695528
+Width mm, Hertz stress proxy MPa 6.25 91.81356564083806
 Eccentric force proxy N at 65% efficiency 197.2386587771203
 Rotor inertia force solid PETG only N 0.14108188257840526
-Assumed mu=0.10 friction power proxies W: track and one pin 0.6598382006010032 0.2728225199170083
 Four output M3 equal tangential force N 147.05882352941177
-CAD PETG mass kg at 1.27 g/cc 0.8689312949
+CAD PETG mass kg at 1.27 g/cc 0.9157568553

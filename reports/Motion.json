@@ -109,7 +109,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -122,74 +122,74 @@
     ]
   },
   {
-    "boolean_ms": 7533.34,
+    "boolean_ms": 15117.911,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 1344.481,
-    "pairs_candidate": 151,
-    "pairs_cleared": 78,
+    "ms": 4276.108,
+    "pairs_candidate": 529,
+    "pairs_cleared": 389,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
         "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "b": "P04 Front race",
+        "boolean_ms": 1053.935,
+        "ms": 1054.21,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "boolean_ms": 729.548,
+        "ms": 730.179,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "6005 crank outer",
+        "boolean_ms": 710.396,
+        "ms": 710.668,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 687.095,
+        "ms": 687.4,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 569.434,
+        "ms": 569.715,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 556.443,
+        "ms": 556.714,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "boolean_ms": 548.879,
+        "ms": 549.166,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "boolean_ms": 540.935,
+        "ms": 541.229,
         "tessellate_ms": 0.0
       }
     ],
@@ -308,7 +308,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -321,74 +321,74 @@
     ]
   },
   {
-    "boolean_ms": 7339.518,
+    "boolean_ms": 18252.442,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 812.55,
-    "pairs_candidate": 151,
-    "pairs_cleared": 78,
+    "ms": 3857.51,
+    "pairs_candidate": 525,
+    "pairs_cleared": 385,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
         "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "b": "P04 Front race",
+        "boolean_ms": 1053.935,
+        "ms": 1054.21,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "boolean_ms": 729.548,
+        "ms": 730.179,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "6005 crank outer",
+        "boolean_ms": 710.396,
+        "ms": 710.668,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 687.095,
+        "ms": 687.4,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 569.434,
+        "ms": 569.715,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 556.443,
+        "ms": 556.714,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "boolean_ms": 548.879,
+        "ms": 549.166,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "boolean_ms": 540.935,
+        "ms": 541.229,
         "tessellate_ms": 0.0
       }
     ],
@@ -507,7 +507,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -520,74 +520,74 @@
     ]
   },
   {
-    "boolean_ms": 10261.707,
+    "boolean_ms": 19836.138,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 1412.687,
-    "pairs_candidate": 155,
-    "pairs_cleared": 82,
+    "ms": 4899.706,
+    "pairs_candidate": 526,
+    "pairs_cleared": 386,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
-        "a": "P09 Output",
-        "b": "Link screw 2",
-        "boolean_ms": 660.017,
-        "ms": 660.022,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P09 Output",
-        "b": "Link screw 3",
-        "boolean_ms": 651.087,
-        "ms": 651.094,
+        "a": "P01 Track",
+        "b": "P04 Front race",
+        "boolean_ms": 1053.935,
+        "ms": 1054.21,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
+        "b": "Shell screw 5",
+        "boolean_ms": 729.548,
+        "ms": 730.179,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
+        "b": "6005 crank outer",
+        "boolean_ms": 710.396,
+        "ms": 710.668,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
+        "boolean_ms": 687.095,
+        "ms": 687.4,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "b": "Shell screw 4",
+        "boolean_ms": 569.434,
+        "ms": 569.715,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P09 Output",
-        "b": "Link screw 0",
-        "boolean_ms": 344.631,
-        "ms": 344.636,
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 556.443,
+        "ms": 556.714,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 548.879,
+        "ms": 549.166,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 540.935,
+        "ms": 541.229,
         "tessellate_ms": 0.0
       }
     ],
@@ -706,7 +706,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -719,74 +719,74 @@
     ]
   },
   {
-    "boolean_ms": 9312.718,
+    "boolean_ms": 19838.004,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 1193.857,
-    "pairs_candidate": 151,
-    "pairs_cleared": 78,
+    "ms": 5128.005,
+    "pairs_candidate": 525,
+    "pairs_cleared": 385,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
         "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "b": "P04 Front race",
+        "boolean_ms": 1053.935,
+        "ms": 1054.21,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "boolean_ms": 729.548,
+        "ms": 730.179,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "6005 crank outer",
+        "boolean_ms": 710.396,
+        "ms": 710.668,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 687.095,
+        "ms": 687.4,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 569.434,
+        "ms": 569.715,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 556.443,
+        "ms": 556.714,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "boolean_ms": 548.879,
+        "ms": 549.166,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "boolean_ms": 540.935,
+        "ms": 541.229,
         "tessellate_ms": 0.0
       }
     ],
@@ -905,7 +905,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -918,74 +918,74 @@
     ]
   },
   {
-    "boolean_ms": 8748.406,
+    "boolean_ms": 20752.708,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 1117.385,
-    "pairs_candidate": 151,
-    "pairs_cleared": 78,
+    "ms": 6452.915,
+    "pairs_candidate": 529,
+    "pairs_cleared": 389,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
         "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "b": "P04 Front race",
+        "boolean_ms": 1053.935,
+        "ms": 1054.21,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "boolean_ms": 729.548,
+        "ms": 730.179,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "6005 crank outer",
+        "boolean_ms": 710.396,
+        "ms": 710.668,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 687.095,
+        "ms": 687.4,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 569.434,
+        "ms": 569.715,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 556.443,
+        "ms": 556.714,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "boolean_ms": 548.879,
+        "ms": 549.166,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "boolean_ms": 540.935,
+        "ms": 541.229,
         "tessellate_ms": 0.0
       }
     ],
@@ -1104,7 +1104,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -1117,74 +1117,74 @@
     ]
   },
   {
-    "boolean_ms": 8182.815,
+    "boolean_ms": 22753.174,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 1212.048,
-    "pairs_candidate": 151,
-    "pairs_cleared": 78,
+    "ms": 7257.045,
+    "pairs_candidate": 529,
+    "pairs_cleared": 389,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
         "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "b": "P04 Front race",
+        "boolean_ms": 1053.935,
+        "ms": 1054.21,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "boolean_ms": 729.548,
+        "ms": 730.179,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "b": "6005 crank outer",
+        "boolean_ms": 710.396,
+        "ms": 710.668,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 5",
+        "boolean_ms": 699.925,
+        "ms": 699.93,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "b": "Shell screw 2",
+        "boolean_ms": 687.095,
+        "ms": 687.4,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 3",
+        "boolean_ms": 667.65,
+        "ms": 667.657,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P09 Output",
+        "b": "Link screw 1",
+        "boolean_ms": 661.498,
+        "ms": 661.506,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P09 Output",
+        "b": "Link screw 2",
+        "boolean_ms": 620.96,
+        "ms": 620.964,
         "tessellate_ms": 0.0
       }
     ],
@@ -1303,7 +1303,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -1316,74 +1316,74 @@
     ]
   },
   {
-    "boolean_ms": 8939.168,
+    "boolean_ms": 20047.548,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 1725.573,
-    "pairs_candidate": 151,
-    "pairs_cleared": 78,
+    "ms": 5404.028,
+    "pairs_candidate": 528,
+    "pairs_cleared": 388,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
         "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "b": "P04 Front race",
+        "boolean_ms": 1053.935,
+        "ms": 1054.21,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "boolean_ms": 729.548,
+        "ms": 730.179,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "6005 crank outer",
+        "boolean_ms": 710.396,
+        "ms": 710.668,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 687.095,
+        "ms": 687.4,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 569.434,
+        "ms": 569.715,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 556.443,
+        "ms": 556.714,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "boolean_ms": 548.879,
+        "ms": 549.166,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "boolean_ms": 540.935,
+        "ms": 541.229,
         "tessellate_ms": 0.0
       }
     ],
@@ -1502,7 +1502,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -1515,74 +1515,74 @@
     ]
   },
   {
-    "boolean_ms": 7432.858,
+    "boolean_ms": 22153.509,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 751.019,
-    "pairs_candidate": 155,
-    "pairs_cleared": 82,
+    "ms": 6001.181,
+    "pairs_candidate": 532,
+    "pairs_cleared": 392,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
         "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
+        "b": "P04 Front race",
+        "boolean_ms": 1053.935,
+        "ms": 1054.21,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 5",
+        "boolean_ms": 734.707,
+        "ms": 734.712,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "boolean_ms": 729.548,
+        "ms": 730.179,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P09 Output",
+        "b": "Link screw 2",
+        "boolean_ms": 729.032,
+        "ms": 729.04,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "b": "6005 crank outer",
+        "boolean_ms": 710.396,
+        "ms": 710.668,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "b": "Shell screw 2",
+        "boolean_ms": 687.095,
+        "ms": 687.4,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 1",
+        "boolean_ms": 585.677,
+        "ms": 585.689,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 569.434,
+        "ms": 569.715,
         "tessellate_ms": 0.0
       }
     ],
@@ -1701,7 +1701,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -1714,74 +1714,74 @@
     ]
   },
   {
-    "boolean_ms": 7834.469,
+    "boolean_ms": 25401.356,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 980.615,
-    "pairs_candidate": 151,
-    "pairs_cleared": 78,
+    "ms": 7795.516,
+    "pairs_candidate": 522,
+    "pairs_cleared": 382,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
         "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
+        "b": "P04 Front race",
+        "boolean_ms": 1053.935,
+        "ms": 1054.21,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "a": "P09 Output",
+        "b": "Link screw 0",
+        "boolean_ms": 831.992,
+        "ms": 832.0,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "boolean_ms": 729.548,
+        "ms": 730.179,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P09 Output",
+        "b": "Link screw 1",
+        "boolean_ms": 716.773,
+        "ms": 716.777,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "b": "6005 crank outer",
+        "boolean_ms": 710.396,
+        "ms": 710.668,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "b": "Shell screw 2",
+        "boolean_ms": 687.095,
+        "ms": 687.4,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 2",
+        "boolean_ms": 665.428,
+        "ms": 665.434,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 0",
+        "boolean_ms": 620.688,
+        "ms": 620.694,
         "tessellate_ms": 0.0
       }
     ],
@@ -1900,7 +1900,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -1913,74 +1913,74 @@
     ]
   },
   {
-    "boolean_ms": 7469.422,
+    "boolean_ms": 22070.909,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 865.898,
-    "pairs_candidate": 151,
-    "pairs_cleared": 78,
+    "ms": 7437.368,
+    "pairs_candidate": 526,
+    "pairs_cleared": 386,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
         "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "b": "P04 Front race",
+        "boolean_ms": 1053.935,
+        "ms": 1054.21,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "boolean_ms": 729.548,
+        "ms": 730.179,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "b": "6005 crank outer",
+        "boolean_ms": 710.396,
+        "ms": 710.668,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "b": "Shell screw 2",
+        "boolean_ms": 687.095,
+        "ms": 687.4,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 1",
+        "boolean_ms": 584.76,
+        "ms": 584.764,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P09 Output",
+        "b": "Link screw 2",
+        "boolean_ms": 584.484,
+        "ms": 584.493,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 3",
+        "boolean_ms": 580.235,
+        "ms": 580.24,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P09 Output",
+        "b": "Link screw 3",
+        "boolean_ms": 580.079,
+        "ms": 580.088,
         "tessellate_ms": 0.0
       }
     ],
@@ -2099,7 +2099,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -2112,74 +2112,74 @@
     ]
   },
   {
-    "boolean_ms": 7500.057,
+    "boolean_ms": 22793.631,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 749.95,
-    "pairs_candidate": 151,
-    "pairs_cleared": 78,
+    "ms": 6565.019,
+    "pairs_candidate": 529,
+    "pairs_cleared": 389,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
         "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "b": "P04 Front race",
+        "boolean_ms": 1053.935,
+        "ms": 1054.21,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "boolean_ms": 729.548,
+        "ms": 730.179,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "b": "6005 crank outer",
+        "boolean_ms": 710.396,
+        "ms": 710.668,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 4",
+        "boolean_ms": 706.441,
+        "ms": 706.444,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 3",
+        "boolean_ms": 705.483,
+        "ms": 705.488,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "b": "Shell screw 2",
+        "boolean_ms": 687.095,
+        "ms": 687.4,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P09 Output",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 672.988,
+        "ms": 672.996,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 5",
+        "boolean_ms": 656.153,
+        "ms": 656.157,
         "tessellate_ms": 0.0
       }
     ],
@@ -2298,7 +2298,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -2311,74 +2311,74 @@
     ]
   },
   {
-    "boolean_ms": 7429.323,
+    "boolean_ms": 32260.907,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 811.97,
-    "pairs_candidate": 151,
-    "pairs_cleared": 78,
+    "ms": 10286.332,
+    "pairs_candidate": 529,
+    "pairs_cleared": 389,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
-        "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 4",
+        "boolean_ms": 2011.766,
+        "ms": 2011.772,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 2",
+        "boolean_ms": 1897.672,
+        "ms": 1897.678,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 3",
+        "boolean_ms": 1707.901,
+        "ms": 1707.909,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 1",
+        "boolean_ms": 1639.253,
+        "ms": 1639.258,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 5",
+        "boolean_ms": 1559.702,
+        "ms": 1559.707,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P09 Output",
+        "b": "Link screw 3",
+        "boolean_ms": 1082.696,
+        "ms": 1082.701,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "b": "P04 Front race",
+        "boolean_ms": 1053.935,
+        "ms": 1054.21,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "boolean_ms": 729.548,
+        "ms": 730.179,
         "tessellate_ms": 0.0
       }
     ],
@@ -2497,7 +2497,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -2510,74 +2510,74 @@
     ]
   },
   {
-    "boolean_ms": 7460.47,
+    "boolean_ms": 39831.535,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 850.762,
-    "pairs_candidate": 151,
-    "pairs_cleared": 78,
+    "ms": 13240.804,
+    "pairs_candidate": 528,
+    "pairs_cleared": 388,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
-        "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 5",
+        "boolean_ms": 2590.132,
+        "ms": 2590.138,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 3",
+        "boolean_ms": 2516.561,
+        "ms": 2516.569,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 2",
+        "boolean_ms": 2309.515,
+        "ms": 2309.525,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 4",
+        "boolean_ms": 1970.994,
+        "ms": 1971.0,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 0",
+        "boolean_ms": 1591.834,
+        "ms": 1591.842,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P09 Output",
+        "b": "Link screw 1",
+        "boolean_ms": 1182.604,
+        "ms": 1182.607,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P09 Output",
+        "b": "Link screw 2",
+        "boolean_ms": 1176.006,
+        "ms": 1176.017,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "b": "P04 Front race",
+        "boolean_ms": 1053.935,
+        "ms": 1054.21,
         "tessellate_ms": 0.0
       }
     ],
@@ -2696,7 +2696,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -2709,74 +2709,74 @@
     ]
   },
   {
-    "boolean_ms": 8106.038,
+    "boolean_ms": 20901.614,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 862.88,
-    "pairs_candidate": 151,
-    "pairs_cleared": 78,
+    "ms": 6615.519,
+    "pairs_candidate": 525,
+    "pairs_cleared": 385,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
         "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "b": "P04 Front race",
+        "boolean_ms": 1053.935,
+        "ms": 1054.21,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "boolean_ms": 729.548,
+        "ms": 730.179,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "b": "6005 crank outer",
+        "boolean_ms": 710.396,
+        "ms": 710.668,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "b": "Shell screw 2",
+        "boolean_ms": 687.095,
+        "ms": 687.4,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P09 Output",
+        "b": "Link screw 0",
+        "boolean_ms": 623.461,
+        "ms": 623.467,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 3",
+        "boolean_ms": 599.822,
+        "ms": 599.827,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 569.434,
+        "ms": 569.715,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 556.443,
+        "ms": 556.714,
         "tessellate_ms": 0.0
       }
     ],
@@ -2895,7 +2895,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -2908,74 +2908,74 @@
     ]
   },
   {
-    "boolean_ms": 7316.584,
+    "boolean_ms": 23025.999,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 833.827,
-    "pairs_candidate": 151,
-    "pairs_cleared": 78,
+    "ms": 7165.025,
+    "pairs_candidate": 523,
+    "pairs_cleared": 383,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
         "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
+        "b": "P04 Front race",
+        "boolean_ms": 1053.935,
+        "ms": 1054.21,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 2",
+        "boolean_ms": 810.329,
+        "ms": 810.337,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 0",
+        "boolean_ms": 776.134,
+        "ms": 776.142,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 1",
+        "boolean_ms": 772.769,
+        "ms": 772.779,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 4",
+        "boolean_ms": 765.122,
+        "ms": 765.147,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "boolean_ms": 729.548,
+        "ms": 730.179,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "b": "6005 crank outer",
+        "boolean_ms": 710.396,
+        "ms": 710.668,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "b": "Shell screw 2",
+        "boolean_ms": 687.095,
+        "ms": 687.4,
         "tessellate_ms": 0.0
       }
     ],
@@ -3094,7 +3094,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -3107,74 +3107,74 @@
     ]
   },
   {
-    "boolean_ms": 8244.426,
+    "boolean_ms": 21872.224,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 792.724,
-    "pairs_candidate": 155,
-    "pairs_cleared": 82,
+    "ms": 7272.142,
+    "pairs_candidate": 533,
+    "pairs_cleared": 393,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
         "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "b": "P04 Front race",
+        "boolean_ms": 1053.935,
+        "ms": 1054.21,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "boolean_ms": 729.548,
+        "ms": 730.179,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "b": "6005 crank outer",
+        "boolean_ms": 710.396,
+        "ms": 710.668,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "b": "Shell screw 2",
+        "boolean_ms": 687.095,
+        "ms": 687.4,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 4",
+        "boolean_ms": 574.838,
+        "ms": 574.841,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 5",
+        "boolean_ms": 573.403,
+        "ms": 573.407,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P09 Output",
+        "b": "Link screw 3",
+        "boolean_ms": 570.456,
+        "ms": 570.461,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 569.434,
+        "ms": 569.715,
         "tessellate_ms": 0.0
       }
     ],
@@ -3293,7 +3293,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -3306,74 +3306,74 @@
     ]
   },
   {
-    "boolean_ms": 7355.617,
+    "boolean_ms": 21832.911,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 868.46,
-    "pairs_candidate": 151,
-    "pairs_cleared": 78,
+    "ms": 6137.83,
+    "pairs_candidate": 529,
+    "pairs_cleared": 389,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
         "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "b": "P04 Front race",
+        "boolean_ms": 1053.935,
+        "ms": 1054.21,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "boolean_ms": 729.548,
+        "ms": 730.179,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "b": "6005 crank outer",
+        "boolean_ms": 710.396,
+        "ms": 710.668,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "b": "Shell screw 2",
+        "boolean_ms": 687.095,
+        "ms": 687.4,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P09 Output",
+        "b": "Link screw 3",
+        "boolean_ms": 579.203,
+        "ms": 579.209,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P09 Output",
+        "b": "Link screw 2",
+        "boolean_ms": 578.793,
+        "ms": 578.804,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 569.434,
+        "ms": 569.715,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 2",
+        "boolean_ms": 562.01,
+        "ms": 562.013,
         "tessellate_ms": 0.0
       }
     ],
@@ -3492,7 +3492,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -3505,74 +3505,74 @@
     ]
   },
   {
-    "boolean_ms": 7740.437,
+    "boolean_ms": 21097.66,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 830.329,
-    "pairs_candidate": 151,
-    "pairs_cleared": 78,
+    "ms": 5777.325,
+    "pairs_candidate": 528,
+    "pairs_cleared": 388,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
         "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "b": "P04 Front race",
+        "boolean_ms": 1053.935,
+        "ms": 1054.21,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "boolean_ms": 729.548,
+        "ms": 730.179,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "b": "6005 crank outer",
+        "boolean_ms": 710.396,
+        "ms": 710.668,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "b": "Shell screw 2",
+        "boolean_ms": 687.095,
+        "ms": 687.4,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 5",
+        "boolean_ms": 637.611,
+        "ms": 637.616,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 569.434,
+        "ms": 569.715,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 0",
+        "boolean_ms": 565.632,
+        "ms": 565.64,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 556.443,
+        "ms": 556.714,
         "tessellate_ms": 0.0
       }
     ],
@@ -3691,7 +3691,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -3704,74 +3704,74 @@
     ]
   },
   {
-    "boolean_ms": 7587.996,
+    "boolean_ms": 22032.55,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 790.18,
-    "pairs_candidate": 151,
-    "pairs_cleared": 78,
+    "ms": 7758.874,
+    "pairs_candidate": 528,
+    "pairs_cleared": 388,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
         "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "b": "P04 Front race",
+        "boolean_ms": 1053.935,
+        "ms": 1054.21,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "boolean_ms": 729.548,
+        "ms": 730.179,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "b": "6005 crank outer",
+        "boolean_ms": 710.396,
+        "ms": 710.668,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "b": "Shell screw 2",
+        "boolean_ms": 687.095,
+        "ms": 687.4,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P09 Output",
+        "b": "Link screw 0",
+        "boolean_ms": 641.882,
+        "ms": 641.889,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 1",
+        "boolean_ms": 583.579,
+        "ms": 583.585,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 0",
+        "boolean_ms": 579.425,
+        "ms": 579.428,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 569.434,
+        "ms": 569.715,
         "tessellate_ms": 0.0
       }
     ],
@@ -3890,7 +3890,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -3903,74 +3903,74 @@
     ]
   },
   {
-    "boolean_ms": 7833.656,
+    "boolean_ms": 20592.845,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 850.554,
-    "pairs_candidate": 151,
-    "pairs_cleared": 78,
+    "ms": 7689.397,
+    "pairs_candidate": 526,
+    "pairs_cleared": 386,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
         "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "b": "P04 Front race",
+        "boolean_ms": 1053.935,
+        "ms": 1054.21,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "boolean_ms": 729.548,
+        "ms": 730.179,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "b": "6005 crank outer",
+        "boolean_ms": 710.396,
+        "ms": 710.668,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "b": "Shell screw 2",
+        "boolean_ms": 687.095,
+        "ms": 687.4,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 3",
+        "boolean_ms": 618.898,
+        "ms": 618.902,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 5",
+        "boolean_ms": 601.169,
+        "ms": 601.174,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 569.434,
+        "ms": 569.715,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 556.443,
+        "ms": 556.714,
         "tessellate_ms": 0.0
       }
     ],
@@ -4089,7 +4089,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -4102,74 +4102,74 @@
     ]
   },
   {
-    "boolean_ms": 9089.23,
+    "boolean_ms": 89683.365,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 1003.439,
-    "pairs_candidate": 155,
-    "pairs_cleared": 82,
+    "ms": 10670.934,
+    "pairs_candidate": 527,
+    "pairs_cleared": 387,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
-        "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
+        "a": "P09 Output",
+        "b": "Link screw 0",
+        "boolean_ms": 3647.442,
+        "ms": 3647.446,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 1",
+        "boolean_ms": 3356.745,
+        "ms": 3356.75,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 5",
+        "boolean_ms": 3345.852,
+        "ms": 3345.859,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 2",
+        "boolean_ms": 3137.774,
+        "ms": 3137.78,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "a": "P09 Output",
+        "b": "P10 Robot link",
+        "boolean_ms": 3133.502,
+        "ms": 3133.506,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 3",
+        "boolean_ms": 3081.931,
+        "ms": 3081.935,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "a": "P09 Output",
+        "b": "Link screw 3",
+        "boolean_ms": 2970.067,
+        "ms": 2970.069,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "a": "P09 Output",
+        "b": "Link screw 2",
+        "boolean_ms": 2964.726,
+        "ms": 2964.729,
         "tessellate_ms": 0.0
       }
     ],
@@ -4288,7 +4288,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -4301,74 +4301,74 @@
     ]
   },
   {
-    "boolean_ms": 8690.048,
+    "boolean_ms": 19814.546,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 997.374,
-    "pairs_candidate": 151,
-    "pairs_cleared": 78,
+    "ms": 12654.344,
+    "pairs_candidate": 526,
+    "pairs_cleared": 386,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
         "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "b": "P04 Front race",
+        "boolean_ms": 1053.935,
+        "ms": 1054.21,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "boolean_ms": 729.548,
+        "ms": 730.179,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "b": "6005 crank outer",
+        "boolean_ms": 710.396,
+        "ms": 710.668,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "b": "Shell screw 2",
+        "boolean_ms": 687.095,
+        "ms": 687.4,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 569.434,
+        "ms": 569.715,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 2",
+        "boolean_ms": 568.668,
+        "ms": 568.673,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 556.443,
+        "ms": 556.714,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 5",
+        "boolean_ms": 549.808,
+        "ms": 549.814,
         "tessellate_ms": 0.0
       }
     ],
@@ -4487,7 +4487,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -4500,74 +4500,74 @@
     ]
   },
   {
-    "boolean_ms": 7495.108,
+    "boolean_ms": 20610.681,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 775.857,
-    "pairs_candidate": 151,
-    "pairs_cleared": 78,
+    "ms": 5602.959,
+    "pairs_candidate": 528,
+    "pairs_cleared": 388,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
         "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "b": "P04 Front race",
+        "boolean_ms": 1053.935,
+        "ms": 1054.21,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "boolean_ms": 729.548,
+        "ms": 730.179,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "6005 crank outer",
+        "boolean_ms": 710.396,
+        "ms": 710.668,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 687.095,
+        "ms": 687.4,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 569.434,
+        "ms": 569.715,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 556.443,
+        "ms": 556.714,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "boolean_ms": 548.879,
+        "ms": 549.166,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "boolean_ms": 540.935,
+        "ms": 541.229,
         "tessellate_ms": 0.0
       }
     ],
@@ -4686,7 +4686,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -4699,74 +4699,74 @@
     ]
   },
   {
-    "boolean_ms": 8749.485,
+    "boolean_ms": 21329.226,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 958.309,
-    "pairs_candidate": 151,
-    "pairs_cleared": 78,
+    "ms": 6379.656,
+    "pairs_candidate": 528,
+    "pairs_cleared": 388,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
         "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "b": "P04 Front race",
+        "boolean_ms": 1053.935,
+        "ms": 1054.21,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "boolean_ms": 729.548,
+        "ms": 730.179,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "b": "6005 crank outer",
+        "boolean_ms": 710.396,
+        "ms": 710.668,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "b": "Shell screw 2",
+        "boolean_ms": 687.095,
+        "ms": 687.4,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 569.434,
+        "ms": 569.715,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 3",
+        "boolean_ms": 568.689,
+        "ms": 568.694,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 4",
+        "boolean_ms": 561.377,
+        "ms": 561.385,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 556.443,
+        "ms": 556.714,
         "tessellate_ms": 0.0
       }
     ],
@@ -4885,7 +4885,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -4898,74 +4898,74 @@
     ]
   },
   {
-    "boolean_ms": 7933.338,
+    "boolean_ms": 20835.597,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 942.209,
-    "pairs_candidate": 151,
-    "pairs_cleared": 78,
+    "ms": 6885.689,
+    "pairs_candidate": 529,
+    "pairs_cleared": 389,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
         "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "b": "P04 Front race",
+        "boolean_ms": 1053.935,
+        "ms": 1054.21,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "boolean_ms": 729.548,
+        "ms": 730.179,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "6005 crank outer",
+        "boolean_ms": 710.396,
+        "ms": 710.668,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 687.095,
+        "ms": 687.4,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 569.434,
+        "ms": 569.715,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 556.443,
+        "ms": 556.714,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "boolean_ms": 548.879,
+        "ms": 549.166,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "boolean_ms": 540.935,
+        "ms": 541.229,
         "tessellate_ms": 0.0
       }
     ],
@@ -5084,7 +5084,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -5097,74 +5097,74 @@
     ]
   },
   {
-    "boolean_ms": 7968.812,
+    "boolean_ms": 19963.269,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 1017.801,
-    "pairs_candidate": 155,
-    "pairs_cleared": 82,
+    "ms": 4944.946,
+    "pairs_candidate": 533,
+    "pairs_cleared": 393,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
         "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "b": "P04 Front race",
+        "boolean_ms": 1053.935,
+        "ms": 1054.21,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "boolean_ms": 729.548,
+        "ms": 730.179,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "6005 crank outer",
+        "boolean_ms": 710.396,
+        "ms": 710.668,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 687.095,
+        "ms": 687.4,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 569.434,
+        "ms": 569.715,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 556.443,
+        "ms": 556.714,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "boolean_ms": 548.879,
+        "ms": 549.166,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "boolean_ms": 540.935,
+        "ms": 541.229,
         "tessellate_ms": 0.0
       }
     ],
@@ -5283,7 +5283,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -5296,74 +5296,74 @@
     ]
   },
   {
-    "boolean_ms": 8540.772,
+    "boolean_ms": 21899.165,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 1006.147,
-    "pairs_candidate": 151,
-    "pairs_cleared": 78,
+    "ms": 6138.911,
+    "pairs_candidate": 523,
+    "pairs_cleared": 383,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
         "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "b": "P04 Front race",
+        "boolean_ms": 1053.935,
+        "ms": 1054.21,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "boolean_ms": 729.548,
+        "ms": 730.179,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "b": "6005 crank outer",
+        "boolean_ms": 710.396,
+        "ms": 710.668,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
-        "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "b": "Shell screw 2",
+        "boolean_ms": 687.095,
+        "ms": 687.4,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P09 Output",
+        "b": "Link screw 2",
+        "boolean_ms": 608.281,
+        "ms": 608.291,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P09 Output",
+        "b": "Link screw 0",
+        "boolean_ms": 580.286,
+        "ms": 580.293,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P09 Output",
+        "b": "Link screw 1",
+        "boolean_ms": 572.649,
+        "ms": 572.652,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 569.434,
+        "ms": 569.715,
         "tessellate_ms": 0.0
       }
     ],
@@ -5482,7 +5482,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -5495,74 +5495,74 @@
     ]
   },
   {
-    "boolean_ms": 8520.993,
+    "boolean_ms": 73100.435,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 905.292,
-    "pairs_candidate": 151,
-    "pairs_cleared": 78,
+    "ms": 9350.302,
+    "pairs_candidate": 525,
+    "pairs_cleared": 385,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
-        "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
+        "a": "P09 Output",
+        "b": "Link screw 2",
+        "boolean_ms": 3056.613,
+        "ms": 3056.619,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
+        "a": "P09 Output",
+        "b": "Link screw 0",
+        "boolean_ms": 2830.257,
+        "ms": 2830.26,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
+        "a": "P09 Output",
+        "b": "Link screw 1",
+        "boolean_ms": 2765.484,
+        "ms": 2765.487,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 1",
+        "boolean_ms": 2764.798,
+        "ms": 2764.799,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "a": "P09 Output",
+        "b": "Link screw 3",
+        "boolean_ms": 2700.457,
+        "ms": 2700.462,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 3",
+        "boolean_ms": 2699.597,
+        "ms": 2699.6,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 2",
+        "boolean_ms": 2573.841,
+        "ms": 2573.848,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "a": "P09 Output",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 2314.783,
+        "ms": 2314.791,
         "tessellate_ms": 0.0
       }
     ],
@@ -5681,7 +5681,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -5694,74 +5694,74 @@
     ]
   },
   {
-    "boolean_ms": 8009.688,
+    "boolean_ms": 18339.708,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 812.853,
-    "pairs_candidate": 151,
-    "pairs_cleared": 78,
+    "ms": 10645.755,
+    "pairs_candidate": 528,
+    "pairs_cleared": 388,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
         "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "b": "P04 Front race",
+        "boolean_ms": 1053.935,
+        "ms": 1054.21,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "boolean_ms": 729.548,
+        "ms": 730.179,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "6005 crank outer",
+        "boolean_ms": 710.396,
+        "ms": 710.668,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 687.095,
+        "ms": 687.4,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 569.434,
+        "ms": 569.715,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 556.443,
+        "ms": 556.714,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "boolean_ms": 548.879,
+        "ms": 549.166,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "boolean_ms": 540.935,
+        "ms": 541.229,
         "tessellate_ms": 0.0
       }
     ],
@@ -5880,7 +5880,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -5893,74 +5893,74 @@
     ]
   },
   {
-    "boolean_ms": 7858.177,
+    "boolean_ms": 18636.025,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 817.082,
-    "pairs_candidate": 151,
-    "pairs_cleared": 78,
+    "ms": 4430.814,
+    "pairs_candidate": 529,
+    "pairs_cleared": 389,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
         "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "b": "P04 Front race",
+        "boolean_ms": 1053.935,
+        "ms": 1054.21,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "boolean_ms": 729.548,
+        "ms": 730.179,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "6005 crank outer",
+        "boolean_ms": 710.396,
+        "ms": 710.668,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 687.095,
+        "ms": 687.4,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 569.434,
+        "ms": 569.715,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 556.443,
+        "ms": 556.714,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "boolean_ms": 548.879,
+        "ms": 549.166,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "boolean_ms": 540.935,
+        "ms": 541.229,
         "tessellate_ms": 0.0
       }
     ],
@@ -6079,7 +6079,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -6092,74 +6092,74 @@
     ]
   },
   {
-    "boolean_ms": 8334.291,
+    "boolean_ms": 58723.752,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 864.448,
-    "pairs_candidate": 151,
-    "pairs_cleared": 78,
+    "ms": 7496.428,
+    "pairs_candidate": 529,
+    "pairs_cleared": 389,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
-        "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
+        "a": "P09 Output",
+        "b": "Link screw 0",
+        "boolean_ms": 2302.098,
+        "ms": 2302.112,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 2",
+        "boolean_ms": 2300.823,
+        "ms": 2300.826,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
+        "a": "P09 Output",
+        "b": "Link screw 2",
+        "boolean_ms": 2219.444,
+        "ms": 2229.444,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 5",
+        "boolean_ms": 2204.285,
+        "ms": 2204.29,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "a": "P09 Output",
+        "b": "Link screw 3",
+        "boolean_ms": 2170.184,
+        "ms": 2170.186,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "a": "P09 Output",
+        "b": "Link screw 1",
+        "boolean_ms": 2124.244,
+        "ms": 2124.246,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 3",
+        "boolean_ms": 2118.332,
+        "ms": 2118.339,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "a": "P09 Output",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 1876.638,
+        "ms": 1876.644,
         "tessellate_ms": 0.0
       }
     ],
@@ -6278,7 +6278,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -6291,74 +6291,74 @@
     ]
   },
   {
-    "boolean_ms": 8485.45,
+    "boolean_ms": 55732.023,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 1033.423,
-    "pairs_candidate": 151,
-    "pairs_cleared": 78,
+    "ms": 25040.816,
+    "pairs_candidate": 526,
+    "pairs_cleared": 386,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
-        "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 5",
+        "boolean_ms": 2134.319,
+        "ms": 2134.321,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 1",
+        "boolean_ms": 2113.891,
+        "ms": 2113.894,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
+        "a": "P09 Output",
+        "b": "Link screw 2",
+        "boolean_ms": 2004.761,
+        "ms": 2004.764,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 3",
+        "boolean_ms": 2001.12,
+        "ms": 2001.123,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 4",
+        "boolean_ms": 1940.917,
+        "ms": 1940.92,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "a": "P09 Output",
+        "b": "Link screw 0",
+        "boolean_ms": 1885.058,
+        "ms": 1885.065,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "a": "P09 Output",
+        "b": "Link screw 1",
+        "boolean_ms": 1768.468,
+        "ms": 1768.472,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "a": "P09 Output",
+        "b": "Link screw 3",
+        "boolean_ms": 1766.149,
+        "ms": 1766.153,
         "tessellate_ms": 0.0
       }
     ],
@@ -6477,7 +6477,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -6490,74 +6490,74 @@
     ]
   },
   {
-    "boolean_ms": 8161.704,
+    "boolean_ms": 54577.447,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 1059.859,
-    "pairs_candidate": 151,
-    "pairs_cleared": 78,
+    "ms": 24711.331,
+    "pairs_candidate": 522,
+    "pairs_cleared": 382,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
-        "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
+        "a": "P09 Output",
+        "b": "Link screw 0",
+        "boolean_ms": 2005.9,
+        "ms": 2005.903,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 2",
+        "boolean_ms": 1935.96,
+        "ms": 1935.962,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
+        "a": "P09 Output",
+        "b": "Link screw 3",
+        "boolean_ms": 1935.027,
+        "ms": 1935.03,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
+        "a": "P09 Output",
+        "b": "Link screw 2",
+        "boolean_ms": 1844.289,
+        "ms": 1844.293,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 0",
+        "boolean_ms": 1786.593,
+        "ms": 1786.598,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "a": "P09 Output",
+        "b": "Link screw 1",
+        "boolean_ms": 1594.226,
+        "ms": 1594.23,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 5",
+        "boolean_ms": 1521.835,
+        "ms": 1521.839,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 4",
+        "boolean_ms": 1517.403,
+        "ms": 1517.405,
         "tessellate_ms": 0.0
       }
     ],
@@ -6676,7 +6676,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -6689,74 +6689,74 @@
     ]
   },
   {
-    "boolean_ms": 9042.039,
+    "boolean_ms": 53434.078,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 1038.491,
-    "pairs_candidate": 155,
-    "pairs_cleared": 82,
+    "ms": 24372.525,
+    "pairs_candidate": 532,
+    "pairs_cleared": 392,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
-        "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
+        "a": "P09 Output",
+        "b": "Link screw 2",
+        "boolean_ms": 2042.856,
+        "ms": 2042.859,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
+        "a": "P09 Output",
+        "b": "Link screw 3",
+        "boolean_ms": 2034.101,
+        "ms": 2034.103,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 3",
+        "boolean_ms": 2016.805,
+        "ms": 2016.807,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 5",
+        "boolean_ms": 2005.061,
+        "ms": 2005.065,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 2",
+        "boolean_ms": 1862.261,
+        "ms": 1862.267,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "a": "P09 Output",
+        "b": "Link screw 1",
+        "boolean_ms": 1857.337,
+        "ms": 1857.344,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "a": "P09 Output",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 1819.069,
+        "ms": 1819.076,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "a": "P09 Output",
+        "b": "Link screw 0",
+        "boolean_ms": 1519.602,
+        "ms": 1519.607,
         "tessellate_ms": 0.0
       }
     ],
@@ -6875,7 +6875,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -6888,74 +6888,74 @@
     ]
   },
   {
-    "boolean_ms": 7526.719,
+    "boolean_ms": 57581.496,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 969.68,
-    "pairs_candidate": 151,
-    "pairs_cleared": 78,
+    "ms": 23461.071,
+    "pairs_candidate": 528,
+    "pairs_cleared": 388,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
-        "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
+        "a": "P09 Output",
+        "b": "Link screw 3",
+        "boolean_ms": 2296.41,
+        "ms": 2296.413,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 2",
+        "boolean_ms": 2254.046,
+        "ms": 2254.05,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
+        "a": "P09 Output",
+        "b": "Link screw 0",
+        "boolean_ms": 2086.416,
+        "ms": 2086.422,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
+        "a": "P09 Output",
+        "b": "Link screw 2",
+        "boolean_ms": 2045.42,
+        "ms": 2045.426,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 4",
+        "boolean_ms": 2002.5,
+        "ms": 2002.502,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "a": "P09 Output",
+        "b": "Link screw 1",
+        "boolean_ms": 1857.791,
+        "ms": 1857.794,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 3",
+        "boolean_ms": 1813.181,
+        "ms": 1813.185,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 5",
+        "boolean_ms": 1694.227,
+        "ms": 1694.23,
         "tessellate_ms": 0.0
       }
     ],
@@ -7074,7 +7074,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -7087,74 +7087,74 @@
     ]
   },
   {
-    "boolean_ms": 7807.444,
+    "boolean_ms": 53591.305,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 908.114,
-    "pairs_candidate": 151,
-    "pairs_cleared": 78,
+    "ms": 21322.782,
+    "pairs_candidate": 529,
+    "pairs_cleared": 389,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
-        "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
+        "a": "P09 Output",
+        "b": "Link screw 1",
+        "boolean_ms": 2095.075,
+        "ms": 2095.081,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
+        "a": "P09 Output",
+        "b": "Link screw 3",
+        "boolean_ms": 1980.073,
+        "ms": 1980.075,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
+        "a": "P09 Output",
+        "b": "Link screw 2",
+        "boolean_ms": 1796.866,
+        "ms": 1796.868,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
+        "a": "P09 Output",
+        "b": "Link screw 0",
+        "boolean_ms": 1770.428,
+        "ms": 1770.439,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 1",
+        "boolean_ms": 1768.376,
+        "ms": 1768.383,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "a": "P09 Output",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 1767.204,
+        "ms": 1767.211,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 0",
+        "boolean_ms": 1430.552,
+        "ms": 1430.554,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "a": "P11 Axle bridge",
+        "b": "Bridge screw 3",
+        "boolean_ms": 1426.509,
+        "ms": 1426.511,
         "tessellate_ms": 0.0
       }
     ],
@@ -7273,7 +7273,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -7286,74 +7286,74 @@
     ]
   },
   {
-    "boolean_ms": 7747.233,
+    "boolean_ms": 16971.138,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 877.734,
-    "pairs_candidate": 151,
-    "pairs_cleared": 78,
+    "ms": 7060.733,
+    "pairs_candidate": 529,
+    "pairs_cleared": 389,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
         "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "b": "P04 Front race",
+        "boolean_ms": 1053.935,
+        "ms": 1054.21,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "boolean_ms": 729.548,
+        "ms": 730.179,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "6005 crank outer",
+        "boolean_ms": 710.396,
+        "ms": 710.668,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 687.095,
+        "ms": 687.4,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 569.434,
+        "ms": 569.715,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 556.443,
+        "ms": 556.714,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "boolean_ms": 548.879,
+        "ms": 549.166,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "boolean_ms": 540.935,
+        "ms": 541.229,
         "tessellate_ms": 0.0
       }
     ],
@@ -7472,7 +7472,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -7485,74 +7485,74 @@
     ]
   },
   {
-    "boolean_ms": 8129.112,
+    "boolean_ms": 17461.754,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 881.454,
-    "pairs_candidate": 151,
-    "pairs_cleared": 78,
+    "ms": 3859.549,
+    "pairs_candidate": 525,
+    "pairs_cleared": 385,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
         "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "b": "P04 Front race",
+        "boolean_ms": 1053.935,
+        "ms": 1054.21,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "boolean_ms": 729.548,
+        "ms": 730.179,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "6005 crank outer",
+        "boolean_ms": 710.396,
+        "ms": 710.668,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 687.095,
+        "ms": 687.4,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 569.434,
+        "ms": 569.715,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 556.443,
+        "ms": 556.714,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "boolean_ms": 548.879,
+        "ms": 549.166,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "boolean_ms": 540.935,
+        "ms": 541.229,
         "tessellate_ms": 0.0
       }
     ],
@@ -7671,7 +7671,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -7684,74 +7684,74 @@
     ]
   },
   {
-    "boolean_ms": 7892.586,
+    "boolean_ms": 18436.998,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 925.933,
-    "pairs_candidate": 155,
-    "pairs_cleared": 82,
+    "ms": 3645.274,
+    "pairs_candidate": 526,
+    "pairs_cleared": 386,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
         "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "b": "P04 Front race",
+        "boolean_ms": 1053.935,
+        "ms": 1054.21,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "boolean_ms": 729.548,
+        "ms": 730.179,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "6005 crank outer",
+        "boolean_ms": 710.396,
+        "ms": 710.668,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 687.095,
+        "ms": 687.4,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 569.434,
+        "ms": 569.715,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 556.443,
+        "ms": 556.714,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "boolean_ms": 548.879,
+        "ms": 549.166,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "boolean_ms": 540.935,
+        "ms": 541.229,
         "tessellate_ms": 0.0
       }
     ],
@@ -7870,7 +7870,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -7883,74 +7883,74 @@
     ]
   },
   {
-    "boolean_ms": 7511.225,
+    "boolean_ms": 18284.572,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 1089.018,
-    "pairs_candidate": 151,
-    "pairs_cleared": 78,
+    "ms": 3719.022,
+    "pairs_candidate": 525,
+    "pairs_cleared": 385,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
         "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "b": "P04 Front race",
+        "boolean_ms": 1053.935,
+        "ms": 1054.21,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "boolean_ms": 729.548,
+        "ms": 730.179,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "6005 crank outer",
+        "boolean_ms": 710.396,
+        "ms": 710.668,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 687.095,
+        "ms": 687.4,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 569.434,
+        "ms": 569.715,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 556.443,
+        "ms": 556.714,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "boolean_ms": 548.879,
+        "ms": 549.166,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "boolean_ms": 540.935,
+        "ms": 541.229,
         "tessellate_ms": 0.0
       }
     ],
@@ -8069,7 +8069,7 @@
     "unmoved": [],
     "values": [
       {
-        "joint": 239,
+        "joint": 387,
         "values": [
           {
             "limits": null,
@@ -8082,74 +8082,74 @@
     ]
   },
   {
-    "boolean_ms": 8174.069,
+    "boolean_ms": 18226.899,
     "budget_exceeded": false,
     "budget_s": 240.0,
-    "checked": 53,
+    "checked": 162,
     "count": 0,
     "interferences": [],
-    "ms": 1066.367,
-    "pairs_candidate": 151,
-    "pairs_cleared": 78,
+    "ms": 3615.371,
+    "pairs_candidate": 529,
+    "pairs_cleared": 389,
     "pairs_excluded": 0,
-    "pairs_intersected": 73,
+    "pairs_intersected": 140,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
         "a": "P01 Track",
-        "b": "Shell screw 1",
-        "boolean_ms": 393.751,
-        "ms": 393.759,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 4",
-        "boolean_ms": 387.295,
-        "ms": 387.301,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Cradle screw 0",
-        "boolean_ms": 361.424,
-        "ms": 361.431,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 2",
-        "boolean_ms": 357.573,
-        "ms": 357.579,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "Shell screw 3",
-        "boolean_ms": 348.742,
-        "ms": 348.749,
+        "b": "P04 Front race",
+        "boolean_ms": 1053.935,
+        "ms": 1054.21,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Shell screw 5",
-        "boolean_ms": 337.097,
-        "ms": 337.104,
+        "boolean_ms": 729.548,
+        "ms": 730.179,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "6005 crank outer",
+        "boolean_ms": 710.396,
+        "ms": 710.668,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 687.095,
+        "ms": 687.4,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 569.434,
+        "ms": 569.715,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 556.443,
+        "ms": 556.714,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 329.531,
-        "ms": 329.536,
+        "boolean_ms": 548.879,
+        "ms": 549.166,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "Cradle screw 2",
-        "boolean_ms": 329.344,
-        "ms": 329.351,
+        "boolean_ms": 540.935,
+        "ms": 541.229,
         "tessellate_ms": 0.0
       }
     ],

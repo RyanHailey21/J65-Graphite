@@ -10,6 +10,12 @@ Preserve the user's design constraints unless explicitly changed.
 
 ## Workflow
 
+Use the existing SolidCraft session and native MCP for visual edits and inspection.
+Graphite is the baseline in variants/Graphite/J65-Graphite.sc and Print/.
+Use python check.py --review for fast saved-file motion checks without collisions.
+Rebuild after generator changes. Use python variants/rebuild.py --release before
+promotion and follow docs/README.txt. Keep external renders optional.
+
 1. Read README.md and docs/README.txt. Run python check.py from this directory before and after edits. It checks recorded results, not live geometry. If a tool is absent, describe exactly which checks remain.
 2. cad/make.py generates cad/J65.csv and cad/J65.json with cad/palette.py. Numeric topology, profile seams, hole patterns, crank, motion links and firmware ratio must agree. Rev E is 65 lobes, 66 lands, 0.60 mm eccentricity, 0.18 mm relief. Match P01, P04, P07 and P08. Do not mix earlier revisions.
 3. Rebuild in a separate working copy. After CAD changes regenerate STEP, SC, motion study, meshes, fit trials, curvature, contact and slice reports. Review the actual outputs before replacing baseline files. Keep any stale evidence clearly marked. Update tests for intentional specification changes only.
