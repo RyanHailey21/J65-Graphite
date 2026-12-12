@@ -10,6 +10,13 @@ Preserve the user's design constraints unless explicitly changed.
 
 ## Workflow
 
+For actual print jobs, after a successful production slice run
+`python tools/print_status.py sliced "<output file>"`. After a confirmed
+upload run `python tools/print_status.py sent "<output file>" --printer "<name>"`.
+Use the same file for both hooks, including when using MCP tools. Skip analysis
+slices and failed or uncertain transfers. These hooks only record events.
+Never resend a job to fix a tracking error.
+
 Use the existing SolidCraft session and native MCP for visual edits and inspection.
 Graphite is the baseline in variants/Graphite/J65-Graphite.sc and Print/.
 Use python check.py --review for fast saved-file motion checks without collisions.

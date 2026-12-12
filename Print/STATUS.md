@@ -29,6 +29,24 @@ Record collection, defects and reprints below.
 - [ ] [P09 output carrier](P09.stl)
 - [ ] [P11 bridge](P11.stl)
 
+## Print events
+
+The project workflow records successful production slices and transfers here.
+For other tools, call these hooks from the repo root after each successful step.
+Use a shareable filename and printer nickname. Only the basename is recorded.
+
+```sh
+python tools/print_status.py sliced P08.gcode
+python tools/print_status.py sent P08.gcode --printer Home
+```
+
+These commands update this file locally. Sent means the transfer succeeded.
+The printer readings above are separate, on-demand snapshots.
+
+| Local time | File | Revision | Event | Printer | Estimate | Filament |
+| --- | --- | --- | --- | --- | --- | --- |
+<!-- end print events -->
+
 ## Inspection log
 
 No parts collected or inspected yet.
