@@ -1,0 +1,5059 @@
+{
+ "commands": [
+  {
+   "command": "parameters.import",
+   "params": {
+    "text": "name,expression,unit,comment\nringCount,66,,Integral lobes - pattern topology fixed\nlobes,ringCount - 1,,Disc lobes\npitchRad,58.5 mm,mm,Track center radius\necc,0.6 mm,mm,Fixed mate offset and crank step must match\ntrackRad,1.5 mm,mm,Integral circular land\nrelief,0.18 mm,mm,Normal running allowance\ntoolRad,trackRad + relief,mm,Envelope\nfactorK,ringCount * ecc / pitchRad,,Curtate coefficient\noutPitch,76 mm,mm,Follower pitch\npinDia,16 mm,mm,Integral PETG posts\npinGap,0.20 mm,mm,Radial clearance\nwindowDia,pinDia + 2 * (ecc + pinGap),mm,Follower bore\ndiscThick,26 mm,mm,Fixed stack\ncaseDia,132 mm,mm,Track wall OD\nratio,lobes,,Load turns once per this many motor turns\n"
+   }
+  },
+  {
+   "command": "component.activate",
+   "params": {
+    "component": "root"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "Frame",
+    "grounded": false
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "caseDia",
+    "base": [
+     0,
+     0,
+     0
+    ],
+    "height": 52,
+    "operation": "new",
+    "body_name": "P01 Track"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 40,
+    "base": [
+     0,
+     0,
+     -1
+    ],
+    "height": 56,
+    "operation": "cut",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 47,
+    "base": [
+     0,
+     0,
+     -1
+    ],
+    "height": 13,
+    "operation": "cut",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 117,
+    "base": [
+     0,
+     0,
+     13
+    ],
+    "height": 41,
+    "operation": "cut",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(0.0 deg)",
+     "pitchRad * 2 / 2 * sin(0.0 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(5.454545454545454 deg)",
+     "pitchRad * 2 / 2 * sin(5.454545454545454 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(10.909090909090908 deg)",
+     "pitchRad * 2 / 2 * sin(10.909090909090908 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(16.363636363636363 deg)",
+     "pitchRad * 2 / 2 * sin(16.363636363636363 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(21.818181818181817 deg)",
+     "pitchRad * 2 / 2 * sin(21.818181818181817 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(27.272727272727273 deg)",
+     "pitchRad * 2 / 2 * sin(27.272727272727273 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(32.72727272727273 deg)",
+     "pitchRad * 2 / 2 * sin(32.72727272727273 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(38.18181818181818 deg)",
+     "pitchRad * 2 / 2 * sin(38.18181818181818 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(43.63636363636363 deg)",
+     "pitchRad * 2 / 2 * sin(43.63636363636363 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(49.09090909090909 deg)",
+     "pitchRad * 2 / 2 * sin(49.09090909090909 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(54.54545454545455 deg)",
+     "pitchRad * 2 / 2 * sin(54.54545454545455 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(60.0 deg)",
+     "pitchRad * 2 / 2 * sin(60.0 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(65.45454545454545 deg)",
+     "pitchRad * 2 / 2 * sin(65.45454545454545 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(70.9090909090909 deg)",
+     "pitchRad * 2 / 2 * sin(70.9090909090909 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(76.36363636363636 deg)",
+     "pitchRad * 2 / 2 * sin(76.36363636363636 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(81.81818181818181 deg)",
+     "pitchRad * 2 / 2 * sin(81.81818181818181 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(87.27272727272727 deg)",
+     "pitchRad * 2 / 2 * sin(87.27272727272727 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(92.72727272727273 deg)",
+     "pitchRad * 2 / 2 * sin(92.72727272727273 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(98.18181818181819 deg)",
+     "pitchRad * 2 / 2 * sin(98.18181818181819 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(103.63636363636364 deg)",
+     "pitchRad * 2 / 2 * sin(103.63636363636364 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(109.0909090909091 deg)",
+     "pitchRad * 2 / 2 * sin(109.0909090909091 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(114.54545454545455 deg)",
+     "pitchRad * 2 / 2 * sin(114.54545454545455 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(120.0 deg)",
+     "pitchRad * 2 / 2 * sin(120.0 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(125.45454545454545 deg)",
+     "pitchRad * 2 / 2 * sin(125.45454545454545 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(130.9090909090909 deg)",
+     "pitchRad * 2 / 2 * sin(130.9090909090909 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(136.36363636363637 deg)",
+     "pitchRad * 2 / 2 * sin(136.36363636363637 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(141.8181818181818 deg)",
+     "pitchRad * 2 / 2 * sin(141.8181818181818 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(147.27272727272728 deg)",
+     "pitchRad * 2 / 2 * sin(147.27272727272728 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(152.72727272727272 deg)",
+     "pitchRad * 2 / 2 * sin(152.72727272727272 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(158.1818181818182 deg)",
+     "pitchRad * 2 / 2 * sin(158.1818181818182 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(163.63636363636363 deg)",
+     "pitchRad * 2 / 2 * sin(163.63636363636363 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(169.0909090909091 deg)",
+     "pitchRad * 2 / 2 * sin(169.0909090909091 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(174.54545454545453 deg)",
+     "pitchRad * 2 / 2 * sin(174.54545454545453 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(180.0 deg)",
+     "pitchRad * 2 / 2 * sin(180.0 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(185.45454545454547 deg)",
+     "pitchRad * 2 / 2 * sin(185.45454545454547 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(190.9090909090909 deg)",
+     "pitchRad * 2 / 2 * sin(190.9090909090909 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(196.36363636363637 deg)",
+     "pitchRad * 2 / 2 * sin(196.36363636363637 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(201.8181818181818 deg)",
+     "pitchRad * 2 / 2 * sin(201.8181818181818 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(207.27272727272728 deg)",
+     "pitchRad * 2 / 2 * sin(207.27272727272728 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(212.72727272727272 deg)",
+     "pitchRad * 2 / 2 * sin(212.72727272727272 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(218.1818181818182 deg)",
+     "pitchRad * 2 / 2 * sin(218.1818181818182 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(223.63636363636363 deg)",
+     "pitchRad * 2 / 2 * sin(223.63636363636363 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(229.0909090909091 deg)",
+     "pitchRad * 2 / 2 * sin(229.0909090909091 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(234.54545454545453 deg)",
+     "pitchRad * 2 / 2 * sin(234.54545454545453 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(240.0 deg)",
+     "pitchRad * 2 / 2 * sin(240.0 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(245.45454545454547 deg)",
+     "pitchRad * 2 / 2 * sin(245.45454545454547 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(250.9090909090909 deg)",
+     "pitchRad * 2 / 2 * sin(250.9090909090909 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(256.3636363636364 deg)",
+     "pitchRad * 2 / 2 * sin(256.3636363636364 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(261.8181818181818 deg)",
+     "pitchRad * 2 / 2 * sin(261.8181818181818 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(267.27272727272725 deg)",
+     "pitchRad * 2 / 2 * sin(267.27272727272725 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(272.72727272727275 deg)",
+     "pitchRad * 2 / 2 * sin(272.72727272727275 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(278.1818181818182 deg)",
+     "pitchRad * 2 / 2 * sin(278.1818181818182 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(283.6363636363636 deg)",
+     "pitchRad * 2 / 2 * sin(283.6363636363636 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(289.09090909090907 deg)",
+     "pitchRad * 2 / 2 * sin(289.09090909090907 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(294.54545454545456 deg)",
+     "pitchRad * 2 / 2 * sin(294.54545454545456 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(300.0 deg)",
+     "pitchRad * 2 / 2 * sin(300.0 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(305.45454545454544 deg)",
+     "pitchRad * 2 / 2 * sin(305.45454545454544 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(310.90909090909093 deg)",
+     "pitchRad * 2 / 2 * sin(310.90909090909093 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(316.3636363636364 deg)",
+     "pitchRad * 2 / 2 * sin(316.3636363636364 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(321.8181818181818 deg)",
+     "pitchRad * 2 / 2 * sin(321.8181818181818 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(327.27272727272725 deg)",
+     "pitchRad * 2 / 2 * sin(327.27272727272725 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(332.72727272727275 deg)",
+     "pitchRad * 2 / 2 * sin(332.72727272727275 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(338.1818181818182 deg)",
+     "pitchRad * 2 / 2 * sin(338.1818181818182 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(343.6363636363636 deg)",
+     "pitchRad * 2 / 2 * sin(343.6363636363636 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(349.09090909090907 deg)",
+     "pitchRad * 2 / 2 * sin(349.09090909090907 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 * trackRad",
+    "base": [
+     "pitchRad * 2 / 2 * cos(354.54545454545456 deg)",
+     "pitchRad * 2 / 2 * sin(354.54545454545456 deg)",
+     13
+    ],
+    "height": 39,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 118,
+    "base": [
+     0,
+     0,
+     50
+    ],
+    "height": 3,
+    "operation": "cut",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 40
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     54.12658774,
+     31.25
+    ],
+    "diameter": 2.55
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0.0,
+     62.5
+    ],
+    "diameter": 2.55
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -54.12658774,
+     31.25
+    ],
+    "diameter": 2.55
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -54.12658774,
+     -31.25
+    ],
+    "diameter": 2.55
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -0.0,
+     -62.5
+    ],
+    "diameter": 2.55
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     54.12658774,
+     -31.25
+    ],
+    "diameter": 2.55
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 13,
+    "operation": "cut",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": -1
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0.0,
+     34.5
+    ],
+    "diameter": 2.55
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -29.87787643,
+     -17.25
+    ],
+    "diameter": 2.55
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     29.87787643,
+     -17.25
+    ],
+    "diameter": 2.55
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 12,
+    "operation": "cut",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": -1
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     53.0,
+     0.0
+    ],
+    "diameter": 2.55
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     26.5,
+     45.8993464
+    ],
+    "diameter": 2.55
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -26.5,
+     45.8993464
+    ],
+    "diameter": 2.55
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -53.0,
+     0.0
+    ],
+    "diameter": 2.55
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -26.5,
+     -45.8993464
+    ],
+    "diameter": 2.55
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     26.5,
+     -45.8993464
+    ],
+    "diameter": 2.55
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 11,
+    "operation": "cut",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": -1
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     40.5,
+     0.0
+    ],
+    "diameter": 18
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     20.25,
+     35.07402885
+    ],
+    "diameter": 18
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -20.25,
+     35.07402885
+    ],
+    "diameter": 18
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -40.5,
+     0.0
+    ],
+    "diameter": 18
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -20.25,
+     -35.07402885
+    ],
+    "diameter": 18
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     20.25,
+     -35.07402885
+    ],
+    "diameter": 18
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 15,
+    "operation": "cut",
+    "targets": [
+     "P01 Track"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 80,
+    "base": [
+     0,
+     0,
+     -30.3
+    ],
+    "height": 4,
+    "operation": "new",
+    "body_name": "P02 Motor cradle"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 10,
+    "base": [
+     0,
+     0,
+     -31
+    ],
+    "height": 6,
+    "operation": "cut",
+    "targets": [
+     "P02 Motor cradle"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": -31
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     8,
+     0
+    ],
+    "diameter": 3.35
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -8,
+     0
+    ],
+    "diameter": 3.35
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     9.5
+    ],
+    "diameter": 3.35
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     -9.5
+    ],
+    "diameter": 3.35
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 6,
+    "operation": "cut",
+    "targets": [
+     "P02 Motor cradle"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": -31
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     28.0,
+     0.0
+    ],
+    "diameter": 11
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     14.0,
+     24.24871131
+    ],
+    "diameter": 11
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -14.0,
+     24.24871131
+    ],
+    "diameter": 11
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -28.0,
+     0.0
+    ],
+    "diameter": 11
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -14.0,
+     -24.24871131
+    ],
+    "diameter": 11
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     14.0,
+     -24.24871131
+    ],
+    "diameter": 11
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 6,
+    "operation": "cut",
+    "targets": [
+     "P02 Motor cradle"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 10,
+    "base": [
+     0.0,
+     34.5,
+     -26.3
+    ],
+    "height": 26.3,
+    "operation": "join",
+    "targets": [
+     "P02 Motor cradle"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 10,
+    "base": [
+     -29.87787643,
+     -17.25,
+     -26.3
+    ],
+    "height": 26.3,
+    "operation": "join",
+    "targets": [
+     "P02 Motor cradle"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 10,
+    "base": [
+     29.87787643,
+     -17.25,
+     -26.3
+    ],
+    "height": 26.3,
+    "operation": "join",
+    "targets": [
+     "P02 Motor cradle"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": -31
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0.0,
+     34.5
+    ],
+    "diameter": 3.4
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -29.87787643,
+     -17.25
+    ],
+    "diameter": 3.4
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     29.87787643,
+     -17.25
+    ],
+    "diameter": 3.4
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 32,
+    "operation": "cut",
+    "targets": [
+     "P02 Motor cradle"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": -31
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -19,
+     0
+    ],
+    "diameter": 2.55
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     19,
+     0
+    ],
+    "diameter": 2.55
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 6,
+    "operation": "cut",
+    "targets": [
+     "P02 Motor cradle"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 2.55,
+    "base": [
+     0.0,
+     34.5,
+     -30.3
+    ],
+    "height": 40,
+    "operation": "new",
+    "body_name": "Cradle screw 0"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.5,
+    "base": [
+     0.0,
+     34.5,
+     -33.3
+    ],
+    "height": 3,
+    "operation": "join",
+    "targets": [
+     "Cradle screw 0"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 2.55,
+    "base": [
+     -29.87787643,
+     -17.25,
+     -30.3
+    ],
+    "height": 40,
+    "operation": "new",
+    "body_name": "Cradle screw 1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.5,
+    "base": [
+     -29.87787643,
+     -17.25,
+     -33.3
+    ],
+    "height": 3,
+    "operation": "join",
+    "targets": [
+     "Cradle screw 1"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 2.55,
+    "base": [
+     29.87787643,
+     -17.25,
+     -30.3
+    ],
+    "height": 40,
+    "operation": "new",
+    "body_name": "Cradle screw 2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.5,
+    "base": [
+     29.87787643,
+     -17.25,
+     -33.3
+    ],
+    "height": 3,
+    "operation": "join",
+    "targets": [
+     "Cradle screw 2"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 24,
+    "base": [
+     0,
+     0,
+     -26.3
+    ],
+    "height": 4,
+    "operation": "new",
+    "body_name": "5010 stator"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": -27
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     8,
+     0
+    ],
+    "diameter": 3
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -8,
+     0
+    ],
+    "diameter": 3
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     9.5
+    ],
+    "diameter": 3
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     -9.5
+    ],
+    "diameter": 3
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 4,
+    "operation": "cut",
+    "targets": [
+     "5010 stator"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 3,
+    "base": [
+     8,
+     0,
+     -30.3
+    ],
+    "height": 6,
+    "operation": "new",
+    "body_name": "Motor base screw 0"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.5,
+    "base": [
+     8,
+     0,
+     -33.3
+    ],
+    "height": 3,
+    "operation": "join",
+    "targets": [
+     "Motor base screw 0"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 3,
+    "base": [
+     -8,
+     0,
+     -30.3
+    ],
+    "height": 6,
+    "operation": "new",
+    "body_name": "Motor base screw 1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.5,
+    "base": [
+     -8,
+     0,
+     -33.3
+    ],
+    "height": 3,
+    "operation": "join",
+    "targets": [
+     "Motor base screw 1"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 3,
+    "base": [
+     0,
+     9.5,
+     -30.3
+    ],
+    "height": 6,
+    "operation": "new",
+    "body_name": "Motor base screw 2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.5,
+    "base": [
+     0,
+     9.5,
+     -33.3
+    ],
+    "height": 3,
+    "operation": "join",
+    "targets": [
+     "Motor base screw 2"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 3,
+    "base": [
+     0,
+     -9.5,
+     -30.3
+    ],
+    "height": 6,
+    "operation": "new",
+    "body_name": "Motor base screw 3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.5,
+    "base": [
+     0,
+     -9.5,
+     -33.3
+    ],
+    "height": 3,
+    "operation": "join",
+    "targets": [
+     "Motor base screw 3"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -24,
+     -13,
+     -42.6
+    ],
+    "length": 48,
+    "width": 26,
+    "height": 4,
+    "operation": "new",
+    "body_name": "P03 Rear sensor"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 9,
+    "base": [
+     -19,
+     0,
+     -38.6
+    ],
+    "height": 8.3,
+    "operation": "join",
+    "targets": [
+     "P03 Rear sensor"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 9,
+    "base": [
+     19,
+     0,
+     -38.6
+    ],
+    "height": 8.3,
+    "operation": "join",
+    "targets": [
+     "P03 Rear sensor"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": -43
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -19,
+     0
+    ],
+    "diameter": 3.4
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     19,
+     0
+    ],
+    "diameter": 3.4
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 14,
+    "operation": "cut",
+    "targets": [
+     "P03 Rear sensor"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 2.55,
+    "base": [
+     -19,
+     0,
+     -42.6
+    ],
+    "height": 16,
+    "operation": "new",
+    "body_name": "Rear sensor screw 0"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.5,
+    "base": [
+     -19,
+     0,
+     -45.6
+    ],
+    "height": 3,
+    "operation": "join",
+    "targets": [
+     "Rear sensor screw 0"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 2.55,
+    "base": [
+     19,
+     0,
+     -42.6
+    ],
+    "height": 16,
+    "operation": "new",
+    "body_name": "Rear sensor screw 1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.5,
+    "base": [
+     19,
+     0,
+     -45.6
+    ],
+    "height": 3,
+    "operation": "join",
+    "targets": [
+     "Rear sensor screw 1"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -11.5,
+     -11.5,
+     -38.6
+    ],
+    "length": 23,
+    "width": 23,
+    "height": 1.6,
+    "operation": "new",
+    "body_name": "Motor PCB"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -2.5,
+     -3,
+     -37
+    ],
+    "length": 5,
+    "width": 6,
+    "height": 1.5,
+    "operation": "new",
+    "body_name": "Motor AS5600"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "caseDia",
+    "base": [
+     0,
+     0,
+     52
+    ],
+    "height": 5,
+    "operation": "new",
+    "body_name": "P04 Front race"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 117.6,
+    "base": [
+     0,
+     0,
+     50.2
+    ],
+    "height": 1.8,
+    "operation": "join",
+    "targets": [
+     "P04 Front race"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 98,
+    "base": [
+     0,
+     0,
+     49
+    ],
+    "height": 4,
+    "operation": "cut",
+    "targets": [
+     "P04 Front race"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 60,
+    "base": [
+     0,
+     0,
+     57
+    ],
+    "height": 21,
+    "operation": "join",
+    "targets": [
+     "P04 Front race"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 47,
+    "base": [
+     0,
+     0,
+     52
+    ],
+    "height": 28,
+    "operation": "cut",
+    "targets": [
+     "P04 Front race"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 51
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     37.23909236,
+     21.5
+    ],
+    "diameter": 24
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0.0,
+     43.0
+    ],
+    "diameter": 24
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -37.23909236,
+     21.5
+    ],
+    "diameter": 24
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -37.23909236,
+     -21.5
+    ],
+    "diameter": 24
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -0.0,
+     -43.0
+    ],
+    "diameter": 24
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     37.23909236,
+     -21.5
+    ],
+    "diameter": 24
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 8,
+    "operation": "cut",
+    "targets": [
+     "P04 Front race"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     44,
+     -11,
+     57
+    ],
+    "length": 12,
+    "width": 22,
+    "height": 21,
+    "operation": "join",
+    "targets": [
+     "P04 Front race"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 51
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     54.12658774,
+     31.25
+    ],
+    "diameter": 3.4
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0.0,
+     62.5
+    ],
+    "diameter": 3.4
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -54.12658774,
+     31.25
+    ],
+    "diameter": 3.4
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -54.12658774,
+     -31.25
+    ],
+    "diameter": 3.4
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -0.0,
+     -62.5
+    ],
+    "diameter": 3.4
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     54.12658774,
+     -31.25
+    ],
+    "diameter": 3.4
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 9,
+    "operation": "cut",
+    "targets": [
+     "P04 Front race"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 69
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     50,
+     -6
+    ],
+    "diameter": 2.55
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     50,
+     6
+    ],
+    "diameter": 2.55
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 11,
+    "operation": "cut",
+    "targets": [
+     "P04 Front race"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 2.55,
+    "base": [
+     54.12658774,
+     31.25,
+     41
+    ],
+    "height": 16,
+    "operation": "new",
+    "body_name": "Shell screw 0"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.5,
+    "base": [
+     54.12658774,
+     31.25,
+     57
+    ],
+    "height": 3,
+    "operation": "join",
+    "targets": [
+     "Shell screw 0"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 2.55,
+    "base": [
+     0.0,
+     62.5,
+     41
+    ],
+    "height": 16,
+    "operation": "new",
+    "body_name": "Shell screw 1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.5,
+    "base": [
+     0.0,
+     62.5,
+     57
+    ],
+    "height": 3,
+    "operation": "join",
+    "targets": [
+     "Shell screw 1"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 2.55,
+    "base": [
+     -54.12658774,
+     31.25,
+     41
+    ],
+    "height": 16,
+    "operation": "new",
+    "body_name": "Shell screw 2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.5,
+    "base": [
+     -54.12658774,
+     31.25,
+     57
+    ],
+    "height": 3,
+    "operation": "join",
+    "targets": [
+     "Shell screw 2"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 2.55,
+    "base": [
+     -54.12658774,
+     -31.25,
+     41
+    ],
+    "height": 16,
+    "operation": "new",
+    "body_name": "Shell screw 3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.5,
+    "base": [
+     -54.12658774,
+     -31.25,
+     57
+    ],
+    "height": 3,
+    "operation": "join",
+    "targets": [
+     "Shell screw 3"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 2.55,
+    "base": [
+     -0.0,
+     -62.5,
+     41
+    ],
+    "height": 16,
+    "operation": "new",
+    "body_name": "Shell screw 4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.5,
+    "base": [
+     -0.0,
+     -62.5,
+     57
+    ],
+    "height": 3,
+    "operation": "join",
+    "targets": [
+     "Shell screw 4"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 2.55,
+    "base": [
+     54.12658774,
+     -31.25,
+     41
+    ],
+    "height": 16,
+    "operation": "new",
+    "body_name": "Shell screw 5"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.5,
+    "base": [
+     54.12658774,
+     -31.25,
+     57
+    ],
+    "height": 3,
+    "operation": "join",
+    "targets": [
+     "Shell screw 5"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -12,
+     -12,
+     93.6
+    ],
+    "length": 24,
+    "width": 24,
+    "height": 4,
+    "operation": "new",
+    "body_name": "P05 Sensor arm"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     12,
+     -5,
+     93.6
+    ],
+    "length": 35,
+    "width": 10,
+    "height": 4,
+    "operation": "join",
+    "targets": [
+     "P05 Sensor arm"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     44,
+     -11,
+     78
+    ],
+    "length": 12,
+    "width": 22,
+    "height": 19.6,
+    "operation": "join",
+    "targets": [
+     "P05 Sensor arm"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 77
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     50,
+     -6
+    ],
+    "diameter": 3.4
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     50,
+     6
+    ],
+    "diameter": 3.4
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 22,
+    "operation": "cut",
+    "targets": [
+     "P05 Sensor arm"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 2.55,
+    "base": [
+     50,
+     -6,
+     72.6
+    ],
+    "height": 25,
+    "operation": "new",
+    "body_name": "Arm screw 0"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.5,
+    "base": [
+     50,
+     -6,
+     97.6
+    ],
+    "height": 3,
+    "operation": "join",
+    "targets": [
+     "Arm screw 0"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 2.55,
+    "base": [
+     50,
+     6,
+     72.6
+    ],
+    "height": 25,
+    "operation": "new",
+    "body_name": "Arm screw 1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.5,
+    "base": [
+     50,
+     6,
+     97.6
+    ],
+    "height": 3,
+    "operation": "join",
+    "targets": [
+     "Arm screw 1"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -11.5,
+     -11.5,
+     92
+    ],
+    "length": 23,
+    "width": 23,
+    "height": 1.6,
+    "operation": "new",
+    "body_name": "Load PCB"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -2.5,
+     -3,
+     90.5
+    ],
+    "length": 5,
+    "width": 6,
+    "height": 1.5,
+    "operation": "new",
+    "body_name": "Load AS5600"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 0
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "diameter": 47
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "diameter": 35.1
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 12,
+    "operation": "new",
+    "body_name": "6005 crank outer"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 53
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "diameter": 47
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "diameter": 35.1
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 12,
+    "operation": "new",
+    "body_name": "6005 out outer 0"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 66
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "diameter": 47
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "diameter": 35.1
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 12,
+    "operation": "new",
+    "body_name": "6005 out outer 1"
+   }
+  },
+  {
+   "command": "component.activate",
+   "params": {
+    "component": "root"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "Crank",
+    "grounded": false
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 50,
+    "base": [
+     0,
+     0,
+     -22.3
+    ],
+    "height": 17.3,
+    "operation": "new",
+    "body_name": "5010 bell"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": -9
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     4.24264069,
+     4.24264069
+    ],
+    "diameter": 3
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -4.24264069,
+     4.24264069
+    ],
+    "diameter": 3
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -4.24264069,
+     -4.24264069
+    ],
+    "diameter": 3
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     4.24264069,
+     -4.24264069
+    ],
+    "diameter": 3
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 5,
+    "operation": "cut",
+    "targets": [
+     "5010 bell"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4,
+    "base": [
+     0,
+     0,
+     -5
+    ],
+    "height": 4.7,
+    "operation": "new",
+    "body_name": "Rotor shaft"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5,
+    "base": [
+     0,
+     0,
+     -27.8
+    ],
+    "height": 1.5,
+    "operation": "new",
+    "body_name": "Rear shaft end"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 8.6,
+    "base": [
+     0,
+     0,
+     -31.5
+    ],
+    "height": 4.8,
+    "operation": "new",
+    "body_name": "P06 Magnet boss"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.1,
+    "base": [
+     0,
+     0,
+     -27.9
+    ],
+    "height": 2,
+    "operation": "cut",
+    "targets": [
+     "P06 Magnet boss"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 6,
+    "base": [
+     0,
+     0,
+     -34
+    ],
+    "height": 2.5,
+    "operation": "new",
+    "body_name": "Motor magnet"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 25,
+    "base": [
+     0,
+     0,
+     -5
+    ],
+    "height": 18,
+    "operation": "new",
+    "body_name": "P07 Eccentric"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 25,
+    "base": [
+     "ecc",
+     0,
+     13
+    ],
+    "height": 20,
+    "operation": "join",
+    "targets": [
+     "P07 Eccentric"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4.15,
+    "base": [
+     0,
+     0,
+     -6
+    ],
+    "height": 6.3,
+    "operation": "cut",
+    "targets": [
+     "P07 Eccentric"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": -6
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     4.24264069,
+     4.24264069
+    ],
+    "diameter": 3.3
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -4.24264069,
+     4.24264069
+    ],
+    "diameter": 3.3
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -4.24264069,
+     -4.24264069
+    ],
+    "diameter": 3.3
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     4.24264069,
+     -4.24264069
+    ],
+    "diameter": 3.3
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 41,
+    "operation": "cut",
+    "targets": [
+     "P07 Eccentric"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 1
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     4.24264069,
+     4.24264069
+    ],
+    "diameter": 5.9
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -4.24264069,
+     4.24264069
+    ],
+    "diameter": 5.9
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -4.24264069,
+     -4.24264069
+    ],
+    "diameter": 5.9
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     4.24264069,
+     -4.24264069
+    ],
+    "diameter": 5.9
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 34,
+    "operation": "cut",
+    "targets": [
+     "P07 Eccentric"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 3,
+    "base": [
+     4.24264069,
+     4.24264069,
+     -7
+    ],
+    "height": 8,
+    "operation": "new",
+    "body_name": "Bell screw 0"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.5,
+    "base": [
+     4.24264069,
+     4.24264069,
+     1
+    ],
+    "height": 3,
+    "operation": "join",
+    "targets": [
+     "Bell screw 0"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 3,
+    "base": [
+     -4.24264069,
+     4.24264069,
+     -7
+    ],
+    "height": 8,
+    "operation": "new",
+    "body_name": "Bell screw 1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.5,
+    "base": [
+     -4.24264069,
+     4.24264069,
+     1
+    ],
+    "height": 3,
+    "operation": "join",
+    "targets": [
+     "Bell screw 1"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 3,
+    "base": [
+     -4.24264069,
+     -4.24264069,
+     -7
+    ],
+    "height": 8,
+    "operation": "new",
+    "body_name": "Bell screw 2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.5,
+    "base": [
+     -4.24264069,
+     -4.24264069,
+     1
+    ],
+    "height": 3,
+    "operation": "join",
+    "targets": [
+     "Bell screw 2"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 3,
+    "base": [
+     4.24264069,
+     -4.24264069,
+     -7
+    ],
+    "height": 8,
+    "operation": "new",
+    "body_name": "Bell screw 3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.5,
+    "base": [
+     4.24264069,
+     -4.24264069,
+     1
+    ],
+    "height": 3,
+    "operation": "join",
+    "targets": [
+     "Bell screw 3"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 0
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "diameter": 35
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "diameter": 25
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 12,
+    "operation": "new",
+    "body_name": "6005 crank inner"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 21
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "ecc",
+     0
+    ],
+    "diameter": 35
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "ecc",
+     0
+    ],
+    "diameter": 25
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 12,
+    "operation": "new",
+    "body_name": "6005 inner"
+   }
+  },
+  {
+   "command": "component.activate",
+   "params": {
+    "component": "root"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "Disc",
+    "grounded": false
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 13.5
+   }
+  },
+  {
+   "command": "sketch.equation_curve",
+   "params": {
+    "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "start": 0.012474911364880452,
+    "end": 0.30246807938855363,
+    "tolerance": 0.00032
+   }
+  },
+  {
+   "command": "sketch.equation_curve",
+   "params": {
+    "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "start": 0.30246807938855363,
+    "end": 0.5924612474122269,
+    "tolerance": 0.00032
+   }
+  },
+  {
+   "command": "sketch.equation_curve",
+   "params": {
+    "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "start": 0.5924612474122269,
+    "end": 0.8824544154359001,
+    "tolerance": 0.00032
+   }
+  },
+  {
+   "command": "sketch.equation_curve",
+   "params": {
+    "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "start": 0.8824544154359001,
+    "end": 1.1724475834595733,
+    "tolerance": 0.00032
+   }
+  },
+  {
+   "command": "sketch.equation_curve",
+   "params": {
+    "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "start": 1.1724475834595733,
+    "end": 1.4624407514832465,
+    "tolerance": 0.00032
+   }
+  },
+  {
+   "command": "sketch.equation_curve",
+   "params": {
+    "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "start": 1.4624407514832465,
+    "end": 1.7524339195069198,
+    "tolerance": 0.00032
+   }
+  },
+  {
+   "command": "sketch.equation_curve",
+   "params": {
+    "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "start": 1.7524339195069198,
+    "end": 2.042427087530593,
+    "tolerance": 0.00032
+   }
+  },
+  {
+   "command": "sketch.equation_curve",
+   "params": {
+    "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "start": 2.042427087530593,
+    "end": 2.332420255554266,
+    "tolerance": 0.00032
+   }
+  },
+  {
+   "command": "sketch.equation_curve",
+   "params": {
+    "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "start": 2.332420255554266,
+    "end": 2.6224134235779393,
+    "tolerance": 0.00032
+   }
+  },
+  {
+   "command": "sketch.equation_curve",
+   "params": {
+    "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "start": 2.6224134235779393,
+    "end": 2.9124065916016124,
+    "tolerance": 0.00032
+   }
+  },
+  {
+   "command": "sketch.equation_curve",
+   "params": {
+    "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "start": 2.9124065916016124,
+    "end": 3.202399759625286,
+    "tolerance": 0.00032
+   }
+  },
+  {
+   "command": "sketch.equation_curve",
+   "params": {
+    "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "start": 3.202399759625286,
+    "end": 3.4923929276489596,
+    "tolerance": 0.00032
+   }
+  },
+  {
+   "command": "sketch.equation_curve",
+   "params": {
+    "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "start": 3.4923929276489596,
+    "end": 3.7823860956726327,
+    "tolerance": 0.00032
+   }
+  },
+  {
+   "command": "sketch.equation_curve",
+   "params": {
+    "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "start": 3.7823860956726327,
+    "end": 4.072379263696306,
+    "tolerance": 0.00032
+   }
+  },
+  {
+   "command": "sketch.equation_curve",
+   "params": {
+    "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "start": 4.072379263696306,
+    "end": 4.3623724317199795,
+    "tolerance": 0.00032
+   }
+  },
+  {
+   "command": "sketch.equation_curve",
+   "params": {
+    "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "start": 4.3623724317199795,
+    "end": 4.652365599743653,
+    "tolerance": 0.00032
+   }
+  },
+  {
+   "command": "sketch.equation_curve",
+   "params": {
+    "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "start": 4.652365599743653,
+    "end": 4.942358767767326,
+    "tolerance": 0.00032
+   }
+  },
+  {
+   "command": "sketch.equation_curve",
+   "params": {
+    "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "start": 4.942358767767326,
+    "end": 5.232351935790999,
+    "tolerance": 0.00032
+   }
+  },
+  {
+   "command": "sketch.equation_curve",
+   "params": {
+    "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "start": 5.232351935790999,
+    "end": 5.522345103814672,
+    "tolerance": 0.00032
+   }
+  },
+  {
+   "command": "sketch.equation_curve",
+   "params": {
+    "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "start": 5.522345103814672,
+    "end": 5.812338271838344,
+    "tolerance": 0.00032
+   }
+  },
+  {
+   "command": "sketch.equation_curve",
+   "params": {
+    "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "start": 5.812338271838344,
+    "end": 6.102331439862017,
+    "tolerance": 0.00032
+   }
+  },
+  {
+   "command": "sketch.equation_curve",
+   "params": {
+    "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
+    "start": 6.102331439862017,
+    "end": 6.295660218544466,
+    "tolerance": 0.00032
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "ecc",
+     0
+    ],
+    "diameter": 40
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "ecc + outPitch / 2 * cos(30.0 deg)",
+     "outPitch / 2 * sin(30.0 deg)"
+    ],
+    "diameter": "windowDia"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "ecc + outPitch / 2 * cos(90.0 deg)",
+     "outPitch / 2 * sin(90.0 deg)"
+    ],
+    "diameter": "windowDia"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "ecc + outPitch / 2 * cos(150.0 deg)",
+     "outPitch / 2 * sin(150.0 deg)"
+    ],
+    "diameter": "windowDia"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "ecc + outPitch / 2 * cos(210.0 deg)",
+     "outPitch / 2 * sin(210.0 deg)"
+    ],
+    "diameter": "windowDia"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "ecc + outPitch / 2 * cos(270.0 deg)",
+     "outPitch / 2 * sin(270.0 deg)"
+    ],
+    "diameter": "windowDia"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "ecc + outPitch / 2 * cos(330.0 deg)",
+     "outPitch / 2 * sin(330.0 deg)"
+    ],
+    "diameter": "windowDia"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "ecc + 38.0",
+     0.0
+    ],
+    "diameter": 14
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "ecc + 19.0",
+     32.90896534
+    ],
+    "diameter": 14
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "ecc + -19.0",
+     32.90896534
+    ],
+    "diameter": 14
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "ecc + -38.0",
+     0.0
+    ],
+    "diameter": 14
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "ecc + -19.0",
+     -32.90896534
+    ],
+    "diameter": 14
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "ecc + 19.0",
+     -32.90896534
+    ],
+    "diameter": 14
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "discThick",
+    "operation": "new",
+    "body_name": "P08 Cycloid"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 47,
+    "base": [
+     "ecc",
+     0,
+     12
+    ],
+    "height": 21,
+    "operation": "cut",
+    "targets": [
+     "P08 Cycloid"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 21
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "ecc",
+     0
+    ],
+    "diameter": 47
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "ecc",
+     0
+    ],
+    "diameter": 35.1
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 12,
+    "operation": "new",
+    "body_name": "6005 outer"
+   }
+  },
+  {
+   "command": "component.activate",
+   "params": {
+    "component": "root"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "Load",
+    "grounded": false
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 94,
+    "base": [
+     0,
+     0,
+     40
+    ],
+    "height": 12,
+    "operation": "new",
+    "body_name": "P09 Output"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 31,
+    "base": [
+     0,
+     0,
+     52
+    ],
+    "height": 1,
+    "operation": "join",
+    "targets": [
+     "P09 Output"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 25,
+    "base": [
+     0,
+     0,
+     53
+    ],
+    "height": 26,
+    "operation": "join",
+    "targets": [
+     "P09 Output"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "pinDia",
+    "base": [
+     "outPitch / 2 * cos(30.0 deg)",
+     "outPitch / 2 * sin(30.0 deg)",
+     14
+    ],
+    "height": 26,
+    "operation": "join",
+    "targets": [
+     "P09 Output"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "pinDia",
+    "base": [
+     "outPitch / 2 * cos(90.0 deg)",
+     "outPitch / 2 * sin(90.0 deg)",
+     14
+    ],
+    "height": 26,
+    "operation": "join",
+    "targets": [
+     "P09 Output"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "pinDia",
+    "base": [
+     "outPitch / 2 * cos(150.0 deg)",
+     "outPitch / 2 * sin(150.0 deg)",
+     14
+    ],
+    "height": 26,
+    "operation": "join",
+    "targets": [
+     "P09 Output"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "pinDia",
+    "base": [
+     "outPitch / 2 * cos(210.0 deg)",
+     "outPitch / 2 * sin(210.0 deg)",
+     14
+    ],
+    "height": 26,
+    "operation": "join",
+    "targets": [
+     "P09 Output"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "pinDia",
+    "base": [
+     "outPitch / 2 * cos(270.0 deg)",
+     "outPitch / 2 * sin(270.0 deg)",
+     14
+    ],
+    "height": 26,
+    "operation": "join",
+    "targets": [
+     "P09 Output"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "pinDia",
+    "base": [
+     "outPitch / 2 * cos(330.0 deg)",
+     "outPitch / 2 * sin(330.0 deg)",
+     14
+    ],
+    "height": 26,
+    "operation": "join",
+    "targets": [
+     "P09 Output"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 67
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     6.01040764,
+     6.01040764
+    ],
+    "diameter": 2.55
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -6.01040764,
+     6.01040764
+    ],
+    "diameter": 2.55
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -6.01040764,
+     -6.01040764
+    ],
+    "diameter": 2.55
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     6.01040764,
+     -6.01040764
+    ],
+    "diameter": 2.55
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 13,
+    "operation": "cut",
+    "targets": [
+     "P09 Output"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 39
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     31.0,
+     0.0
+    ],
+    "diameter": 16
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     15.5,
+     26.84678752
+    ],
+    "diameter": 16
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -15.5,
+     26.84678752
+    ],
+    "diameter": 16
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -31.0,
+     0.0
+    ],
+    "diameter": 16
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -15.5,
+     -26.84678752
+    ],
+    "diameter": 16
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     15.5,
+     -26.84678752
+    ],
+    "diameter": 16
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 14,
+    "operation": "cut",
+    "targets": [
+     "P09 Output"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 53
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "diameter": 35
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "diameter": 25
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 12,
+    "operation": "new",
+    "body_name": "6005 out inner 0"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 66
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "diameter": 35
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "diameter": 25
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 12,
+    "operation": "new",
+    "body_name": "6005 out inner 1"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -100,
+     -11,
+     79
+    ],
+    "length": 100,
+    "width": 22,
+    "height": 10,
+    "operation": "new",
+    "body_name": "P10 Robot link"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 34,
+    "base": [
+     0,
+     0,
+     79
+    ],
+    "height": 10,
+    "operation": "join",
+    "targets": [
+     "P10 Robot link"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 22,
+    "base": [
+     -100,
+     0,
+     79
+    ],
+    "height": 10,
+    "operation": "join",
+    "targets": [
+     "P10 Robot link"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 78
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     6.01040764,
+     6.01040764
+    ],
+    "diameter": 3.35
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -6.01040764,
+     6.01040764
+    ],
+    "diameter": 3.35
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -6.01040764,
+     -6.01040764
+    ],
+    "diameter": 3.35
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     6.01040764,
+     -6.01040764
+    ],
+    "diameter": 3.35
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 12,
+    "operation": "cut",
+    "targets": [
+     "P10 Robot link"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 85.6
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     6.01040764,
+     6.01040764
+    ],
+    "diameter": 6.1
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -6.01040764,
+     6.01040764
+    ],
+    "diameter": 6.1
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -6.01040764,
+     -6.01040764
+    ],
+    "diameter": 6.1
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     6.01040764,
+     -6.01040764
+    ],
+    "diameter": 6.1
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 5,
+    "operation": "cut",
+    "targets": [
+     "P10 Robot link"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 6.15,
+    "base": [
+     0,
+     0,
+     86.4
+    ],
+    "height": 4,
+    "operation": "cut",
+    "targets": [
+     "P10 Robot link"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 8.2,
+    "base": [
+     -100,
+     0,
+     78
+    ],
+    "height": 12,
+    "operation": "cut",
+    "targets": [
+     "P10 Robot link"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 78
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -34,
+     0
+    ],
+    "diameter": 10
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -50,
+     0
+    ],
+    "diameter": 10
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -66,
+     0
+    ],
+    "diameter": 10
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -82,
+     0
+    ],
+    "diameter": 10
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 12,
+    "operation": "cut",
+    "targets": [
+     "P10 Robot link"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 2.55,
+    "base": [
+     6.01040764,
+     6.01040764,
+     69.6
+    ],
+    "height": 16,
+    "operation": "new",
+    "body_name": "Link screw 0"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.5,
+    "base": [
+     6.01040764,
+     6.01040764,
+     85.6
+    ],
+    "height": 3,
+    "operation": "join",
+    "targets": [
+     "Link screw 0"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 2.55,
+    "base": [
+     -6.01040764,
+     6.01040764,
+     69.6
+    ],
+    "height": 16,
+    "operation": "new",
+    "body_name": "Link screw 1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.5,
+    "base": [
+     -6.01040764,
+     6.01040764,
+     85.6
+    ],
+    "height": 3,
+    "operation": "join",
+    "targets": [
+     "Link screw 1"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 2.55,
+    "base": [
+     -6.01040764,
+     -6.01040764,
+     69.6
+    ],
+    "height": 16,
+    "operation": "new",
+    "body_name": "Link screw 2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.5,
+    "base": [
+     -6.01040764,
+     -6.01040764,
+     85.6
+    ],
+    "height": 3,
+    "operation": "join",
+    "targets": [
+     "Link screw 2"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 2.55,
+    "base": [
+     6.01040764,
+     -6.01040764,
+     69.6
+    ],
+    "height": 16,
+    "operation": "new",
+    "body_name": "Link screw 3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.5,
+    "base": [
+     6.01040764,
+     -6.01040764,
+     85.6
+    ],
+    "height": 3,
+    "operation": "join",
+    "targets": [
+     "Link screw 3"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 6,
+    "base": [
+     0,
+     0,
+     86.5
+    ],
+    "height": 2.5,
+    "operation": "new",
+    "body_name": "Load magnet"
+   }
+  },
+  {
+   "command": "component.activate",
+   "params": {
+    "component": "root"
+   }
+  },
+  {
+   "command": "joint.as_built",
+   "params": {
+    "type": "revolute",
+    "name": "Input",
+    "a": "Frame",
+    "b": "Crank",
+    "at": {
+     "occurrence": "Frame",
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "z": [
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "command": "joint.as_built",
+   "params": {
+    "type": "revolute",
+    "name": "Orbit",
+    "a": "Crank",
+    "b": "Disc",
+    "at": {
+     "occurrence": "Crank",
+     "point": [
+      0.6,
+      0,
+      0
+     ],
+     "z": [
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "command": "joint.as_built",
+   "params": {
+    "type": "revolute",
+    "name": "Output",
+    "a": "Frame",
+    "b": "Load",
+    "at": {
+     "occurrence": "Frame",
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "z": [
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "command": "joint.motion_link",
+   "params": {
+    "a": "Input",
+    "b": "Orbit",
+    "ratio": -1.0153846153846153
+   }
+  },
+  {
+   "command": "joint.motion_link",
+   "params": {
+    "a": "Input",
+    "b": "Output",
+    "ratio": -0.015384615384615385
+   }
+  },
+  {
+   "command": "joint.solve",
+   "params": {}
+  },
+  {
+   "command": "motion.study",
+   "params": {
+    "name": "Joint",
+    "steps": 200,
+    "keys": [
+     {
+      "joint": "Input",
+      "points": [
+       [
+        0,
+        -6500
+       ],
+       [
+        100,
+        0
+       ],
+       [
+        200,
+        6500
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "P01 Track"
+    ],
+    "name": "Track | midnight blue",
+    "color": "#294769"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "P02 Motor cradle"
+    ],
+    "name": "Motor cradle | slate",
+    "color": "#6582A0"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "P03 Rear sensor"
+    ],
+    "name": "Rear sensor | sea green",
+    "color": "#38BA98"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "P04 Front race"
+    ],
+    "name": "Front race | ocean blue",
+    "color": "#397FB2"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "P05 Sensor arm"
+    ],
+    "name": "Sensor arm | turquoise",
+    "color": "#19B5BC"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "P06 Magnet boss"
+    ],
+    "name": "Magnet boss | violet",
+    "color": "#9374CB"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "P07 Eccentric"
+    ],
+    "name": "Eccentric | vermilion",
+    "color": "#EB5739"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "P08 Cycloid"
+    ],
+    "name": "Cycloid | amber",
+    "color": "#FFB123"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "P09 Output"
+    ],
+    "name": "Output | cobalt",
+    "color": "#385BD2"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "P10 Robot link"
+    ],
+    "name": "Robot link | orange",
+    "color": "#F27A22"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Cradle screw 0",
+     "Cradle screw 1",
+     "Cradle screw 2",
+     "Motor base screw 0",
+     "Motor base screw 1",
+     "Motor base screw 2",
+     "Motor base screw 3",
+     "Rear sensor screw 0",
+     "Rear sensor screw 1",
+     "Shell screw 0",
+     "Shell screw 1",
+     "Shell screw 2",
+     "Shell screw 3",
+     "Shell screw 4",
+     "Shell screw 5",
+     "Arm screw 0",
+     "Arm screw 1",
+     "Bell screw 0",
+     "Bell screw 1",
+     "Bell screw 2",
+     "Bell screw 3",
+     "Link screw 0",
+     "Link screw 1",
+     "Link screw 2",
+     "Link screw 3"
+    ],
+    "name": "Socket screws",
+    "color": "#253042"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "6005 crank outer",
+     "6005 out outer 0",
+     "6005 out outer 1",
+     "6005 crank inner",
+     "6005 inner",
+     "6005 outer",
+     "6005 out inner 0",
+     "6005 out inner 1"
+    ],
+    "name": "Bearing steel",
+    "color": "#C4D2DD"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Rotor shaft",
+     "Rear shaft end"
+    ],
+    "name": "Shaft steel",
+    "color": "#91A7BA"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "5010 stator",
+     "5010 bell"
+    ],
+    "name": "Motor",
+    "color": "#41495C"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Motor PCB",
+     "Load PCB"
+    ],
+    "name": "Encoder PCB",
+    "color": "#178754"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Motor AS5600",
+     "Load AS5600"
+    ],
+    "name": "Sensor package",
+    "color": "#20242A"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Motor magnet",
+     "Load magnet"
+    ],
+    "name": "Magnets",
+    "color": "#C95E92"
+   }
+  }
+ ]
+}

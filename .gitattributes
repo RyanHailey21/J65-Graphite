@@ -1,0 +1,8 @@
+* text=auto
+*.sc binary
+*.stl binary
+*.xlsx binary
+*.pdf binary
+*.png binary
+*.sh text eol=lf
+*.step -text

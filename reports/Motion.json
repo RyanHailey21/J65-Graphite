@@ -1,0 +1,8161 @@
+[
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.9396926207859077,
+            -0.3420201433256709,
+            0.0
+          ],
+          "y": [
+            0.3420201433256709,
+            0.9396926207859077,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            0.6680044790716975,
+            -0.7960967378027284,
+            0.0
+          ],
+          "x": [
+            -0.17364817766692137,
+            0.9848077530122096,
+            0.0
+          ],
+          "y": [
+            -0.9848077530122096,
+            -0.17364817766692137,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            -0.17364817766693053,
+            0.984807753012208,
+            0.0
+          ],
+          "y": [
+            -0.984807753012208,
+            -0.17364817766693053,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": -6500.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 7533.34,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 1344.481,
+    "pairs_candidate": 151,
+    "pairs_cleared": 78,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.5735764363510489,
+            -0.8191520442889898,
+            0.0
+          ],
+          "y": [
+            0.8191520442889898,
+            0.5735764363510489,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            0.39643930745921985,
+            -1.0892080454284416,
+            0.0
+          ],
+          "x": [
+            -0.08715574274765087,
+            0.9961946980917462,
+            0.0
+          ],
+          "y": [
+            -0.9961946980917462,
+            -0.08715574274765087,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            -0.08715574274765824,
+            0.9961946980917455,
+            0.0
+          ],
+          "y": [
+            -0.9961946980917455,
+            -0.08715574274765824,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": -6175.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 7339.518,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 812.55,
+    "pairs_candidate": 151,
+    "pairs_cleared": 78,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            -4.9016820997723545e-15,
+            -1.0,
+            0.0
+          ],
+          "y": [
+            1.0,
+            -4.9016820997723545e-15,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            -6.175190974758284e-15,
+            -1.2,
+            0.0
+          ],
+          "x": [
+            5.390302858158119e-15,
+            1.0,
+            0.0
+          ],
+          "y": [
+            -1.0,
+            5.390302858158119e-15,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            -1.6081226496766366e-16,
+            1.0,
+            0.0
+          ],
+          "y": [
+            -1.0,
+            -1.6081226496766366e-16,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": -5850.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 10261.707,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 1412.687,
+    "pairs_candidate": 155,
+    "pairs_cleared": 82,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P09 Output",
+        "b": "Link screw 2",
+        "boolean_ms": 660.017,
+        "ms": 660.022,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P09 Output",
+        "b": "Link screw 3",
+        "boolean_ms": 651.087,
+        "ms": 651.094,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P09 Output",
+        "b": "Link screw 0",
+        "boolean_ms": 344.631,
+        "ms": 344.636,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            -0.5735764363510454,
+            -0.8191520442889924,
+            0.0
+          ],
+          "y": [
+            0.8191520442889924,
+            -0.5735764363510454,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            -0.3964393074592242,
+            -1.0892080454284425,
+            0.0
+          ],
+          "x": [
+            0.08715574274766169,
+            0.9961946980917452,
+            0.0
+          ],
+          "y": [
+            -0.9961946980917452,
+            0.08715574274766169,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.08715574274765814,
+            0.9961946980917455,
+            0.0
+          ],
+          "y": [
+            -0.9961946980917455,
+            0.08715574274765814,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": -5525.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 9312.718,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 1193.857,
+    "pairs_candidate": 151,
+    "pairs_cleared": 78,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            -0.939692620785911,
+            -0.34202014332566166,
+            0.0
+          ],
+          "y": [
+            0.34202014332566166,
+            -0.939692620785911,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            -0.6680044790717057,
+            -0.7960967378027216,
+            0.0
+          ],
+          "x": [
+            0.17364817766693197,
+            0.9848077530122078,
+            0.0
+          ],
+          "y": [
+            -0.9848077530122078,
+            0.17364817766693197,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.17364817766693022,
+            0.9848077530122081,
+            0.0
+          ],
+          "y": [
+            -0.9848077530122081,
+            0.17364817766693022,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": -5200.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 8748.406,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 1117.385,
+    "pairs_candidate": 151,
+    "pairs_cleared": 78,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            -0.9659258262890679,
+            0.2588190451025224,
+            0.0
+          ],
+          "y": [
+            -0.2588190451025224,
+            -0.9659258262890679,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            -0.734846922834953,
+            -0.42426406871192757,
+            0.0
+          ],
+          "x": [
+            0.2588190451025205,
+            0.9659258262890683,
+            0.0
+          ],
+          "y": [
+            -0.9659258262890683,
+            0.2588190451025205,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.25881904510252074,
+            0.9659258262890683,
+            0.0
+          ],
+          "y": [
+            -0.9659258262890683,
+            0.25881904510252074,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": -4875.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 8182.815,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 1212.048,
+    "pairs_candidate": 151,
+    "pairs_cleared": 78,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            -0.6427876096865425,
+            0.7660444431189755,
+            0.0
+          ],
+          "y": [
+            -0.7660444431189755,
+            -0.6427876096865425,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            -0.5908846518073255,
+            -0.10418890660016011,
+            0.0
+          ],
+          "x": [
+            0.3420201433256667,
+            0.9396926207859091,
+            0.0
+          ],
+          "y": [
+            -0.9396926207859091,
+            0.3420201433256667,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.3420201433256688,
+            0.9396926207859083,
+            0.0
+          ],
+          "y": [
+            -0.9396926207859083,
+            0.3420201433256688,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": -4550.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 8939.168,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 1725.573,
+    "pairs_candidate": 151,
+    "pairs_cleared": 78,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            -0.08715574274765386,
+            0.9961946980917459,
+            0.0
+          ],
+          "y": [
+            -0.9961946980917459,
+            -0.08715574274765386,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            -0.3058644026930175,
+            0.05393214663306012,
+            0.0
+          ],
+          "x": [
+            0.4226182617407087,
+            0.9063077870366456,
+            0.0
+          ],
+          "y": [
+            -0.9063077870366456,
+            0.4226182617407087,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.4226182617406992,
+            0.90630778703665,
+            0.0
+          ],
+          "y": [
+            -0.90630778703665,
+            0.4226182617406992,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": -4225.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 7432.858,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 751.019,
+    "pairs_candidate": 155,
+    "pairs_cleared": 82,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.4999999999999987,
+            0.8660254037844394,
+            0.0
+          ],
+          "y": [
+            -0.8660254037844394,
+            0.4999999999999987,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            -5.10702591327572e-15,
+            2.886579864025407e-15,
+            0.0
+          ],
+          "x": [
+            0.5000000000000072,
+            0.8660254037844345,
+            0.0
+          ],
+          "y": [
+            -0.8660254037844345,
+            0.5000000000000072,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.4999999999999999,
+            0.8660254037844387,
+            0.0
+          ],
+          "y": [
+            -0.8660254037844387,
+            0.4999999999999999,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": -3900.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 7834.469,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 980.615,
+    "pairs_candidate": 151,
+    "pairs_cleared": 78,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.9063077870366499,
+            0.4226182617406996,
+            0.0
+          ],
+          "y": [
+            -0.4226182617406996,
+            0.9063077870366499,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            0.1996388104113591,
+            -0.2379202695289731,
+            0.0
+          ],
+          "x": [
+            0.5735764363510514,
+            0.8191520442889881,
+            0.0
+          ],
+          "y": [
+            -0.8191520442889881,
+            0.5735764363510514,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.573576436351046,
+            0.8191520442889918,
+            0.0
+          ],
+          "y": [
+            -0.8191520442889918,
+            0.573576436351046,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": -3575.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 7469.422,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 865.898,
+    "pairs_candidate": 151,
+    "pairs_cleared": 78,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.9848077530122079,
+            -0.17364817766693147,
+            0.0
+          ],
+          "y": [
+            0.17364817766693147,
+            0.9848077530122079,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            0.20521208599539909,
+            -0.5638155724715439,
+            0.0
+          ],
+          "x": [
+            0.6427876096865428,
+            0.7660444431189751,
+            0.0
+          ],
+          "y": [
+            -0.7660444431189751,
+            0.6427876096865428,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.6427876096865393,
+            0.7660444431189781,
+            0.0
+          ],
+          "y": [
+            -0.7660444431189781,
+            0.6427876096865393,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": -3250.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 7500.057,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 749.95,
+    "pairs_candidate": 151,
+    "pairs_cleared": 78,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.7071067811865508,
+            -0.7071067811865442,
+            0.0
+          ],
+          "y": [
+            0.7071067811865442,
+            0.7071067811865508,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            8.326672684688674e-16,
+            -0.8485281374238538,
+            0.0
+          ],
+          "x": [
+            0.7071067811865495,
+            0.7071067811865456,
+            0.0
+          ],
+          "y": [
+            -0.7071067811865456,
+            0.7071067811865495,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.7071067811865476,
+            0.7071067811865476,
+            0.0
+          ],
+          "y": [
+            -0.7071067811865476,
+            0.7071067811865476,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": -2925.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 7429.323,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 811.97,
+    "pairs_candidate": 151,
+    "pairs_cleared": 78,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.17364817766692664,
+            -0.9848077530122087,
+            0.0
+          ],
+          "y": [
+            0.9848077530122087,
+            0.17364817766692664,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            -0.3554377592712311,
+            -0.9765572176192484,
+            0.0
+          ],
+          "x": [
+            0.7660444431189786,
+            0.6427876096865387,
+            0.0
+          ],
+          "y": [
+            -0.6427876096865387,
+            0.7660444431189786,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.766044443118978,
+            0.6427876096865394,
+            0.0
+          ],
+          "y": [
+            -0.6427876096865394,
+            0.766044443118978,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": -2600.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 7460.47,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 850.762,
+    "pairs_candidate": 151,
+    "pairs_cleared": 78,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            -0.4226182617406976,
+            -0.9063077870366508,
+            0.0
+          ],
+          "y": [
+            0.9063077870366508,
+            -0.4226182617406976,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            -0.7450621836178133,
+            -0.8879305340326187,
+            0.0
+          ],
+          "x": [
+            0.8191520442889912,
+            0.5735764363510469,
+            0.0
+          ],
+          "y": [
+            -0.5735764363510469,
+            0.8191520442889912,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.8191520442889918,
+            0.573576436351046,
+            0.0
+          ],
+          "y": [
+            -0.573576436351046,
+            0.8191520442889918,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": -2275.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 8106.038,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 862.88,
+    "pairs_candidate": 151,
+    "pairs_cleared": 78,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            -0.8660254037844418,
+            -0.49999999999999445,
+            0.0
+          ],
+          "y": [
+            0.49999999999999445,
+            -0.8660254037844418,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            -1.0392304845413294,
+            -0.5999999999999945,
+            0.0
+          ],
+          "x": [
+            0.8660254037844408,
+            0.49999999999999634,
+            0.0
+          ],
+          "y": [
+            -0.49999999999999634,
+            0.8660254037844408,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.8660254037844386,
+            0.5000000000000001,
+            0.0
+          ],
+          "y": [
+            -0.5000000000000001,
+            0.8660254037844386,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": -1950.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 7316.584,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 833.827,
+    "pairs_candidate": 151,
+    "pairs_cleared": 78,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            -0.9961946980917454,
+            0.08715574274765875,
+            0.0
+          ],
+          "y": [
+            -0.08715574274765875,
+            -0.9961946980917454,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            -1.1415014910770378,
+            -0.20127751139582314,
+            0.0
+          ],
+          "x": [
+            0.9063077870366509,
+            0.42261826174069733,
+            0.0
+          ],
+          "y": [
+            -0.42261826174069733,
+            0.9063077870366509,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.9063077870366499,
+            0.4226182617406995,
+            0.0
+          ],
+          "y": [
+            -0.4226182617406995,
+            0.9063077870366499,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": -1625.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 8244.426,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 792.724,
+    "pairs_candidate": 155,
+    "pairs_cleared": 82,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            -0.7660444431189813,
+            0.6427876096865354,
+            0.0
+          ],
+          "y": [
+            -0.6427876096865354,
+            -0.7660444431189813,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            -1.023442238342934,
+            0.1804604798165203,
+            0.0
+          ],
+          "x": [
+            0.9396926207859086,
+            0.3420201433256682,
+            0.0
+          ],
+          "y": [
+            -0.3420201433256682,
+            0.9396926207859086,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.9396926207859084,
+            0.34202014332566866,
+            0.0
+          ],
+          "y": [
+            -0.34202014332566866,
+            0.9396926207859084,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": -1300.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 7355.617,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 868.46,
+    "pairs_candidate": 151,
+    "pairs_cleared": 78,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            -0.2588190451025177,
+            0.9659258262890691,
+            0.0
+          ],
+          "y": [
+            -0.9659258262890691,
+            -0.2588190451025177,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            -0.7348469228349519,
+            0.42426406871193023,
+            0.0
+          ],
+          "x": [
+            0.9659258262890689,
+            0.25881904510251874,
+            0.0
+          ],
+          "y": [
+            -0.25881904510251874,
+            0.9659258262890689,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.9659258262890683,
+            0.25881904510252085,
+            0.0
+          ],
+          "y": [
+            -0.25881904510252085,
+            0.9659258262890683,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": -975.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 7740.437,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 830.329,
+    "pairs_candidate": 151,
+    "pairs_cleared": 78,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.34202014332566627,
+            0.9396926207859093,
+            0.0
+          ],
+          "y": [
+            -0.9396926207859093,
+            0.34202014332566627,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            -0.3856725658119251,
+            0.45962666587138745,
+            0.0
+          ],
+          "x": [
+            0.9848077530122081,
+            0.1736481776669302,
+            0.0
+          ],
+          "y": [
+            -0.1736481776669302,
+            0.9848077530122081,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.984807753012208,
+            0.1736481776669303,
+            0.0
+          ],
+          "y": [
+            -0.1736481776669303,
+            0.984807753012208,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": -650.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 7587.996,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 790.18,
+    "pairs_candidate": 151,
+    "pairs_cleared": 78,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.8191520442889951,
+            0.5735764363510414,
+            0.0
+          ],
+          "y": [
+            -0.5735764363510414,
+            0.8191520442889951,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            -0.1062255922816503,
+            0.29185241616202995,
+            0.0
+          ],
+          "x": [
+            0.9961946980917455,
+            0.08715574274765808,
+            0.0
+          ],
+          "y": [
+            -0.08715574274765808,
+            0.9961946980917455,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.9961946980917455,
+            0.08715574274765826,
+            0.0
+          ],
+          "y": [
+            -0.08715574274765826,
+            0.9961946980917455,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": -325.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 7833.656,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 850.554,
+    "pairs_candidate": 151,
+    "pairs_cleared": 78,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 9089.23,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 1003.439,
+    "pairs_candidate": 155,
+    "pairs_cleared": 82,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.819152044288992,
+            -0.5735764363510457,
+            0.0
+          ],
+          "y": [
+            0.5735764363510457,
+            0.819152044288992,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            -0.10622559228165207,
+            -0.29185241616203256,
+            0.0
+          ],
+          "x": [
+            0.9961946980917455,
+            -0.08715574274765808,
+            0.0
+          ],
+          "y": [
+            0.08715574274765808,
+            0.9961946980917455,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.9961946980917455,
+            -0.08715574274765818,
+            0.0
+          ],
+          "y": [
+            0.08715574274765818,
+            0.9961946980917455,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": 325.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 8690.048,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 997.374,
+    "pairs_candidate": 151,
+    "pairs_cleared": 78,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.3420201433256696,
+            -0.9396926207859081,
+            0.0
+          ],
+          "y": [
+            0.9396926207859081,
+            0.3420201433256696,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            -0.3856725658119231,
+            -0.4596266658713867,
+            0.0
+          ],
+          "x": [
+            0.9848077530122081,
+            -0.1736481776669302,
+            0.0
+          ],
+          "y": [
+            0.1736481776669302,
+            0.9848077530122081,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.984807753012208,
+            -0.17364817766693036,
+            0.0
+          ],
+          "y": [
+            0.17364817766693036,
+            0.984807753012208,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": 650.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 7495.108,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 775.857,
+    "pairs_candidate": 151,
+    "pairs_cleared": 78,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            -0.25881904510252113,
+            -0.9659258262890682,
+            0.0
+          ],
+          "y": [
+            0.9659258262890682,
+            -0.25881904510252113,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            -0.7348469228349539,
+            -0.4242640687119297,
+            0.0
+          ],
+          "x": [
+            0.9659258262890689,
+            -0.25881904510251874,
+            0.0
+          ],
+          "y": [
+            0.25881904510251874,
+            0.9659258262890689,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.9659258262890683,
+            -0.2588190451025208,
+            0.0
+          ],
+          "y": [
+            0.2588190451025208,
+            0.9659258262890683,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": 975.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 8749.485,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 958.309,
+    "pairs_candidate": 151,
+    "pairs_cleared": 78,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            -0.7660444431189768,
+            -0.6427876096865408,
+            0.0
+          ],
+          "y": [
+            0.6427876096865408,
+            -0.7660444431189768,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            -1.0234422383429311,
+            -0.18046047981652355,
+            0.0
+          ],
+          "x": [
+            0.9396926207859085,
+            -0.34202014332566827,
+            0.0
+          ],
+          "y": [
+            0.34202014332566827,
+            0.9396926207859085,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.9396926207859083,
+            -0.34202014332566877,
+            0.0
+          ],
+          "y": [
+            0.34202014332566877,
+            0.9396926207859083,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": 1300.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 7933.338,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 942.209,
+    "pairs_candidate": 151,
+    "pairs_cleared": 78,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            -0.9961946980917454,
+            -0.08715574274765875,
+            0.0
+          ],
+          "y": [
+            0.08715574274765875,
+            -0.9961946980917454,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            -1.1415014910770378,
+            0.20127751139582314,
+            0.0
+          ],
+          "x": [
+            0.9063077870366509,
+            -0.42261826174069733,
+            0.0
+          ],
+          "y": [
+            0.42261826174069733,
+            0.9063077870366509,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.9063077870366499,
+            -0.4226182617406995,
+            0.0
+          ],
+          "y": [
+            0.4226182617406995,
+            0.9063077870366499,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": 1625.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 7968.812,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 1017.801,
+    "pairs_candidate": 155,
+    "pairs_cleared": 82,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            -0.8660254037844383,
+            0.5000000000000007,
+            0.0
+          ],
+          "y": [
+            -0.5000000000000007,
+            -0.8660254037844383,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            -1.0392304845413274,
+            0.5999999999999982,
+            0.0
+          ],
+          "x": [
+            0.8660254037844407,
+            -0.49999999999999645,
+            0.0
+          ],
+          "y": [
+            0.49999999999999645,
+            0.8660254037844407,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.8660254037844386,
+            -0.5,
+            0.0
+          ],
+          "y": [
+            0.5,
+            0.8660254037844386,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": 1950.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 8540.772,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 1006.147,
+    "pairs_candidate": 151,
+    "pairs_cleared": 78,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            -0.4226182617406976,
+            0.9063077870366508,
+            0.0
+          ],
+          "y": [
+            -0.9063077870366508,
+            -0.4226182617406976,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            -0.7450621836178133,
+            0.8879305340326187,
+            0.0
+          ],
+          "x": [
+            0.8191520442889912,
+            -0.5735764363510469,
+            0.0
+          ],
+          "y": [
+            0.5735764363510469,
+            0.8191520442889912,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.8191520442889918,
+            -0.573576436351046,
+            0.0
+          ],
+          "y": [
+            0.573576436351046,
+            0.8191520442889918,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": 2275.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 8520.993,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 905.292,
+    "pairs_candidate": 151,
+    "pairs_cleared": 78,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.17364817766692664,
+            0.9848077530122087,
+            0.0
+          ],
+          "y": [
+            -0.9848077530122087,
+            0.17364817766692664,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            -0.3554377592712311,
+            0.9765572176192484,
+            0.0
+          ],
+          "x": [
+            0.7660444431189786,
+            -0.6427876096865387,
+            0.0
+          ],
+          "y": [
+            0.6427876096865387,
+            0.7660444431189786,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.766044443118978,
+            -0.6427876096865394,
+            0.0
+          ],
+          "y": [
+            0.6427876096865394,
+            0.766044443118978,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": 2600.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 8009.688,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 812.853,
+    "pairs_candidate": 151,
+    "pairs_cleared": 78,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.7071067811865458,
+            0.7071067811865492,
+            0.0
+          ],
+          "y": [
+            -0.7071067811865492,
+            0.7071067811865458,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            -2.1649348980190553e-15,
+            0.8485281374238569,
+            0.0
+          ],
+          "x": [
+            0.7071067811865495,
+            -0.7071067811865456,
+            0.0
+          ],
+          "y": [
+            0.7071067811865456,
+            0.7071067811865495,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.7071067811865475,
+            -0.7071067811865476,
+            0.0
+          ],
+          "y": [
+            0.7071067811865476,
+            0.7071067811865475,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": 2925.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 7858.177,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 817.082,
+    "pairs_candidate": 151,
+    "pairs_cleared": 78,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.9848077530122079,
+            0.17364817766693147,
+            0.0
+          ],
+          "y": [
+            -0.17364817766693147,
+            0.9848077530122079,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            0.20521208599539909,
+            0.5638155724715439,
+            0.0
+          ],
+          "x": [
+            0.6427876096865428,
+            -0.7660444431189751,
+            0.0
+          ],
+          "y": [
+            0.7660444431189751,
+            0.6427876096865428,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.6427876096865393,
+            -0.7660444431189781,
+            0.0
+          ],
+          "y": [
+            0.7660444431189781,
+            0.6427876096865393,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": 3250.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 8334.291,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 864.448,
+    "pairs_candidate": 151,
+    "pairs_cleared": 78,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.9063077870366529,
+            -0.42261826174069317,
+            0.0
+          ],
+          "y": [
+            0.42261826174069317,
+            0.9063077870366529,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            0.19963881041136095,
+            0.23792026952897694,
+            0.0
+          ],
+          "x": [
+            0.5735764363510514,
+            -0.8191520442889881,
+            0.0
+          ],
+          "y": [
+            0.8191520442889881,
+            0.5735764363510514,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.5735764363510459,
+            -0.8191520442889919,
+            0.0
+          ],
+          "y": [
+            0.8191520442889919,
+            0.5735764363510459,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": 3575.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 8485.45,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 1033.423,
+    "pairs_candidate": 151,
+    "pairs_cleared": 78,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.4999999999999987,
+            -0.8660254037844394,
+            0.0
+          ],
+          "y": [
+            0.8660254037844394,
+            0.4999999999999987,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            -5.10702591327572e-15,
+            -2.886579864025407e-15,
+            0.0
+          ],
+          "x": [
+            0.5000000000000072,
+            -0.8660254037844345,
+            0.0
+          ],
+          "y": [
+            0.8660254037844345,
+            0.5000000000000072,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.4999999999999999,
+            -0.8660254037844387,
+            0.0
+          ],
+          "y": [
+            0.8660254037844387,
+            0.4999999999999999,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": 3900.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 8161.704,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 1059.859,
+    "pairs_candidate": 151,
+    "pairs_cleared": 78,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            -0.08715574274765386,
+            -0.9961946980917459,
+            0.0
+          ],
+          "y": [
+            0.9961946980917459,
+            -0.08715574274765386,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            -0.3058644026930175,
+            -0.05393214663306012,
+            0.0
+          ],
+          "x": [
+            0.4226182617407087,
+            -0.9063077870366456,
+            0.0
+          ],
+          "y": [
+            0.9063077870366456,
+            0.4226182617407087,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.4226182617406992,
+            -0.90630778703665,
+            0.0
+          ],
+          "y": [
+            0.90630778703665,
+            0.4226182617406992,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": 4225.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 9042.039,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 1038.491,
+    "pairs_candidate": 155,
+    "pairs_cleared": 82,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            -0.6427876096865425,
+            -0.7660444431189755,
+            0.0
+          ],
+          "y": [
+            0.7660444431189755,
+            -0.6427876096865425,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            -0.5908846518073255,
+            0.10418890660016011,
+            0.0
+          ],
+          "x": [
+            0.3420201433256667,
+            -0.9396926207859091,
+            0.0
+          ],
+          "y": [
+            0.9396926207859091,
+            0.3420201433256667,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.3420201433256688,
+            -0.9396926207859083,
+            0.0
+          ],
+          "y": [
+            0.9396926207859083,
+            0.3420201433256688,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": 4550.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 7526.719,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 969.68,
+    "pairs_candidate": 151,
+    "pairs_cleared": 78,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            -0.9659258262890679,
+            -0.2588190451025224,
+            0.0
+          ],
+          "y": [
+            0.2588190451025224,
+            -0.9659258262890679,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            -0.734846922834953,
+            0.42426406871192757,
+            0.0
+          ],
+          "x": [
+            0.2588190451025205,
+            -0.9659258262890683,
+            0.0
+          ],
+          "y": [
+            0.9659258262890683,
+            0.2588190451025205,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.25881904510252074,
+            -0.9659258262890683,
+            0.0
+          ],
+          "y": [
+            0.9659258262890683,
+            0.25881904510252074,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": 4875.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 7807.444,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 908.114,
+    "pairs_candidate": 151,
+    "pairs_cleared": 78,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            -0.939692620785911,
+            0.34202014332566166,
+            0.0
+          ],
+          "y": [
+            -0.34202014332566166,
+            -0.939692620785911,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            -0.6680044790717057,
+            0.7960967378027216,
+            0.0
+          ],
+          "x": [
+            0.17364817766693197,
+            -0.9848077530122078,
+            0.0
+          ],
+          "y": [
+            0.9848077530122078,
+            0.17364817766693197,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.17364817766693022,
+            -0.9848077530122081,
+            0.0
+          ],
+          "y": [
+            0.9848077530122081,
+            0.17364817766693022,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": 5200.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 7747.233,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 877.734,
+    "pairs_candidate": 151,
+    "pairs_cleared": 78,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            -0.5735764363510454,
+            0.8191520442889924,
+            0.0
+          ],
+          "y": [
+            -0.8191520442889924,
+            -0.5735764363510454,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            -0.3964393074592242,
+            1.0892080454284425,
+            0.0
+          ],
+          "x": [
+            0.08715574274766169,
+            -0.9961946980917452,
+            0.0
+          ],
+          "y": [
+            0.9961946980917452,
+            0.08715574274766169,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.08715574274765814,
+            -0.9961946980917455,
+            0.0
+          ],
+          "y": [
+            0.9961946980917455,
+            0.08715574274765814,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": 5525.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 8129.112,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 881.454,
+    "pairs_candidate": 151,
+    "pairs_cleared": 78,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            -4.9016820997723545e-15,
+            1.0,
+            0.0
+          ],
+          "y": [
+            -1.0,
+            -4.9016820997723545e-15,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            -6.175190974758284e-15,
+            1.2,
+            0.0
+          ],
+          "x": [
+            5.390302858158119e-15,
+            -1.0,
+            0.0
+          ],
+          "y": [
+            1.0,
+            5.390302858158119e-15,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            -1.6081226496766366e-16,
+            -1.0,
+            0.0
+          ],
+          "y": [
+            1.0,
+            -1.6081226496766366e-16,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": 5850.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 7892.586,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 925.933,
+    "pairs_candidate": 155,
+    "pairs_cleared": 82,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.5735764363510489,
+            0.8191520442889898,
+            0.0
+          ],
+          "y": [
+            -0.8191520442889898,
+            0.5735764363510489,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            0.39643930745921985,
+            1.0892080454284416,
+            0.0
+          ],
+          "x": [
+            -0.08715574274765087,
+            -0.9961946980917462,
+            0.0
+          ],
+          "y": [
+            0.9961946980917462,
+            -0.08715574274765087,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            -0.08715574274765824,
+            -0.9961946980917455,
+            0.0
+          ],
+          "y": [
+            0.9961946980917455,
+            -0.08715574274765824,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": 6175.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 7511.225,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 1089.018,
+    "pairs_candidate": 151,
+    "pairs_cleared": 78,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  },
+  {
+    "conflicts": 0,
+    "moved": true,
+    "positions": [
+      {
+        "occurrence": "Frame:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Crank:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.9396926207859077,
+            0.3420201433256709,
+            0.0
+          ],
+          "y": [
+            -0.3420201433256709,
+            0.9396926207859077,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Disc:1",
+        "pose": {
+          "origin": [
+            0.6680044790716975,
+            0.7960967378027284,
+            0.0
+          ],
+          "x": [
+            -0.17364817766692137,
+            -0.9848077530122096,
+            0.0
+          ],
+          "y": [
+            0.9848077530122096,
+            -0.17364817766692137,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "occurrence": "Load:1",
+        "pose": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            -0.17364817766693053,
+            -0.984807753012208,
+            0.0
+          ],
+          "y": [
+            0.984807753012208,
+            -0.17364817766693053,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "stopped_by_contact": null,
+    "stopped_by_loop": null,
+    "unmoved": [],
+    "values": [
+      {
+        "joint": 239,
+        "values": [
+          {
+            "limits": null,
+            "name": "angle",
+            "unit": "deg",
+            "value": 6500.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "boolean_ms": 8174.069,
+    "budget_exceeded": false,
+    "budget_s": 240.0,
+    "checked": 53,
+    "count": 0,
+    "interferences": [],
+    "ms": 1066.367,
+    "pairs_candidate": 151,
+    "pairs_cleared": 78,
+    "pairs_excluded": 0,
+    "pairs_intersected": 73,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 1",
+        "boolean_ms": 393.751,
+        "ms": 393.759,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 4",
+        "boolean_ms": 387.295,
+        "ms": 387.301,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 0",
+        "boolean_ms": 361.424,
+        "ms": 361.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 2",
+        "boolean_ms": 357.573,
+        "ms": 357.579,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 3",
+        "boolean_ms": 348.742,
+        "ms": 348.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Shell screw 5",
+        "boolean_ms": 337.097,
+        "ms": 337.104,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 329.531,
+        "ms": 329.536,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "Cradle screw 2",
+        "boolean_ms": 329.344,
+        "ms": 329.351,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 22,
+    "truncated": false,
+    "unchecked": []
+  }
+]

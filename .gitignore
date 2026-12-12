@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pio/
+.DS_Store
+*.bak
+*.gcode
+geo/
+slice/
+steppts.npy
+.env
+
+# Local SolidCraft sessions and staged variants
+.~*.lock
+/build/
