@@ -1,6 +1,6 @@
 # J65 Graphite · 65:1 PETG robot joint
 
-[Print instructions](Print/README.md) · [Pin gauge](Print/trials/Pin-fit.stl) · [SolidCraft](variants/Graphite/J65-Graphite.sc) · [STEP](cad/J65.step) · [Finish options](variants/Graphite/README.md)
+[Prototype print status](Print/STATUS.md) | [Print instructions](Print/README.md) · [Pin gauge](Print/trials/Pin-fit.stl) · [SolidCraft](variants/Graphite/J65-Graphite.sc) · [STEP](cad/J65.step) · [Finish options](variants/Graphite/README.md)
 
 [30-second team video](media/J65-Graphite-Assembly.mp4) · [Exploded animation](media/Exploded.gif) · [SolidCraft render](media/Graphite-SolidCraft.png)
 
