@@ -27,7 +27,10 @@ For actual print jobs, after a successful production slice run
 `python tools/print_status.py sliced "<output file>"`. After a confirmed
 upload run `python tools/print_status.py sent "<output file>" --printer "<name>"`.
 Use the same file for both hooks, including when using MCP tools. Skip analysis
-slices and failed or uncertain transfers. These hooks only record events.
+slices and failed or uncertain transfers. These hooks and manual refreshes
+automatically commit and push Print/STATUS.md on synchronized main. Use
+`--local` before a subcommand for a private update. If publication fails,
+check Git and publish only the pending status change.
 Never resend a job to fix a tracking error.
 
 Use the existing SolidCraft session and native MCP for visual edits and inspection.

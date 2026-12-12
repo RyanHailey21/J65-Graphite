@@ -1,9 +1,10 @@
 import json
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 
-from tools.print_status import record, update
+from tools.print_status import record, save_status, update
 from tools.review import CASE, FEA, metrics, verify
 from variants.Compact65.compare import HERE, screen
 
@@ -38,6 +39,44 @@ class PrintLog(unittest.TestCase):
         self.assertEqual(
             update(row, "kate Printing - - 12% case.gcode", "T2"), (row, set())
         )
+
+
+class PrintPublication(unittest.TestCase):
+    def git(self, *args):
+        return subprocess.check_output(["git", *args], cwd=self.root, text=True).strip()
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.git("init", "-q", "-b", "main")
+        self.git("init", "-q", "--bare", "remote.git")
+        self.git("remote", "add", "origin", "remote.git")
+        self.git("config", "user.name", "Test")
+        self.git("config", "user.email", "test@users.noreply.github.com")
+        self.path = self.root / "Print/STATUS.md"
+        self.path.parent.mkdir()
+        self.path.write_text("initial")
+        self.git("add", "Print")
+        self.git("commit", "-qm", "Initial")
+        self.git("push", "-q", "origin", "main")
+
+    def test_only_log_is_pushed(self):
+        (self.root / "other").write_text("private")
+        self.git("add", "other")
+        save_status(self.path, "new")
+        self.assertEqual(self.git("show", "origin/main:Print/STATUS.md"), "new")
+        self.assertEqual(self.git("diff", "--cached", "--name-only"), "other")
+        self.assertEqual(
+            self.git("ls-tree", "-r", "--name-only", "origin/main"), "Print/STATUS.md"
+        )
+
+    def test_pending_changes_stay_local(self):
+        save_status(self.path, "private", local=True)
+        with self.assertRaisesRegex(SystemExit, "existing edits"):
+            save_status(self.path, "private plus event")
+        self.assertEqual(self.path.read_text(), "private plus event")
+        self.assertEqual(self.git("show", "origin/main:Print/STATUS.md"), "initial")
 
 
 class Evidence(unittest.TestCase):

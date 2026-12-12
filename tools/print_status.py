@@ -1,4 +1,4 @@
-"""Record production print events or read the current lab jobs once."""
+"""Record a print event or refresh once and push the status change to origin/main."""
 
 import argparse
 import hashlib
@@ -127,8 +127,42 @@ def refresh(old, stamp):
     return new
 
 
+def save_status(path, new, local=False):
+    root = path.parents[1]
+    name = path.relative_to(root).as_posix()
+
+    def git(*args):
+        return subprocess.check_output(
+            ["git", *args], cwd=root, text=True, timeout=45
+        ).strip()
+
+    # Save the event even when Git or the network is unavailable.
+    reason = None
+    try:
+        if local:
+            return
+        if git("branch", "--show-current") != "main":
+            reason = "outside main"
+        elif git("status", "--porcelain", "--", name):
+            reason = "existing edits to the print log"
+        elif git("rev-parse", "HEAD") != git("rev-parse", "origin/main"):
+            reason = "main differs from origin/main"
+        elif not git("config", "user.email").endswith("@users.noreply.github.com"):
+            reason = "GitHub no-reply email required for public commits"
+    finally:
+        path.write_text(new, encoding="utf-8")
+
+    if reason:
+        raise SystemExit(f"Saved locally. Automatic push skipped due to {reason}.")
+    git("commit", "--only", "-m", "Update Graphite print status", "--", name)
+    commit = git("rev-parse", "HEAD")
+    git("push", "--quiet", "origin", f"{commit}:refs/heads/main")
+    return commit
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--local", action="store_true", help="Skip Git commit and push")
     commands = parser.add_subparsers(dest="event")
     for name in ("sliced", "sent"):
         command = commands.add_parser(name)
@@ -145,4 +179,12 @@ if __name__ == "__main__":
     else:
         new = refresh(old, stamp)
     if new != old:
-        report.write_text(new, encoding="utf-8")
+        try:
+            commit = save_status(report, new, args.local)
+            if commit:
+                print(f"Published {report.name} at {commit[:7]}")
+        except (subprocess.SubprocessError, FileNotFoundError) as exc:
+            raise SystemExit(
+                f"Check {report.name} and git status before retrying Git. "
+                f"Never resend a print to retry publication. {exc}"
+            ) from exc

@@ -53,7 +53,10 @@ python tools/print_status.py sliced P08.gcode
 python tools/print_status.py sent P08.gcode --printer Home
 ```
 
-These commands update this file locally. Sent means the transfer succeeded.
+Events and refreshes automatically commit and push this file alone on
+synchronized main with a GitHub no-reply email. Existing edits to this file
+stay local. Use `--local` before the subcommand to skip Git. If a push fails,
+retry through Git without resending the job. Sent means the transfer succeeded.
 The printer readings above are separate, on-demand snapshots.
 
 | Local time | File | Revision | Event | Printer | Estimate | Filament | Last observed |
