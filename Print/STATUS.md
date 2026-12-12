@@ -8,9 +8,9 @@ This mixed-material prototype has no verified load rating.
 
 | Printer | Parts | Slicer time | PLA | Last observed | Checked (local UTC offset) |
 | --- | --- | ---: | ---: | --- | --- |
-| Kate | [P01 smooth housing](../variants/Smooth/P01.stl) | 15h 01m | 167.72 g | Printing 0% | 2026-12-11 22:59 -0600 |
-| Steve | [P04 cover](P04.stl) | 7h 13m | 92.94 g | Printing 0% | 2026-12-11 22:59 -0600 |
-| Saed | [P03 sensor mount](P03.stl) + [P10 arm](P10.stl) | 2h 14m | 26.93 g | Printing 3% | 2026-12-11 22:59 -0600 |
+| Kate | [P01 smooth housing](../variants/Smooth/P01.stl) | 15h 01m | 167.72 g | Printing 0% | 2026-12-11 23:00 -0600 |
+| Steve | [P04 cover](P04.stl) | 7h 13m | 92.94 g | Printing 0% | 2026-12-11 23:00 -0600 |
+| Saed | [P03 sensor mount](P03.stl) + [P10 arm](P10.stl) | 2h 14m | 26.93 g | Printing 4% | 2026-12-11 23:00 -0600 |
 
 Ender-3 S1 Pro, 0.4 mm nozzle, 0.28 mm layers, four walls and 15% gyroid.
 The three plates total 287.59 g of PLA by slicer estimate.
