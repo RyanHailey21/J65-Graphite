@@ -78,12 +78,12 @@ The printer readings above are separate, on-demand snapshots.
 | 2026-12-12 19:16 -0600 | `Feather-K1SE-1-PLA-P01-P10.gcode` | 8dd17f588fa8 | Sent | K1 SE | 1h 45m 0s | 49.49 g | Stopped at 1% (operator report and printer reading) |
 | 2026-12-12 19:32 -0600 | `Feather-K1SE-1-PLA-PEO-P01-P10.gcode` | f425c5394ce8 | Sliced | - | 1h 56m 9s | 50.10 g | - |
 | 2026-12-12 19:32 -0600 | `Feather-K1SE-2-PLA-PEO-P02-P04.gcode` | aa839495bd51 | Sliced | - | 1h 55m 20s | 42.51 g | - |
-| 2026-12-12 19:33 -0600 | `Feather-K1SE-1-PLA-PEO-P01-P10.gcode` | f425c5394ce8 | Sent | K1 SE | 1h 56m 9s | 50.10 g | - |
+| 2026-12-12 19:33 -0600 | `Feather-K1SE-1-PLA-PEO-P01-P10.gcode` | f425c5394ce8 | Sent | K1 SE | 1h 56m 9s | 50.10 g | Stopped after 81 s |
 <!-- end print events -->
 
 ## Inspection log
 
-- Dec 12, Ultra65 Feather. K1 SE plate 1 stopped for patchy adhesion and separated first-layer lines. Both K1 SE PEO slices supersede the original PLA files. Retry pending.
+- Dec 12, Ultra65 Feather. The first K1 SE attempt showed patchy adhesion and separated lines. The PEO retry stopped with little extrusion. The operator found broken PLA in the PTFE tube. When the break occurred is unknown.
 
 - Dec 12, morning. Operator confirmed P04, P03 and P10 finished. Fit and inspection pending.
 - P01 showed wavy lines near the bottom during printing. Check base flatness, wall alignment and pin seats after cooling.
