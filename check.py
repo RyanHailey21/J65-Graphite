@@ -2,7 +2,7 @@
 import argparse, os, zipfile
 from headroom import limits
 from cad.drive import ACTIVE as D, PARTS, mesh_name
-from tools.revision import verify_revision
+from tools.revision import compare_recipe, verify_revision
 import csv, json, pathlib, shutil, subprocess, sys, tempfile
 root = pathlib.Path(__file__).resolve().parent
 assembly = root/"cad/J65.sc"
@@ -81,7 +81,7 @@ with tempfile.TemporaryDirectory() as tmp:
         require(rows(root/name) == rows(d/name), "stale " + name)
     def parse(path):
         return json.loads(path.read_text(encoding="utf-8"))
-    require(parse(root/"cad/J65.json")==parse(d/"cad/J65.json"), "stale J65.json")
+    compare_recipe(parse(d/"cad/J65.json"), parse(root/"cad/J65.json"))
     expected = {}
     markings = []
     for item in parse(d/"cad/J65.json")["commands"]:

@@ -18,6 +18,24 @@ OUTPUT = ROOT / "build" / f"rev-{REVISION}" / "manifest.json"
 FIELDS = "revision,design_sha256,build,date,test,result,observation,evidence".split(",")
 
 
+def compare_recipe(actual, saved, path="J65.json"):
+    """Allow OS math-library roundoff only in regenerated floating-point values."""
+    if type(actual) is type(saved):
+        if isinstance(actual, dict) and actual.keys() == saved.keys():
+            for key in actual:
+                compare_recipe(actual[key], saved[key], f"{path}.{key}")
+            return
+        if isinstance(actual, list) and len(actual) == len(saved):
+            for i, (left, right) in enumerate(zip(actual, saved)):
+                compare_recipe(left, right, f"{path}[{i}]")
+            return
+        if isinstance(actual, float) and abs(actual - saved) <= 1e-12:
+            return
+        if actual == saved:
+            return
+    raise ValueError(f"Stale {path}: generated {str(actual)[:90]}, saved {str(saved)[:90]}")
+
+
 def digest(path):
     data = path.read_bytes()
     if path.suffix in {".json", ".csv", ".txt", ".ini", ".md", ".py"}:

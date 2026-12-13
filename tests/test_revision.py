@@ -1,5 +1,5 @@
 import unittest
-from tools.revision import print_events, validate_row
+from tools.revision import compare_recipe, print_events, validate_row
 from cad.drive import REVISION
 
 
@@ -40,3 +40,9 @@ class Traceability(unittest.TestCase):
         key = "a" * 64
         row = f"| 2026 | `P01.gcode` | {key} | Restarted | K2 | - | - | Finished (visual inspection) |\n"
         self.assertEqual(update(row, "K2 Operational - - 100% P01.gcode", "now"), (row, set()))
+
+    def test_math_library_roundoff(self):
+        compare_recipe({"point": [0.1 + 0.2]}, {"point": [0.3]})
+        for changed in (0.30000001, "0.3", 0, False):
+            with self.assertRaisesRegex(ValueError, "point"):
+                compare_recipe({"point": [changed]}, {"point": [0.3]})
