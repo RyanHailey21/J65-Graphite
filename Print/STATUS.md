@@ -71,6 +71,7 @@ The printer readings above are separate, on-demand snapshots.
 | 2026-12-12 14:33 -0600 | `J65-Graphite-P08-P09-PETG-Steve.gcode` | 809f31738120 | Sliced | - | 11h 40m 35s | 140.54 g | - |
 | 2026-12-12 14:34 -0600 | `J65-Graphite-P08-P09-PETG-Steve.gcode` | 809f31738120 | Sent | Steve | 11h 40m 35s | 140.54 g | Printing 0% at 2026-12-12 14:38 -0600 |
 | 2026-12-12 19:14 -0600 | `Feather-K2-1-PETG-P06-P07-P08.gcode` | d642a7f7002b | Sliced | - | 1h 30m 0s | 38.69 g | - |
+| 2026-12-12 19:14 -0600 | `Feather-K2-2-PETG-P03-P09-P11.gcode` | 3618bf921404 | Sliced | - | 1h 54m 56s | 38.68 g | - |
 <!-- end print events -->
 
 ## Inspection log
