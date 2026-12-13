@@ -74,6 +74,7 @@ The printer readings above are separate, on-demand snapshots.
 | 2026-12-12 19:14 -0600 | `Feather-K2-2-PETG-P03-P09-P11.gcode` | 3618bf921404 | Sliced | - | 1h 54m 56s | 38.68 g | - |
 | 2026-12-12 19:14 -0600 | `Feather-K1SE-1-PLA-P01-P10.gcode` | 8dd17f588fa8 | Sliced | - | 1h 45m 0s | 49.49 g | - |
 | 2026-12-12 19:14 -0600 | `Feather-K1SE-2-PLA-P02-P04.gcode` | 8e5acfb8a591 | Sliced | - | 1h 45m 3s | 42.28 g | - |
+| 2026-12-12 19:16 -0600 | `Feather-K2-1-PETG-P06-P07-P08.gcode` | d642a7f7002b | Sent | K2 | 1h 30m 0s | 38.69 g | - |
 <!-- end print events -->
 
 ## Inspection log
