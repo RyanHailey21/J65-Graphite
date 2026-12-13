@@ -8,7 +8,6 @@ PALETTE = {
     "P02": ("Motor cradle | slate", "#6582A0"),
     "P03": ("Rear sensor | sea green", "#38BA98"),
     "P04": ("Front race | ocean blue", "#397FB2"),
-    "P05": ("Sensor arm | turquoise", "#19B5BC"),
     "P06": ("Magnet boss | violet", "#9374CB"),
     "P07": ("Eccentric | vermilion", "#EB5739"),
     "P08": ("Cycloid | amber", "#FFB123"),

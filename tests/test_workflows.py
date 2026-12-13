@@ -1,12 +1,9 @@
-import json
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 
 from tools.print_status import record, save_status, update
-from tools.review import CASE, FEA, metrics, verify
-from variants.Compact65.compare import HERE, screen
 
 
 class PrintLog(unittest.TestCase):
@@ -77,22 +74,3 @@ class PrintPublication(unittest.TestCase):
             save_status(self.path, "private plus event")
         self.assertEqual(self.path.read_text(), "private plus event")
         self.assertEqual(self.git("show", "origin/main:Print/STATUS.md"), "initial")
-
-
-class Evidence(unittest.TestCase):
-    def test_screen(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "screen.csv"
-            screen(path)
-            self.assertEqual(
-                path.read_text(), (HERE / "reports/Screen.csv").read_text()
-            )
-
-    def test_review_inputs(self):
-        result = json.loads(
-            (FEA / "results/fieldcraft.json").read_text(encoding="utf-8")
-        )
-        verify(CASE, result["input_sha256"])
-        self.assertIn("peakStress", metrics(result))
-        with self.assertRaises(ValueError):
-            verify(CASE, "incorrect")

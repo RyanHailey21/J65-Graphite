@@ -3,7 +3,7 @@
   {
    "command": "parameters.import",
    "params": {
-    "text": "name,expression,unit,comment\nringCount,66,,Integral lobes - pattern topology fixed\nlobes,ringCount - 1,,Disc lobes\npitchRad,58.5 mm,mm,Track center radius\necc,0.6 mm,mm,Fixed mate offset and crank step must match\ntrackRad,1.5 mm,mm,Integral circular land\nrelief,0.18 mm,mm,Normal running allowance\ntoolRad,trackRad + relief,mm,Envelope\nfactorK,ringCount * ecc / pitchRad,,Curtate coefficient\noutPitch,76 mm,mm,Follower pitch\npinDia,16 mm,mm,Integral PETG posts\npinGap,0.20 mm,mm,Radial clearance\nwindowDia,pinDia + 2 * (ecc + pinGap),mm,Follower bore\ndiscThick,26 mm,mm,Fixed stack\ncaseDia,132 mm,mm,Track wall OD\nratio,lobes,,Load turns once per this many motor turns\n"
+    "text": "name,expression,unit,comment\nringCount,66,,Integral lobes - pattern topology fixed\nlobes,ringCount - 1,,Disc lobes\npitchRad,54 mm,mm,Track center radius\necc,0.5 mm,mm,Fixed mate offset and crank step must match\ntrackRad,1.5 mm,mm,Integral circular land\nrelief,0.18 mm,mm,Normal running allowance\ntoolRad,trackRad + relief,mm,Envelope\nfactorK,ringCount * ecc / pitchRad,,Curtate coefficient\noutPitch,76 mm,mm,Follower pitch\npinDia,16 mm,mm,Integral PETG posts\npinGap,0.20 mm,mm,Radial clearance\nwindowDia,pinDia + 2 * (ecc + pinGap),mm,Follower bore\ndiscThick,16 mm,mm,Fixed stack\ncaseDia,116.8 mm,mm,Track wall OD\nratio,lobes,,Load turns once per this many motor turns\n"
    }
   },
   {
@@ -28,7 +28,7 @@
      0,
      0
     ],
-    "height": 52,
+    "height": 42,
     "operation": "new",
     "body_name": "P01 Track"
    }
@@ -42,7 +42,7 @@
     "edges": [
      [
       0,
-      66,
+      58.4,
       0
      ]
     ]
@@ -57,508 +57,103 @@
     "edges": [
      [
       0,
-      66,
-      52
+      58.4,
+      42
      ]
     ]
    }
   },
   {
-   "command": "sketch.create",
+   "command": "solid.cylinder",
    "params": {
-    "plane": "XY",
-    "offset": 5
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     68.00408562,
-     4.45722326
+    "diameter": 7,
+    "base": [
+     50.66248612,
+     29.25,
+     0
     ],
-    "diameter": 6
+    "height": 42,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
    }
   },
   {
-   "command": "sketch.circle.center",
+   "command": "solid.cylinder",
    "params": {
-    "center": [
-     66.84051686,
-     13.29540545
+    "diameter": 7,
+    "base": [
+     0.0,
+     58.5,
+     0
     ],
-    "diameter": 6
+    "height": 42,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
    }
   },
   {
-   "command": "sketch.circle.center",
+   "command": "solid.cylinder",
    "params": {
-    "center": [
-     64.53328833,
-     21.90609956
+    "diameter": 7,
+    "base": [
+     -50.66248612,
+     29.25,
+     0
     ],
-    "diameter": 6
+    "height": 42,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
    }
   },
   {
-   "command": "sketch.circle.center",
+   "command": "solid.cylinder",
    "params": {
-    "center": [
-     61.12187734,
-     30.14197424
+    "diameter": 7,
+    "base": [
+     -50.66248612,
+     -29.25,
+     0
     ],
-    "diameter": 6
+    "height": 42,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
    }
   },
   {
-   "command": "sketch.circle.center",
+   "command": "solid.cylinder",
    "params": {
-    "center": [
-     56.66465408,
-     37.86211138
+    "diameter": 7,
+    "base": [
+     -0.0,
+     -58.5,
+     0
     ],
-    "diameter": 6
+    "height": 42,
+    "operation": "join",
+    "targets": [
+     "P01 Track"
+    ]
    }
   },
   {
-   "command": "sketch.circle.center",
+   "command": "solid.cylinder",
    "params": {
-    "center": [
-     51.23788288,
-     44.9344173
+    "diameter": 7,
+    "base": [
+     50.66248612,
+     -29.25,
+     0
     ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     44.9344173,
-     51.23788288
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     37.86211138,
-     56.66465408
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     30.14197424,
-     61.12187734
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     21.90609956,
-     64.53328833
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     13.29540545,
-     66.84051686
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     4.45722326,
-     68.00408562
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     -4.45722326,
-     68.00408562
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     -13.29540545,
-     66.84051686
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     -21.90609956,
-     64.53328833
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     -30.14197424,
-     61.12187734
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     -37.86211138,
-     56.66465408
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     -44.9344173,
-     51.23788288
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     -51.23788288,
-     44.9344173
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     -56.66465408,
-     37.86211138
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     -61.12187734,
-     30.14197424
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     -64.53328833,
-     21.90609956
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     -66.84051686,
-     13.29540545
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     -68.00408562,
-     4.45722326
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     -68.00408562,
-     -4.45722326
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     -66.84051686,
-     -13.29540545
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     -64.53328833,
-     -21.90609956
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     -61.12187734,
-     -30.14197424
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     -56.66465408,
-     -37.86211138
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     -51.23788288,
-     -44.9344173
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     -44.9344173,
-     -51.23788288
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     -37.86211138,
-     -56.66465408
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     -30.14197424,
-     -61.12187734
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     -21.90609956,
-     -64.53328833
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     -13.29540545,
-     -66.84051686
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     -4.45722326,
-     -68.00408562
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     4.45722326,
-     -68.00408562
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     13.29540545,
-     -66.84051686
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     21.90609956,
-     -64.53328833
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     30.14197424,
-     -61.12187734
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     37.86211138,
-     -56.66465408
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     44.9344173,
-     -51.23788288
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     51.23788288,
-     -44.9344173
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     56.66465408,
-     -37.86211138
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     61.12187734,
-     -30.14197424
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     64.53328833,
-     -21.90609956
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     66.84051686,
-     -13.29540545
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     68.00408562,
-     -4.45722326
-    ],
-    "diameter": 6
-   }
-  },
-  {
-   "command": "sketch.finish",
-   "params": {}
-  },
-  {
-   "command": "solid.extrude",
-   "params": {
-    "distance": 40,
-    "operation": "cut",
+    "height": 42,
+    "operation": "join",
     "targets": [
      "P01 Track"
     ]
@@ -599,13 +194,13 @@
   {
    "command": "solid.cylinder",
    "params": {
-    "diameter": 116.5,
+    "diameter": 107.5,
     "base": [
      0,
      0,
      13
     ],
-    "height": 41,
+    "height": 31,
     "operation": "cut",
     "targets": [
      "P01 Track"
@@ -1286,7 +881,7 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": 44,
+    "distance": 34,
     "operation": "cut",
     "targets": [
      "P01 Track"
@@ -1296,11 +891,11 @@
   {
    "command": "solid.cylinder",
    "params": {
-    "diameter": 118,
+    "diameter": 109,
     "base": [
      0,
      0,
-     50
+     40
     ],
     "height": 3,
     "operation": "cut",
@@ -1313,15 +908,15 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": 40
+    "offset": 30
    }
   },
   {
    "command": "sketch.circle.center",
    "params": {
     "center": [
-     54.12658774,
-     31.25
+     50.66248612,
+     29.25
     ],
     "diameter": 2.55
    }
@@ -1331,7 +926,7 @@
    "params": {
     "center": [
      0.0,
-     62.5
+     58.5
     ],
     "diameter": 2.55
    }
@@ -1340,8 +935,8 @@
    "command": "sketch.circle.center",
    "params": {
     "center": [
-     -54.12658774,
-     31.25
+     -50.66248612,
+     29.25
     ],
     "diameter": 2.55
    }
@@ -1350,8 +945,8 @@
    "command": "sketch.circle.center",
    "params": {
     "center": [
-     -54.12658774,
-     -31.25
+     -50.66248612,
+     -29.25
     ],
     "diameter": 2.55
    }
@@ -1361,7 +956,7 @@
    "params": {
     "center": [
      -0.0,
-     -62.5
+     -58.5
     ],
     "diameter": 2.55
    }
@@ -1370,8 +965,8 @@
    "command": "sketch.circle.center",
    "params": {
     "center": [
-     54.12658774,
-     -31.25
+     50.66248612,
+     -29.25
     ],
     "diameter": 2.55
    }
@@ -1515,7 +1110,7 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": 11,
+    "distance": 9.5,
     "operation": "cut",
     "targets": [
      "P01 Track"
@@ -1530,63 +1125,387 @@
    }
   },
   {
-   "command": "sketch.circle.center",
+   "command": "sketch.line",
    "params": {
-    "center": [
-     40.5,
-     0.0
+    "points": [
+     [
+      45.10473781916958,
+      -19.14582529597441
+     ],
+     [
+      47.255783265632004,
+      -12.957273939822908
+     ],
+     [
+      48.561988118362535,
+      -6.537071973905123
+     ],
+     [
+      49.0,
+      0.0
+     ],
+     [
+      48.561988118362535,
+      6.537071973905123
+     ],
+     [
+      47.255783265632004,
+      12.957273939822908
+     ],
+     [
+      45.10473781916958,
+      19.14582529597441
+     ],
+     [
+      24.85363104321589,
+      10.54974046921039
+     ],
+     [
+      26.03890098310335,
+      7.139722375004459
+     ],
+     [
+      26.758646514199764,
+      3.602060067253843
+     ],
+     [
+      27.0,
+      0.0
+     ],
+     [
+      26.758646514199764,
+      -3.602060067253843
+     ],
+     [
+      26.03890098310335,
+      -7.139722375004459
+     ],
+     [
+      24.85363104321589,
+      -10.54974046921039
+     ]
     ],
-    "diameter": 18
+    "closed": true
    }
   },
   {
-   "command": "sketch.circle.center",
+   "command": "sketch.line",
    "params": {
-    "center": [
-     20.25,
-     35.07402885
+    "points": [
+     [
+      39.133139992317346,
+      29.488936134450366
+     ],
+     [
+      34.849220028496724,
+      34.44607181385742
+     ],
+     [
+      29.942264454950383,
+      38.78737938182747
+     ],
+     [
+      24.500000000000007,
+      42.43524478543749
+     ],
+     [
+      18.619723663412152,
+      45.324451355732585
+     ],
+     [
+      12.406563237135297,
+      47.403345753680334
+     ],
+     [
+      5.971597826852227,
+      48.634761430424774
+     ],
+     [
+      3.2904722719389823,
+      26.798746094315693
+     ],
+     [
+      6.8362695388296535,
+      26.120210925497325
+     ],
+     [
+      10.259847732900573,
+      24.974697685811833
+     ],
+     [
+      13.500000000000004,
+      23.38268590217984
+     ],
+     [
+      16.49879878129919,
+      21.372637618557995
+     ],
+     [
+      19.202631444273706,
+      18.980488550492865
+     ],
+     [
+      21.563158771276907,
+      16.249005625105305
+     ]
     ],
-    "diameter": 18
+    "closed": true
    }
   },
   {
-   "command": "sketch.circle.center",
+   "command": "sketch.line",
    "params": {
-    "center": [
-     -20.25,
-     35.07402885
+    "points": [
+     [
+      -5.9715978268522205,
+      48.63476143042478
+     ],
+     [
+      -12.406563237135291,
+      47.403345753680334
+     ],
+     [
+      -18.619723663412135,
+      45.32445135573259
+     ],
+     [
+      -24.49999999999999,
+      42.4352447854375
+     ],
+     [
+      -29.94226445495039,
+      38.78737938182746
+     ],
+     [
+      -34.84922002849672,
+      34.44607181385743
+     ],
+     [
+      -39.13313999231735,
+      29.48893613445036
+     ],
+     [
+      -21.56315877127691,
+      16.2490056251053
+     ],
+     [
+      -19.202631444273702,
+      18.980488550492872
+     ],
+     [
+      -16.498798781299193,
+      21.37263761855799
+     ],
+     [
+      -13.499999999999995,
+      23.382685902179844
+     ],
+     [
+      -10.259847732900564,
+      24.974697685811837
+     ],
+     [
+      -6.83626953882965,
+      26.120210925497325
+     ],
+     [
+      -3.2904722719389787,
+      26.798746094315696
+     ]
     ],
-    "diameter": 18
+    "closed": true
    }
   },
   {
-   "command": "sketch.circle.center",
+   "command": "sketch.line",
    "params": {
-    "center": [
-     -40.5,
-     0.0
+    "points": [
+     [
+      -45.104737819169564,
+      19.145825295974433
+     ],
+     [
+      -47.25578326563201,
+      12.957273939822898
+     ],
+     [
+      -48.561988118362535,
+      6.537071973905118
+     ],
+     [
+      -49.0,
+      6.000769315822031e-15
+     ],
+     [
+      -48.561988118362535,
+      -6.537071973905128
+     ],
+     [
+      -47.255783265632004,
+      -12.957273939822906
+     ],
+     [
+      -45.10473781916958,
+      -19.145825295974404
+     ],
+     [
+      -24.85363104321589,
+      -10.549740469210386
+     ],
+     [
+      -26.03890098310335,
+      -7.1397223750044585
+     ],
+     [
+      -26.758646514199764,
+      -3.6020600672538463
+     ],
+     [
+      -27.0,
+      3.3065463576978537e-15
+     ],
+     [
+      -26.758646514199764,
+      3.602060067253841
+     ],
+     [
+      -26.038900983103353,
+      7.139722375004454
+     ],
+     [
+      -24.853631043215884,
+      10.549740469210402
+     ]
     ],
-    "diameter": 18
+    "closed": true
    }
   },
   {
-   "command": "sketch.circle.center",
+   "command": "sketch.line",
    "params": {
-    "center": [
-     -20.25,
-     -35.07402885
+    "points": [
+     [
+      -39.13313999231736,
+      -29.488936134450356
+     ],
+     [
+      -34.84922002849674,
+      -34.4460718138574
+     ],
+     [
+      -29.942264454950383,
+      -38.78737938182747
+     ],
+     [
+      -24.50000000000002,
+      -42.43524478543748
+     ],
+     [
+      -18.619723663412156,
+      -45.324451355732585
+     ],
+     [
+      -12.406563237135282,
+      -47.403345753680334
+     ],
+     [
+      -5.971597826852212,
+      -48.63476143042478
+     ],
+     [
+      -3.2904722719389734,
+      -26.798746094315696
+     ],
+     [
+      -6.8362695388296455,
+      -26.120210925497325
+     ],
+     [
+      -10.259847732900576,
+      -24.97469768581183
+     ],
+     [
+      -13.500000000000012,
+      -23.38268590217984
+     ],
+     [
+      -16.49879878129919,
+      -21.372637618557995
+     ],
+     [
+      -19.202631444273713,
+      -18.980488550492854
+     ],
+     [
+      -21.563158771276914,
+      -16.249005625105298
+     ]
     ],
-    "diameter": 18
+    "closed": true
    }
   },
   {
-   "command": "sketch.circle.center",
+   "command": "sketch.line",
    "params": {
-    "center": [
-     20.25,
-     -35.07402885
+    "points": [
+     [
+      5.9715978268522365,
+      -48.634761430424774
+     ],
+     [
+      12.406563237135307,
+      -47.40334575368033
+     ],
+     [
+      18.61972366341214,
+      -45.32445135573259
+     ],
+     [
+      24.500000000000007,
+      -42.43524478543749
+     ],
+     [
+      29.9422644549504,
+      -38.787379381827456
+     ],
+     [
+      34.84922002849671,
+      -34.44607181385743
+     ],
+     [
+      39.133139992317346,
+      -29.488936134450366
+     ],
+     [
+      21.563158771276907,
+      -16.249005625105305
+     ],
+     [
+      19.2026314442737,
+      -18.980488550492872
+     ],
+     [
+      16.4987987812992,
+      -21.372637618557984
+     ],
+     [
+      13.500000000000004,
+      -23.38268590217984
+     ],
+     [
+      10.259847732900568,
+      -24.974697685811837
+     ],
+     [
+      6.836269538829659,
+      -26.12021092549732
+     ],
+     [
+      3.2904722719389876,
+      -26.798746094315693
+     ]
     ],
-    "diameter": 18
+    "closed": true
    }
   },
   {
@@ -1612,7 +1531,7 @@
      "pitchRad * 2 / 2 * sin(0.0 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 01"
    }
@@ -1626,7 +1545,7 @@
      "pitchRad * 2 / 2 * sin(5.454545454545454 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 02"
    }
@@ -1640,7 +1559,7 @@
      "pitchRad * 2 / 2 * sin(10.909090909090908 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 03"
    }
@@ -1654,7 +1573,7 @@
      "pitchRad * 2 / 2 * sin(16.363636363636363 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 04"
    }
@@ -1668,7 +1587,7 @@
      "pitchRad * 2 / 2 * sin(21.818181818181817 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 05"
    }
@@ -1682,7 +1601,7 @@
      "pitchRad * 2 / 2 * sin(27.272727272727273 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 06"
    }
@@ -1696,7 +1615,7 @@
      "pitchRad * 2 / 2 * sin(32.72727272727273 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 07"
    }
@@ -1710,7 +1629,7 @@
      "pitchRad * 2 / 2 * sin(38.18181818181818 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 08"
    }
@@ -1724,7 +1643,7 @@
      "pitchRad * 2 / 2 * sin(43.63636363636363 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 09"
    }
@@ -1738,7 +1657,7 @@
      "pitchRad * 2 / 2 * sin(49.09090909090909 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 10"
    }
@@ -1752,7 +1671,7 @@
      "pitchRad * 2 / 2 * sin(54.54545454545455 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 11"
    }
@@ -1766,7 +1685,7 @@
      "pitchRad * 2 / 2 * sin(60.0 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 12"
    }
@@ -1780,7 +1699,7 @@
      "pitchRad * 2 / 2 * sin(65.45454545454545 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 13"
    }
@@ -1794,7 +1713,7 @@
      "pitchRad * 2 / 2 * sin(70.9090909090909 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 14"
    }
@@ -1808,7 +1727,7 @@
      "pitchRad * 2 / 2 * sin(76.36363636363636 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 15"
    }
@@ -1822,7 +1741,7 @@
      "pitchRad * 2 / 2 * sin(81.81818181818181 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 16"
    }
@@ -1836,7 +1755,7 @@
      "pitchRad * 2 / 2 * sin(87.27272727272727 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 17"
    }
@@ -1850,7 +1769,7 @@
      "pitchRad * 2 / 2 * sin(92.72727272727273 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 18"
    }
@@ -1864,7 +1783,7 @@
      "pitchRad * 2 / 2 * sin(98.18181818181819 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 19"
    }
@@ -1878,7 +1797,7 @@
      "pitchRad * 2 / 2 * sin(103.63636363636364 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 20"
    }
@@ -1892,7 +1811,7 @@
      "pitchRad * 2 / 2 * sin(109.0909090909091 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 21"
    }
@@ -1906,7 +1825,7 @@
      "pitchRad * 2 / 2 * sin(114.54545454545455 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 22"
    }
@@ -1920,7 +1839,7 @@
      "pitchRad * 2 / 2 * sin(120.0 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 23"
    }
@@ -1934,7 +1853,7 @@
      "pitchRad * 2 / 2 * sin(125.45454545454545 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 24"
    }
@@ -1948,7 +1867,7 @@
      "pitchRad * 2 / 2 * sin(130.9090909090909 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 25"
    }
@@ -1962,7 +1881,7 @@
      "pitchRad * 2 / 2 * sin(136.36363636363637 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 26"
    }
@@ -1976,7 +1895,7 @@
      "pitchRad * 2 / 2 * sin(141.8181818181818 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 27"
    }
@@ -1990,7 +1909,7 @@
      "pitchRad * 2 / 2 * sin(147.27272727272728 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 28"
    }
@@ -2004,7 +1923,7 @@
      "pitchRad * 2 / 2 * sin(152.72727272727272 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 29"
    }
@@ -2018,7 +1937,7 @@
      "pitchRad * 2 / 2 * sin(158.1818181818182 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 30"
    }
@@ -2032,7 +1951,7 @@
      "pitchRad * 2 / 2 * sin(163.63636363636363 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 31"
    }
@@ -2046,7 +1965,7 @@
      "pitchRad * 2 / 2 * sin(169.0909090909091 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 32"
    }
@@ -2060,7 +1979,7 @@
      "pitchRad * 2 / 2 * sin(174.54545454545453 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 33"
    }
@@ -2074,7 +1993,7 @@
      "pitchRad * 2 / 2 * sin(180.0 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 34"
    }
@@ -2088,7 +2007,7 @@
      "pitchRad * 2 / 2 * sin(185.45454545454547 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 35"
    }
@@ -2102,7 +2021,7 @@
      "pitchRad * 2 / 2 * sin(190.9090909090909 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 36"
    }
@@ -2116,7 +2035,7 @@
      "pitchRad * 2 / 2 * sin(196.36363636363637 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 37"
    }
@@ -2130,7 +2049,7 @@
      "pitchRad * 2 / 2 * sin(201.8181818181818 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 38"
    }
@@ -2144,7 +2063,7 @@
      "pitchRad * 2 / 2 * sin(207.27272727272728 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 39"
    }
@@ -2158,7 +2077,7 @@
      "pitchRad * 2 / 2 * sin(212.72727272727272 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 40"
    }
@@ -2172,7 +2091,7 @@
      "pitchRad * 2 / 2 * sin(218.1818181818182 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 41"
    }
@@ -2186,7 +2105,7 @@
      "pitchRad * 2 / 2 * sin(223.63636363636363 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 42"
    }
@@ -2200,7 +2119,7 @@
      "pitchRad * 2 / 2 * sin(229.0909090909091 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 43"
    }
@@ -2214,7 +2133,7 @@
      "pitchRad * 2 / 2 * sin(234.54545454545453 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 44"
    }
@@ -2228,7 +2147,7 @@
      "pitchRad * 2 / 2 * sin(240.0 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 45"
    }
@@ -2242,7 +2161,7 @@
      "pitchRad * 2 / 2 * sin(245.45454545454547 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 46"
    }
@@ -2256,7 +2175,7 @@
      "pitchRad * 2 / 2 * sin(250.9090909090909 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 47"
    }
@@ -2270,7 +2189,7 @@
      "pitchRad * 2 / 2 * sin(256.3636363636364 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 48"
    }
@@ -2284,7 +2203,7 @@
      "pitchRad * 2 / 2 * sin(261.8181818181818 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 49"
    }
@@ -2298,7 +2217,7 @@
      "pitchRad * 2 / 2 * sin(267.27272727272725 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 50"
    }
@@ -2312,7 +2231,7 @@
      "pitchRad * 2 / 2 * sin(272.72727272727275 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 51"
    }
@@ -2326,7 +2245,7 @@
      "pitchRad * 2 / 2 * sin(278.1818181818182 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 52"
    }
@@ -2340,7 +2259,7 @@
      "pitchRad * 2 / 2 * sin(283.6363636363636 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 53"
    }
@@ -2354,7 +2273,7 @@
      "pitchRad * 2 / 2 * sin(289.09090909090907 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 54"
    }
@@ -2368,7 +2287,7 @@
      "pitchRad * 2 / 2 * sin(294.54545454545456 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 55"
    }
@@ -2382,7 +2301,7 @@
      "pitchRad * 2 / 2 * sin(300.0 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 56"
    }
@@ -2396,7 +2315,7 @@
      "pitchRad * 2 / 2 * sin(305.45454545454544 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 57"
    }
@@ -2410,7 +2329,7 @@
      "pitchRad * 2 / 2 * sin(310.90909090909093 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 58"
    }
@@ -2424,7 +2343,7 @@
      "pitchRad * 2 / 2 * sin(316.3636363636364 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 59"
    }
@@ -2438,7 +2357,7 @@
      "pitchRad * 2 / 2 * sin(321.8181818181818 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 60"
    }
@@ -2452,7 +2371,7 @@
      "pitchRad * 2 / 2 * sin(327.27272727272725 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 61"
    }
@@ -2466,7 +2385,7 @@
      "pitchRad * 2 / 2 * sin(332.72727272727275 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 62"
    }
@@ -2480,7 +2399,7 @@
      "pitchRad * 2 / 2 * sin(338.1818181818182 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 63"
    }
@@ -2494,7 +2413,7 @@
      "pitchRad * 2 / 2 * sin(343.6363636363636 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 64"
    }
@@ -2508,7 +2427,7 @@
      "pitchRad * 2 / 2 * sin(349.09090909090907 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 65"
    }
@@ -2522,7 +2441,7 @@
      "pitchRad * 2 / 2 * sin(354.54545454545456 deg)",
      10
     ],
-    "height": 40,
+    "height": 30,
     "operation": "new",
     "body_name": "Track dowel 66"
    }
@@ -2647,7 +2566,7 @@
      28.0,
      0.0
     ],
-    "diameter": 11
+    "diameter": 13
    }
   },
   {
@@ -2657,7 +2576,7 @@
      14.0,
      24.24871131
     ],
-    "diameter": 11
+    "diameter": 13
    }
   },
   {
@@ -2667,7 +2586,7 @@
      -14.0,
      24.24871131
     ],
-    "diameter": 11
+    "diameter": 13
    }
   },
   {
@@ -2677,7 +2596,7 @@
      -28.0,
      0.0
     ],
-    "diameter": 11
+    "diameter": 13
    }
   },
   {
@@ -2687,7 +2606,7 @@
      -14.0,
      -24.24871131
     ],
-    "diameter": 11
+    "diameter": 13
    }
   },
   {
@@ -2697,7 +2616,7 @@
      14.0,
      -24.24871131
     ],
-    "diameter": 11
+    "diameter": 13
    }
   },
   {
@@ -2717,7 +2636,7 @@
   {
    "command": "solid.cylinder",
    "params": {
-    "diameter": 10,
+    "diameter": 8,
     "base": [
      0.0,
      34.5,
@@ -2733,7 +2652,7 @@
   {
    "command": "solid.cylinder",
    "params": {
-    "diameter": 10,
+    "diameter": 8,
     "base": [
      -29.87787643,
      -17.25,
@@ -2749,7 +2668,7 @@
   {
    "command": "solid.cylinder",
    "params": {
-    "diameter": 10,
+    "diameter": 8,
     "base": [
      29.87787643,
      -17.25,
@@ -3354,7 +3273,7 @@
     "base": [
      0,
      0,
-     52
+     42
     ],
     "height": 11,
     "operation": "new",
@@ -3370,13 +3289,13 @@
     "edges": [
      [
       0,
-      66,
-      52
+      58.4,
+      42
      ],
      [
       0,
-      66,
-      63
+      58.4,
+      53
      ]
     ]
    }
@@ -3384,11 +3303,107 @@
   {
    "command": "solid.cylinder",
    "params": {
-    "diameter": 117.6,
+    "diameter": 7,
+    "base": [
+     50.66248612,
+     29.25,
+     42
+    ],
+    "height": 11,
+    "operation": "join",
+    "targets": [
+     "P04 Front race"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 7,
+    "base": [
+     0.0,
+     58.5,
+     42
+    ],
+    "height": 11,
+    "operation": "join",
+    "targets": [
+     "P04 Front race"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 7,
+    "base": [
+     -50.66248612,
+     29.25,
+     42
+    ],
+    "height": 11,
+    "operation": "join",
+    "targets": [
+     "P04 Front race"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 7,
+    "base": [
+     -50.66248612,
+     -29.25,
+     42
+    ],
+    "height": 11,
+    "operation": "join",
+    "targets": [
+     "P04 Front race"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 7,
+    "base": [
+     -0.0,
+     -58.5,
+     42
+    ],
+    "height": 11,
+    "operation": "join",
+    "targets": [
+     "P04 Front race"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 7,
+    "base": [
+     50.66248612,
+     -29.25,
+     42
+    ],
+    "height": 11,
+    "operation": "join",
+    "targets": [
+     "P04 Front race"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 108.6,
     "base": [
      0,
      0,
-     50.2
+     40.2
     ],
     "height": 1.8,
     "operation": "join",
@@ -3404,7 +3419,7 @@
     "base": [
      0,
      0,
-     49
+     39
     ],
     "height": 10,
     "operation": "cut",
@@ -3416,11 +3431,11 @@
   {
    "command": "solid.cylinder",
    "params": {
-    "diameter": 60,
+    "diameter": 56,
     "base": [
      0,
      0,
-     63
+     53
     ],
     "height": 21,
     "operation": "join",
@@ -3436,7 +3451,7 @@
     "base": [
      0,
      0,
-     58
+     48
     ],
     "height": 28,
     "operation": "cut",
@@ -3449,67 +3464,391 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": 57
+    "offset": 47
    }
   },
   {
-   "command": "sketch.circle.center",
+   "command": "sketch.line",
    "params": {
-    "center": [
-     37.23909236,
-     21.5
+    "points": [
+     [
+      50.72061666378194,
+      5.330951626650326
+     ],
+     [
+      49.48508204007582,
+      12.338016675583054
+     ],
+     [
+      47.28637658290616,
+      19.104936264211513
+     ],
+     [
+      44.16729559300637,
+      25.499999999999996
+     ],
+     [
+      40.18854843394282,
+      31.398735241608566
+     ],
+     [
+      35.42757689340887,
+      36.68632981727121
+     ],
+     [
+      29.97704786691613,
+      41.25986671312232
+     ],
+     [
+      17.633557568774194,
+      24.270509831248425
+     ],
+     [
+      20.83975111376992,
+      21.58019401015953
+     ],
+     [
+      23.64032260820166,
+      18.469844259769744
+     ],
+     [
+      25.98076211353316,
+      14.999999999999998
+     ],
+     [
+      27.81551563700362,
+      11.23819780247736
+     ],
+     [
+      29.108871788279895,
+      7.257656867990032
+     ],
+     [
+      29.8356568610482,
+      3.1358538980296036
+     ]
     ],
-    "diameter": 24
+    "closed": true
    }
   },
   {
-   "command": "sketch.circle.center",
+   "command": "sketch.line",
    "params": {
-    "center": [
-     0.0,
-     43.0
+    "points": [
+     [
+      20.743568796865812,
+      46.590818339772646
+     ],
+     [
+      14.057505146666957,
+      49.024346492854264
+     ],
+     [
+      7.09782814896335,
+      50.50367150582008
+     ],
+     [
+      3.1228493378257506e-15,
+      51.0
+     ],
+     [
+      -7.097828148963333,
+      50.50367150582009
+     ],
+     [
+      -14.057505146666951,
+      49.024346492854264
+     ],
+     [
+      -20.743568796865805,
+      46.59081833977265
+     ],
+     [
+      -12.202099292274003,
+      27.40636372927803
+     ],
+     [
+      -8.269120674509972,
+      28.837850878149567
+     ],
+     [
+      -4.175193028801961,
+      29.70804206224711
+     ],
+     [
+      1.83697019872103e-15,
+      30.0
+     ],
+     [
+      4.175193028801971,
+      29.708042062247106
+     ],
+     [
+      8.269120674509974,
+      28.837850878149567
+     ],
+     [
+      12.202099292274006,
+      27.406363729278027
+     ]
     ],
-    "diameter": 24
+    "closed": true
    }
   },
   {
-   "command": "sketch.circle.center",
+   "command": "sketch.line",
    "params": {
-    "center": [
-     -37.23909236,
-     21.5
+    "points": [
+     [
+      -29.977047866916124,
+      41.25986671312232
+     ],
+     [
+      -35.42757689340885,
+      36.68632981727122
+     ],
+     [
+      -40.18854843394282,
+      31.398735241608577
+     ],
+     [
+      -44.16729559300637,
+      25.499999999999996
+     ],
+     [
+      -47.28637658290615,
+      19.104936264211524
+     ],
+     [
+      -49.48508204007582,
+      12.338016675583054
+     ],
+     [
+      -50.72061666378194,
+      5.33095162665034
+     ],
+     [
+      -29.8356568610482,
+      3.135853898029612
+     ],
+     [
+      -29.108871788279895,
+      7.257656867990032
+     ],
+     [
+      -27.81551563700362,
+      11.238197802477368
+     ],
+     [
+      -25.98076211353316,
+      14.999999999999998
+     ],
+     [
+      -23.640322608201657,
+      18.46984425976975
+     ],
+     [
+      -20.83975111376991,
+      21.58019401015954
+     ],
+     [
+      -17.63355756877419,
+      24.270509831248425
+     ]
     ],
-    "diameter": 24
+    "closed": true
    }
   },
   {
-   "command": "sketch.circle.center",
+   "command": "sketch.line",
    "params": {
-    "center": [
-     -37.23909236,
-     -21.5
+    "points": [
+     [
+      -50.720616663781946,
+      -5.330951626650306
+     ],
+     [
+      -49.48508204007582,
+      -12.338016675583043
+     ],
+     [
+      -47.28637658290616,
+      -19.104936264211513
+     ],
+     [
+      -44.167295593006365,
+      -25.500000000000007
+     ],
+     [
+      -40.188548433942834,
+      -31.39873524160855
+     ],
+     [
+      -35.42757689340887,
+      -36.686329817271194
+     ],
+     [
+      -29.977047866916134,
+      -41.259866713122314
+     ],
+     [
+      -17.633557568774197,
+      -24.27050983124842
+     ],
+     [
+      -20.839751113769925,
+      -21.580194010159527
+     ],
+     [
+      -23.640322608201668,
+      -18.469844259769737
+     ],
+     [
+      -25.980762113533157,
+      -15.000000000000004
+     ],
+     [
+      -27.81551563700362,
+      -11.23819780247736
+     ],
+     [
+      -29.108871788279895,
+      -7.2576568679900255
+     ],
+     [
+      -29.835656861048204,
+      -3.1358538980295916
+     ]
     ],
-    "diameter": 24
+    "closed": true
    }
   },
   {
-   "command": "sketch.circle.center",
+   "command": "sketch.line",
    "params": {
-    "center": [
-     -0.0,
-     -43.0
+    "points": [
+     [
+      -20.743568796865805,
+      -46.59081833977265
+     ],
+     [
+      -14.057505146666943,
+      -49.02434649285427
+     ],
+     [
+      -7.097828148963312,
+      -50.50367150582009
+     ],
+     [
+      -9.368548013477251e-15,
+      -51.0
+     ],
+     [
+      7.097828148963338,
+      -50.50367150582009
+     ],
+     [
+      14.05750514666697,
+      -49.02434649285426
+     ],
+     [
+      20.743568796865826,
+      -46.59081833977264
+     ],
+     [
+      12.202099292274017,
+      -27.406363729278024
+     ],
+     [
+      8.269120674509981,
+      -28.837850878149563
+     ],
+     [
+      4.175193028801964,
+      -29.70804206224711
+     ],
+     [
+      -5.510910596163089e-15,
+      -30.0
+     ],
+     [
+      -4.1751930288019485,
+      -29.70804206224711
+     ],
+     [
+      -8.269120674509967,
+      -28.83785087814957
+     ],
+     [
+      -12.202099292274003,
+      -27.40636372927803
+     ]
     ],
-    "diameter": 24
+    "closed": true
    }
   },
   {
-   "command": "sketch.circle.center",
+   "command": "sketch.line",
    "params": {
-    "center": [
-     37.23909236,
-     -21.5
+    "points": [
+     [
+      29.97704786691612,
+      -41.25986671312233
+     ],
+     [
+      35.427576893408826,
+      -36.686329817271236
+     ],
+     [
+      40.1885484339428,
+      -31.398735241608602
+     ],
+     [
+      44.16729559300636,
+      -25.50000000000002
+     ],
+     [
+      47.28637658290615,
+      -19.10493626421153
+     ],
+     [
+      49.48508204007582,
+      -12.338016675583061
+     ],
+     [
+      50.72061666378194,
+      -5.330951626650324
+     ],
+     [
+      29.8356568610482,
+      -3.1358538980296027
+     ],
+     [
+      29.108871788279895,
+      -7.257656867990036
+     ],
+     [
+      27.81551563700362,
+      -11.238197802477371
+     ],
+     [
+      25.980762113533153,
+      -15.000000000000014
+     ],
+     [
+      23.640322608201647,
+      -18.469844259769765
+     ],
+     [
+      20.839751113769896,
+      -21.580194010159552
+     ],
+     [
+      17.633557568774187,
+      -24.270509831248425
+     ]
     ],
-    "diameter": 24
+    "closed": true
    }
   },
   {
@@ -3535,48 +3874,8 @@
     "edges": [
      [
       0,
-      30,
-      84
-     ]
-    ]
-   }
-  },
-  {
-   "command": "solid.chamfer",
-   "params": {
-    "body": "P04 Front race",
-    "name": "Vent edges",
-    "distance": 0.45,
-    "edges": [
-     [
-      47.63139721,
-      27.5,
-      63
-     ],
-     [
-      0.0,
-      55.0,
-      63
-     ],
-     [
-      -47.63139721,
-      27.5,
-      63
-     ],
-     [
-      -47.63139721,
-      -27.5,
-      63
-     ],
-     [
-      -0.0,
-      -55.0,
-      63
-     ],
-     [
-      47.63139721,
-      -27.5,
-      63
+      28,
+      74
      ]
     ]
    }
@@ -3585,7 +3884,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": 62.45
+    "offset": 52.45
    }
   },
   {
@@ -3593,20 +3892,20 @@
    "params": {
     "points": [
      [
-      10.429099373350768,
-      56.49732724882456
+      9.856060387049897,
+      53.24746166388427
      ],
      [
-      10.706936457617855,
-      58.07301965364409
+      10.064438200250214,
+      54.429230967498924
      ],
      [
-      9.800913324846624,
-      58.23277597709767
+      9.158415067478982,
+      54.5889872909525
      ],
      [
-      9.523076240579536,
-      56.65708357227814
+      8.950037254278666,
+      53.40721798733785
      ]
     ],
     "closed": true
@@ -3617,20 +3916,20 @@
    "params": {
     "points": [
      [
-      0.46000000000000346,
-      55.9
+      0.46000000000000324,
+      52.8
      ],
      [
-      0.46000000000000363,
-      59.05
+      0.4600000000000034,
+      55.35
      ],
      [
-      -0.4599999999999964,
-      59.05
+      -0.45999999999999663,
+      55.35
      ],
      [
-      -0.4599999999999966,
-      55.9
+      -0.4599999999999968,
+      52.8
      ]
     ],
     "closed": true
@@ -3641,20 +3940,20 @@
    "params": {
     "points": [
      [
-      -9.523076240579531,
-      56.65708357227814
+      -8.95003725427866,
+      53.40721798733785
      ],
      [
-      -9.800913324846618,
-      58.23277597709767
+      -9.158415067478977,
+      54.5889872909525
      ],
      [
-      -10.70693645761785,
-      58.07301965364409
+      -10.064438200250208,
+      54.429230967498924
      ],
      [
-      -10.429099373350763,
-      56.49732724882456
+      -9.856060387049892,
+      53.24746166388427
      ]
     ],
     "closed": true
@@ -3665,20 +3964,20 @@
    "params": {
     "points": [
      [
-      -19.21679862849815,
-      54.14267033008025
+      -18.088132155523443,
+      51.04168468148675
      ],
      [
-      -19.76403085781922,
-      55.6461785233377
+      -18.498556327514244,
+      52.169315826429845
      ],
      [
-      -20.628548068942255,
-      55.33151999147808
+      -19.36307353863728,
+      51.854657294570224
      ],
      [
-      -20.081315839621187,
-      53.82801179822063
+      -18.95264936664648,
+      50.72702614962713
      ]
     ],
     "closed": true
@@ -3689,20 +3988,20 @@
    "params": {
     "points": [
      [
-      -27.551628314259148,
-      48.64082007155012
+      -26.001628314259147,
+      45.95614131981836
      ],
      [
-      -29.126628314259143,
-      51.3688000934711
+      -27.27662831425915,
+      48.16450609946868
      ],
      [
-      -29.923371685740825,
-      50.90880009347111
+      -28.07337168574083,
+      47.70450609946869
      ],
      [
-      -28.34837168574083,
-      48.18082007155012
+      -26.79837168574083,
+      45.49614131981836
      ]
     ],
     "closed": true
@@ -3713,20 +4012,20 @@
    "params": {
     "points": [
      [
-      -36.575767732656956,
-      44.304935557641095
+      -34.454568620691376,
+      41.77698889534847
      ],
      [
-      -37.604227908155416,
-      45.530606666631456
+      -35.22591375231522,
+      42.69624222709124
      ],
      [
-      -38.30898879582488,
-      44.93924206571984
+      -35.93067463998469,
+      42.10487762617962
      ],
      [
-      -37.28052862032642,
-      43.71357095672948
+      -35.15932950836084,
+      41.18562429443685
      ]
     ],
     "closed": true
@@ -3737,20 +4036,20 @@
    "params": {
     "points": [
      [
-      -43.71357095672948,
-      37.28052862032643
+      -41.18562429443684,
+      35.15932950836084
      ],
      [
-      -44.93924206571983,
-      38.30898879582489
+      -42.10487762617962,
+      35.930674639984694
      ],
      [
-      -45.53060666663145,
-      37.60422790815542
+      -42.69624222709124,
+      35.22591375231523
      ],
      [
-      -44.304935557641095,
-      36.57576773265696
+      -41.77698889534846,
+      34.454568620691376
      ]
     ],
     "closed": true
@@ -3761,20 +4060,20 @@
    "params": {
     "points": [
      [
-      -48.18082007155012,
-      28.348371685740837
+      -45.49614131981836,
+      26.798371685740836
      ],
      [
-      -50.90880009347111,
-      29.923371685740836
+      -47.70450609946869,
+      28.073371685740838
      ],
      [
-      -51.3688000934711,
-      29.126628314259154
+      -48.16450609946868,
+      27.276628314259156
      ],
      [
-      -48.64082007155012,
-      27.551628314259155
+      -45.95614131981836,
+      26.001628314259154
      ]
     ],
     "closed": true
@@ -3785,20 +4084,20 @@
    "params": {
     "points": [
      [
-      -53.82801179822062,
-      20.081315839621197
+      -50.72702614962712,
+      18.952649366646487
      ],
      [
-      -55.331519991478075,
-      20.628548068942266
+      -51.85465729457022,
+      19.36307353863729
      ],
      [
-      -55.646178523337696,
-      19.76403085781923
+      -52.16931582642984,
+      18.498556327514255
      ],
      [
-      -54.14267033008024,
-      19.21679862849816
+      -51.04168468148674,
+      18.08813215552345
      ]
     ],
     "closed": true
@@ -3809,20 +4108,20 @@
    "params": {
     "points": [
      [
-      -56.49732724882456,
-      10.42909937335076
+      -53.24746166388427,
+      9.85606038704989
      ],
      [
-      -58.07301965364409,
-      10.706936457617848
+      -54.429230967498924,
+      10.064438200250207
      ],
      [
-      -58.23277597709767,
-      9.800913324846617
+      -54.5889872909525,
+      9.158415067478975
      ],
      [
-      -56.65708357227814,
-      9.52307624057953
+      -53.40721798733785,
+      8.950037254278659
      ]
     ],
     "closed": true
@@ -3833,20 +4132,20 @@
    "params": {
     "points": [
      [
-      -55.9,
-      0.6800000000000069
+      -52.8,
+      0.6800000000000065
      ],
      [
-      -59.05,
-      0.6800000000000073
+      -55.35,
+      0.6800000000000068
      ],
      [
-      -59.05,
-      -0.6799999999999928
+      -55.35,
+      -0.6799999999999933
      ],
      [
-      -55.9,
-      -0.6799999999999932
+      -52.8,
+      -0.6799999999999936
      ]
     ],
     "closed": true
@@ -3857,20 +4156,20 @@
    "params": {
     "points": [
      [
-      -56.65708357227814,
-      -9.52307624057954
+      -53.40721798733785,
+      -8.95003725427867
      ],
      [
-      -58.23277597709767,
-      -9.800913324846627
+      -54.5889872909525,
+      -9.158415067478986
      ],
      [
-      -58.07301965364409,
-      -10.706936457617859
+      -54.429230967498924,
+      -10.064438200250217
      ],
      [
-      -56.49732724882456,
-      -10.429099373350772
+      -53.24746166388427,
+      -9.8560603870499
      ]
     ],
     "closed": true
@@ -3881,20 +4180,20 @@
    "params": {
     "points": [
      [
-      -54.14267033008025,
-      -19.216798628498147
+      -51.04168468148675,
+      -18.08813215552344
      ],
      [
-      -55.6461785233377,
-      -19.764030857819215
+      -52.169315826429845,
+      -18.498556327514244
      ],
      [
-      -55.33151999147808,
-      -20.62854806894225
+      -51.854657294570224,
+      -19.36307353863728
      ],
      [
-      -53.82801179822063,
-      -20.081315839621183
+      -50.72702614962713,
+      -18.952649366646476
      ]
     ],
     "closed": true
@@ -3905,20 +4204,20 @@
    "params": {
     "points": [
      [
-      -48.64082007155012,
-      -27.551628314259165
+      -45.95614131981835,
+      -26.001628314259165
      ],
      [
-      -51.368800093471094,
-      -29.126628314259165
+      -48.164506099468674,
+      -27.276628314259167
      ],
      [
-      -50.9088000934711,
-      -29.923371685740847
+      -47.70450609946868,
+      -28.07337168574085
      ],
      [
-      -48.18082007155012,
-      -28.348371685740847
+      -45.496141319818356,
+      -26.798371685740847
      ]
     ],
     "closed": true
@@ -3929,20 +4228,20 @@
    "params": {
     "points": [
      [
-      -44.304935557641095,
-      -36.57576773265695
+      -41.77698889534847,
+      -34.45456862069137
      ],
      [
-      -45.530606666631456,
-      -37.60422790815541
+      -42.69624222709124,
+      -35.225913752315215
      ],
      [
-      -44.93924206571984,
-      -38.308988795824874
+      -42.10487762617962,
+      -35.93067463998468
      ],
      [
-      -43.71357095672948,
-      -37.280528620326415
+      -41.18562429443685,
+      -35.159329508360834
      ]
     ],
     "closed": true
@@ -3953,20 +4252,20 @@
    "params": {
     "points": [
      [
-      -37.28052862032643,
-      -43.71357095672948
+      -35.15932950836084,
+      -41.18562429443684
      ],
      [
-      -38.30898879582489,
-      -44.93924206571983
+      -35.930674639984694,
+      -42.10487762617962
      ],
      [
-      -37.60422790815542,
-      -45.53060666663145
+      -35.22591375231523,
+      -42.69624222709124
      ],
      [
-      -36.57576773265696,
-      -44.304935557641095
+      -34.454568620691376,
+      -41.77698889534846
      ]
     ],
     "closed": true
@@ -3977,20 +4276,20 @@
    "params": {
     "points": [
      [
-      -28.348371685740865,
-      -48.180820071550116
+      -26.798371685740864,
+      -45.49614131981835
      ],
      [
-      -29.923371685740864,
-      -50.90880009347109
+      -28.073371685740867,
+      -47.704506099468674
      ],
      [
-      -29.126628314259182,
-      -51.36880009347109
+      -27.276628314259185,
+      -48.16450609946867
      ],
      [
-      -27.551628314259183,
-      -48.64082007155011
+      -26.001628314259182,
+      -45.95614131981834
      ]
     ],
     "closed": true
@@ -4001,20 +4300,20 @@
    "params": {
     "points": [
      [
-      -20.081315839621176,
-      -53.82801179822063
+      -18.95264936664647,
+      -50.72702614962713
      ],
      [
-      -20.628548068942244,
-      -55.33151999147808
+      -19.363073538637273,
+      -51.854657294570224
      ],
      [
-      -19.764030857819208,
-      -55.6461785233377
+      -18.498556327514237,
+      -52.169315826429845
      ],
      [
-      -19.21679862849814,
-      -54.14267033008025
+      -18.088132155523432,
+      -51.04168468148675
      ]
     ],
     "closed": true
@@ -4025,20 +4324,20 @@
    "params": {
     "points": [
      [
-      -10.429099373350764,
-      -56.49732724882456
+      -9.856060387049894,
+      -53.24746166388427
      ],
      [
-      -10.706936457617852,
-      -58.07301965364409
+      -10.06443820025021,
+      -54.429230967498924
      ],
      [
-      -9.80091332484662,
-      -58.23277597709767
+      -9.158415067478979,
+      -54.5889872909525
      ],
      [
-      -9.523076240579533,
-      -56.65708357227814
+      -8.950037254278662,
+      -53.40721798733785
      ]
     ],
     "closed": true
@@ -4049,20 +4348,20 @@
    "params": {
     "points": [
      [
-      -0.4600000000000103,
-      -55.9
+      -0.46000000000000973,
+      -52.8
      ],
      [
-      -0.46000000000001084,
-      -59.05
+      -0.4600000000000102,
+      -55.35
      ],
      [
-      0.4599999999999892,
-      -59.05
+      0.45999999999998986,
+      -55.35
      ],
      [
-      0.45999999999998975,
-      -55.9
+      0.4599999999999903,
+      -52.8
      ]
     ],
     "closed": true
@@ -4073,20 +4372,20 @@
    "params": {
     "points": [
      [
-      9.523076240579512,
-      -56.65708357227815
+      8.950037254278643,
+      -53.40721798733786
      ],
      [
-      9.800913324846599,
-      -58.232775977097674
+      9.158415067478959,
+      -54.58898729095251
      ],
      [
-      10.70693645761783,
-      -58.073019653644096
+      10.06443820025019,
+      -54.42923096749893
      ],
      [
-      10.429099373350743,
-      -56.49732724882457
+      9.856060387049874,
+      -53.24746166388428
      ]
     ],
     "closed": true
@@ -4111,7 +4410,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": 83.36
+    "offset": 73.36
    }
   },
   {
@@ -4119,15 +4418,15 @@
    "params": {
     "points": [
      [
-      24.2,
+      24.1,
       0
      ],
      [
-      28.4,
+      26.8,
       -2
      ],
      [
-      28.4,
+      26.8,
       2
      ]
     ],
@@ -4153,15 +4452,15 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": 51
+    "offset": 41
    }
   },
   {
    "command": "sketch.circle.center",
    "params": {
     "center": [
-     54.12658774,
-     31.25
+     50.66248612,
+     29.25
     ],
     "diameter": 3.4
    }
@@ -4171,7 +4470,7 @@
    "params": {
     "center": [
      0.0,
-     62.5
+     58.5
     ],
     "diameter": 3.4
    }
@@ -4180,8 +4479,8 @@
    "command": "sketch.circle.center",
    "params": {
     "center": [
-     -54.12658774,
-     31.25
+     -50.66248612,
+     29.25
     ],
     "diameter": 3.4
    }
@@ -4190,8 +4489,8 @@
    "command": "sketch.circle.center",
    "params": {
     "center": [
-     -54.12658774,
-     -31.25
+     -50.66248612,
+     -29.25
     ],
     "diameter": 3.4
    }
@@ -4201,7 +4500,7 @@
    "params": {
     "center": [
      -0.0,
-     -62.5
+     -58.5
     ],
     "diameter": 3.4
    }
@@ -4210,8 +4509,8 @@
    "command": "sketch.circle.center",
    "params": {
     "center": [
-     54.12658774,
-     -31.25
+     50.66248612,
+     -29.25
     ],
     "diameter": 3.4
    }
@@ -4235,9 +4534,9 @@
    "params": {
     "diameter": 2.55,
     "base": [
-     54.12658774,
-     31.25,
-     41
+     50.66248612,
+     29.25,
+     31
     ],
     "height": 22,
     "operation": "new",
@@ -4249,9 +4548,9 @@
    "params": {
     "diameter": 5.5,
     "base": [
-     54.12658774,
-     31.25,
-     63
+     50.66248612,
+     29.25,
+     53
     ],
     "height": 3,
     "operation": "join",
@@ -4264,15 +4563,15 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": 64.55
+    "offset": 54.55
    }
   },
   {
    "command": "sketch.polygon.inscribed",
    "params": {
     "center": [
-     54.12658774,
-     31.25
+     50.66248612,
+     29.25
     ],
     "sides": 6,
     "radius": 1.4433756729740645
@@ -4298,8 +4597,8 @@
     "diameter": 2.55,
     "base": [
      0.0,
-     62.5,
-     41
+     58.5,
+     31
     ],
     "height": 22,
     "operation": "new",
@@ -4312,8 +4611,8 @@
     "diameter": 5.5,
     "base": [
      0.0,
-     62.5,
-     63
+     58.5,
+     53
     ],
     "height": 3,
     "operation": "join",
@@ -4326,7 +4625,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": 64.55
+    "offset": 54.55
    }
   },
   {
@@ -4334,7 +4633,7 @@
    "params": {
     "center": [
      0.0,
-     62.5
+     58.5
     ],
     "sides": 6,
     "radius": 1.4433756729740645
@@ -4359,9 +4658,9 @@
    "params": {
     "diameter": 2.55,
     "base": [
-     -54.12658774,
-     31.25,
-     41
+     -50.66248612,
+     29.25,
+     31
     ],
     "height": 22,
     "operation": "new",
@@ -4373,9 +4672,9 @@
    "params": {
     "diameter": 5.5,
     "base": [
-     -54.12658774,
-     31.25,
-     63
+     -50.66248612,
+     29.25,
+     53
     ],
     "height": 3,
     "operation": "join",
@@ -4388,15 +4687,15 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": 64.55
+    "offset": 54.55
    }
   },
   {
    "command": "sketch.polygon.inscribed",
    "params": {
     "center": [
-     -54.12658774,
-     31.25
+     -50.66248612,
+     29.25
     ],
     "sides": 6,
     "radius": 1.4433756729740645
@@ -4421,9 +4720,9 @@
    "params": {
     "diameter": 2.55,
     "base": [
-     -54.12658774,
-     -31.25,
-     41
+     -50.66248612,
+     -29.25,
+     31
     ],
     "height": 22,
     "operation": "new",
@@ -4435,9 +4734,9 @@
    "params": {
     "diameter": 5.5,
     "base": [
-     -54.12658774,
-     -31.25,
-     63
+     -50.66248612,
+     -29.25,
+     53
     ],
     "height": 3,
     "operation": "join",
@@ -4450,15 +4749,15 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": 64.55
+    "offset": 54.55
    }
   },
   {
    "command": "sketch.polygon.inscribed",
    "params": {
     "center": [
-     -54.12658774,
-     -31.25
+     -50.66248612,
+     -29.25
     ],
     "sides": 6,
     "radius": 1.4433756729740645
@@ -4484,8 +4783,8 @@
     "diameter": 2.55,
     "base": [
      -0.0,
-     -62.5,
-     41
+     -58.5,
+     31
     ],
     "height": 22,
     "operation": "new",
@@ -4498,8 +4797,8 @@
     "diameter": 5.5,
     "base": [
      -0.0,
-     -62.5,
-     63
+     -58.5,
+     53
     ],
     "height": 3,
     "operation": "join",
@@ -4512,7 +4811,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": 64.55
+    "offset": 54.55
    }
   },
   {
@@ -4520,7 +4819,7 @@
    "params": {
     "center": [
      -0.0,
-     -62.5
+     -58.5
     ],
     "sides": 6,
     "radius": 1.4433756729740645
@@ -4545,9 +4844,9 @@
    "params": {
     "diameter": 2.55,
     "base": [
-     54.12658774,
-     -31.25,
-     41
+     50.66248612,
+     -29.25,
+     31
     ],
     "height": 22,
     "operation": "new",
@@ -4559,9 +4858,9 @@
    "params": {
     "diameter": 5.5,
     "base": [
-     54.12658774,
-     -31.25,
-     63
+     50.66248612,
+     -29.25,
+     53
     ],
     "height": 3,
     "operation": "join",
@@ -4574,15 +4873,15 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": 64.55
+    "offset": 54.55
    }
   },
   {
    "command": "sketch.polygon.inscribed",
    "params": {
     "center": [
-     54.12658774,
-     -31.25
+     50.66248612,
+     -29.25
     ],
     "sides": 6,
     "radius": 1.4433756729740645
@@ -4645,7 +4944,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": 59
+    "offset": 49
    }
   },
   {
@@ -4684,7 +4983,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": 72
+    "offset": 62
    }
   },
   {
@@ -4902,7 +5201,7 @@
      0,
      13
     ],
-    "height": 25.5,
+    "height": 20.5,
     "operation": "join",
     "targets": [
      "P07 Eccentric"
@@ -4979,7 +5278,7 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": 46.5,
+    "distance": 41.5,
     "operation": "cut",
     "targets": [
      "P07 Eccentric"
@@ -5040,7 +5339,7 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": 39.5,
+    "distance": 34.5,
     "operation": "cut",
     "targets": [
      "P07 Eccentric"
@@ -5210,7 +5509,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": 26.5
+    "offset": 21.5
    }
   },
   {
@@ -5270,8 +5569,8 @@
    "params": {
     "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
     "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
-    "start": 0.012474911364880452,
-    "end": 0.30246807938855363,
+    "start": 0.013751582975942341,
+    "end": 0.3037447509996155,
     "tolerance": 0.00032
    }
   },
@@ -5280,8 +5579,8 @@
    "params": {
     "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
     "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
-    "start": 0.30246807938855363,
-    "end": 0.5924612474122269,
+    "start": 0.3037447509996155,
+    "end": 0.5937379190232888,
     "tolerance": 0.00032
    }
   },
@@ -5290,8 +5589,8 @@
    "params": {
     "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
     "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
-    "start": 0.5924612474122269,
-    "end": 0.8824544154359001,
+    "start": 0.5937379190232888,
+    "end": 0.883731087046962,
     "tolerance": 0.00032
    }
   },
@@ -5300,8 +5599,8 @@
    "params": {
     "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
     "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
-    "start": 0.8824544154359001,
-    "end": 1.1724475834595733,
+    "start": 0.883731087046962,
+    "end": 1.1737242550706353,
     "tolerance": 0.00032
    }
   },
@@ -5310,8 +5609,8 @@
    "params": {
     "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
     "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
-    "start": 1.1724475834595733,
-    "end": 1.4624407514832465,
+    "start": 1.1737242550706353,
+    "end": 1.4637174230943084,
     "tolerance": 0.00032
    }
   },
@@ -5320,8 +5619,8 @@
    "params": {
     "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
     "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
-    "start": 1.4624407514832465,
-    "end": 1.7524339195069198,
+    "start": 1.4637174230943084,
+    "end": 1.7537105911179818,
     "tolerance": 0.00032
    }
   },
@@ -5330,8 +5629,8 @@
    "params": {
     "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
     "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
-    "start": 1.7524339195069198,
-    "end": 2.042427087530593,
+    "start": 1.7537105911179818,
+    "end": 2.0437037591416547,
     "tolerance": 0.00032
    }
   },
@@ -5340,8 +5639,8 @@
    "params": {
     "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
     "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
-    "start": 2.042427087530593,
-    "end": 2.332420255554266,
+    "start": 2.0437037591416547,
+    "end": 2.333696927165328,
     "tolerance": 0.00032
    }
   },
@@ -5350,8 +5649,8 @@
    "params": {
     "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
     "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
-    "start": 2.332420255554266,
-    "end": 2.6224134235779393,
+    "start": 2.333696927165328,
+    "end": 2.6236900951890014,
     "tolerance": 0.00032
    }
   },
@@ -5360,8 +5659,8 @@
    "params": {
     "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
     "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
-    "start": 2.6224134235779393,
-    "end": 2.9124065916016124,
+    "start": 2.6236900951890014,
+    "end": 2.9136832632126746,
     "tolerance": 0.00032
    }
   },
@@ -5370,8 +5669,8 @@
    "params": {
     "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
     "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
-    "start": 2.9124065916016124,
-    "end": 3.202399759625286,
+    "start": 2.9136832632126746,
+    "end": 3.2036764312363477,
     "tolerance": 0.00032
    }
   },
@@ -5380,8 +5679,8 @@
    "params": {
     "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
     "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
-    "start": 3.202399759625286,
-    "end": 3.4923929276489596,
+    "start": 3.2036764312363477,
+    "end": 3.493669599260021,
     "tolerance": 0.00032
    }
   },
@@ -5390,8 +5689,8 @@
    "params": {
     "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
     "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
-    "start": 3.4923929276489596,
-    "end": 3.7823860956726327,
+    "start": 3.493669599260021,
+    "end": 3.7836627672836944,
     "tolerance": 0.00032
    }
   },
@@ -5400,8 +5699,8 @@
    "params": {
     "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
     "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
-    "start": 3.7823860956726327,
-    "end": 4.072379263696306,
+    "start": 3.7836627672836944,
+    "end": 4.073655935307367,
     "tolerance": 0.00032
    }
   },
@@ -5410,8 +5709,8 @@
    "params": {
     "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
     "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
-    "start": 4.072379263696306,
-    "end": 4.3623724317199795,
+    "start": 4.073655935307367,
+    "end": 4.36364910333104,
     "tolerance": 0.00032
    }
   },
@@ -5420,8 +5719,8 @@
    "params": {
     "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
     "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
-    "start": 4.3623724317199795,
-    "end": 4.652365599743653,
+    "start": 4.36364910333104,
+    "end": 4.653642271354713,
     "tolerance": 0.00032
    }
   },
@@ -5430,8 +5729,8 @@
    "params": {
     "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
     "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
-    "start": 4.652365599743653,
-    "end": 4.942358767767326,
+    "start": 4.653642271354713,
+    "end": 4.943635439378387,
     "tolerance": 0.00032
    }
   },
@@ -5440,8 +5739,8 @@
    "params": {
     "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
     "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
-    "start": 4.942358767767326,
-    "end": 5.232351935790999,
+    "start": 4.943635439378387,
+    "end": 5.23362860740206,
     "tolerance": 0.00032
    }
   },
@@ -5450,8 +5749,8 @@
    "params": {
     "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
     "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
-    "start": 5.232351935790999,
-    "end": 5.522345103814672,
+    "start": 5.23362860740206,
+    "end": 5.523621775425734,
     "tolerance": 0.00032
    }
   },
@@ -5460,8 +5759,8 @@
    "params": {
     "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
     "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
-    "start": 5.522345103814672,
-    "end": 5.812338271838344,
+    "start": 5.523621775425734,
+    "end": 5.813614943449407,
     "tolerance": 0.00032
    }
   },
@@ -5470,8 +5769,8 @@
    "params": {
     "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
     "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
-    "start": 5.812338271838344,
-    "end": 6.102331439862017,
+    "start": 5.813614943449407,
+    "end": 6.10360811147308,
     "tolerance": 0.00032
    }
   },
@@ -5480,8 +5779,8 @@
    "params": {
     "x": "ecc + pitchRad * cos(t rad) - ecc * cos(ringCount * t rad) - toolRad * (cos(t rad) - factorK * cos(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
     "y": "pitchRad * sin(t rad) - ecc * sin(ringCount * t rad) - toolRad * (sin(t rad) - factorK * sin(ringCount * t rad)) / sqrt(1 + factorK * factorK - 2 * factorK * cos(lobes * t rad))",
-    "start": 6.102331439862017,
-    "end": 6.295660218544466,
+    "start": 6.10360811147308,
+    "end": 6.2969368901555285,
     "tolerance": 0.00032
    }
   },
@@ -5636,7 +5935,7 @@
      0,
      12
     ],
-    "height": 26.5,
+    "height": 21.5,
     "operation": "cut",
     "targets": [
      "P08 Cycloid"
@@ -5647,7 +5946,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": 26.5
+    "offset": 21.5
    }
   },
   {
@@ -5702,11 +6001,416 @@
     "base": [
      0,
      0,
-     46
+     36
     ],
     "height": 12,
     "operation": "new",
     "body_name": "P09 Output"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 35
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      27.81551563700362,
+      -11.23819780247736
+     ],
+     [
+      29.022456583885916,
+      -7.595855043144052
+     ],
+     [
+      29.75461054623785,
+      -3.8292494358178377
+     ],
+     [
+      30.0,
+      0.0
+     ],
+     [
+      29.75461054623785,
+      3.8292494358178377
+     ],
+     [
+      29.022456583885916,
+      7.595855043144052
+     ],
+     [
+      27.81551563700362,
+      11.23819780247736
+     ],
+     [
+      15.762125527635387,
+      6.368312088070504
+     ],
+     [
+      16.446058730868685,
+      4.30431785778163
+     ],
+     [
+      16.86094597620145,
+      2.169908013630108
+     ],
+     [
+      17.0,
+      0.0
+     ],
+     [
+      16.86094597620145,
+      -2.169908013630108
+     ],
+     [
+      16.446058730868685,
+      -4.30431785778163
+     ],
+     [
+      15.762125527635387,
+      -6.368312088070504
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      23.64032260820166,
+      18.469844259769744
+     ],
+     [
+      21.08943172276985,
+      21.336257160304115
+     ],
+     [
+      18.193532561964403,
+      23.853623894845434
+     ],
+     [
+      15.000000000000004,
+      25.980762113533157
+     ],
+     [
+      11.561077984273455,
+      27.68287333066327
+     ],
+     [
+      7.933024861116065,
+      28.93211220344817
+     ],
+     [
+      4.175193028801971,
+      29.708042062247106
+     ],
+     [
+      2.3659427163211166,
+      16.834557168606693
+     ],
+     [
+      4.4953807546324365,
+      16.394863581953963
+     ],
+     [
+      6.551277524421624,
+      15.686961554042519
+     ],
+     [
+      8.500000000000002,
+      14.722431864335457
+     ],
+     [
+      10.309668451779828,
+      13.517053540412412
+     ],
+     [
+      11.950677976236248,
+      12.090545724172333
+     ],
+     [
+      13.396182811314274,
+      10.46624508053619
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -4.175193028801961,
+      29.70804206224711
+     ],
+     [
+      -7.933024861116066,
+      28.932112203448167
+     ],
+     [
+      -11.561077984273446,
+      27.682873330663273
+     ],
+     [
+      -14.999999999999993,
+      25.98076211353316
+     ],
+     [
+      -18.193532561964393,
+      23.85362389484544
+     ],
+     [
+      -21.08943172276984,
+      21.336257160304125
+     ],
+     [
+      -23.640322608201657,
+      18.46984425976975
+     ],
+     [
+      -13.396182811314272,
+      10.466245080536194
+     ],
+     [
+      -11.950677976236245,
+      12.090545724172339
+     ],
+     [
+      -10.309668451779823,
+      13.517053540412416
+     ],
+     [
+      -8.499999999999996,
+      14.722431864335459
+     ],
+     [
+      -6.55127752442162,
+      15.68696155404252
+     ],
+     [
+      -4.495380754632437,
+      16.39486358195396
+     ],
+     [
+      -2.365942716321111,
+      16.834557168606697
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -27.81551563700362,
+      11.238197802477368
+     ],
+     [
+      -29.022456583885916,
+      7.595855043144063
+     ],
+     [
+      -29.75461054623785,
+      3.829249435817851
+     ],
+     [
+      -30.0,
+      3.67394039744206e-15
+     ],
+     [
+      -29.75461054623785,
+      -3.82924943581783
+     ],
+     [
+      -29.02245658388592,
+      -7.595855043144041
+     ],
+     [
+      -27.81551563700362,
+      -11.23819780247736
+     ],
+     [
+      -15.762125527635387,
+      -6.368312088070504
+     ],
+     [
+      -16.44605873086869,
+      -4.304317857781623
+     ],
+     [
+      -16.86094597620145,
+      -2.1699080136301037
+     ],
+     [
+      -17.0,
+      2.0818995585505003e-15
+     ],
+     [
+      -16.86094597620145,
+      2.1699080136301157
+     ],
+     [
+      -16.446058730868685,
+      4.304317857781635
+     ],
+     [
+      -15.762125527635384,
+      6.368312088070508
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -23.640322608201668,
+      -18.469844259769737
+     ],
+     [
+      -21.089431722769856,
+      -21.336257160304115
+     ],
+     [
+      -18.1935325619644,
+      -23.853623894845434
+     ],
+     [
+      -15.000000000000014,
+      -25.980762113533153
+     ],
+     [
+      -11.561077984273453,
+      -27.68287333066327
+     ],
+     [
+      -7.9330248611160865,
+      -28.932112203448163
+     ],
+     [
+      -4.1751930288019485,
+      -29.70804206224711
+     ],
+     [
+      -2.3659427163211038,
+      -16.834557168606697
+     ],
+     [
+      -4.495380754632449,
+      -16.39486358195396
+     ],
+     [
+      -6.551277524421623,
+      -15.686961554042519
+     ],
+     [
+      -8.500000000000007,
+      -14.722431864335455
+     ],
+     [
+      -10.309668451779826,
+      -13.517053540412412
+     ],
+     [
+      -11.950677976236252,
+      -12.09054572417233
+     ],
+     [
+      -13.396182811314278,
+      -10.466245080536183
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      4.175193028801964,
+      -29.70804206224711
+     ],
+     [
+      7.93302486111605,
+      -28.932112203448174
+     ],
+     [
+      11.561077984273442,
+      -27.682873330663273
+     ],
+     [
+      15.000000000000004,
+      -25.980762113533157
+     ],
+     [
+      18.193532561964393,
+      -23.85362389484544
+     ],
+     [
+      21.08943172276985,
+      -21.33625716030412
+     ],
+     [
+      23.640322608201647,
+      -18.469844259769765
+     ],
+     [
+      13.396182811314267,
+      -10.4662450805362
+     ],
+     [
+      11.950677976236248,
+      -12.090545724172335
+     ],
+     [
+      10.309668451779823,
+      -13.517053540412416
+     ],
+     [
+      8.500000000000002,
+      -14.722431864335457
+     ],
+     [
+      6.551277524421618,
+      -15.68696155404252
+     ],
+     [
+      4.4953807546324285,
+      -16.394863581953967
+     ],
+     [
+      2.365942716321113,
+      -16.834557168606697
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 14,
+    "operation": "cut",
+    "targets": [
+     "P09 Output"
+    ]
    }
   },
   {
@@ -5716,7 +6420,7 @@
     "base": [
      0,
      0,
-     58
+     48
     ],
     "height": 1,
     "operation": "join",
@@ -5732,10 +6436,26 @@
     "base": [
      0,
      0,
-     59
+     49
     ],
     "height": 26,
     "operation": "join",
+    "targets": [
+     "P09 Output"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 9,
+    "base": [
+     0,
+     0,
+     35
+    ],
+    "height": 41,
+    "operation": "cut",
     "targets": [
      "P09 Output"
     ]
@@ -5748,7 +6468,7 @@
     "base": [
      "outPitch / 2 * cos(30.0 deg)",
      "outPitch / 2 * sin(30.0 deg)",
-     45.2
+     35.2
     ],
     "height": 0.8,
     "operation": "join",
@@ -5764,7 +6484,7 @@
     "base": [
      "outPitch / 2 * cos(90.0 deg)",
      "outPitch / 2 * sin(90.0 deg)",
-     45.2
+     35.2
     ],
     "height": 0.8,
     "operation": "join",
@@ -5780,7 +6500,7 @@
     "base": [
      "outPitch / 2 * cos(150.0 deg)",
      "outPitch / 2 * sin(150.0 deg)",
-     45.2
+     35.2
     ],
     "height": 0.8,
     "operation": "join",
@@ -5796,7 +6516,7 @@
     "base": [
      "outPitch / 2 * cos(210.0 deg)",
      "outPitch / 2 * sin(210.0 deg)",
-     45.2
+     35.2
     ],
     "height": 0.8,
     "operation": "join",
@@ -5812,7 +6532,7 @@
     "base": [
      "outPitch / 2 * cos(270.0 deg)",
      "outPitch / 2 * sin(270.0 deg)",
-     45.2
+     35.2
     ],
     "height": 0.8,
     "operation": "join",
@@ -5828,7 +6548,7 @@
     "base": [
      "outPitch / 2 * cos(330.0 deg)",
      "outPitch / 2 * sin(330.0 deg)",
-     45.2
+     35.2
     ],
     "height": 0.8,
     "operation": "join",
@@ -5841,7 +6561,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": 45
+    "offset": 35
    }
   },
   {
@@ -5927,7 +6647,7 @@
      "outPitch / 2 * sin(30.0 deg)",
      15
     ],
-    "height": 35,
+    "height": 25,
     "operation": "new",
     "body_name": "Follower axle 1"
    }
@@ -6050,84 +6770,6 @@
    }
   },
   {
-   "command": "sketch.create",
-   "params": {
-    "plane": "XY",
-    "offset": 35
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     "outPitch / 2 * cos(30.0 deg)",
-     "outPitch / 2 * sin(30.0 deg)"
-    ],
-    "diameter": "pinDia"
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     "outPitch / 2 * cos(30.0 deg)",
-     "outPitch / 2 * sin(30.0 deg)"
-    ],
-    "diameter": 5
-   }
-  },
-  {
-   "command": "sketch.finish",
-   "params": {}
-  },
-  {
-   "command": "solid.extrude",
-   "params": {
-    "distance": 5,
-    "operation": "new",
-    "body_name": "625ZZ roller 1-4"
-   }
-  },
-  {
-   "command": "sketch.create",
-   "params": {
-    "plane": "XY",
-    "offset": 40
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     "outPitch / 2 * cos(30.0 deg)",
-     "outPitch / 2 * sin(30.0 deg)"
-    ],
-    "diameter": "pinDia"
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     "outPitch / 2 * cos(30.0 deg)",
-     "outPitch / 2 * sin(30.0 deg)"
-    ],
-    "diameter": 5
-   }
-  },
-  {
-   "command": "sketch.finish",
-   "params": {}
-  },
-  {
-   "command": "solid.extrude",
-   "params": {
-    "distance": 5,
-    "operation": "new",
-    "body_name": "625ZZ roller 1-5"
-   }
-  },
-  {
    "command": "solid.cylinder",
    "params": {
     "diameter": 5,
@@ -6136,7 +6778,7 @@
      "outPitch / 2 * sin(90.0 deg)",
      15
     ],
-    "height": 35,
+    "height": 25,
     "operation": "new",
     "body_name": "Follower axle 2"
    }
@@ -6259,84 +6901,6 @@
    }
   },
   {
-   "command": "sketch.create",
-   "params": {
-    "plane": "XY",
-    "offset": 35
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     "outPitch / 2 * cos(90.0 deg)",
-     "outPitch / 2 * sin(90.0 deg)"
-    ],
-    "diameter": "pinDia"
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     "outPitch / 2 * cos(90.0 deg)",
-     "outPitch / 2 * sin(90.0 deg)"
-    ],
-    "diameter": 5
-   }
-  },
-  {
-   "command": "sketch.finish",
-   "params": {}
-  },
-  {
-   "command": "solid.extrude",
-   "params": {
-    "distance": 5,
-    "operation": "new",
-    "body_name": "625ZZ roller 2-4"
-   }
-  },
-  {
-   "command": "sketch.create",
-   "params": {
-    "plane": "XY",
-    "offset": 40
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     "outPitch / 2 * cos(90.0 deg)",
-     "outPitch / 2 * sin(90.0 deg)"
-    ],
-    "diameter": "pinDia"
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     "outPitch / 2 * cos(90.0 deg)",
-     "outPitch / 2 * sin(90.0 deg)"
-    ],
-    "diameter": 5
-   }
-  },
-  {
-   "command": "sketch.finish",
-   "params": {}
-  },
-  {
-   "command": "solid.extrude",
-   "params": {
-    "distance": 5,
-    "operation": "new",
-    "body_name": "625ZZ roller 2-5"
-   }
-  },
-  {
    "command": "solid.cylinder",
    "params": {
     "diameter": 5,
@@ -6345,7 +6909,7 @@
      "outPitch / 2 * sin(150.0 deg)",
      15
     ],
-    "height": 35,
+    "height": 25,
     "operation": "new",
     "body_name": "Follower axle 3"
    }
@@ -6468,84 +7032,6 @@
    }
   },
   {
-   "command": "sketch.create",
-   "params": {
-    "plane": "XY",
-    "offset": 35
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     "outPitch / 2 * cos(150.0 deg)",
-     "outPitch / 2 * sin(150.0 deg)"
-    ],
-    "diameter": "pinDia"
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     "outPitch / 2 * cos(150.0 deg)",
-     "outPitch / 2 * sin(150.0 deg)"
-    ],
-    "diameter": 5
-   }
-  },
-  {
-   "command": "sketch.finish",
-   "params": {}
-  },
-  {
-   "command": "solid.extrude",
-   "params": {
-    "distance": 5,
-    "operation": "new",
-    "body_name": "625ZZ roller 3-4"
-   }
-  },
-  {
-   "command": "sketch.create",
-   "params": {
-    "plane": "XY",
-    "offset": 40
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     "outPitch / 2 * cos(150.0 deg)",
-     "outPitch / 2 * sin(150.0 deg)"
-    ],
-    "diameter": "pinDia"
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     "outPitch / 2 * cos(150.0 deg)",
-     "outPitch / 2 * sin(150.0 deg)"
-    ],
-    "diameter": 5
-   }
-  },
-  {
-   "command": "sketch.finish",
-   "params": {}
-  },
-  {
-   "command": "solid.extrude",
-   "params": {
-    "distance": 5,
-    "operation": "new",
-    "body_name": "625ZZ roller 3-5"
-   }
-  },
-  {
    "command": "solid.cylinder",
    "params": {
     "diameter": 5,
@@ -6554,7 +7040,7 @@
      "outPitch / 2 * sin(210.0 deg)",
      15
     ],
-    "height": 35,
+    "height": 25,
     "operation": "new",
     "body_name": "Follower axle 4"
    }
@@ -6677,84 +7163,6 @@
    }
   },
   {
-   "command": "sketch.create",
-   "params": {
-    "plane": "XY",
-    "offset": 35
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     "outPitch / 2 * cos(210.0 deg)",
-     "outPitch / 2 * sin(210.0 deg)"
-    ],
-    "diameter": "pinDia"
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     "outPitch / 2 * cos(210.0 deg)",
-     "outPitch / 2 * sin(210.0 deg)"
-    ],
-    "diameter": 5
-   }
-  },
-  {
-   "command": "sketch.finish",
-   "params": {}
-  },
-  {
-   "command": "solid.extrude",
-   "params": {
-    "distance": 5,
-    "operation": "new",
-    "body_name": "625ZZ roller 4-4"
-   }
-  },
-  {
-   "command": "sketch.create",
-   "params": {
-    "plane": "XY",
-    "offset": 40
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     "outPitch / 2 * cos(210.0 deg)",
-     "outPitch / 2 * sin(210.0 deg)"
-    ],
-    "diameter": "pinDia"
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     "outPitch / 2 * cos(210.0 deg)",
-     "outPitch / 2 * sin(210.0 deg)"
-    ],
-    "diameter": 5
-   }
-  },
-  {
-   "command": "sketch.finish",
-   "params": {}
-  },
-  {
-   "command": "solid.extrude",
-   "params": {
-    "distance": 5,
-    "operation": "new",
-    "body_name": "625ZZ roller 4-5"
-   }
-  },
-  {
    "command": "solid.cylinder",
    "params": {
     "diameter": 5,
@@ -6763,7 +7171,7 @@
      "outPitch / 2 * sin(270.0 deg)",
      15
     ],
-    "height": 35,
+    "height": 25,
     "operation": "new",
     "body_name": "Follower axle 5"
    }
@@ -6886,84 +7294,6 @@
    }
   },
   {
-   "command": "sketch.create",
-   "params": {
-    "plane": "XY",
-    "offset": 35
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     "outPitch / 2 * cos(270.0 deg)",
-     "outPitch / 2 * sin(270.0 deg)"
-    ],
-    "diameter": "pinDia"
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     "outPitch / 2 * cos(270.0 deg)",
-     "outPitch / 2 * sin(270.0 deg)"
-    ],
-    "diameter": 5
-   }
-  },
-  {
-   "command": "sketch.finish",
-   "params": {}
-  },
-  {
-   "command": "solid.extrude",
-   "params": {
-    "distance": 5,
-    "operation": "new",
-    "body_name": "625ZZ roller 5-4"
-   }
-  },
-  {
-   "command": "sketch.create",
-   "params": {
-    "plane": "XY",
-    "offset": 40
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     "outPitch / 2 * cos(270.0 deg)",
-     "outPitch / 2 * sin(270.0 deg)"
-    ],
-    "diameter": "pinDia"
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     "outPitch / 2 * cos(270.0 deg)",
-     "outPitch / 2 * sin(270.0 deg)"
-    ],
-    "diameter": 5
-   }
-  },
-  {
-   "command": "sketch.finish",
-   "params": {}
-  },
-  {
-   "command": "solid.extrude",
-   "params": {
-    "distance": 5,
-    "operation": "new",
-    "body_name": "625ZZ roller 5-5"
-   }
-  },
-  {
    "command": "solid.cylinder",
    "params": {
     "diameter": 5,
@@ -6972,7 +7302,7 @@
      "outPitch / 2 * sin(330.0 deg)",
      15
     ],
-    "height": 35,
+    "height": 25,
     "operation": "new",
     "body_name": "Follower axle 6"
    }
@@ -7098,85 +7428,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": 35
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     "outPitch / 2 * cos(330.0 deg)",
-     "outPitch / 2 * sin(330.0 deg)"
-    ],
-    "diameter": "pinDia"
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     "outPitch / 2 * cos(330.0 deg)",
-     "outPitch / 2 * sin(330.0 deg)"
-    ],
-    "diameter": 5
-   }
-  },
-  {
-   "command": "sketch.finish",
-   "params": {}
-  },
-  {
-   "command": "solid.extrude",
-   "params": {
-    "distance": 5,
-    "operation": "new",
-    "body_name": "625ZZ roller 6-4"
-   }
-  },
-  {
-   "command": "sketch.create",
-   "params": {
-    "plane": "XY",
-    "offset": 40
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     "outPitch / 2 * cos(330.0 deg)",
-     "outPitch / 2 * sin(330.0 deg)"
-    ],
-    "diameter": "pinDia"
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     "outPitch / 2 * cos(330.0 deg)",
-     "outPitch / 2 * sin(330.0 deg)"
-    ],
-    "diameter": 5
-   }
-  },
-  {
-   "command": "sketch.finish",
-   "params": {}
-  },
-  {
-   "command": "solid.extrude",
-   "params": {
-    "distance": 5,
-    "operation": "new",
-    "body_name": "625ZZ roller 6-5"
-   }
-  },
-  {
-   "command": "sketch.create",
-   "params": {
-    "plane": "XY",
-    "offset": 73
+    "offset": 63
    }
   },
   {
@@ -7237,7 +7489,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": 45
+    "offset": 35
    }
   },
   {
@@ -7318,7 +7570,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": 54.6
+    "offset": 44.6
    }
   },
   {
@@ -7409,7 +7661,7 @@
      0,
      0
     ],
-    "diameter": 94
+    "diameter": 90
    }
   },
   {
@@ -7419,7 +7671,7 @@
      0,
      0
     ],
-    "diameter": 54
+    "diameter": 60
    }
   },
   {
@@ -7620,7 +7872,7 @@
      "outPitch / 2 * sin(0.0 deg)",
      19
     ],
-    "height": 27,
+    "height": 17,
     "operation": "join",
     "targets": [
      "P11 Axle bridge"
@@ -7636,7 +7888,7 @@
      "outPitch / 2 * sin(60.0 deg)",
      19
     ],
-    "height": 27,
+    "height": 17,
     "operation": "join",
     "targets": [
      "P11 Axle bridge"
@@ -7652,7 +7904,7 @@
      "outPitch / 2 * sin(120.0 deg)",
      19
     ],
-    "height": 27,
+    "height": 17,
     "operation": "join",
     "targets": [
      "P11 Axle bridge"
@@ -7668,7 +7920,7 @@
      "outPitch / 2 * sin(180.0 deg)",
      19
     ],
-    "height": 27,
+    "height": 17,
     "operation": "join",
     "targets": [
      "P11 Axle bridge"
@@ -7684,7 +7936,7 @@
      "outPitch / 2 * sin(240.0 deg)",
      19
     ],
-    "height": 27,
+    "height": 17,
     "operation": "join",
     "targets": [
      "P11 Axle bridge"
@@ -7700,7 +7952,7 @@
      "outPitch / 2 * sin(300.0 deg)",
      19
     ],
-    "height": 27,
+    "height": 17,
     "operation": "join",
     "targets": [
      "P11 Axle bridge"
@@ -7711,7 +7963,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": 33.5
+    "offset": 23.5
    }
   },
   {
@@ -7795,7 +8047,7 @@
     "base": [
      "outPitch / 2 * cos(0.0 deg)",
      "outPitch / 2 * sin(0.0 deg)",
-     34.6
+     24.6
     ],
     "height": 20,
     "operation": "new",
@@ -7809,7 +8061,7 @@
     "base": [
      "outPitch / 2 * cos(0.0 deg)",
      "outPitch / 2 * sin(0.0 deg)",
-     54.6
+     44.6
     ],
     "height": 3,
     "operation": "join",
@@ -7825,7 +8077,7 @@
     "base": [
      "outPitch / 2 * cos(60.0 deg)",
      "outPitch / 2 * sin(60.0 deg)",
-     34.6
+     24.6
     ],
     "height": 20,
     "operation": "new",
@@ -7839,7 +8091,7 @@
     "base": [
      "outPitch / 2 * cos(60.0 deg)",
      "outPitch / 2 * sin(60.0 deg)",
-     54.6
+     44.6
     ],
     "height": 3,
     "operation": "join",
@@ -7855,7 +8107,7 @@
     "base": [
      "outPitch / 2 * cos(120.0 deg)",
      "outPitch / 2 * sin(120.0 deg)",
-     34.6
+     24.6
     ],
     "height": 20,
     "operation": "new",
@@ -7869,7 +8121,7 @@
     "base": [
      "outPitch / 2 * cos(120.0 deg)",
      "outPitch / 2 * sin(120.0 deg)",
-     54.6
+     44.6
     ],
     "height": 3,
     "operation": "join",
@@ -7885,7 +8137,7 @@
     "base": [
      "outPitch / 2 * cos(180.0 deg)",
      "outPitch / 2 * sin(180.0 deg)",
-     34.6
+     24.6
     ],
     "height": 20,
     "operation": "new",
@@ -7899,7 +8151,7 @@
     "base": [
      "outPitch / 2 * cos(180.0 deg)",
      "outPitch / 2 * sin(180.0 deg)",
-     54.6
+     44.6
     ],
     "height": 3,
     "operation": "join",
@@ -7915,7 +8167,7 @@
     "base": [
      "outPitch / 2 * cos(240.0 deg)",
      "outPitch / 2 * sin(240.0 deg)",
-     34.6
+     24.6
     ],
     "height": 20,
     "operation": "new",
@@ -7929,7 +8181,7 @@
     "base": [
      "outPitch / 2 * cos(240.0 deg)",
      "outPitch / 2 * sin(240.0 deg)",
-     54.6
+     44.6
     ],
     "height": 3,
     "operation": "join",
@@ -7945,7 +8197,7 @@
     "base": [
      "outPitch / 2 * cos(300.0 deg)",
      "outPitch / 2 * sin(300.0 deg)",
-     34.6
+     24.6
     ],
     "height": 20,
     "operation": "new",
@@ -7959,7 +8211,7 @@
     "base": [
      "outPitch / 2 * cos(300.0 deg)",
      "outPitch / 2 * sin(300.0 deg)",
-     54.6
+     44.6
     ],
     "height": 3,
     "operation": "join",
@@ -7972,7 +8224,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": 59
+    "offset": 49
    }
   },
   {
@@ -8011,7 +8263,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": 72
+    "offset": 62
    }
   },
   {
@@ -8052,7 +8304,7 @@
     "corner": [
      -100,
      -11,
-     85
+     75
     ],
     "length": 100,
     "width": 22,
@@ -8068,7 +8320,7 @@
     "base": [
      0,
      0,
-     85
+     75
     ],
     "height": 10,
     "operation": "join",
@@ -8084,7 +8336,7 @@
     "base": [
      -100,
      0,
-     85
+     75
     ],
     "height": 10,
     "operation": "join",
@@ -8103,12 +8355,12 @@
      [
       -12.96,
       11,
-      90
+      80
      ],
      [
       -12.96,
       -11,
-      90
+      80
      ]
     ]
    }
@@ -8123,7 +8375,7 @@
      [
       -65,
       11,
-      95
+      85
      ]
     ]
    }
@@ -8132,7 +8384,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": 84
+    "offset": 74
    }
   },
   {
@@ -8193,7 +8445,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": 91.6
+    "offset": 81.6
    }
   },
   {
@@ -8257,7 +8509,7 @@
     "base": [
      -100,
      0,
-     84
+     74
     ],
     "height": 12,
     "operation": "cut",
@@ -8270,7 +8522,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": 84
+    "offset": 74
    }
   },
   {
@@ -8280,7 +8532,7 @@
      -34,
      0
     ],
-    "diameter": 10
+    "diameter": 13
    }
   },
   {
@@ -8290,7 +8542,7 @@
      -50,
      0
     ],
-    "diameter": 10
+    "diameter": 13
    }
   },
   {
@@ -8300,7 +8552,7 @@
      -66,
      0
     ],
-    "diameter": 10
+    "diameter": 13
    }
   },
   {
@@ -8310,7 +8562,7 @@
      -82,
      0
     ],
-    "diameter": 10
+    "diameter": 13
    }
   },
   {
@@ -8336,23 +8588,23 @@
     "edges": [
      [
       -34,
-      5,
-      95
+      6.5,
+      85
      ],
      [
       -50,
-      5,
-      95
+      6.5,
+      85
      ],
      [
       -66,
-      5,
-      95
+      6.5,
+      85
      ],
      [
       -82,
-      5,
-      95
+      6.5,
+      85
      ]
     ]
    }
@@ -8367,7 +8619,7 @@
      [
       -100,
       4.1,
-      95
+      85
      ]
     ]
    }
@@ -8376,7 +8628,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": 94.36
+    "offset": 84.36
    }
   },
   {
@@ -8622,7 +8874,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": 94.36
+    "offset": 84.36
    }
   },
   {
@@ -8667,7 +8919,7 @@
     "base": [
      6.01040764,
      6.01040764,
-     75.6
+     65.6
     ],
     "height": 16,
     "operation": "new",
@@ -8681,7 +8933,7 @@
     "base": [
      6.01040764,
      6.01040764,
-     91.6
+     81.6
     ],
     "height": 3,
     "operation": "join",
@@ -8694,7 +8946,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": 93.14999999999999
+    "offset": 83.14999999999999
    }
   },
   {
@@ -8729,7 +8981,7 @@
     "base": [
      -6.01040764,
      6.01040764,
-     75.6
+     65.6
     ],
     "height": 16,
     "operation": "new",
@@ -8743,7 +8995,7 @@
     "base": [
      -6.01040764,
      6.01040764,
-     91.6
+     81.6
     ],
     "height": 3,
     "operation": "join",
@@ -8756,7 +9008,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": 93.14999999999999
+    "offset": 83.14999999999999
    }
   },
   {
@@ -8791,7 +9043,7 @@
     "base": [
      -6.01040764,
      -6.01040764,
-     75.6
+     65.6
     ],
     "height": 16,
     "operation": "new",
@@ -8805,7 +9057,7 @@
     "base": [
      -6.01040764,
      -6.01040764,
-     91.6
+     81.6
     ],
     "height": 3,
     "operation": "join",
@@ -8818,7 +9070,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": 93.14999999999999
+    "offset": 83.14999999999999
    }
   },
   {
@@ -8853,7 +9105,7 @@
     "base": [
      6.01040764,
      -6.01040764,
-     75.6
+     65.6
     ],
     "height": 16,
     "operation": "new",
@@ -8867,7 +9119,7 @@
     "base": [
      6.01040764,
      -6.01040764,
-     91.6
+     81.6
     ],
     "height": 3,
     "operation": "join",
@@ -8880,7 +9132,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": 93.14999999999999
+    "offset": 83.14999999999999
    }
   },
   {
@@ -8946,7 +9198,7 @@
     "at": {
      "occurrence": "Crank",
      "point": [
-      0.6,
+      0.5,
       0,
       0
      ],
@@ -9032,7 +9284,7 @@
     "bodies": [
      "P01 Track"
     ],
-    "name": "Fluted graphite",
+    "name": "Compact graphite",
     "color": "#3A424D"
    }
   },
@@ -9261,33 +9513,21 @@
      "625ZZ roller 1-1",
      "625ZZ roller 1-2",
      "625ZZ roller 1-3",
-     "625ZZ roller 1-4",
-     "625ZZ roller 1-5",
      "625ZZ roller 2-1",
      "625ZZ roller 2-2",
      "625ZZ roller 2-3",
-     "625ZZ roller 2-4",
-     "625ZZ roller 2-5",
      "625ZZ roller 3-1",
      "625ZZ roller 3-2",
      "625ZZ roller 3-3",
-     "625ZZ roller 3-4",
-     "625ZZ roller 3-5",
      "625ZZ roller 4-1",
      "625ZZ roller 4-2",
      "625ZZ roller 4-3",
-     "625ZZ roller 4-4",
-     "625ZZ roller 4-5",
      "625ZZ roller 5-1",
      "625ZZ roller 5-2",
      "625ZZ roller 5-3",
-     "625ZZ roller 5-4",
-     "625ZZ roller 5-5",
      "625ZZ roller 6-1",
      "625ZZ roller 6-2",
-     "625ZZ roller 6-3",
-     "625ZZ roller 6-4",
-     "625ZZ roller 6-5"
+     "625ZZ roller 6-3"
     ],
     "name": "Roller bearing envelopes",
     "color": "#ADBDCD"
@@ -9370,17 +9610,17 @@
      [
       -3.75,
       0.96,
-      94.36
+      84.36
      ],
      [
       0,
       1.68,
-      94.36
+      84.36
      ],
      [
       6,
       1.68,
-      94.36
+      84.36
      ]
     ],
     "color": "#202831",
@@ -9395,7 +9635,7 @@
      [
       12,
       0,
-      94.36
+      84.36
      ]
     ],
     "color": "#FFF2D8",
@@ -9408,9 +9648,9 @@
     "body": "P04 Front race",
     "faces": [
      [
-      27,
+      26,
       0,
-      83.36
+      73.36
      ]
     ],
     "color": "#F16A25",
@@ -9623,38 +9863,26 @@
      "625ZZ roller 1-1",
      "625ZZ roller 1-2",
      "625ZZ roller 1-3",
-     "625ZZ roller 1-4",
-     "625ZZ roller 1-5",
      "Follower axle 2",
      "625ZZ roller 2-1",
      "625ZZ roller 2-2",
      "625ZZ roller 2-3",
-     "625ZZ roller 2-4",
-     "625ZZ roller 2-5",
      "Follower axle 3",
      "625ZZ roller 3-1",
      "625ZZ roller 3-2",
      "625ZZ roller 3-3",
-     "625ZZ roller 3-4",
-     "625ZZ roller 3-5",
      "Follower axle 4",
      "625ZZ roller 4-1",
      "625ZZ roller 4-2",
      "625ZZ roller 4-3",
-     "625ZZ roller 4-4",
-     "625ZZ roller 4-5",
      "Follower axle 5",
      "625ZZ roller 5-1",
      "625ZZ roller 5-2",
      "625ZZ roller 5-3",
-     "625ZZ roller 5-4",
-     "625ZZ roller 5-5",
      "Follower axle 6",
      "625ZZ roller 6-1",
      "625ZZ roller 6-2",
      "625ZZ roller 6-3",
-     "625ZZ roller 6-4",
-     "625ZZ roller 6-5",
      "P11 Axle bridge"
     ]
    }

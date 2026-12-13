@@ -1,65 +1,45 @@
-# J65 Graphite · 65:1 PETG robot joint
+# J65 · Rev F
 
-[Prototype print status](Print/STATUS.md) | [Print instructions](Print/README.md) · [Pin gauge](Print/trials/Pin-fit.stl) · [SolidCraft](variants/Graphite/J65-Graphite.sc) · [STEP](cad/J65.step) · [Finish options](variants/Graphite/README.md)
+Single-stage 65:1 cycloidal robot joint. Rev F reduces mass with a shorter
+bearing stack and windows in the housing, cover, carrier and output link.
 
-[30-second team video](media/J65-Graphite-Assembly.mp4) · [Exploded animation](media/Exploded.gif) · [SolidCraft render](media/Graphite-SolidCraft.png)
+[SolidCraft](cad/J65.sc) · [STEP](cad/J65.step) · [Parts and assembly](Print/README.md) · [Print log](Print/STATUS.md) · [Physical results](tests/physical.csv) · [Revision record](reports/Revision.json)
 
-![Graphite assembly](media/Graphite-SolidCraft.png)
+![J65 Rev F assembly](docs/Assembly.png)
 
-In SolidCraft, show the **Axial stack** exploded view and select the saved
-**Assembly overview** camera. Return to assembled placement and the home
-camera before playing **Joint**. The nine groups illustrate how the parts
-fit together. See the print instructions for physical assembly.
+**Build F-01** completed four plates and ten parts. The housing, motor cradle,
+cover and link are PLA. The other parts are PETG. Fit, retention, wear,
+temperature and 5 N·m continuous operation remain unverified. Keep power off.
+The motor is a 5010 360 KV with one AS5600 and manual homing.
 
-The native ray-traced exterior image hides the 30 internal 625ZZ bearings
-to fit the renderer's triangle budget. The model includes all 156 bodies.
+## Engineering workflow
 
-**Start with the three fit trials.** The [Print folder](Print/) contains the full
-matched set of 10 production meshes. Graphite has 66 steel track pins, six
-axles supported at both ends and a centered eccentric bearing. Keep old
-versions separate. The original printed-contact design is in commit c375209.
-
-[Manual homing and firmware](Controller/README.md) · Graphite uses one
-motor AS5600. Align the P04 and P10 triangles by hand, hold still and send
-`HOME` after every reset. Joint position is an estimate. This configuration
-cannot detect gearbox slip. Power remains inhibited.
-
-Upgrading from the two-encoder baseline `7648928` requires replacing P04
-and P10. Omit P05, the output board and magnet, and both M3 × 25 screws.
-The historical AS5600 pack below supplies one spare.
-
-## Iterate in SolidCraft
-
-Use the existing Graphite tab and **Joint** study. Save before CLI review.
-Keep reproducible changes in the generator and palette.
-
-| Command from the repository root | Scope |
+| Task | Command |
 | --- | --- |
-| `python tools/team_video.py` | Rebuild the MP4 and GIF in build/ using SolidCraft CLI and FFmpeg with libass and libx264. Set FFMPEG to the executable if needed. |
-| `python check.py` | Offline generator, appearance, recorded evidence, mesh hashes and firmware checks |
-| `python check.py --review` | SolidCraft timeline and 41 poses on the saved assembly, without collisions |
-| `python check.py --live` | Full interference sweep plus offline checks |
-| `python cad/iterate.py paint` | Stage appearance edits under build/ and verify geometry is unchanged |
-| `python variants/rebuild.py` | Stage a fresh Graphite assembly and check its motion |
-| `python variants/rebuild.py --release` | Regenerate STEP, interference, meshes, trials, engineering and slicing reports |
-| `python tools/package_print.py` | Verify and package the matched print set under build/ |
+| Verify recorded evidence and generate the revision manifest | `python check.py -q` |
+| Replay 41 saved poses without collisions | `python check.py --review` |
+| Stage a new SolidCraft assembly and replay motion | `python tools/rebuild.py` |
+| Stage a full release with interference checks and analysis slices | `python tools/rebuild.py --release` |
+| Package the checked print set | `python tools/package_print.py` |
 
-### Compact65 experiment
+[drive.py](cad/drive.py) owns the revision, shared dimensions and part names.
+[make.py](cad/make.py) builds each component. In SolidCraft select **Joint**
+for motion or **Axial stack** for the exploded view. See the
+[revision procedure](docs/README.txt) before promoting changes.
 
-[Design review](variants/Compact65/views/Compact65-review.pdf) · [P08 stress](variants/Compact65/fea/P08-stress.pdf) · [Reproduction notes](variants/Compact65/README.md)
+GitHub Actions runs offline checks on pushes and pull requests and attaches
+a manifest to each successful run. Git history preserves superseded geometry.
+[Rev E and the previous experiments](https://github.com/RyanHailey21/J65-Graphite/tree/dab4d5f)
+use different hardware. Their FEA, prices and print instructions do not apply.
 
-| Command | Result |
-| --- | --- |
-| `python tools/review.py` | Rebuild both reports from saved evidence with pdfLaTeX |
-| `python tools/review.py --solve` | Replay the fixed FieldCraft case and verify the solution before refreshing figures and reports |
-| `python variants/Compact65/compare.py --release` | Build both designs under `build/` and run the geometry screen and both slice comparisons |
+## Codex workflow review
 
-See [rebuild notes](docs/README.txt) for dependencies and commissioning.
-The [hardware estimate](purchasing/Amazon-US-2026-12-11.csv) from December 11,
-2026 was $89.14 for whole packs, above the $60 goal. Supplied motor, tools,
-consumables other than PETG, taxes and freight are separate. Verify prices,
-delivery and controller headroom before ordering. Continuous 5 N·m duty
-and physical fit remain unverified.
+[AGENTS.md](AGENTS.md) directs Codex to call
+[sol_reviewer](.codex/agents/sol_reviewer.toml) before baseline or release
+commits and major revision handoffs. The parent reviews Sol's workflow edits
+and reruns affected checks. Routine print updates and Git commands outside
+Codex do not trigger Sol. For an extra review, ask Codex to “Run the Sol
+reviewer.”
 
 ## Controller selection
 
@@ -86,5 +66,4 @@ would still exceed the 4.9 A guard at 55% efficiency. The current proxy assumes 
 phase-current and torque conventions. Check actual torque per amp, peak excursions and
 thermal limits separately. Record board revision, shunt, amplifier, measured channel
 slopes, offsets, polarity, phase mapping and protection checks with each test.
-Use independent instrumentation for hold and stroke qualification. The old
-guide's output encoder, centering and serial instructions are obsolete.
+Use independent instrumentation for hold and stroke qualification.

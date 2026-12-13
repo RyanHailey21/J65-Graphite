@@ -1,0 +1,71 @@
+"""Stage a native SolidCraft preview and check its motion under build/."""
+import argparse
+from pathlib import Path
+import os
+import shutil
+import subprocess
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from cad.drive import REVISION, PARTS, mesh_name
+
+root = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(description=__doc__)
+mode = parser.add_mutually_exclusive_group()
+mode.add_argument("--cad-only", action="store_true", help="Export SC, STEP and measurements only")
+mode.add_argument("--release", action="store_true", help="Run full interference, engineering, mesh and slice checks")
+args = parser.parse_args()
+cli = shutil.which("solidcraft-cli") or Path(os.getenv("LOCALAPPDATA","")) / "Programs/SolidCraft/solidcraft-cli.exe"
+slicer = shutil.which("prusa-slicer") or Path(os.getenv("ProgramFiles","")) / "Prusa3D/PrusaSlicer/prusa-slicer-console.exe"
+if not Path(cli).is_file() or (args.release and not Path(slicer).is_file()):
+    parser.error("Install SolidCraft CLI and, for a full run, PrusaSlicer")
+mode_name = "release" if args.release else "cad" if args.cad_only else "preview"
+for run_id in range(1, 10000):
+    out = root / "build" / f"rev-{REVISION}" / f"{mode_name}-{run_id:03}"
+    try:
+        out.mkdir(parents=True)
+        break
+    except FileExistsError:
+        continue
+else:
+    parser.error("No available build number")
+print(out, flush=True)
+for folder in (("cad","reports","Print/trials","slice") if args.release else ("cad","reports")):
+    (out/folder).mkdir(parents=True,exist_ok=True)
+
+
+def run(*cmd, log=None):
+    if log:
+        with (out/"reports"/log).open("w") as stream:
+            subprocess.run(cmd, cwd=out, stdout=stream, stderr=subprocess.STDOUT, check=True)
+    else:
+        subprocess.run(cmd, cwd=out, check=True)
+
+
+py = sys.executable
+model = "J65.sc"
+run(py, root/"cad/make.py")
+if not (args.release or args.cad_only):
+    run(cli, "run", "cad/J65.json", "--save", model, "--quiet")
+    run(py, root/"check.py", "--review", "--model", model)
+    sys.exit()
+run(cli, "run", "cad/J65.json", "--save", model, "--out", "cad/J65.step", "--json-out", "reports/measure.json")
+if args.cad_only:
+    sys.exit()
+run(cli, "run", root/"tests/J65-test.json", "--in", model, "--results", "--json-out", "reports/Motion.json", log="motion.log")
+for tool in ("print","verify","coupon","curvature","quick"):
+    run(py,root/"tools"/(tool+".py"),log=tool+".log")
+for tool, log in [("check_seats","Seats.txt"), ("check_disc","Disc.txt"), ("check_finish","Finish.txt"), ("validate","Results.txt")]:
+    run(py,root/"tools"/(tool+".py"),log=log)
+run(py,root/"tools/gauge.py",log="gauge.log")
+for mesh in sorted((out/"Print").rglob("*.stl")):
+    part = mesh.stem
+    support = part in ("P01","P04","P09")
+    opts = ["--support-material"] if support else []
+    if part in ("P06","P07","P08","P09","P10","P11"):
+        opts.extend(["--fill-density","100%","--fill-pattern","rectilinear"])
+    run(slicer,"--load",root/"Print/profile.ini","--export-gcode",*opts,"-o","slice/"+part+".gcode",mesh,log=part+".log")
+run(py,root/"tools/fastpaths.py",log="pathcheck.log")
+
+# Analysis tools use short part IDs until the release set is complete.
+for part in PARTS:
+    (out/"Print"/f"{part}.stl").rename(out/"Print"/mesh_name(part))

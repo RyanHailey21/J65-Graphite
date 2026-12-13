@@ -22,7 +22,7 @@ for i,(s,name) in enumerate(zip(a,n)):
  if name.startswith('P') and name[1:3].isdigit() and name[:3] not in seen:
   seen.add(name[:3])
   print(name,round(b.xlen,2),round(b.ylen,2),round(b.zlen,2),round(b.zmin,2),s.isValid(),flush=True)
-  if name[:3] in ['P05','P08']:s1=s.rotate((0,0,0),(1,0,0),180)
+  if name[:3] in ['P08']:s1=s.rotate((0,0,0),(1,0,0),180)
   else:s1=s
   q=s1.BoundingBox();s1=s1.translate((-(q.xmin+q.xmax)/2,-(q.ymin+q.ymax)/2,-q.zmin))
   s1.exportStl('Print/'+name.split(' ')[0]+'.stl',tolerance=.025,angularTolerance=.07,relative=False)

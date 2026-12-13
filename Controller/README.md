@@ -1,4 +1,4 @@
-# Graphite · Motor encoder and manual home
+# J65 · Motor encoder and manual home
 
 Fit one AS5600 on P03, facing the motor magnet in P06. The firmware reads
 address 0x36 on Wire with SDA 19 and SCL 18. Leave the former output

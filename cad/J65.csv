@@ -1,8 +1,8 @@
 name,expression,unit,comment
 ringCount,66,,Integral lobes - pattern topology fixed
 lobes,ringCount - 1,,Disc lobes
-pitchRad,58.5 mm,mm,Track center radius
-ecc,0.6 mm,mm,Fixed mate offset and crank step must match
+pitchRad,54 mm,mm,Track center radius
+ecc,0.5 mm,mm,Fixed mate offset and crank step must match
 trackRad,1.5 mm,mm,Integral circular land
 relief,0.18 mm,mm,Normal running allowance
 toolRad,trackRad + relief,mm,Envelope
@@ -11,6 +11,6 @@ outPitch,76 mm,mm,Follower pitch
 pinDia,16 mm,mm,Integral PETG posts
 pinGap,0.20 mm,mm,Radial clearance
 windowDia,pinDia + 2 * (ecc + pinGap),mm,Follower bore
-discThick,26 mm,mm,Fixed stack
-caseDia,132 mm,mm,Track wall OD
+discThick,16 mm,mm,Fixed stack
+caseDia,116.8 mm,mm,Track wall OD
 ratio,lobes,,Load turns once per this many motor turns

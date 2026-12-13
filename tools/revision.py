@@ -1,0 +1,151 @@
+"""Seal reviewed geometry once and assemble the current revision's evidence offline."""
+import argparse
+import csv
+from dataclasses import asdict
+from datetime import date
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+
+from cad.drive import ACTIVE, CHANGE, PARTS, REVISION
+
+ROOT = Path(__file__).resolve().parents[1]
+SEAL = ROOT / "reports/Revision.json"
+STATUS = ROOT / "Print/STATUS.md"
+TESTS = ROOT / "tests/physical.csv"
+OUTPUT = ROOT / "build" / f"rev-{REVISION}" / "manifest.json"
+FIELDS = "revision,design_sha256,build,date,test,result,observation,evidence".split(",")
+
+
+def digest(path):
+    data = path.read_bytes()
+    if path.suffix in {".json", ".csv", ".txt", ".ini", ".md", ".py"}:
+        data = data.replace(b"\r\n", b"\n")
+    return sha256(data).hexdigest()
+
+
+def design():
+    files = [ROOT / "cad" / ("J65." + ext) for ext in ("sc", "step", "json", "csv")]
+    files.extend((ROOT / "Print").rglob("*.stl"))
+    hashes = {p.relative_to(ROOT).as_posix(): digest(p) for p in sorted(files)}
+    inputs = dict(parameters=asdict(ACTIVE), parts=PARTS, files=hashes)
+    identity = sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()
+    return dict(revision=REVISION, change=CHANGE, design_sha256=identity, **inputs,
+                print_log="Print/STATUS.md", physical_tests="tests/physical.csv")
+
+
+def print_events(text):
+    events = []
+    sliced = {}
+    for line in text.splitlines():
+        if not line.startswith("|") or line.startswith(("| Local time", "| ---")):
+            continue
+        stamp, file, key, event, printer, duration, weight, state = (
+            x.strip() for x in line.strip("|").split("|"))
+        if not re.fullmatch("[a-f0-9]{64}", key):
+            raise ValueError("Expected full G-code SHA-256")
+        if event == "Sliced":
+            sliced[key] = file
+        elif event not in {"Sent", "Restarted"} or sliced.get(key) != file:
+            raise ValueError(f"Missing matching slice for {file}")
+        ids = re.findall(r"\bP[0-9]{2}\b", file)
+        if not ids or set(ids) - PARTS.keys():
+            raise ValueError(f"Use hyphen-separated P numbers in {file}")
+        events.append(dict(time=stamp, file=file.strip("`"), sha256=key,
+                           parts=ids, event=event, printer=printer, estimate=duration,
+                           filament=weight, status=state))
+    return events
+
+
+def validate_row(row, identity, events):
+    if set(row) != set(FIELDS) or not all(row.values()):
+        raise ValueError("Missing or extra physical test fields")
+    if row["revision"] != REVISION or row["design_sha256"] != identity:
+        raise ValueError("Physical result belongs to a different design")
+    date.fromisoformat(row["date"])
+    if not re.fullmatch(REVISION + r"-[0-9]{2,}", row["build"]):
+        raise ValueError("Expected a revision and build number")
+    if row["result"] not in {"pass", "fail", "inconclusive"}:
+        raise ValueError("Invalid result")
+    if row["test"] == "print":
+        completed = {e["sha256"]: e for e in events if e["event"] in {"Sent","Restarted"}
+                     and e["status"].startswith("Finished")}
+        keys = row["evidence"].split()
+        if not set(keys) <= completed.keys():
+            raise ValueError("Unconfirmed plate")
+        parts = [p for key in keys for p in completed[key]["parts"]]
+        if row["result"] == "pass" and sorted(parts) != sorted(PARTS):
+            raise ValueError("Incomplete or duplicate production parts")
+    else:
+        path = (ROOT / row["evidence"]).resolve()
+        if not path.is_relative_to(ROOT / "tests/data") or not path.is_file():
+            raise ValueError("Provide a raw evidence file under tests/data/")
+        if not path.stat().st_size:
+            raise ValueError("Empty evidence file")
+        row["evidence_sha256"] = digest(path)
+
+
+def encode(obj):
+    return json.dumps(obj, indent=2, sort_keys=True) + "\n"
+
+
+def verify_revision(status=None):
+    spec = design()
+    if json.loads(SEAL.read_text(encoding="utf8")) != spec:
+        raise ValueError("Design differs from reviewed revision. Review the staged release first.")
+    if status is None:
+        status = STATUS.read_text(encoding="utf8")
+    if not status.startswith(f"# J65 Rev {REVISION} ") or spec["design_sha256"] not in status:
+        raise ValueError("Print log belongs to a different design")
+    if status.count("<!-- end print events -->") != 1:
+        raise ValueError("Missing print log marker")
+    events = print_events(status)
+    with TESTS.open(encoding="utf8", newline="") as f:
+        reader = csv.DictReader(f)
+        if reader.fieldnames != FIELDS:
+            raise ValueError("Physical test schema changed")
+        results = list(reader)
+    for row in results:
+        validate_row(row, spec["design_sha256"], events)
+    paths = [TESTS, *sorted((ROOT/"Print").glob("*.ini")),
+             *sorted((ROOT/"reports").glob("*.csv")), *sorted((ROOT/"reports").glob("*.txt")),
+             ROOT/"reports/Motion.json", ROOT/"reports/measure.json"]
+    report = dict(**spec, events=events, results=results,
+                  evidence={p.relative_to(ROOT).as_posix(): digest(p) for p in paths})
+    report["evidence"]["Print/STATUS.md"] = sha256(status.encode("utf8")).hexdigest()
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT.write_text(encode(report), encoding="utf8")
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--seal", action="store_true", help="Freeze reviewed files under a new revision")
+    parser.add_argument("--record", nargs=6, metavar=("BUILD","DATE","TEST","RESULT","OBSERVATION","FILE"))
+    args = parser.parse_args()
+    if args.seal and args.record:
+        parser.error("Seal the revision before recording results")
+    if args.seal:
+        spec = design()
+        if SEAL.exists():
+            previous = json.loads(SEAL.read_text(encoding="utf8"))
+            if previous["revision"] == REVISION and previous != spec:
+                parser.error("Increment REVISION for a changed design")
+        SEAL.write_text(encode(spec), encoding="utf8")
+        print(spec["design_sha256"])
+        return
+    report = verify_revision()
+    if args.record:
+        values = [REVISION, report["design_sha256"], *args.record]
+        row = dict(zip(FIELDS, values))
+        validate_row(row, report["design_sha256"], report["events"])
+        if row not in report["results"]:
+            with TESTS.open("a", newline="", encoding="utf8") as f:
+                csv.writer(f, lineterminator="\n").writerow(values)
+            verify_revision()
+    print(OUTPUT)
+
+
+if __name__ == "__main__":
+    main()

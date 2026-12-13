@@ -22,7 +22,7 @@ def latest_jobs(rows):
             and (match := re.search(r"<!-- job: (.+?) -->", cells[1]))
         ):
             jobs[cells[0].casefold()] = (match[1], i, 3)
-        if len(cells) == 8 and cells[3] == "Sent":
+        if len(cells) == 8 and cells[3] in {"Sent", "Restarted"}:
             jobs[cells[4].casefold()] = (cells[1].strip("`"), i, 2)
     return jobs
 
@@ -40,7 +40,7 @@ def update(markdown, output, stamp):
         if printer not in jobs:
             continue
         expected, i, columns = jobs[printer]
-        if expected != filename:
+        if expected != filename or "operator report" in rows[i] or "| Finished" in rows[i]:
             continue
         if state not in {
             "Printing",
@@ -102,7 +102,7 @@ def record(markdown, event, path, printer, stamp):
     estimate = duration[1].strip() if duration else "-"
     grams = weight[1] + " g" if weight else "-"
     before, after = markdown.split(marker)
-    details = f"| `{path.name}` | {digest.hexdigest()[:12]} | {event.title()} | {printer or '-'} | {estimate} | {grams} |"
+    details = f"| `{path.name}` | {digest.hexdigest()} | {event.title()} | {printer or '-'} | {estimate} | {grams} |"
     last = before.rstrip().rpartition("\n")[2]
     if last.rsplit("|", 2)[0].endswith(details[:-1]):
         return markdown
@@ -154,13 +154,16 @@ def save_status(path, new, local=False):
 
     if reason:
         raise SystemExit(f"Saved locally. Automatic push skipped due to {reason}.")
-    git("commit", "--only", "-m", "Update Graphite print status", "--", name)
+    git("commit", "--only", "-m", "Update J65 print status", "--", name)
     commit = git("rev-parse", "HEAD")
     git("push", "--quiet", "origin", f"{commit}:refs/heads/main")
     return commit
 
 
 if __name__ == "__main__":
+    import sys
+    sys.path.insert(0, str(report.parents[1]))
+    from tools.revision import verify_revision
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--local", action="store_true", help="Skip Git commit and push")
     commands = parser.add_subparsers(dest="event")
@@ -180,9 +183,12 @@ if __name__ == "__main__":
         new = refresh(old, stamp)
     if new != old:
         try:
+            verify_revision(new)
             commit = save_status(report, new, args.local)
             if commit:
                 print(f"Published {report.name} at {commit[:7]}")
+        except ValueError as exc:
+            parser.error(f"{exc}. Check the log and record the slice before its transfer. Never resend a job.")
         except (subprocess.SubprocessError, FileNotFoundError) as exc:
             raise SystemExit(
                 f"Check {report.name} and git status before retrying Git. "

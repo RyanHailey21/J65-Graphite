@@ -1,0 +1,31 @@
+"""Check native parameters and joints independently of the CLI."""
+import csv
+import json
+from pathlib import Path
+import unittest
+from zipfile import ZipFile
+
+from cad.drive import ACTIVE as drive
+
+source = Path(__file__).resolve().parents[1]
+
+
+class Assembly(unittest.TestCase):
+    def test_interface(self):
+        with ZipFile(source / "cad/J65.sc") as model:
+            saved = json.loads(model.read("document.json"))
+        params = {p["name"]: p["expr"] for p in saved["params"]}
+        with (source / "cad/J65.csv").open(encoding="utf8", newline="") as f:
+            for row in csv.DictReader(f):
+                self.assertEqual(params[row["name"]], row["expression"], row["name"])
+        self.assertEqual(len(saved["appearances"]["bodies"]), drive.body_count)
+        assembly = saved["assembly"]
+        joints = {j["id"]: j["name"] for j in assembly["joints"]}
+        orbit = next(j for j in assembly["joints"] if j["name"] == "Orbit")
+        self.assertEqual(orbit["a"]["snap"]["point"], [drive.eccentricity, 0, 0])
+        commands = json.loads((source / "cad/J65.json").read_bytes())["commands"]
+        links = [c["params"] for c in commands if c["command"] == "joint.motion_link"]
+        self.assertCountEqual(
+            [(joints[l["a"]], joints[l["b"]], l["ratio"]) for l in assembly["links"]],
+            [(p["a"], p["b"], p["ratio"]) for p in links],
+        )

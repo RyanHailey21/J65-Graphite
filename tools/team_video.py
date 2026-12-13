@@ -1,4 +1,4 @@
-"""Render the saved Graphite model in SolidCraft and stage the captioned team video under build/."""
+"""Render the saved J65 model in SolidCraft and stage the captioned team video under build/."""
 import subprocess as sp
 from pathlib import Path
 import json,subprocess,os
@@ -11,7 +11,7 @@ if not ff:
 work=tempfile.TemporaryDirectory(dir=root/"build")
 os.chdir(work.name)
 cli=shutil.which("solidcraft-cli") or Path(os.environ["LOCALAPPDATA"])/"Programs/SolidCraft/solidcraft-cli.exe"
-model=root/'variants/Graphite/J65-Graphite.sc'
+model=root/'cad/J65.sc'
 names=[b['name'] for b in json.loads((root/'reports/measure.json').read_text())['bodies']]
 internal=('Track dowel','625ZZ','Follower axle','P07 ','P08 ','P11 ','6005 inner','6005 outer','Bell screw')
 def cmd(command,**params):return dict(command=command,params=params)
@@ -69,7 +69,7 @@ def rect(start,end,x,y,w,h,color):
 def label(t0,t1,x,y,s,color=muted):
  draw(t0,t1,x,y,s,29,color,'Consolas',r'\fsp2')
 rect(0,30,74,65,11,35,orange)
-draw(0,30,101,53,'J65   /   GRAPHITE',42,white,'Segoe UI Semibold',r'\fsp2')
+draw(0,30,101,53,'J65   /   CYCLOIDAL DRIVE',42,white,'Segoe UI Semibold',r'\fsp2')
 for a,b in [(0,7.2),(19.2,30)]:rect(a,b,74,169,572,2,dim)
 for a,b in [(0,7.2),(19.2,30)]: label(a,b,74,973,'SOLIDCRAFT   /   MOTION STUDY')
 for i,(start,end,kicker,a,b,lines,value,detail) in enumerate([
@@ -104,12 +104,12 @@ Path('titles.ass').write_text(ass,encoding='utf8')
 args=[ff,'-loglevel','error','-y']
 for src in ['Sweep','Drive','Home','Assembly']:args+=['-framerate','30','-i',f'{src}/frame-%04d.png']
 filters='[0:v]trim=end_frame=216,setpts=PTS-STARTPTS[a];[1:v]trim=end_frame=180,setpts=PTS-STARTPTS[b];[2:v]tpad=stop_mode=clone:stop=53[c];[3:v]split=2[open][close];[open]tpad=stop_mode=clone:stop=148[hold];[close]reverse[back];[hold][back]concat=n=2:v=1:a=0,pad=1920:1080:0:156:color=0x17212C[d];[a]pad=1920:1080:720:0:color=0x17212C[aa];[b]pad=1920:1080:720:0:color=0x17212C[bb];[c]pad=1920:1080:720:0:color=0x17212C[cc];[aa][d][bb][cc]concat=n=4:v=1:a=0,ass=titles.ass,format=yuv420p[out]'
-sp.run(args+['-filter_complex',filters,'-map','[out]','-c:v','libx264','-threads','6','-crf','16','-preset','fast','-movflags','+faststart','J65-Graphite-Assembly.mp4'],check=True)
+sp.run(args+['-filter_complex',filters,'-map','[out]','-c:v','libx264','-threads','6','-crf','16','-preset','fast','-movflags','+faststart','J65-Assembly.mp4'],check=True)
 
-sp.run([ff,'-v','error','-y','-ss','7.2','-t','12','-i','J65-Graphite-Assembly.mp4','-filter_complex',
+sp.run([ff,'-v','error','-y','-ss','7.2','-t','12','-i','J65-Assembly.mp4','-filter_complex',
         'fps=15,scale=960:540:flags=lanczos,split[x][y];[x]palettegen[p];[y][p]paletteuse=dither=bayer',
         '-loop','0','Exploded.gif'],check=True)
-for output in ('J65-Graphite-Assembly.mp4','Exploded.gif'):
+for output in ('J65-Assembly.mp4','Exploded.gif'):
  Path(output).replace(root/'build'/output)
 os.chdir(root)
 work.cleanup()

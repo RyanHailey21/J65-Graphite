@@ -1,10 +1,11 @@
-"""J65 recorded regression checks, saved-model review or full Graphite replay."""
+"""J65 recorded regression checks, saved-model review or full J65 replay."""
 import argparse, os, zipfile
 from headroom import limits
-from tools.package_print import mesh_manifest
+from cad.drive import ACTIVE as D, PARTS, mesh_name
+from tools.revision import verify_revision
 import csv, json, pathlib, shutil, subprocess, sys, tempfile
 root = pathlib.Path(__file__).resolve().parent
-assembly = root/"variants/Graphite/J65-Graphite.sc"
+assembly = root/"cad/J65.sc"
 
 def require(ok, message):
     if not ok:
@@ -14,11 +15,21 @@ def rows(path):
     with path.open(encoding="utf-8", newline="") as f:
         return list(csv.reader(f))
 
+def run_check(cmd, cwd):
+    if not args.quiet:
+        subprocess.run(cmd, cwd=cwd, check=True)
+        return
+    proc = subprocess.run(cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    if proc.returncode:
+        sys.stderr.buffer.write(proc.stdout)
+        raise SystemExit(proc.returncode)
+
+
 parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("-q", "--quiet", action="store_true", help="Show one line on success and full check output on failure")
 mode = parser.add_mutually_exclusive_group()
-mode.add_argument("--live", action="store_true", help="Full Graphite SolidCraft interference replay")
-mode.add_argument("--review", nargs="?", const="graphite", metavar="VARIANT",
-                  help="Quick SolidCraft motion only (default Graphite)")
+mode.add_argument("--live", action="store_true", help="Full J65 SolidCraft interference replay")
+mode.add_argument("--review", action="store_true", help="Quick SolidCraft motion only")
 parser.add_argument("--model", type=pathlib.Path, help="Staged .sc file for --review")
 args = parser.parse_args()
 require(sys.flags.optimize == 0, "validation requires Python assertions")
@@ -29,11 +40,9 @@ if args.live or args.review:
     require(pathlib.Path(cli).is_file(), "solidcraft-cli missing from PATH and local installation")
 if args.review:
     from time import perf_counter
-    from tools.motion import BODY_COUNTS, check_pose
+    from tools.motion import check_pose
     start = perf_counter()
-    variant = args.review.lower()
-    require(variant in BODY_COUNTS, "choose " + ", ".join(BODY_COUNTS))
-    require(variant == "graphite" or args.model, "legacy designs require --model PATH.sc")
+    drive = D
     model = args.model or assembly
     require(model.is_file(), f"missing {model}")
     commands = json.loads((root/"tests/J65-test.json").read_text())["commands"]
@@ -48,11 +57,11 @@ if args.review:
         doc, *frames = json.loads(result.read_text(encoding="utf-8"))
     issues = [f for f in doc["timeline"] if f.get("error") or f.get("warning")]
     require(not issues, str(issues))
-    require(len(doc["bodies"]) == BODY_COUNTS[variant], "unexpected body count")
+    require(len(doc["bodies"]) == drive.body_count, "unexpected body count")
     require(len(frames) == len(poses), "incomplete replay")
     for i, frame in enumerate(frames):
-        check_pose(frame, i)
-    print(f"PASS  {model.name}  {len(doc['bodies'])} bodies, 41 poses, 65:1, 0.60 mm orbit in {perf_counter()-start:.2f}s")
+        check_pose(frame, i, drive)
+    print(f"PASS  {model.name}  {len(doc['bodies'])} bodies, 41 poses, {drive.ratio}:1, {drive.eccentricity:.2f} mm orbit in {perf_counter()-start:.2f}s")
     print("Motion only. No interference, print or release checks.")
     sys.exit()
 with tempfile.TemporaryDirectory() as tmp:
@@ -67,7 +76,7 @@ with tempfile.TemporaryDirectory() as tmp:
                        stdout=subprocess.DEVNULL, check=True)
         (d/"live.json").replace(d/"reports/Motion.json")
     for script in ("cad/make.py", "tools/validate.py"):
-        subprocess.run([sys.executable, "-X", "utf8", root/script], cwd=d, check=True)
+        run_check([sys.executable, "-X", "utf8", root/script], d)
     for name in ("cad/J65.csv", "reports/Sweep.csv", "reports/Torque.csv", "reports/Axles.csv"):
         require(rows(root/name) == rows(d/name), "stale " + name)
     def parse(path):
@@ -95,36 +104,39 @@ with tempfile.TemporaryDirectory() as tmp:
         actual = [(f["body"], f["point"], f["look"]["color"]) for f in appearance["faces"]]
         require(len(markings) == 5 and sorted(markings) == sorted(actual), "link signature and home indices")
     names = {body["name"] for body in parse(root/"reports/measure.json")["bodies"]}
-    require(len(names) == 156 and set(expected) == names, "appearance coverage")
+    require(len(names) == D.body_count and set(expected) == names, "appearance coverage")
     require({"Motor AS5600","Motor magnet","Motor PCB"} <= names and
             not any(n.startswith(("Load ", "P05 ", "Arm screw")) for n in names),
             "motor-only encoder inventory")
     require(expected == {name: v["color"] for name, v in looks.items()}, "native colors differ from palette")
-    print("PASS  Native appearances on 156 bodies, one encoder and two home indices")
+    if not args.quiet: print(f"PASS  Native appearances on {D.body_count} bodies, one encoder and two home indices")
     poses = rows(d/"reports/Sweep.csv")[1:]
     require(len(poses)==41 and all(p[4:]==["0"]*3 for p in poses), "motion report")
-    print("PASS  Generator, torque table and", "live CAD replay" if args.live else "recorded motion replay")
+    if not args.quiet: print("PASS  Generator, torque table and", "live CAD replay" if args.live else "recorded motion replay")
 meshes = rows(root/"reports/Print-check.csv")[1:]
-require(len(meshes)==10 and all(p[5]=="0" and (root/"Print"/(p[0]+".stl")).is_file() for p in meshes), "mesh inventory or recorded edges")
+require(len(meshes)==10 and all(p[5]=="0" and (root/"Print"/mesh_name(p[0])).is_file() for p in meshes), "mesh inventory or recorded edges")
 paths = {p[0]:p for p in rows(root/"reports/Slice-estimates.csv")[1:]}
-parts = {f"P{i:02d}" for i in range(1,12) if i != 5}
+parts = set(PARTS)
 trials = {"Pin-fit", "Trial-P01", "Trial-P08"}
-require({m[0] for m in meshes} == parts and set(paths) == parts | trials, "Graphite slice inventory")
+require({m[0] for m in meshes} == parts and set(paths) == parts | trials, "J65 slice inventory")
 require({f.stem for f in (root/"Print/trials").glob("*.stl")} == trials, "trial meshes")
-require({f.stem for f in (root/"Print").glob("*.stl")} == parts, "production meshes")
-require(mesh_manifest() == (root/"reports/Meshes.sha256").read_text(encoding="ascii"), "mesh hashes differ from reviewed set")
+require({f.name for f in (root/"Print").glob("*.stl")} == {mesh_name(p) for p in parts}, "production meshes")
+verify_revision()
 for prefix in ("", "Trial-"):
-    require(paths[prefix+"P01"][3]=="66" and paths[prefix+"P08"][3]=="65", "slice counts")
-    require(abs(float(paths[prefix+"P08"][4])-1.2)<.02,"lobe rise")
+    require(paths[prefix+"P01"][3]==str(D.lands) and paths[prefix+"P08"][3]==str(D.ratio), "slice counts")
+    require(abs(float(paths[prefix+"P08"][4])-2*D.eccentricity)<.02,"lobe rise")
 fw = (root/"Controller/src/main.cpp").read_text(encoding="utf-8")
 require("Wire1" not in fw and "loadRaw" not in fw and "CENTER_RAW" not in fw, "obsolete load sensor")
 require('!strcmp(line,"HOME")' in fw and "!joint.homed()" in fw, "manual home interlock")
-require("RATIO=65;" in (root/"Controller/src/JointReference.h").read_text(), "reduction ratio")
+require(f"RATIO={D.ratio};" in (root/"Controller/src/JointReference.h").read_text(), "reduction ratio")
 for flag in ("METER_VERIFIED=false;", "POWER_STAGE=false;", "IQ_MAX=0.5f;"):
     require(flag in fw, "review firmware default " + flag)
-print("PASS  Inventory, recorded slice counts and firmware defaults")
+if not args.quiet: print("PASS  Inventory, recorded slice counts and firmware defaults")
 require(limits(.5, 1.3) == (2.6, 2.6) and limits(.2, 1.3) == (6.5, 4.9)
         and limits(.2, .8) == (4, 4), "current range model")
-print("PASS  Current range calculations. Hardware remains unverified.")
-subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-q"], cwd=root, check=True)
-print("No slicing, hardware, price or endurance checks performed.")
+if not args.quiet: print("PASS  Current range calculations. Hardware remains unverified.")
+run_check([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-q"], root)
+if args.quiet:
+    print("PASS  Project checks and tests (" + ("live interference" if args.live else "recorded geometry") + ")")
+else:
+    print("No slicing, hardware, price or endurance checks performed.")

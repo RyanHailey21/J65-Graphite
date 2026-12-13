@@ -1,13 +1,14 @@
 """Quasi-static fixed-center contact sensitivity. No wear, creep, shaft deflection, friction or dynamics."""
 import numpy as np,csv
 from scipy.spatial import cKDTree
-for folder,N,e,rl,g in [('.',65,.6,1.5,.20)]:
+from motion import D
+for folder,N,e,rl,g in [('.',D.ratio,D.eccentricity,D.track_radius,D.follower_clearance)]:
  t=np.arange(60)[:,None]*2*np.pi/60
  points=np.load(folder+'/steppts.npy')
  points=points[::12];tree=cKDTree(points[:,:2])
  center=e*np.exp(1j*t)
- lands=(58.5*np.exp(2j*np.pi*np.arange(N+1)/(N+1))-center)*np.exp(1j*t/N)
- posts=38*np.exp(1j*np.deg2rad(np.arange(30,390,60)))[None,:]
+ lands=(D.pitch_radius*np.exp(2j*np.pi*np.arange(N+1)/(N+1))-center)*np.exp(1j*t/N)
+ posts=D.follower_pitch/2*np.exp(1j*np.deg2rad(np.arange(30,390,60)))[None,:]
  offset=center*np.exp(1j*t/N)
  def calc(x,track,direction,errors,k):
   if track:

@@ -1,6 +1,4 @@
-"""Create a portable Graphite print bundle from the reviewed repository files."""
-import argparse
-from hashlib import sha256
+"""Create a portable J65 print bundle from the reviewed repository files."""
 from pathlib import Path
 import subprocess
 import sys
@@ -9,23 +7,16 @@ import zipfile
 root = Path(__file__).resolve().parents[1]
 
 
-def mesh_manifest():
-    return "".join(f"{sha256(p.read_bytes()).hexdigest()}  {p.relative_to(root).as_posix()}\n"
-                   for p in sorted((root/"Print").rglob("*.stl")))
-
+sys.path.insert(0, str(root))
+from cad.drive import REVISION
+from tools.revision import OUTPUT
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--refresh", action="store_true", help="Record reviewed replacement mesh hashes")
-    args = parser.parse_args()
-    manifest = root/"reports/Meshes.sha256"
-    if args.refresh:
-        manifest.write_text(mesh_manifest(), encoding="ascii", newline="\n")
-    subprocess.run([sys.executable, root/"check.py"], cwd=root, check=True)
-    files = [*sorted((root/"Print").rglob("*.stl")), root/"Print/README.md", root/"Controller/README.md", root/"Controller/Home.png",
-             root/"purchasing/Amazon-US-2026-12-11.csv", root/"reports/Slice-estimates.csv",
-             root/"variants/Graphite/Graphite.png", manifest]
-    target = root/"build/J65-Graphite-print.zip"
+    subprocess.run([sys.executable, root/"check.py", "-q"], cwd=root, check=True)
+    files = [*sorted((root/"Print").rglob("*.stl")), root/"Print/README.md",
+             root/"Controller/README.md", root/"Controller/Home.png", root/"docs/Assembly.png",
+             root/"reports/Fit-slices.csv", root/"reports/Revision.json", OUTPUT]
+    target = root/f"build/J65-Rev{REVISION}-print.zip"
     target.parent.mkdir(exist_ok=True)
     stage = target.with_suffix(".tmp")
     with zipfile.ZipFile(stage, "w", zipfile.ZIP_DEFLATED) as bundle:

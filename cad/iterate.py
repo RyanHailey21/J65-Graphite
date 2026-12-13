@@ -17,8 +17,8 @@ cli = shutil.which("solidcraft-cli") or Path(os.getenv("LOCALAPPDATA", "")) / "P
 if not Path(cli).is_file():
     parser.error("Install SolidCraft or put solidcraft-cli on PATH")
 out = root / "build" / (args.mode if args.export else args.mode+"-preview")
-if (out / ".~J65-Graphite.sc.lock").exists():
-    parser.error(f"Close {out / 'J65-Graphite.sc'} before replacing this preview")
+if (out / ".~J65.sc.lock").exists():
+    parser.error(f"Close {out / 'J65.sc'} before replacing this preview")
 for folder in (("cad", "reports", "docs") if args.export else ("cad",)):
     (out / folder).mkdir(parents=True, exist_ok=True)
 
@@ -40,14 +40,14 @@ source = ["cad/J65.json"]
 if args.mode == "paint":
     paint = [c for c in recipe if c["command"] == "appearance.assign"]
     (out / "paint.json").write_text(json.dumps(dict(commands=paint)))
-    source = ["paint.json", "--in", root / "variants/Graphite/J65-Graphite.sc"]
+    source = ["paint.json", "--in", root / "cad/J65.sc"]
 exports = ["--out", "cad/J65.step", "--json-out", "reports/measure.json"] if args.export else ["--quiet"]
-run(cli, "run", *source, "--save", "J65-Graphite.sc", *exports)
-if args.mode == "paint" and document(root / "variants/Graphite/J65-Graphite.sc") != document(out / "J65-Graphite.sc"):
+run(cli, "run", *source, "--save", "J65.sc", *exports)
+if args.mode == "paint" and document(root / "cad/J65.sc") != document(out / "J65.sc"):
     raise SystemExit("Unexpected non-appearance change in staged assembly")
 if args.export:
-    run(cli, "snapshot", "J65-Graphite.sc", "--out", "docs/preview.png", "--width", "1100",
+    run(cli, "snapshot", "J65.sc", "--out", "docs/preview.png", "--width", "1100",
         "--height", "800", "--no-grid", "--no-axes")
 elif args.mode == "rebuild":
-    run(sys.executable, root/"check.py", "--review", "graphite", "--model", "J65-Graphite.sc")
-print("Review", out / "J65-Graphite.sc")
+    run(sys.executable, root/"check.py", "--review", "graphite", "--model", "J65.sc")
+print("Review", out / "J65.sc")
