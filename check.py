@@ -1,8 +1,10 @@
 """J65 recorded regression checks, saved-model review or full J65 replay."""
 import argparse, os, zipfile
 from headroom import limits
+from cad.materials import definition_name
 from cad.drive import ACTIVE as D, PARTS, mesh_name
 from tools.revision import compare_recipe, verify_revision
+from tools.parts import verify, live_links
 import csv, json, pathlib, shutil, subprocess, sys, tempfile
 root = pathlib.Path(__file__).resolve().parent
 assembly = root/"cad/J65.sc"
@@ -45,6 +47,8 @@ if args.review:
     drive = D
     model = args.model or assembly
     require(model.is_file(), f"missing {model}")
+    verify(model.resolve())
+    live_links(model.resolve())
     commands = json.loads((root/"tests/J65-test.json").read_text())["commands"]
     poses = [c for c in commands if c["command"] == "motion.play"]
     require(len(poses) == 41, "expected 41 Joint poses")
@@ -71,6 +75,7 @@ with tempfile.TemporaryDirectory() as tmp:
     for name in ("reports/Motion.json", "reports/Print-check.csv", "reports/measure.json"):
         shutil.copyfile(root/name, d/name)
     if args.live:
+        live_links()
         subprocess.run([cli, "run", root/"tests/J65-test.json", "--in", assembly,
                         "--results", "--json-out", d/"live.json"], cwd=d,
                        stdout=subprocess.DEVNULL, check=True)
@@ -82,17 +87,7 @@ with tempfile.TemporaryDirectory() as tmp:
     def parse(path):
         return json.loads(path.read_text(encoding="utf-8"))
     compare_recipe(parse(d/"cad/J65.json"), parse(root/"cad/J65.json"))
-    expected = {}
-    markings = []
-    for item in parse(d/"cad/J65.json")["commands"]:
-        if item["command"] == "appearance.assign":
-            look = item["params"]
-            rgb = list(bytes.fromhex(look["color"][1:]))
-            for point in look.get("faces", []):
-                markings.append((look["body"], point, rgb))
-            for body in look.get("bodies", []):
-                require(body not in expected, "duplicate appearance " + body)
-                expected[body] = rgb
+    definitions, placements = verify()
     with zipfile.ZipFile(assembly) as model:
         design = json.loads(model.read("document.json"))
         views = {v["name"]: v for v in design["assembly"]["exploded"]}
@@ -101,15 +96,16 @@ with tempfile.TemporaryDirectory() as tmp:
         require(any(v["name"] == "Assembly overview" for v in design["named_views"]), "missing assembly camera")
         appearance = design["appearances"]
         looks = appearance["bodies"]
-        actual = [(f["body"], f["point"], f["look"]["color"]) for f in appearance["faces"]]
-        require(len(markings) == 5 and sorted(markings) == sorted(actual), "link signature and home indices")
+        marks = [f for f in appearance["faces"] if f["body"].startswith(("P04 ", "P10 "))]
+        require(len(marks) == 5, "link signature and home indices")
     names = {body["name"] for body in parse(root/"reports/measure.json")["bodies"]}
-    require(len(names) == D.body_count and set(expected) == names, "appearance coverage")
+    require(len(names) == D.body_count and {definition_name(n) for n in names} == set(looks),
+            "appearance coverage")
     require({"Motor AS5600","Motor magnet","Motor PCB"} <= names and
             not any(n.startswith(("Load ", "P05 ", "Arm screw")) for n in names),
             "motor-only encoder inventory")
-    require(expected == {name: v["color"] for name, v in looks.items()}, "native colors differ from palette")
-    if not args.quiet: print(f"PASS  Native appearances on {D.body_count} bodies, one encoder and two home indices")
+    if not args.quiet:
+        print(f"PASS  {definitions} linked sources, {placements} placements, {len(names)} solids")
     poses = rows(d/"reports/Sweep.csv")[1:]
     require(len(poses)==41 and all(p[4:]==["0"]*3 for p in poses), "motion report")
     if not args.quiet: print("PASS  Generator, torque table and", "live CAD replay" if args.live else "recorded motion replay")

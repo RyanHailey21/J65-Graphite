@@ -14,3 +14,9 @@ windowDia,pinDia + 2 * (ecc + pinGap),mm,Follower bore
 discThick,16 mm,mm,Fixed stack
 caseDia,116.8 mm,mm,Track wall OD
 ratio,lobes,,Load turns once per this many motor turns
+d2,windowDia,mm,
+d3,windowDia,mm,
+d4,windowDia,mm,
+d5,windowDia,mm,
+d6,windowDia,mm,
+d7,windowDia,mm,

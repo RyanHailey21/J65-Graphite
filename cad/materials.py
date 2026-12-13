@@ -1,4 +1,4 @@
-"""Physical materials in g/cm³. See docs/materials.md for assumptions and limits."""
+"""Independent acceptance checks for library materials in g/cm³. See docs/materials.md for assumptions and limits."""
 
 PLA = "PLA - K1 SE"
 PETG = "PETG - K2"
@@ -17,7 +17,13 @@ CUSTOM = {
 DENSITY = {**BUILTIN, **CUSTOM}
 
 
+def definition_name(name):
+    """Remove the occurrence path but preserve configuration suffixes such as (2)."""
+    return name.rsplit(" (", 1)[0] if ":" in name else name
+
+
 def material(body):
+    body = body.split(" (")[0]
     part = body.split()[0]
     if part in PLA_PARTS:
         return PLA
@@ -31,19 +37,8 @@ def material(body):
         return "Mold compound - IC proxy"
     if body == "Motor magnet":
         return "NdFeB - magnet proxy"
-    if (body.startswith(("Track dowel ", "Follower axle ", "6005 ", "625ZZ "))
+    if (body.startswith(("Track dowel", "Follower axle", "6005 ", "625ZZ "))
             or "screw" in body.split()
             or body in {"5010 stator", "Rotor shaft", "Rear shaft end"}):
         return "Steel"
     raise ValueError(f"Specify physical material for {body}")
-
-
-def commands(bodies):
-    groups = {name: [] for name in DENSITY}
-    for body in sorted(bodies):
-        groups[material(body)].append(body)
-    for name, density in CUSTOM.items():
-        yield dict(command="material.create", params=dict(name=name, density_g_cm3=density))
-    for name, names in groups.items():
-        if names:
-            yield dict(command="material.assign", params=dict(material=name, bodies=names))

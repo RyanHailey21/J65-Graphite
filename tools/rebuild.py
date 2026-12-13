@@ -42,13 +42,18 @@ def run(*cmd, log=None):
 
 
 py = sys.executable
-model = "J65.sc"
+model = "cad/J65.sc"
+# Mirror the published relative layout. A staged assembly never writes into a source part.
+for part in (root/"Library").rglob("*.sc"):
+    dest = out / part.relative_to(root)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(part, dest)
 run(py, root/"cad/make.py")
 if not (args.release or args.cad_only):
-    run(cli, "run", "cad/J65.json", "--save", model, "--quiet")
+    run(cli, "run", "cad/J65.json", "--script-relative", "--save", model, "--quiet")
     run(py, root/"check.py", "--review", "--model", model)
     sys.exit()
-run(cli, "run", "cad/J65.json", "--save", model, "--out", "cad/J65.step", "--json-out", "reports/measure.json")
+run(cli, "run", "cad/J65.json", "--script-relative", "--save", model, "--out", "cad/J65.step", "--json-out", "reports/measure.json")
 if args.cad_only:
     sys.exit()
 run(cli, "run", root/"tests/J65-test.json", "--in", model, "--results", "--json-out", "reports/Motion.json", log="motion.log")

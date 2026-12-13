@@ -1,22 +1,20 @@
 # SolidCraft parts library
 
-The reviewed native parts are ready after checkout. Select this folder in
-SolidCraft's Parts Library. Insert a card to link its design. Keep the
-folder at a stable path for as long as other designs reference it.
-For a modified part, save a separately named copy before editing.
+Edit geometry, finish and [physical materials](../docs/materials.md) here.
+Open ../cad/J65.sc with this folder beside cad/. SolidCraft caches linked
+geometry. Rebuild and verify before releasing an edit. Preserve the relative
+folder layout when sharing. A part keeps its revision until its design changes.
 
-The [inventory](../reports/Parts.csv) counts units for one joint. SolidCraft
-0.63 supplies the M3 screws, dowels and 625 bearing. The 6005 bearing,
-5010 motor, AS5600 module and magnet are simplified fit models extracted
-from J65. Confirm supplier dimensions before relying on a fit.
+The [inventory](../reports/Parts.csv) counts purchased units. The motor and
+6005 bearing files link pairs from Components/. J65 places the same halves
+independently so the rotor and races can turn. Dowels and 625 bearings use
+SolidCraft catalog geometry. Hardware is simplified for fit checks.
 
-Printed parts retain J65 coordinates, parameters, finishes and materials.
-The same applies to the extracted hardware. Native screws seat at the
-origin and extend along negative Z. Their full shanks differ from the
-pilot-sized screw representations used for motion checks in J65.
-Use the assembly generator to preserve its joints and split bearing races.
+M3 screws seat at the origin and extend along negative Z. Nominal shanks
+are 3 mm. Tapped placements override shankDia to 2.55 mm to represent
+engagement without modeled threads. The AS5600 mounting fit is provisional.
+See [assembly checks](../Print/README.md#assembly-checks-with-power-isolated).
 
-Run `python tools/parts.py` at the repository root to verify the parts and
-generate missing designs with SolidCraft CLI. The command preserves edits.
-Commit reviewed designs with `.generated.json` and the inventory. Keep
-linked parts at their original paths when cleaning a workspace.
+Run `python tools/parts.py` to check placement, source fingerprints and
+inventory. Use `--refresh` to update the CSV after a reviewed rebuild.
+Use `--package` to bundle the assembly and its links and test the extracted copy.

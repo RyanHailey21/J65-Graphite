@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import re
 
+from tools.parts import sources, live_links, verify
 from cad.drive import ACTIVE, CHANGE, PARTS, REVISION
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,6 +46,7 @@ def digest(path):
 
 def design():
     files = [ROOT / "cad" / ("J65." + ext) for ext in ("sc", "step", "json", "csv")]
+    files.extend(sources())
     files.extend((ROOT / "Print").rglob("*.stl"))
     hashes = {p.relative_to(ROOT).as_posix(): digest(p) for p in sorted(files)}
     inputs = dict(parameters=asdict(ACTIVE), parts=PARTS, files=hashes)
@@ -145,6 +147,8 @@ def main():
     if args.seal and args.record:
         parser.error("Seal the revision before recording results")
     if args.seal:
+        verify()
+        live_links()
         spec = design()
         if SEAL.exists():
             previous = json.loads(SEAL.read_text(encoding="utf8"))

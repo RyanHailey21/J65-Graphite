@@ -1,6 +1,7 @@
 # J65 · Motor encoder and manual home
 
-Fit one AS5600 on P03, facing the motor magnet in P06. The firmware reads
+Follow the [P03 mounting checks](../Print/README.md#assembly-checks-with-power-isolated).
+Fit one AS5600 facing the motor magnet in P06. The firmware reads
 address 0x36 on Wire with SDA 19 and SCL 18. Leave the former output
 sensor bus unused. The existing board, current sensing and phase assignments
 still need independent verification. Motor power is disabled in this build.

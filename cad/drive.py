@@ -1,5 +1,11 @@
 """Shared design inputs. Lengths are millimeters."""
 from dataclasses import dataclass
+from pathlib import Path
+from zipfile import ZipFile
+import json
+
+LIBRARY = Path(__file__).resolve().parents[1]/"Library"
+
 
 
 @dataclass(frozen=True)
@@ -8,19 +14,15 @@ class Drive:
     eccentricity: float
     rollers_per_axle: int
     case_diameter: float
+    lands: int
+    track_radius: float
+    relief: float
+    follower_pitch: float
+    follower_diameter: float
+    follower_clearance: float
     axle_length: int = 25
     track_length: int = 30
     disc_base: float = 19.5
-    vent_angle: int = 23
-    carrier_vent_angle: int = 22
-    cover_vent_angle: int = 24
-    link_hole_spacing: int = 16
-    lands: int = 66
-    track_radius: float = 1.5
-    relief: float = 0.18
-    follower_pitch: int = 76
-    follower_diameter: int = 16
-    follower_clearance: float = 0.20
     bearing_width: int = 12
 
     @property
@@ -35,7 +37,7 @@ class Drive:
     @property
     def body_count(self):
         # Fixed hardware and printed parts, plus the track and six roller stacks.
-        return 60 + self.lands + 6 * self.rollers_per_axle
+        return 64 + self.lands + 6 * self.rollers_per_axle
 
     @property
     def tool_radius(self):
@@ -46,9 +48,8 @@ class Drive:
         return self.follower_diameter / 2 + self.eccentricity + self.follower_clearance
 
 
-REVISION = "G"
-CHANGE = "Assign physical materials using the F-01 print configuration and documented hardware assumptions. Geometry unchanged."
-ACTIVE = Drive(pitch_radius=54, eccentricity=0.50, rollers_per_axle=3, case_diameter=116.8)
+REVISION = "H"
+CHANGE = "Link the assembly to reusable SolidCraft library parts. Add four provisional M3 pilots to P03 for the 17 mm encoder pattern."
 PARTS = {
     "P01": "pin-housing", "P02": "motor-cradle", "P03": "encoder-mount",
     "P04": "front-cover", "P06": "magnet-boss", "P07": "eccentric",
@@ -59,3 +60,32 @@ PARTS = {
 
 def mesh_name(part):
     return f"{part}-{PARTS[part]}.stl"
+
+# Individual part revisions advance only when that design changes.
+PRINTED = {key: f"J65-RevG-{key}-{name}" for key, name in PARTS.items()}
+
+
+PRINTED["P03"] = "J65-RevH-P03-encoder-mount"
+
+def parameters(part):
+    with ZipFile(LIBRARY / (PRINTED[part] + ".sc")) as archive:
+        return json.loads(archive.read("document.json"))["params"]
+
+
+def interface():
+    # P08 owns the track and follower interface. P01 owns the case diameter.
+    values = {p["name"]: p["expr"] for p in parameters("P08")}
+    def mm(name):
+        return float(values[name].removesuffix(" mm"))
+    case = next(p["expr"] for p in parameters("P01") if p["name"] == "caseDia")
+    rollers = (mm("discThick") - 1) / 5
+    if not rollers.is_integer() or rollers < 1:
+        raise ValueError("Disc thickness does not fit a whole 625 stack")
+    return Drive(pitch_radius=mm("pitchRad"), eccentricity=mm("ecc"),
+                 rollers_per_axle=int(rollers), case_diameter=float(case.removesuffix(" mm")),
+                 lands=int(values["ringCount"]), track_radius=mm("trackRad"),
+                 relief=mm("relief"), follower_pitch=mm("outPitch"),
+                 follower_diameter=mm("pinDia"), follower_clearance=mm("pinGap"))
+
+
+ACTIVE = interface()

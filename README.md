@@ -1,7 +1,9 @@
-# J65 · Rev G
+# J65 · Rev H
 
-Single-stage 65:1 cycloidal robot joint. Rev G assigns [physical materials](docs/materials.md)
-to the Rev F geometry. Part numbers, interfaces and print meshes are unchanged.
+Single-stage 65:1 cycloidal robot joint. Rev H links all parts from the
+[SolidCraft library](Library/README.md). Keep cad/ and Library/ together.
+Only [P03](Print/P03-encoder-mount.stl) needs reprinting for the 17 mm square
+encoder mount. Confirm the board accepts M3 before printing.
 
 [SolidCraft](cad/J65.sc) · [STEP](cad/J65.step) · [Parts and assembly](Print/README.md) · [Print log](Print/STATUS.md) · [Physical results](tests/physical.csv) · [Revision record](reports/Revision.json)
 
@@ -10,7 +12,7 @@ to the Rev F geometry. Part numbers, interfaces and print meshes are unchanged.
 **[Build F-01](tests/data/F-01/physical.csv)** completed four plates and ten parts. The housing, motor cradle,
 cover and link are PLA. The other parts are PETG. Fit, retention, wear,
 temperature and 5 N·m continuous operation remain unverified. Keep power off.
-Rev G has no new physical tests. The motor is a 5010 360 KV with one AS5600 and manual homing.
+Rev H has no new physical tests. The motor is a 5010 360 KV with one AS5600 and manual homing.
 
 ## Engineering workflow
 
@@ -24,7 +26,7 @@ Rev G has no new physical tests. The motor is a 5010 360 KV with one AS5600 and 
 | Package the checked print set | `python tools/package_print.py` |
 
 [drive.py](cad/drive.py) owns the revision, shared dimensions and part names.
-[make.py](cad/make.py) builds each component. In SolidCraft select **Joint**
+[make.py](cad/make.py) places linked parts and defines motion. In SolidCraft select **Joint**
 for motion or **Axial stack** for the exploded view. See the
 [revision procedure](docs/README.txt) before promoting changes.
 

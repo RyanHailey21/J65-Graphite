@@ -1,8 +1,8 @@
-# J65 Rev G material assignments
+# J65 Rev H material assignments
 
 Use **Physical Material** in SolidCraft to inspect a body. Display colors
-are independent. Edit [materials.py](../cad/materials.py) to change the
-mapping, then follow the [revision procedure](README.txt). The
+are independent. Edit the native [part](../Library/) and update the
+[acceptance checks](../cad/materials.py), then follow the [revision procedure](README.txt). The
 [body register](../reports/Materials.csv) lists the CAD reference masses.
 
 | Bodies | Model | Bulk density (g/cm³) |

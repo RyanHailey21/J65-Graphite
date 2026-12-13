@@ -1,10 +1,10 @@
-import cadquery as cq,re,os
+import cadquery as cq,os
 a=cq.importers.importStep('cad/J65.step').val().Solids()
-n=sum([re.findall("MANIFOLD_SOLID_BREP\\('([^']+)'",p)[::-1] for p in open('cad/J65.step').read().split('=PRODUCT(')],[])
-assert len(a)==len(n)
 import json,numpy as np
 from scipy.optimize import linear_sum_assignment
 met=json.load(open('reports/measure.json'))['bodies']
+# STEP reuses B-rep definitions. Compare placed solids, not text records.
+assert len(a)==len(met), (len(a),len(met))
 def values(b):return b['center_of_mass']+[b['volume_mm3']**(1/3)]
 u=np.array([values(b) for b in met])
 v=np.array([[*s.Center().toTuple(),s.Volume()**(1/3)] for s in a])
@@ -15,7 +15,6 @@ for k,m in enumerate(index):
  if cost[k,m]>.05:print(met[m]["name"],u[m],v[k],flush=True)
 n=[met[i]['name'] for i in index]
 os.makedirs('Print',exist_ok=True)
-os.makedirs('geo',exist_ok=True)
 seen=set()
 for i,(s,name) in enumerate(zip(a,n)):
  b=s.BoundingBox()
@@ -26,4 +25,3 @@ for i,(s,name) in enumerate(zip(a,n)):
   else:s1=s
   q=s1.BoundingBox();s1=s1.translate((-(q.xmin+q.xmax)/2,-(q.ymin+q.ymax)/2,-q.zmin))
   s1.exportStl('Print/'+name.split(' ')[0]+'.stl',tolerance=.025,angularTolerance=.07,relative=False)
- s.exportStl('geo/'+name+'.stl',tolerance=.05,angularTolerance=.15,relative=False)

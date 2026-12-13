@@ -58,7 +58,11 @@ fix a tracking error.
 
 For live SolidCraft work, use native MCP in the existing session and check
 the active document before editing. CLI rebuilds run in a separate process.
-Open the staged copy in the live session when the user expects to see the work.
+When the first staged CAD preview is usable, open it in the existing live
+session and frame the changed area before waiting for release checks.
+Confirm the active path with `document.list`. If the configured MCP server
+misses the desktop session, use `solidcraft-cli mcp --connect` with the
+enabled local listener. Report if the live preview is unavailable.
 Use SolidCraft's native MCP or CLI for CAD, assemblies, exploded views, sections,
 animations and renders. Use FieldCraft for structural FEA and SolidCraft's
 TopOpt plugin for topology studies.
@@ -72,7 +76,7 @@ rendering dependencies and duplicate assets in the repository.
 ## Reusable parts
 
 Check reports/Parts.csv and SolidCraft's standard parts before modeling hardware.
-Run `python tools/parts.py` to verify Library/ and generate missing parts.
+Run `python tools/parts.py` to verify linked sources and inventory.
 Preserve existing links. See Library/README.md for fit-model limits.
 
 ## Revision control
@@ -80,7 +84,7 @@ Preserve existing links. See Library/README.md for fit-model limits.
 Read README.md and docs/README.txt. Run `python check.py -q` before and after edits.
 Keep one active design. Use the next sequential revision and a specific change
 in cad/drive.py. Preserve part IDs. Keep earlier geometry in Git history.
-Edit component functions in cad/make.py. Stage with `python tools/rebuild.py`.
+Edit native parts in Library/ and placements in cad/make.py. Stage with `python tools/rebuild.py`.
 Use `python check.py --review` for saved-file motion without collisions.
 Use `python tools/rebuild.py --release` and inspect all outputs before promotion.
 Follow docs/README.txt for sealing and evidence. Never transfer physical results

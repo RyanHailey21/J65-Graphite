@@ -6,10 +6,43 @@ from math import cos, degrees, radians, sin, atan2
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from cad.drive import ACTIVE as D
+from cad.make import assembly
+from collections import Counter
+from math import dist
+
+
+def linked_placements():
+    counts = Counter()
+    for command in assembly():
+        if command["command"] == "component.insert_design":
+            p = command["params"]
+            name = p["name"]
+            counts[name] += 1
+            yield f"{name}:{counts[name]}", p
+
+
+PLACEMENTS = list(linked_placements())
+
+
+def check_instances(frame):
+    """Verify every linked occurrence follows its rigid parent in world space."""
+    poses = {p["occurrence"]: p["pose"] for p in frame["positions"]}
+    for name, part in PLACEMENTS:
+        group = part["parent"].split(" - ")[1]
+        parent = poses[group + ":1"]
+        position = poses[name]
+        origin = [v + sum(offset * parent[axis][i] for axis, offset in zip("xyz", part["translate"]))
+                  for i, v in enumerate(parent["origin"])]
+        assert dist(origin, position["origin"]) < 1e-6, name
+        for axis in "xyz":
+            sign = -1 if axis != "x" and part.get("angle") == "180 deg" else 1
+            assert dist([sign * v for v in parent[axis]], position[axis]) < 1e-6, name
+
 
 
 
 def check_pose(frame, index, drive=D):
+    check_instances(frame)
     poses = {p["occurrence"].split(":")[0]: p["pose"] for p in frame["positions"]}
     def rotation(name):
         return complex(*poses[name]["x"][:2])

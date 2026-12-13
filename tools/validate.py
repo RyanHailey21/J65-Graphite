@@ -13,7 +13,7 @@ assert len(bodies)==expected and all(b["closed"] for b in bodies)
 for family,count in [("Track dowel",D.lands),("625ZZ",6*D.rollers_per_axle),("Follower axle",6)]:
  assert sum(b["name"].startswith(family) for b in bodies)==count
 byname={b["name"]:b for b in bodies}
-assert len([n for n in byname if n.startswith("Bridge screw ")])==6
+assert len([n for n in byname if n.startswith("M3x20 screw")])==6
 def check_z(name,lo,hi):
  bounds=byname[name]["bbox"]
  assert abs(bounds["min"][2]-lo)<1e-5 and abs(bounds["max"][2]-hi)<1e-5,name
@@ -26,15 +26,31 @@ def midplane(name):
  box=byname[name]["bbox"]
  return (box["min"][2]+box["max"][2])/2
 plane=midplane("P08 Cycloid")
-for name in ("6005 inner","6005 outer"):
- check_z(name,21.5,33.5)
- assert abs(midplane(name)-plane)<1e-6
-assert abs((midplane("625ZZ roller 1-1")+midplane(f"625ZZ roller 1-{D.rollers_per_axle}"))/2-plane)<1e-6
+def family(prefix):
+ return [n for n in byname if n.startswith(prefix)]
+
+# Occurrences share the library body's name. Identify seats by position.
+for race in ("6005 crank inner","6005 crank outer"):
+ seats=sorted(family(race),key=midplane)
+ assert len(seats)==4
+ for name,z in zip(seats,(0,21.5,49,62)):
+  check_z(name,z,z+D.bearing_width)
+ assert abs(midplane(seats[1])-plane)<1e-6
 print("Disc, followers and eccentric bearing midplane mm",plane)
 print("Crank bearing to eccentric bearing center span mm",plane-midplane("6005 crank inner"))
-for i in range(1,7):
- check_z(f"Follower axle {i}",15,40)
- for j in range(D.rollers_per_axle):check_z(f"625ZZ roller {i}-{j+1}",20+j*5,25+j*5)
+for name in family("Follower axle"):
+ check_z(name,15,40)
+rollers=family("625ZZ roller")
+for i in range(6):
+ t=radians(30+60*i)
+ x,y=D.follower_pitch/2*cos(t),D.follower_pitch/2*sin(t)
+ def here(n):
+  return dist(byname[n]["center_of_mass"][:2],(x,y))<1.e-5
+ assert sum(map(here,family("Follower axle")))==1
+ stack=sorted(filter(here,rollers),key=midplane)
+ assert len(stack)==D.rollers_per_axle
+ for j,name in enumerate(stack):check_z(name,20+j*5,25+j*5)
+ assert abs((midplane(stack[0])+midplane(stack[-1]))/2-plane)<1e-6
 print(expected,"closed bodies")
 r=json.load(open('reports/Motion.json'))
 assert len(r)==82

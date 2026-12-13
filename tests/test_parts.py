@@ -1,53 +1,61 @@
-"""Check reusable parts and per-joint quantities without running SolidCraft."""
-from hashlib import sha256
+"""Check the native source files and the assembly rather than regenerating parts."""
+import csv
 import json
 import unittest
-from tools.parts import INDEX, LIBRARY, catalog, instructions, inventory, recipe, signature
-from cad.drive import PARTS, REVISION
+from collections import Counter
+from cad.drive import PRINTED
+from cad.make import assembly
+from tools.parts import INDEX, MODEL, document, inventory, placements, sources, verify
 
 
 class Parts(unittest.TestCase):
-    def test_inventory(self):
-        commands = recipe()
-        items = list(catalog(commands))
-        self.assertEqual(inventory(items), INDEX.read_text(encoding="utf8"))
-        quantities = {item: qty for item, qty, _, _ in items}
-        self.assertEqual(len(quantities), len(items))
-        self.assertEqual(sum(q for n, q in quantities.items() if n.startswith("M3x")), 29)
-        self.assertEqual(quantities["Bearing-6005ZZ"], 4)
-        self.assertEqual(quantities["Bearing-625ZZ"], 18)
-        self.assertEqual(quantities["Dowel-3x30"], 66)
-        self.assertEqual(quantities["Dowel-5x25"], 6)
-        for code, name in PARTS.items():
-            self.assertEqual(quantities[f"J65-Rev{REVISION}-{code}-{name}"], 1)
+    def test_unit_inventory(self):
+        self.assertEqual(inventory(), INDEX.read_text(encoding="utf8"))
+        with INDEX.open(encoding="utf8", newline="") as f:
+            qty = {row[0]: int(row[1]) for row in list(csv.reader(f))[1:]}
+        self.assertEqual(len(qty), 23)
+        self.assertEqual(sum(v for k,v in qty.items() if k.startswith("M3x")), 33)
+        for item, count in [("Bearing-6005ZZ",4), ("Bearing-625ZZ",18),
+                            ("Dowel-3x30",66), ("Dowel-5x25",6)]:
+            self.assertEqual(qty[item+".sc"], count)
+        for part in PRINTED.values():
+            self.assertEqual(qty[part+".sc"], 1)
 
-    def test_native_library(self):
-        commands = recipe()
-        records = json.loads((LIBRARY / ".generated.json").read_bytes())
-        for item, _, _, spec in catalog(commands):
-            with self.subTest(part=item):
-                path = LIBRARY / (item + ".sc")
-                self.assertEqual(records[item], [
-                    signature(instructions(commands, item, spec)),
-                    sha256(path.read_bytes()).hexdigest(),
-                ])
+    def test_only_linked_geometry(self):
+        self.assertEqual(verify(), (26,145))
+        self.assertTrue(all(p["reuse"] for p in placements()))
+        allowed = {"component.create", "component.insert_design", "joint.as_built",
+                   "joint.motion_link", "joint.solve", "motion.study", "explode.create", "view.save"}
+        self.assertEqual({c["command"] for c in assembly()}, allowed)
+        saved = document(MODEL)
+        self.assertTrue(all(f["type"] == "import" for f in saved["features"]))
+        self.assertEqual(len(sources()), 27)
 
-    def test_extraction(self):
-        commands = recipe()
-        for item, _, _, spec in catalog(commands):
-            with self.subTest(part=item):
-                steps = instructions(commands, item, spec)
-                if isinstance(spec, list):
-                    names = [s["params"]["body_name"] for s in steps if "body_name" in s["params"]]
-                    assigned = [n for s in steps if s["command"] == "material.assign"
-                                for n in s["params"]["bodies"]]
-                    self.assertEqual(any(s["command"] == "parameters.import" for s in steps),
-                                     item.startswith("J65-"))
-                    self.assertCountEqual(names, spec)
-                    self.assertCountEqual(assigned, spec)
-                else:
-                    self.assertEqual(steps[0]["command"], "parts.insert")
+    def test_part_links_and_finishes(self):
+        saved = document(MODEL)
+        for link in saved["links"].values():
+            with self.subTest(path=link["path"]):
+                source = document(MODEL.parent / link["path"])
+                for name in link["source_names"]:
+                    self.assertEqual(saved["materials"][name], source["materials"][name])
+                    self.assertEqual(saved["appearances"]["bodies"][name]["color"],
+                                     source["appearances"]["bodies"][name]["color"])
 
-    def test_unknown_body(self):
-        with self.assertRaisesRegex(ValueError, "Uncatalogued"):
-            list(catalog([dict(params=dict(body_name="Unknown part"))]))
+    def test_tapped_seats(self):
+        screws = [p for p in placements() if p["name"].startswith("M3x")]
+        self.assertEqual(Counter(p.get("parameters", {}).get("shankDia") for p in screws),
+                         {"2.55 mm":25, None:8})
+
+    def test_encoder_mount(self):
+        from cad.drive import LIBRARY
+        for name, diameter in [(PRINTED["P03"], "2.55 mm"), ("Encoder-AS5600", "3.2 mm")]:
+            model = document(LIBRARY / (name + ".sc"))
+            params = {p["name"]: p["expr"] for p in model["params"]}
+            self.assertEqual(params["mountPitch"], "17 mm")
+            self.assertEqual(params["mountDia"], diameter)
+            cuts = [f for f in model["features"] if "mountDia" in str(f.get("radius", ""))]
+            self.assertEqual(len(cuts), 4)
+            self.assertTrue(all(f["operation"] == "cut" and not f["suppressed"] for f in cuts))
+        seats = [p["translate"] for p in placements()
+                 if p["parent"] == "Sensor - Frame" and p["name"] == "M3x6-socket-head"]
+        self.assertCountEqual(seats, [[x,y,-37] for x in (-8.5,8.5) for y in (-8.5,8.5)])

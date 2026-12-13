@@ -1,6 +1,6 @@
 Disc, followers and eccentric bearing midplane mm 27.500000000000004
 Crank bearing to eccentric bearing center span mm 21.500000000000004
-144 closed bodies
+148 closed bodies
 41 CAD poses verified
 720 crank positions, 66 lands, sampled minimum profile gap mm 0.17999999999998106
 Pin radial margin, bore web, outside web mm 0.2 5.800000000000001 5.120000000000001
@@ -14,4 +14,4 @@ Eccentric force proxy N at 65% efficiency 236.68639053254435
 Rotor inertia force solid disc only N 0.05379899223035103
 Four output M3 equal tangential force N 147.05882352941177
 PLA - K1 SE solid CAD reference g 258.97
-PETG - K2 solid CAD reference g 251.37
+PETG - K2 solid CAD reference g 251.27

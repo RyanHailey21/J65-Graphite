@@ -13,7 +13,7 @@ os.chdir(work.name)
 cli=shutil.which("solidcraft-cli") or Path(os.environ["LOCALAPPDATA"])/"Programs/SolidCraft/solidcraft-cli.exe"
 model=root/'cad/J65.sc'
 names=[b['name'] for b in json.loads((root/'reports/measure.json').read_text())['bodies']]
-internal=('Track dowel','625ZZ','Follower axle','P07 ','P08 ','P11 ','6005 inner','6005 outer','Bell screw')
+internal=('Track dowel','625ZZ','Follower axle','P07 ','P08 ','P11 ','6005 crank inner (Crank:1/Cycloid','6005 crank outer (Disc:1/Cycloid','M3x8 screw')
 def cmd(command,**params):return dict(command=command,params=params)
 def run(commands):
  subprocess.run([cli,'run','-','--in',model,'--results','--json-out','result.json'],input=json.dumps(dict(commands=commands)),text=True,check=True,stdout=subprocess.DEVNULL)

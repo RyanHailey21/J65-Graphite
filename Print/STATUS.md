@@ -1,9 +1,9 @@
-# J65 Rev G · Print log
+# J65 Rev H · Print log
 
-Design SHA-256 `c08b8ebe97a4f6680302d7815d699bd9afc6b715c7e31cc1678fb4c17a94132e`
+Design SHA-256 `550bb2b3a90cb369113095fab108cc25e36f9950300520a3a6937655bcc04199`
 
-Material assignments only. No new print jobs. See [F-01](../tests/data/F-01/STATUS.md)
-for the completed mixed-material build of the same geometry.
+Linked assembly and revised P03. No new print jobs. See [F-01](../tests/data/F-01/STATUS.md)
+for the completed mixed-material build with the earlier P03.
 
 | Local time | File | SHA-256 | Event | Printer | Estimate | Filament | Last observed |
 | --- | --- | --- | --- | --- | --- | --- | --- |

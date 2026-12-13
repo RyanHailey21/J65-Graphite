@@ -1,24 +1,24 @@
-SolidCraft file,Qty per joint,Geometry source
-Bearing-6005ZZ.sc,4,J65 envelope
-Bearing-625ZZ.sc,18,ISO 15 envelope
-Dowel-3x30.sc,66,ISO 8734
-Dowel-5x25.sc,6,ISO 8734
-Encoder-AS5600.sc,1,J65 envelope
-J65-RevG-P01-pin-housing.sc,1,J65 printed part
-J65-RevG-P02-motor-cradle.sc,1,J65 printed part
-J65-RevG-P03-encoder-mount.sc,1,J65 printed part
-J65-RevG-P04-front-cover.sc,1,J65 printed part
-J65-RevG-P06-magnet-boss.sc,1,J65 printed part
-J65-RevG-P07-eccentric.sc,1,J65 printed part
-J65-RevG-P08-cycloidal-disc.sc,1,J65 printed part
-J65-RevG-P09-output-carrier.sc,1,J65 printed part
-J65-RevG-P10-output-link.sc,1,J65 printed part
-J65-RevG-P11-axle-bridge.sc,1,J65 printed part
-M3x16-socket-head.sc,6,ISO 4762
-M3x20-socket-head.sc,6,ISO 4762
-M3x22-socket-head.sc,6,ISO 4762
-M3x40-socket-head.sc,3,ISO 4762
-M3x6-socket-head.sc,4,ISO 4762
-M3x8-socket-head.sc,4,ISO 4762
-Magnet-6x2.5.sc,1,J65 envelope
-Motor-5010-360KV.sc,1,J65 envelope
+SolidCraft file,Qty per joint,Representation
+Bearing-6005ZZ.sc,4,Hardware envelope
+Bearing-625ZZ.sc,18,Hardware envelope
+Dowel-3x30.sc,66,Hardware envelope
+Dowel-5x25.sc,6,Hardware envelope
+Encoder-AS5600.sc,1,Hardware envelope
+J65-RevG-P01-pin-housing.sc,1,Printed part
+J65-RevG-P02-motor-cradle.sc,1,Printed part
+J65-RevG-P04-front-cover.sc,1,Printed part
+J65-RevG-P06-magnet-boss.sc,1,Printed part
+J65-RevG-P07-eccentric.sc,1,Printed part
+J65-RevG-P08-cycloidal-disc.sc,1,Printed part
+J65-RevG-P09-output-carrier.sc,1,Printed part
+J65-RevG-P10-output-link.sc,1,Printed part
+J65-RevG-P11-axle-bridge.sc,1,Printed part
+J65-RevH-P03-encoder-mount.sc,1,Printed part
+M3x16-socket-head.sc,6,Hardware envelope
+M3x20-socket-head.sc,6,Hardware envelope
+M3x22-socket-head.sc,6,Hardware envelope
+M3x40-socket-head.sc,3,Hardware envelope
+M3x6-socket-head.sc,8,Hardware envelope
+M3x8-socket-head.sc,4,Hardware envelope
+Magnet-6x2.5.sc,1,Hardware envelope
+Motor-5010-360KV.sc,1,Hardware envelope

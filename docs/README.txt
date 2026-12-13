@@ -10,15 +10,18 @@ Machine G-code is identified by its exact SHA-256 and stays local.
 Changing the design
 
 1. Advance REVISION and write the intended CHANGE in cad/drive.py. Keep
-   existing P numbers. Change shared dimensions there and feature operations
-   in cad/make.py. Set per-body material rules in cad/materials.py. Never patch a generated file. Use python tools/rebuild.py
+   existing P numbers. Edit geometry and materials in Library/. Advance only
+   changed part filenames and update PRINTED. Update cad/materials.py for
+   intended material changes. Keep cad/make.py limited to layout and motion.
+   Refresh affected linked modules in SolidCraft. Never patch a generated file. Use python tools/rebuild.py
    to stage a numbered preview in build/. Inspect its timeline and motion.
 2. Run python tools/rebuild.py --release with SolidCraft CLI, Python 3.12
    with requirements.txt and PrusaSlicer. Inspect STEP, SC, the interference
    sweep, seats, curvature, contact, trials and analysis paths before replacing
    the matched cad, Print and reports outputs. Refresh the native image and
    fit estimates separately. Never dispatch analysis G-code.
-3. Run python -m tools.revision --seal after review. The same revision cannot
+3. Run python tools/parts.py --refresh after promotion, then
+   python -m tools.revision --seal after review. The same revision cannot
    be resealed with different geometry. Start a fresh Print/STATUS.md with
    the new revision, design SHA-256, table header and end marker. Reset
    tests/physical.csv to its header. Git retains prior evidence. Run the
