@@ -79,6 +79,7 @@ The printer readings above are separate, on-demand snapshots.
 | 2026-12-12 19:32 -0600 | `Feather-K1SE-1-PLA-PEO-P01-P10.gcode` | f425c5394ce8 | Sliced | - | 1h 56m 9s | 50.10 g | - |
 | 2026-12-12 19:32 -0600 | `Feather-K1SE-2-PLA-PEO-P02-P04.gcode` | aa839495bd51 | Sliced | - | 1h 55m 20s | 42.51 g | - |
 | 2026-12-12 19:33 -0600 | `Feather-K1SE-1-PLA-PEO-P01-P10.gcode` | f425c5394ce8 | Sent | K1 SE | 1h 56m 9s | 50.10 g | Stopped after 81 s |
+| 2026-12-12 19:48 -06:00 | `Feather-K1SE-1-PLA-PEO-P01-P10.gcode` | f425c5394ce8 | Restarted | K1 SE | 1h 56m 9s | 50.10 g | Heating, filename verified |
 <!-- end print events -->
 
 ## Inspection log
