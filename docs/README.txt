@@ -11,7 +11,7 @@ Changing the design
 
 1. Advance REVISION and write the intended CHANGE in cad/drive.py. Keep
    existing P numbers. Change shared dimensions there and feature operations
-   in cad/make.py. Never patch a generated file. Use python tools/rebuild.py
+   in cad/make.py. Set per-body material rules in cad/materials.py. Never patch a generated file. Use python tools/rebuild.py
    to stage a numbered preview in build/. Inspect its timeline and motion.
 2. Run python tools/rebuild.py --release with SolidCraft CLI, Python 3.12
    with requirements.txt and PrusaSlicer. Inspect STEP, SC, the interference

@@ -69,6 +69,12 @@ an external renderer or a higher-end, more computationally expensive render.
 A request for better visuals alone stays in SolidCraft. Avoid unnecessary
 rendering dependencies and duplicate assets in the repository.
 
+## Reusable parts
+
+Check reports/Parts.csv and SolidCraft's standard parts before modeling hardware.
+Run `python tools/parts.py` to verify Library/ and generate missing parts.
+Preserve existing links. See Library/README.md for fit-model limits.
+
 ## Revision control
 
 Read README.md and docs/README.txt. Run `python check.py -q` before and after edits.
@@ -79,6 +85,8 @@ Use `python check.py --review` for saved-file motion without collisions.
 Use `python tools/rebuild.py --release` and inspect all outputs before promotion.
 Follow docs/README.txt for sealing and evidence. Never transfer physical results
 to changed geometry. Record only observed results with their build and source.
+Tie prototype material assignments to the build record. Keep the PETG design
+target and document which properties are estimates before using them in analysis.
 
 Use Controller/README.md for commissioning. Never silently enable POWER_STAGE or METER_VERIFIED, raise current limits, flash hardware, purchase parts or energize motors. Verify the physical shunt and amplifier, phase mapping and protective hardware. Software constants cannot fix amplifier clipping.
 Main unresolved blocker is controller headroom within budget. Treat the torque, thermal and wear models as hypotheses. Keep test data traceable. No fabricated measurements.

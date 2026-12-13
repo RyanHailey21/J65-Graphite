@@ -20,7 +20,7 @@
         27.5
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -33,8 +33,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.6332272692391934,
-      "material": "Default",
+      "mass_g": 3.853359739168734,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Follower axle 1",
       "notes": [],
@@ -61,7 +61,7 @@
         22.5
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -74,8 +74,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 1.1702039935540283,
-      "material": "Default",
+      "mass_g": 7.121008797983815,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "625ZZ roller 1-1",
       "notes": [],
@@ -102,7 +102,7 @@
         27.5
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -115,8 +115,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 1.1702039935540283,
-      "material": "Default",
+      "mass_g": 7.121008797983815,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "625ZZ roller 1-2",
       "notes": [],
@@ -143,7 +143,7 @@
         32.5
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -156,8 +156,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 1.1702039935540283,
-      "material": "Default",
+      "mass_g": 7.121008797983815,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "625ZZ roller 1-3",
       "notes": [],
@@ -184,7 +184,7 @@
         27.5
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -197,8 +197,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.6332272692391916,
-      "material": "Default",
+      "mass_g": 3.8533597391687247,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Follower axle 2",
       "notes": [],
@@ -225,7 +225,7 @@
         22.5
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -238,8 +238,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 1.1702039935540283,
-      "material": "Default",
+      "mass_g": 7.121008797983815,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "625ZZ roller 2-1",
       "notes": [],
@@ -266,7 +266,7 @@
         27.5
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -279,8 +279,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 1.1702039935540283,
-      "material": "Default",
+      "mass_g": 7.121008797983815,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "625ZZ roller 2-2",
       "notes": [],
@@ -307,7 +307,7 @@
         32.5
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -320,8 +320,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 1.1702039935540283,
-      "material": "Default",
+      "mass_g": 7.121008797983815,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "625ZZ roller 2-3",
       "notes": [],
@@ -348,7 +348,7 @@
         27.5
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -361,8 +361,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.6332272692391931,
-      "material": "Default",
+      "mass_g": 3.853359739168733,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Follower axle 3",
       "notes": [],
@@ -389,7 +389,7 @@
         22.5
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -402,8 +402,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 1.1702039935540278,
-      "material": "Default",
+      "mass_g": 7.121008797983814,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "625ZZ roller 3-1",
       "notes": [],
@@ -430,7 +430,7 @@
         27.5
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -443,8 +443,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 1.1702039935540278,
-      "material": "Default",
+      "mass_g": 7.121008797983814,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "625ZZ roller 3-2",
       "notes": [],
@@ -471,7 +471,7 @@
         32.5
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -484,8 +484,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 1.1702039935540278,
-      "material": "Default",
+      "mass_g": 7.121008797983814,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "625ZZ roller 3-3",
       "notes": [],
@@ -512,7 +512,7 @@
         27.5
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -525,8 +525,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.6332272692391934,
-      "material": "Default",
+      "mass_g": 3.8533597391687344,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Follower axle 4",
       "notes": [],
@@ -553,7 +553,7 @@
         22.5
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -566,8 +566,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 1.1702039935540278,
-      "material": "Default",
+      "mass_g": 7.121008797983814,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "625ZZ roller 4-1",
       "notes": [],
@@ -594,7 +594,7 @@
         27.5
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -607,8 +607,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 1.1702039935540278,
-      "material": "Default",
+      "mass_g": 7.121008797983814,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "625ZZ roller 4-2",
       "notes": [],
@@ -635,7 +635,7 @@
         32.5
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -648,8 +648,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 1.1702039935540278,
-      "material": "Default",
+      "mass_g": 7.121008797983814,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "625ZZ roller 4-3",
       "notes": [],
@@ -676,7 +676,7 @@
         27.5
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -689,8 +689,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.6332272692391915,
-      "material": "Default",
+      "mass_g": 3.8533597391687233,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Follower axle 5",
       "notes": [],
@@ -717,7 +717,7 @@
         22.5
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -730,8 +730,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 1.1702039935540283,
-      "material": "Default",
+      "mass_g": 7.121008797983815,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "625ZZ roller 5-1",
       "notes": [],
@@ -758,7 +758,7 @@
         27.5
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -771,8 +771,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 1.1702039935540283,
-      "material": "Default",
+      "mass_g": 7.121008797983815,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "625ZZ roller 5-2",
       "notes": [],
@@ -799,7 +799,7 @@
         32.5
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -812,8 +812,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 1.1702039935540283,
-      "material": "Default",
+      "mass_g": 7.121008797983815,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "625ZZ roller 5-3",
       "notes": [],
@@ -840,7 +840,7 @@
         27.5
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -853,8 +853,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.6332272692391931,
-      "material": "Default",
+      "mass_g": 3.8533597391687326,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Follower axle 6",
       "notes": [],
@@ -881,7 +881,7 @@
         22.5
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -894,8 +894,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 1.1702039935540283,
-      "material": "Default",
+      "mass_g": 7.121008797983816,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "625ZZ roller 6-1",
       "notes": [],
@@ -922,7 +922,7 @@
         27.5
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -935,8 +935,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 1.1702039935540283,
-      "material": "Default",
+      "mass_g": 7.121008797983816,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "625ZZ roller 6-2",
       "notes": [],
@@ -963,7 +963,7 @@
         32.5
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -976,8 +976,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 1.1702039935540283,
-      "material": "Default",
+      "mass_g": 7.121008797983816,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "625ZZ roller 6-3",
       "notes": [],
@@ -1004,7 +1004,7 @@
         19.819824449637238
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 1.27,
       "edges": 78,
       "face_types": {
         "cylinder": 26,
@@ -1017,8 +1017,8 @@
         "shells": 1,
         "vertices": 52
       },
-      "mass_g": 36.10502569220939,
-      "material": "Default",
+      "mass_g": 35.5452578520201,
+      "material": "PETG - K2",
       "measured_by": "smlib",
       "name": "P11 Axle bridge",
       "notes": [],
@@ -1026,7 +1026,7 @@
       "volume_mm3": 27988.392009464646
     },
     {
-      "area_mm2": 24014.437776094095,
+      "area_mm2": 24014.43777609409,
       "bbox": {
         "max": [
           47.0,
@@ -1040,12 +1040,12 @@
         ]
       },
       "center_of_mass": [
-        1.4227022614335634e-15,
-        -9.924613408857328e-15,
-        44.89909253459259
+        2.600006068558797e-15,
+        -1.0020719842092038e-14,
+        44.8990925345926
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 1.27,
       "edges": 348,
       "face_types": {
         "cylinder": 32,
@@ -1058,13 +1058,13 @@
         "shells": 1,
         "vertices": 232
       },
-      "mass_g": 97.6624041324477,
-      "material": "Default",
+      "mass_g": 96.14825833194469,
+      "material": "PETG - K2",
       "measured_by": "smlib",
       "name": "P09 Output",
       "notes": [],
       "vertices": 232,
-      "volume_mm3": 75707.29002515326
+      "volume_mm3": 75707.2900251533
     },
     {
       "area_mm2": 259.57409300285667,
@@ -1086,7 +1086,7 @@
         39.32656250000001
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -1099,8 +1099,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 0.22370652967682178,
-      "material": "Default",
+      "mass_g": 1.361314928653528,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Bridge screw 0",
       "notes": [],
@@ -1127,7 +1127,7 @@
         39.32656250000001
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -1140,8 +1140,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 0.22370652967682192,
-      "material": "Default",
+      "mass_g": 1.3613149286535289,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Bridge screw 1",
       "notes": [],
@@ -1168,7 +1168,7 @@
         39.32656250000001
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -1181,8 +1181,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 0.22370652967682197,
-      "material": "Default",
+      "mass_g": 1.361314928653529,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Bridge screw 2",
       "notes": [],
@@ -1209,7 +1209,7 @@
         39.32656250000001
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -1222,8 +1222,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 0.2237065296768219,
-      "material": "Default",
+      "mass_g": 1.3613149286535287,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Bridge screw 3",
       "notes": [],
@@ -1250,7 +1250,7 @@
         39.32656250000001
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -1263,8 +1263,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 0.2237065296768218,
-      "material": "Default",
+      "mass_g": 1.3613149286535282,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Bridge screw 4",
       "notes": [],
@@ -1291,7 +1291,7 @@
         39.3265625
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -1304,8 +1304,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 0.2237065296768216,
-      "material": "Default",
+      "mass_g": 1.3613149286535267,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Bridge screw 5",
       "notes": [],
@@ -1332,7 +1332,7 @@
         55.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -1345,8 +1345,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 7.2947781416355,
-      "material": "Default",
+      "mass_g": 44.39070419522377,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "6005 out inner 0",
       "notes": [],
@@ -1373,7 +1373,7 @@
         68.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -1386,8 +1386,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 7.2947781416355,
-      "material": "Default",
+      "mass_g": 44.39070419522377,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "6005 out inner 1",
       "notes": [],
@@ -1410,11 +1410,11 @@
       },
       "center_of_mass": [
         -39.47263991749619,
-        0.00012689571862478026,
+        0.0001268957186248166,
         79.9187583265549
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 1.25,
       "edges": 232,
       "face_types": {
         "cone": 9,
@@ -1428,8 +1428,8 @@
         "shells": 1,
         "vertices": 154
       },
-      "mass_g": 29.504871250775476,
-      "material": "Default",
+      "mass_g": 28.589991522069255,
+      "material": "PLA - K1 SE",
       "measured_by": "smlib",
       "name": "P10 Robot link",
       "notes": [],
@@ -1456,7 +1456,7 @@
         77.7096334610683
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 24,
       "face_types": {
         "cylinder": 2,
@@ -1469,8 +1469,8 @@
         "shells": 1,
         "vertices": 16
       },
-      "mass_g": 0.18722976540404626,
-      "material": "Default",
+      "mass_g": 1.1393439212571805,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Link screw 0",
       "notes": [],
@@ -1497,7 +1497,7 @@
         77.7096334610683
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 24,
       "face_types": {
         "cylinder": 2,
@@ -1510,8 +1510,8 @@
         "shells": 1,
         "vertices": 16
       },
-      "mass_g": 0.18722976540404615,
-      "material": "Default",
+      "mass_g": 1.13934392125718,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Link screw 1",
       "notes": [],
@@ -1538,7 +1538,7 @@
         77.7096334610683
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 24,
       "face_types": {
         "cylinder": 2,
@@ -1551,8 +1551,8 @@
         "shells": 1,
         "vertices": 16
       },
-      "mass_g": 0.18722976540404626,
-      "material": "Default",
+      "mass_g": 1.1393439212571805,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Link screw 2",
       "notes": [],
@@ -1575,11 +1575,11 @@
       },
       "center_of_mass": [
         6.01040764,
-        -6.01040764,
+        -6.0104076399999995,
         77.7096334610683
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 24,
       "face_types": {
         "cylinder": 2,
@@ -1592,8 +1592,8 @@
         "shells": 1,
         "vertices": 16
       },
-      "mass_g": 0.18722976540404626,
-      "material": "Default",
+      "mass_g": 1.1393439212571805,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Link screw 3",
       "notes": [],
@@ -1620,7 +1620,7 @@
         27.59155008511243
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 1.27,
       "edges": 108,
       "face_types": {
         "cylinder": 14,
@@ -1634,8 +1634,8 @@
         "shells": 1,
         "vertices": 72
       },
-      "mass_g": 94.3552712752208,
-      "material": "Default",
+      "mass_g": 92.89239885234916,
+      "material": "PETG - K2",
       "measured_by": "smlib",
       "name": "P08 Cycloid",
       "notes": [],
@@ -1662,7 +1662,7 @@
         27.5
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -1675,8 +1675,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 11.878208827660776,
-      "material": "Default",
+      "mass_g": 72.28212348615278,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "6005 outer",
       "notes": [],
@@ -1703,7 +1703,7 @@
         -29.27350924656265
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 1.27,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -1716,8 +1716,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 0.32805833099291815,
-      "material": "Default",
+      "mass_g": 0.32297215531860934,
+      "material": "PETG - K2",
       "measured_by": "smlib",
       "name": "P06 Magnet boss",
       "notes": [],
@@ -1744,7 +1744,7 @@
         -32.75
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.5,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -1757,8 +1757,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.09118472677044377,
-      "material": "Default",
+      "mass_g": 0.5301437602932777,
+      "material": "NdFeB - magnet proxy",
       "measured_by": "smlib",
       "name": "Motor magnet",
       "notes": [],
@@ -1785,7 +1785,7 @@
         -13.672215004871713
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 2.7,
       "edges": 15,
       "face_types": {
         "cylinder": 5,
@@ -1798,8 +1798,8 @@
         "shells": 1,
         "vertices": 10
       },
-      "mass_g": 43.67343146851941,
-      "material": "Default",
+      "mass_g": 91.40950772480808,
+      "material": "Aluminum",
       "measured_by": "smlib",
       "name": "5010 bell",
       "notes": [],
@@ -1826,7 +1826,7 @@
         -2.65
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -1839,8 +1839,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.07618990503485963,
-      "material": "Default",
+      "mass_g": 0.4636362438167815,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Rotor shaft",
       "notes": [],
@@ -1848,7 +1848,7 @@
       "volume_mm3": 59.06194188748809
     },
     {
-      "area_mm2": 62.83185307179583,
+      "area_mm2": 62.83185307179582,
       "bbox": {
         "max": [
           2.4999999999999996,
@@ -1862,12 +1862,12 @@
         ]
       },
       "center_of_mass": [
-        1.2123191454883462e-15,
-        1.2930098866692223e-15,
+        1.1421093154775792e-15,
+        1.350419448608827e-15,
         -27.05
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -1880,8 +1880,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.037993636154351564,
-      "material": "Default",
+      "mass_g": 0.23120158435012386,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Rear shaft end",
       "notes": [],
@@ -1908,7 +1908,7 @@
         13.842716009930015
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 1.27,
       "edges": 37,
       "face_types": {
         "cylinder": 11,
@@ -1921,8 +1921,8 @@
         "shells": 1,
         "vertices": 24
       },
-      "mass_g": 19.43709922444143,
-      "material": "Default",
+      "mass_g": 19.135748848868694,
+      "material": "PETG - K2",
       "measured_by": "smlib",
       "name": "P07 Eccentric",
       "notes": [],
@@ -1949,7 +1949,7 @@
         0.06682027649769617
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -1962,8 +1962,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 0.16489238090988587,
-      "material": "Default",
+      "mass_g": 1.003414876079538,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Bell screw 0",
       "notes": [],
@@ -1990,7 +1990,7 @@
         0.06682027649769506
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -2003,8 +2003,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 0.16489238090988578,
-      "material": "Default",
+      "mass_g": 1.0034148760795374,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Bell screw 1",
       "notes": [],
@@ -2031,7 +2031,7 @@
         0.06682027649769617
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -2044,8 +2044,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 0.16489238090988573,
-      "material": "Default",
+      "mass_g": 1.0034148760795372,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Bell screw 2",
       "notes": [],
@@ -2072,7 +2072,7 @@
         0.06682027649769684
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -2085,8 +2085,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 0.16489238090988584,
-      "material": "Default",
+      "mass_g": 1.0034148760795378,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Bell screw 3",
       "notes": [],
@@ -2113,7 +2113,7 @@
         6.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -2126,8 +2126,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 7.294778141635498,
-      "material": "Default",
+      "mass_g": 44.39070419522377,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "6005 crank inner",
       "notes": [],
@@ -2154,7 +2154,7 @@
         27.5
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -2167,8 +2167,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 7.2947781416355,
-      "material": "Default",
+      "mass_g": 44.39070419522377,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "6005 inner",
       "notes": [],
@@ -2195,7 +2195,7 @@
         -39.635005017083195
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 1.27,
       "edges": 36,
       "face_types": {
         "cylinder": 8,
@@ -2208,8 +2208,8 @@
         "shells": 1,
         "vertices": 24
       },
-      "mass_g": 7.442990286763339,
-      "material": "Default",
+      "mass_g": 7.327595088518946,
+      "material": "PETG - K2",
       "measured_by": "smlib",
       "name": "P03 Rear sensor",
       "notes": [],
@@ -2236,7 +2236,7 @@
         -39.025920221777305
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -2249,8 +2249,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 0.19735414364016352,
-      "material": "Default",
+      "mass_g": 1.2009535097482817,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Rear sensor screw 0",
       "notes": [],
@@ -2277,7 +2277,7 @@
         -39.025920221777305
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -2290,8 +2290,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 0.19735414364016363,
-      "material": "Default",
+      "mass_g": 1.2009535097482824,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Rear sensor screw 1",
       "notes": [],
@@ -2318,7 +2318,7 @@
         -37.8
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 1.85,
       "edges": 12,
       "face_types": {
         "plane": 6
@@ -2330,8 +2330,8 @@
         "shells": 1,
         "vertices": 8
       },
-      "mass_g": 1.091856000000001,
-      "material": "Default",
+      "mass_g": 1.5658400000000015,
+      "material": "FR4 - board proxy",
       "measured_by": "smlib",
       "name": "Motor PCB",
       "notes": [],
@@ -2358,7 +2358,7 @@
         -36.25
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 1.9,
       "edges": 12,
       "face_types": {
         "plane": 6
@@ -2370,8 +2370,8 @@
         "shells": 1,
         "vertices": 8
       },
-      "mass_g": 0.058050000000000004,
-      "material": "Default",
+      "mass_g": 0.0855,
+      "material": "Mold compound - IC proxy",
       "measured_by": "smlib",
       "name": "Motor AS5600",
       "notes": [],
@@ -2379,7 +2379,7 @@
       "volume_mm3": 45.0
     },
     {
-      "area_mm2": 13306.829461720832,
+      "area_mm2": 13306.829461720828,
       "bbox": {
         "max": [
           40.0,
@@ -2393,12 +2393,12 @@
         ]
       },
       "center_of_mass": [
-        -3.0604577920466e-13,
-        4.850999723146379e-13,
+        -3.8445608517610646e-14,
+        1.201906486504798e-13,
         -25.75692050197982
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 1.25,
       "edges": 62,
       "face_types": {
         "cone": 1,
@@ -2412,13 +2412,13 @@
         "shells": 1,
         "vertices": 41
       },
-      "mass_g": 25.07838275368807,
-      "material": "Default",
+      "mass_g": 24.300758482255876,
+      "material": "PLA - K1 SE",
       "measured_by": "smlib",
       "name": "P02 Motor cradle",
       "notes": [],
       "vertices": 41,
-      "volume_mm3": 19440.606785804706
+      "volume_mm3": 19440.6067858047
     },
     {
       "area_mm2": 419.795318335936,
@@ -2440,7 +2440,7 @@
         -15.861137238135974
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -2453,8 +2453,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 0.3554684598601126,
-      "material": "Default",
+      "mass_g": 2.1631220231797545,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Cradle screw 0",
       "notes": [],
@@ -2481,7 +2481,7 @@
         -15.86113723813597
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -2494,8 +2494,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 0.3554684598601126,
-      "material": "Default",
+      "mass_g": 2.1631220231797545,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Cradle screw 1",
       "notes": [],
@@ -2522,7 +2522,7 @@
         -15.861137238135962
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -2535,8 +2535,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 0.3554684598601129,
-      "material": "Default",
+      "mass_g": 2.1631220231797563,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Cradle screw 2",
       "notes": [],
@@ -2563,7 +2563,7 @@
         -24.280971993410216
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 15,
       "face_types": {
         "cylinder": 5,
@@ -2576,8 +2576,8 @@
         "shells": 1,
         "vertices": 10
       },
-      "mass_g": 2.213965165986375,
-      "material": "Default",
+      "mass_g": 13.472578723250418,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "5010 stator",
       "notes": [],
@@ -2604,7 +2604,7 @@
         -30.12124352331606
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -2617,8 +2617,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 0.14665543555579702,
-      "material": "Default",
+      "mass_g": 0.8924381155914779,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Motor base screw 0",
       "notes": [],
@@ -2645,7 +2645,7 @@
         -30.12124352331606
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -2658,8 +2658,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 0.14665543555579702,
-      "material": "Default",
+      "mass_g": 0.8924381155914779,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Motor base screw 1",
       "notes": [],
@@ -2686,7 +2686,7 @@
         -30.121243523316057
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -2699,8 +2699,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 0.14665543555579702,
-      "material": "Default",
+      "mass_g": 0.892438115591478,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Motor base screw 2",
       "notes": [],
@@ -2727,7 +2727,7 @@
         -30.12124352331606
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -2740,8 +2740,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 0.146655435555797,
-      "material": "Default",
+      "mass_g": 0.8924381155914778,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Motor base screw 3",
       "notes": [],
@@ -2749,7 +2749,7 @@
       "volume_mm3": 113.68638415178062
     },
     {
-      "area_mm2": 54802.92389248027,
+      "area_mm2": 54802.92389248026,
       "bbox": {
         "max": [
           58.400000000000034,
@@ -2757,18 +2757,18 @@
           42.000000000000476
         ],
         "min": [
-          -58.40000000000005,
+          -58.40000000000006,
           -62.000000000000014,
-          -1.2515917940826556e-12
+          -1.251591794082656e-12
         ]
       },
       "center_of_mass": [
-        -6.312039120232262e-13,
-        1.0482076154753413e-12,
-        14.659292481772567
+        6.885437376533747e-14,
+        -6.936405834670956e-14,
+        14.65929248177254
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 1.25,
       "edges": 1365,
       "face_types": {
         "cone": 12,
@@ -2782,13 +2782,13 @@
         "shells": 1,
         "vertices": 926
       },
-      "mass_g": 136.56007578476218,
-      "material": "Default",
+      "mass_g": 132.32565483019576,
+      "material": "PLA - K1 SE",
       "measured_by": "smlib",
       "name": "P01 Track",
       "notes": [],
       "vertices": 910,
-      "volume_mm3": 105860.52386415673
+      "volume_mm3": 105860.52386415662
     },
     {
       "area_mm2": 296.8805057642357,
@@ -2810,7 +2810,7 @@
         25.000000000000004
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -2823,8 +2823,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.27355418031133144,
-      "material": "Default",
+      "mass_g": 1.6646514073208925,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 01",
       "notes": [],
@@ -2851,7 +2851,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -2864,8 +2864,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.2735541803113314,
-      "material": "Default",
+      "mass_g": 1.6646514073208922,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 02",
       "notes": [],
@@ -2892,7 +2892,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -2905,8 +2905,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.27355418031133166,
-      "material": "Default",
+      "mass_g": 1.6646514073208942,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 03",
       "notes": [],
@@ -2933,7 +2933,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -2946,8 +2946,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.2735541803113314,
-      "material": "Default",
+      "mass_g": 1.6646514073208922,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 04",
       "notes": [],
@@ -2974,7 +2974,7 @@
         24.999999999999996
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -2987,8 +2987,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.2735541803113311,
-      "material": "Default",
+      "mass_g": 1.6646514073208907,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 05",
       "notes": [],
@@ -3015,7 +3015,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -3028,8 +3028,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.2735541803113317,
-      "material": "Default",
+      "mass_g": 1.6646514073208947,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 06",
       "notes": [],
@@ -3056,7 +3056,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -3069,8 +3069,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.27355418031133155,
-      "material": "Default",
+      "mass_g": 1.6646514073208931,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 07",
       "notes": [],
@@ -3097,7 +3097,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -3110,8 +3110,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.2735541803113313,
-      "material": "Default",
+      "mass_g": 1.6646514073208916,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 08",
       "notes": [],
@@ -3138,7 +3138,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -3151,8 +3151,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.2735541803113314,
-      "material": "Default",
+      "mass_g": 1.6646514073208922,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 09",
       "notes": [],
@@ -3179,7 +3179,7 @@
         25.000000000000004
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -3192,8 +3192,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.2735541803113313,
-      "material": "Default",
+      "mass_g": 1.6646514073208916,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 10",
       "notes": [],
@@ -3220,7 +3220,7 @@
         24.999999999999996
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -3233,8 +3233,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.27355418031133005,
-      "material": "Default",
+      "mass_g": 1.6646514073208842,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 11",
       "notes": [],
@@ -3261,7 +3261,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -3274,8 +3274,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.27355418031133144,
-      "material": "Default",
+      "mass_g": 1.6646514073208925,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 12",
       "notes": [],
@@ -3302,7 +3302,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -3315,8 +3315,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.2735541803113311,
-      "material": "Default",
+      "mass_g": 1.6646514073208905,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 13",
       "notes": [],
@@ -3343,7 +3343,7 @@
         24.999999999999996
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -3356,8 +3356,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.2735541803113312,
-      "material": "Default",
+      "mass_g": 1.6646514073208913,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 14",
       "notes": [],
@@ -3384,7 +3384,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -3397,8 +3397,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.27355418031133133,
-      "material": "Default",
+      "mass_g": 1.664651407320892,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 15",
       "notes": [],
@@ -3425,7 +3425,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -3438,8 +3438,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.273554180311331,
-      "material": "Default",
+      "mass_g": 1.66465140732089,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 16",
       "notes": [],
@@ -3466,7 +3466,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -3479,8 +3479,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.2735541803113312,
-      "material": "Default",
+      "mass_g": 1.6646514073208911,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 17",
       "notes": [],
@@ -3507,7 +3507,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -3520,8 +3520,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.2735541803113311,
-      "material": "Default",
+      "mass_g": 1.6646514073208907,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 18",
       "notes": [],
@@ -3548,7 +3548,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -3561,8 +3561,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.2735541803113314,
-      "material": "Default",
+      "mass_g": 1.6646514073208922,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 19",
       "notes": [],
@@ -3589,7 +3589,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -3602,8 +3602,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.27355418031133133,
-      "material": "Default",
+      "mass_g": 1.664651407320892,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 20",
       "notes": [],
@@ -3630,7 +3630,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -3643,8 +3643,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.27355418031133144,
-      "material": "Default",
+      "mass_g": 1.6646514073208925,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 21",
       "notes": [],
@@ -3671,7 +3671,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -3684,8 +3684,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.27355418031133094,
-      "material": "Default",
+      "mass_g": 1.6646514073208896,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 22",
       "notes": [],
@@ -3712,7 +3712,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -3725,8 +3725,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.27355418031133116,
-      "material": "Default",
+      "mass_g": 1.664651407320891,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 23",
       "notes": [],
@@ -3753,7 +3753,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -3766,8 +3766,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.27355418031133166,
-      "material": "Default",
+      "mass_g": 1.664651407320894,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 24",
       "notes": [],
@@ -3794,7 +3794,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -3807,8 +3807,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.2735541803113313,
-      "material": "Default",
+      "mass_g": 1.6646514073208916,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 25",
       "notes": [],
@@ -3835,7 +3835,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -3848,8 +3848,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.27355418031133133,
-      "material": "Default",
+      "mass_g": 1.6646514073208918,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 26",
       "notes": [],
@@ -3876,7 +3876,7 @@
         24.999999999999996
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -3889,8 +3889,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.27355418031133144,
-      "material": "Default",
+      "mass_g": 1.6646514073208927,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 27",
       "notes": [],
@@ -3917,7 +3917,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -3930,8 +3930,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.27355418031133133,
-      "material": "Default",
+      "mass_g": 1.664651407320892,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 28",
       "notes": [],
@@ -3958,7 +3958,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -3971,8 +3971,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.2735541803113314,
-      "material": "Default",
+      "mass_g": 1.6646514073208922,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 29",
       "notes": [],
@@ -3999,7 +3999,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -4012,8 +4012,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.27355418031133155,
-      "material": "Default",
+      "mass_g": 1.6646514073208931,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 30",
       "notes": [],
@@ -4040,7 +4040,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -4053,8 +4053,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.2735541803113314,
-      "material": "Default",
+      "mass_g": 1.6646514073208922,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 31",
       "notes": [],
@@ -4081,7 +4081,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -4094,8 +4094,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.27355418031133155,
-      "material": "Default",
+      "mass_g": 1.6646514073208933,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 32",
       "notes": [],
@@ -4122,7 +4122,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -4135,8 +4135,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.2735541803113317,
-      "material": "Default",
+      "mass_g": 1.6646514073208944,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 33",
       "notes": [],
@@ -4163,7 +4163,7 @@
         24.999999999999993
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -4176,8 +4176,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.2735541803113317,
-      "material": "Default",
+      "mass_g": 1.6646514073208944,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 34",
       "notes": [],
@@ -4204,7 +4204,7 @@
         24.999999999999996
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -4217,8 +4217,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.2735541803113315,
-      "material": "Default",
+      "mass_g": 1.664651407320893,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 35",
       "notes": [],
@@ -4245,7 +4245,7 @@
         24.999999999999996
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -4258,8 +4258,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.27355418031133166,
-      "material": "Default",
+      "mass_g": 1.664651407320894,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 36",
       "notes": [],
@@ -4286,7 +4286,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -4299,8 +4299,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.2735541803113314,
-      "material": "Default",
+      "mass_g": 1.6646514073208922,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 37",
       "notes": [],
@@ -4327,7 +4327,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -4340,8 +4340,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.27355418031133133,
-      "material": "Default",
+      "mass_g": 1.664651407320892,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 38",
       "notes": [],
@@ -4368,7 +4368,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -4381,8 +4381,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.2735541803113317,
-      "material": "Default",
+      "mass_g": 1.6646514073208944,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 39",
       "notes": [],
@@ -4409,7 +4409,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -4422,8 +4422,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.27355418031133166,
-      "material": "Default",
+      "mass_g": 1.664651407320894,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 40",
       "notes": [],
@@ -4450,7 +4450,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -4463,8 +4463,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.27355418031133144,
-      "material": "Default",
+      "mass_g": 1.6646514073208925,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 41",
       "notes": [],
@@ -4491,7 +4491,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -4504,8 +4504,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.2735541803113314,
-      "material": "Default",
+      "mass_g": 1.6646514073208922,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 42",
       "notes": [],
@@ -4532,7 +4532,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -4545,8 +4545,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.27355418031133155,
-      "material": "Default",
+      "mass_g": 1.6646514073208933,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 43",
       "notes": [],
@@ -4573,7 +4573,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -4586,8 +4586,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.27355418031133155,
-      "material": "Default",
+      "mass_g": 1.6646514073208931,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 44",
       "notes": [],
@@ -4614,7 +4614,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -4627,8 +4627,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.2735541803113315,
-      "material": "Default",
+      "mass_g": 1.664651407320893,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 45",
       "notes": [],
@@ -4655,7 +4655,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -4668,8 +4668,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.2735541803113314,
-      "material": "Default",
+      "mass_g": 1.6646514073208922,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 46",
       "notes": [],
@@ -4696,7 +4696,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -4709,8 +4709,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.2735541803113317,
-      "material": "Default",
+      "mass_g": 1.6646514073208944,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 47",
       "notes": [],
@@ -4737,7 +4737,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -4750,8 +4750,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.2735541803113316,
-      "material": "Default",
+      "mass_g": 1.6646514073208936,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 48",
       "notes": [],
@@ -4778,7 +4778,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -4791,8 +4791,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.27355418031133133,
-      "material": "Default",
+      "mass_g": 1.664651407320892,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 49",
       "notes": [],
@@ -4819,7 +4819,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -4832,8 +4832,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.2735541803113314,
-      "material": "Default",
+      "mass_g": 1.6646514073208922,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 50",
       "notes": [],
@@ -4860,7 +4860,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -4873,8 +4873,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.27355418031133133,
-      "material": "Default",
+      "mass_g": 1.664651407320892,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 51",
       "notes": [],
@@ -4901,7 +4901,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -4914,8 +4914,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.27355418031133105,
-      "material": "Default",
+      "mass_g": 1.6646514073208902,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 52",
       "notes": [],
@@ -4942,7 +4942,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -4955,8 +4955,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.2735541803113313,
-      "material": "Default",
+      "mass_g": 1.6646514073208916,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 53",
       "notes": [],
@@ -4983,7 +4983,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -4996,8 +4996,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.2735541803113313,
-      "material": "Default",
+      "mass_g": 1.6646514073208916,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 54",
       "notes": [],
@@ -5024,7 +5024,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -5037,8 +5037,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.27355418031133155,
-      "material": "Default",
+      "mass_g": 1.6646514073208931,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 55",
       "notes": [],
@@ -5065,7 +5065,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -5078,8 +5078,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.27355418031133155,
-      "material": "Default",
+      "mass_g": 1.6646514073208933,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 56",
       "notes": [],
@@ -5106,7 +5106,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -5119,8 +5119,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.27355418031133133,
-      "material": "Default",
+      "mass_g": 1.664651407320892,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 57",
       "notes": [],
@@ -5147,7 +5147,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -5160,8 +5160,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.27355418031133155,
-      "material": "Default",
+      "mass_g": 1.6646514073208931,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 58",
       "notes": [],
@@ -5188,7 +5188,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -5201,8 +5201,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.2735541803113315,
-      "material": "Default",
+      "mass_g": 1.664651407320893,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 59",
       "notes": [],
@@ -5229,7 +5229,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -5242,8 +5242,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.2735541803113314,
-      "material": "Default",
+      "mass_g": 1.6646514073208922,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 60",
       "notes": [],
@@ -5270,7 +5270,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -5283,8 +5283,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.2735541803113312,
-      "material": "Default",
+      "mass_g": 1.6646514073208911,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 61",
       "notes": [],
@@ -5311,7 +5311,7 @@
         24.999999999999996
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -5324,8 +5324,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.27355418031133133,
-      "material": "Default",
+      "mass_g": 1.6646514073208918,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 62",
       "notes": [],
@@ -5352,7 +5352,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -5365,8 +5365,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.27355418031133144,
-      "material": "Default",
+      "mass_g": 1.6646514073208927,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 63",
       "notes": [],
@@ -5393,7 +5393,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -5406,8 +5406,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.27355418031133144,
-      "material": "Default",
+      "mass_g": 1.6646514073208927,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 64",
       "notes": [],
@@ -5434,7 +5434,7 @@
         25.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -5447,8 +5447,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.2735541803113311,
-      "material": "Default",
+      "mass_g": 1.6646514073208905,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 65",
       "notes": [],
@@ -5475,7 +5475,7 @@
         24.999999999999993
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 3,
       "face_types": {
         "cylinder": 1,
@@ -5488,8 +5488,8 @@
         "shells": 1,
         "vertices": 2
       },
-      "mass_g": 0.27355418031133144,
-      "material": "Default",
+      "mass_g": 1.6646514073208925,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Track dowel 66",
       "notes": [],
@@ -5516,7 +5516,7 @@
         5.999999999999999
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -5529,8 +5529,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 11.878208827660778,
-      "material": "Default",
+      "mass_g": 72.2821234861528,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "6005 crank outer",
       "notes": [],
@@ -5538,7 +5538,7 @@
       "volume_mm3": 9207.913819892075
     },
     {
-      "area_mm2": 28723.245362892645,
+      "area_mm2": 28723.245362892627,
       "bbox": {
         "max": [
           58.400000000000034,
@@ -5546,18 +5546,18 @@
           74.00000000000014
         ],
         "min": [
-          -58.40000000000005,
+          -58.40000000000006,
           -62.00000000000001,
           40.19999999999999
         ]
       },
       "center_of_mass": [
-        0.007603019794105346,
-        2.293293740289721e-13,
-        51.61922330881802
+        0.007603019794268987,
+        2.4906583950320965e-14,
+        51.619223308818036
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 1.25,
       "edges": 653,
       "face_types": {
         "cone": 13,
@@ -5571,13 +5571,13 @@
         "shells": 1,
         "vertices": 445
       },
-      "mass_g": 76.11775470892026,
-      "material": "Default",
+      "mass_g": 73.75751425282967,
+      "material": "PLA - K1 SE",
       "measured_by": "smlib",
       "name": "P04 Front race",
       "notes": [],
       "vertices": 435,
-      "volume_mm3": 59006.011402263764
+      "volume_mm3": 59006.011402263735
     },
     {
       "area_mm2": 288.15358389103903,
@@ -5599,7 +5599,7 @@
         46.47571786169939
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 24,
       "face_types": {
         "cylinder": 2,
@@ -5612,13 +5612,13 @@
         "shells": 1,
         "vertices": 16
       },
-      "mass_g": 0.22675834445903353,
-      "material": "Default",
+      "mass_g": 1.3798860496150493,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Shell screw 0",
       "notes": [],
       "vertices": 16,
-      "volume_mm3": 175.78166237134383
+      "volume_mm3": 175.78166237134388
     },
     {
       "area_mm2": 288.15358389103903,
@@ -5635,12 +5635,12 @@
         ]
       },
       "center_of_mass": [
-        1.1454832855044598e-15,
+        1.2661302142000614e-15,
         58.5,
         46.47571786169938
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 24,
       "face_types": {
         "cylinder": 2,
@@ -5653,13 +5653,13 @@
         "shells": 1,
         "vertices": 16
       },
-      "mass_g": 0.2267583444590334,
-      "material": "Default",
+      "mass_g": 1.3798860496150485,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Shell screw 1",
       "notes": [],
       "vertices": 16,
-      "volume_mm3": 175.7816623713437
+      "volume_mm3": 175.78166237134377
     },
     {
       "area_mm2": 288.15358389103903,
@@ -5681,7 +5681,7 @@
         46.47571786169938
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 24,
       "face_types": {
         "cylinder": 2,
@@ -5694,13 +5694,13 @@
         "shells": 1,
         "vertices": 16
       },
-      "mass_g": 0.22675834445903348,
-      "material": "Default",
+      "mass_g": 1.3798860496150487,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Shell screw 2",
       "notes": [],
       "vertices": 16,
-      "volume_mm3": 175.78166237134377
+      "volume_mm3": 175.7816623713438
     },
     {
       "area_mm2": 288.15358389103903,
@@ -5722,7 +5722,7 @@
         46.47571786169938
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 24,
       "face_types": {
         "cylinder": 2,
@@ -5735,16 +5735,16 @@
         "shells": 1,
         "vertices": 16
       },
-      "mass_g": 0.22675834445903348,
-      "material": "Default",
+      "mass_g": 1.379886049615049,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Shell screw 3",
       "notes": [],
       "vertices": 16,
-      "volume_mm3": 175.78166237134377
+      "volume_mm3": 175.78166237134383
     },
     {
-      "area_mm2": 288.1535838910391,
+      "area_mm2": 288.15358389103903,
       "bbox": {
         "max": [
           2.7500000000000004,
@@ -5758,12 +5758,12 @@
         ]
       },
       "center_of_mass": [
-        1.7594730106457675e-15,
+        1.9922284939329306e-15,
         -58.5,
         46.47571786169938
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 24,
       "face_types": {
         "cylinder": 2,
@@ -5776,16 +5776,16 @@
         "shells": 1,
         "vertices": 16
       },
-      "mass_g": 0.22675834445903362,
-      "material": "Default",
+      "mass_g": 1.379886049615049,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Shell screw 4",
       "notes": [],
       "vertices": 16,
-      "volume_mm3": 175.78166237134388
+      "volume_mm3": 175.78166237134383
     },
     {
-      "area_mm2": 288.153583891039,
+      "area_mm2": 288.1535838910389,
       "bbox": {
         "max": [
           53.41248612000001,
@@ -5804,7 +5804,7 @@
         46.47571786169938
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 24,
       "face_types": {
         "cylinder": 2,
@@ -5817,13 +5817,13 @@
         "shells": 1,
         "vertices": 16
       },
-      "mass_g": 0.22675834445903328,
-      "material": "Default",
+      "mass_g": 1.379886049615048,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "Shell screw 5",
       "notes": [],
       "vertices": 16,
-      "volume_mm3": 175.78166237134363
+      "volume_mm3": 175.7816623713437
     },
     {
       "area_mm2": 4629.749385632011,
@@ -5845,7 +5845,7 @@
         55.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -5858,8 +5858,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 11.878208827660776,
-      "material": "Default",
+      "mass_g": 72.28212348615278,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "6005 out outer 0",
       "notes": [],
@@ -5886,7 +5886,7 @@
         68.0
       ],
       "closed": true,
-      "density_g_cm3": 1.29,
+      "density_g_cm3": 7.85,
       "edges": 6,
       "face_types": {
         "cylinder": 2,
@@ -5899,8 +5899,8 @@
         "shells": 1,
         "vertices": 4
       },
-      "mass_g": 11.878208827660776,
-      "material": "Default",
+      "mass_g": 72.28212348615278,
+      "material": "Steel",
       "measured_by": "smlib",
       "name": "6005 out outer 1",
       "notes": [],
@@ -5910,12 +5910,12 @@
   ],
   "body_count": 144,
   "total": {
-    "area_mm2": 266172.33516561706,
+    "area_mm2": 266172.335165617,
     "edges": 3714,
     "faces": 1683,
-    "mass_g": 695.60317685898,
+    "mass_g": 1383.4404452706567,
     "open_bodies_skipped": 0,
     "vertices": 2471,
-    "volume_mm3": 539227.2688829328
+    "volume_mm3": 539227.2688829326
   }
 }

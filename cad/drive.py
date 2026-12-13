@@ -46,8 +46,8 @@ class Drive:
         return self.follower_diameter / 2 + self.eccentricity + self.follower_clearance
 
 
-REVISION = "F"
-CHANGE = "Reduce mass with a shorter stack, three rollers per axle and windowed housing, cover, carrier and link."
+REVISION = "G"
+CHANGE = "Assign physical materials using the F-01 print configuration and documented hardware assumptions. Geometry unchanged."
 ACTIVE = Drive(pitch_radius=54, eccentricity=0.50, rollers_per_axle=3, case_diameter=116.8)
 PARTS = {
     "P01": "pin-housing", "P02": "motor-cradle", "P03": "encoder-mount",

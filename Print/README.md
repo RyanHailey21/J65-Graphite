@@ -1,6 +1,6 @@
-# J65 Rev F · Fit prototype
+# J65 Rev G · Fit prototype
 
-Use the complete matched set. Each part ID stays with its function across
+Rev G uses the same meshes as [F-01](../tests/data/F-01/STATUS.md). Use the complete matched set. Each part ID stays with its function across
 revisions. P05 is retired. The STL files are oriented for printing.
 
 | Build F-01 | Parts | Material |

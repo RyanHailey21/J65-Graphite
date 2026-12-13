@@ -3,6 +3,7 @@ import json, math
 from pathlib import Path
 from drive import ACTIVE as D
 import finish as style
+import materials
 
 if Path("check.py").exists():
  raise SystemExit("Use python tools/rebuild.py to stage the assembly")
@@ -280,6 +281,7 @@ for n,a,b,x in [('Input','Frame','Crank',0),('Orbit','Crank','Disc',D.eccentrici
 for n,k in [('Orbit',-D.lands/D.ratio),('Output',-1/D.ratio)]:add('joint.motion_link',a='Input',b=n,ratio=k)
 add('joint.solve')
 add('motion.study',name='Joint',steps=200,keys=[dict(joint='Input',points=[[0,-100*D.ratio],[100,0],[200,100*D.ratio]])])
+c.extend(list(materials.commands({cmd["params"]["body_name"] for cmd in c if "body_name" in cmd["params"]})))
 c.extend(list(assignments(c)))
 add('appearance.assign',body='P10 Robot link',faces=[[-3.75,.96,84.36],[0,1.68,84.36],[6,1.68,84.36]],color='#202831',name='Graphite signature')
 add('appearance.assign',body='P10 Robot link',faces=[[12,0,84.36]],color='#FFF2D8',name='Link index')

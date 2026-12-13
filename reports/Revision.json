@@ -1,6 +1,6 @@
 {
-  "change": "Reduce mass with a shorter stack, three rollers per axle and windowed housing, cover, carrier and link.",
-  "design_sha256": "b34fd6172d589207181ad46da69e135e40e97d52e053fa126335972cf0237bff",
+  "change": "Assign physical materials using the F-01 print configuration and documented hardware assumptions. Geometry unchanged.",
+  "design_sha256": "c08b8ebe97a4f6680302d7815d699bd9afc6b715c7e31cc1678fb4c17a94132e",
   "files": {
     "Print/P01-pin-housing.stl": "b10bca2699eb9eec6328eb1d17d8aa99d043cc8443ea6456ff60c020d1031b5c",
     "Print/P02-motor-cradle.stl": "3f614d70ac915e3c4ae4816503f77c00604411722d1d2f8fba16237780b80f4d",
@@ -16,9 +16,9 @@
     "Print/trials/Trial-P01.stl": "bcd2d7f14d7c67474a034092f90fa7d5bdd4ffd5b17773703e504df21f0e5629",
     "Print/trials/Trial-P08.stl": "db892829ef2940903a919c8562e845a3bc9b2b5f21fee18e33ae001cc3819c1b",
     "cad/J65.csv": "71dc5e6eb994002a2c20a0928b1c1df566569896926b6700647f7b93a2fe8697",
-    "cad/J65.json": "129492a136979d6ad37db4158c6a9c5808956a779b082d87099ec44cdd1e58cb",
-    "cad/J65.sc": "229338d6f3f7513db635a2cbd3666f6e9a8f5f0e5648e30426f612aed83fc271",
-    "cad/J65.step": "9ed2c5c20921d5c8fa86128e3472e7510dd5be053a35fa591f6088fbba5651a6"
+    "cad/J65.json": "afb694e44623ac87bda8860668f7a48b2f06a5ded9cf85005db2da278d9d3610",
+    "cad/J65.sc": "82d78d574bc327bbcac25fc65ef814b51a64a152e52cd7393181c814a1a44d8a",
+    "cad/J65.step": "62db4fc31bb6169260f72c910d3cd35293b79d3372df2a5a49958a7633515d2d"
   },
   "parameters": {
     "axle_length": 25,
@@ -54,5 +54,5 @@
   },
   "physical_tests": "tests/physical.csv",
   "print_log": "Print/STATUS.md",
-  "revision": "F"
+  "revision": "G"
 }

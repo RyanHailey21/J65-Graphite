@@ -1,0 +1,145 @@
+Body,Physical material,Bulk density g/cm3,Solid CAD mass g
+5010 bell,Aluminum,2.7,91.40951
+5010 stator,Steel,7.85,13.47258
+6005 crank inner,Steel,7.85,44.3907
+6005 crank outer,Steel,7.85,72.28212
+6005 inner,Steel,7.85,44.3907
+6005 out inner 0,Steel,7.85,44.3907
+6005 out inner 1,Steel,7.85,44.3907
+6005 out outer 0,Steel,7.85,72.28212
+6005 out outer 1,Steel,7.85,72.28212
+6005 outer,Steel,7.85,72.28212
+625ZZ roller 1-1,Steel,7.85,7.12101
+625ZZ roller 1-2,Steel,7.85,7.12101
+625ZZ roller 1-3,Steel,7.85,7.12101
+625ZZ roller 2-1,Steel,7.85,7.12101
+625ZZ roller 2-2,Steel,7.85,7.12101
+625ZZ roller 2-3,Steel,7.85,7.12101
+625ZZ roller 3-1,Steel,7.85,7.12101
+625ZZ roller 3-2,Steel,7.85,7.12101
+625ZZ roller 3-3,Steel,7.85,7.12101
+625ZZ roller 4-1,Steel,7.85,7.12101
+625ZZ roller 4-2,Steel,7.85,7.12101
+625ZZ roller 4-3,Steel,7.85,7.12101
+625ZZ roller 5-1,Steel,7.85,7.12101
+625ZZ roller 5-2,Steel,7.85,7.12101
+625ZZ roller 5-3,Steel,7.85,7.12101
+625ZZ roller 6-1,Steel,7.85,7.12101
+625ZZ roller 6-2,Steel,7.85,7.12101
+625ZZ roller 6-3,Steel,7.85,7.12101
+Bell screw 0,Steel,7.85,1.00341
+Bell screw 1,Steel,7.85,1.00341
+Bell screw 2,Steel,7.85,1.00341
+Bell screw 3,Steel,7.85,1.00341
+Bridge screw 0,Steel,7.85,1.36131
+Bridge screw 1,Steel,7.85,1.36131
+Bridge screw 2,Steel,7.85,1.36131
+Bridge screw 3,Steel,7.85,1.36131
+Bridge screw 4,Steel,7.85,1.36131
+Bridge screw 5,Steel,7.85,1.36131
+Cradle screw 0,Steel,7.85,2.16312
+Cradle screw 1,Steel,7.85,2.16312
+Cradle screw 2,Steel,7.85,2.16312
+Follower axle 1,Steel,7.85,3.85336
+Follower axle 2,Steel,7.85,3.85336
+Follower axle 3,Steel,7.85,3.85336
+Follower axle 4,Steel,7.85,3.85336
+Follower axle 5,Steel,7.85,3.85336
+Follower axle 6,Steel,7.85,3.85336
+Link screw 0,Steel,7.85,1.13934
+Link screw 1,Steel,7.85,1.13934
+Link screw 2,Steel,7.85,1.13934
+Link screw 3,Steel,7.85,1.13934
+Motor AS5600,Mold compound - IC proxy,1.9,0.0855
+Motor PCB,FR4 - board proxy,1.85,1.56584
+Motor base screw 0,Steel,7.85,0.89244
+Motor base screw 1,Steel,7.85,0.89244
+Motor base screw 2,Steel,7.85,0.89244
+Motor base screw 3,Steel,7.85,0.89244
+Motor magnet,NdFeB - magnet proxy,7.5,0.53014
+P01 Track,PLA - K1 SE,1.25,132.32565
+P02 Motor cradle,PLA - K1 SE,1.25,24.30076
+P03 Rear sensor,PETG - K2,1.27,7.3276
+P04 Front race,PLA - K1 SE,1.25,73.75751
+P06 Magnet boss,PETG - K2,1.27,0.32297
+P07 Eccentric,PETG - K2,1.27,19.13575
+P08 Cycloid,PETG - K2,1.27,92.8924
+P09 Output,PETG - K2,1.27,96.14826
+P10 Robot link,PLA - K1 SE,1.25,28.58999
+P11 Axle bridge,PETG - K2,1.27,35.54526
+Rear sensor screw 0,Steel,7.85,1.20095
+Rear sensor screw 1,Steel,7.85,1.20095
+Rear shaft end,Steel,7.85,0.2312
+Rotor shaft,Steel,7.85,0.46364
+Shell screw 0,Steel,7.85,1.37989
+Shell screw 1,Steel,7.85,1.37989
+Shell screw 2,Steel,7.85,1.37989
+Shell screw 3,Steel,7.85,1.37989
+Shell screw 4,Steel,7.85,1.37989
+Shell screw 5,Steel,7.85,1.37989
+Track dowel 01,Steel,7.85,1.66465
+Track dowel 02,Steel,7.85,1.66465
+Track dowel 03,Steel,7.85,1.66465
+Track dowel 04,Steel,7.85,1.66465
+Track dowel 05,Steel,7.85,1.66465
+Track dowel 06,Steel,7.85,1.66465
+Track dowel 07,Steel,7.85,1.66465
+Track dowel 08,Steel,7.85,1.66465
+Track dowel 09,Steel,7.85,1.66465
+Track dowel 10,Steel,7.85,1.66465
+Track dowel 11,Steel,7.85,1.66465
+Track dowel 12,Steel,7.85,1.66465
+Track dowel 13,Steel,7.85,1.66465
+Track dowel 14,Steel,7.85,1.66465
+Track dowel 15,Steel,7.85,1.66465
+Track dowel 16,Steel,7.85,1.66465
+Track dowel 17,Steel,7.85,1.66465
+Track dowel 18,Steel,7.85,1.66465
+Track dowel 19,Steel,7.85,1.66465
+Track dowel 20,Steel,7.85,1.66465
+Track dowel 21,Steel,7.85,1.66465
+Track dowel 22,Steel,7.85,1.66465
+Track dowel 23,Steel,7.85,1.66465
+Track dowel 24,Steel,7.85,1.66465
+Track dowel 25,Steel,7.85,1.66465
+Track dowel 26,Steel,7.85,1.66465
+Track dowel 27,Steel,7.85,1.66465
+Track dowel 28,Steel,7.85,1.66465
+Track dowel 29,Steel,7.85,1.66465
+Track dowel 30,Steel,7.85,1.66465
+Track dowel 31,Steel,7.85,1.66465
+Track dowel 32,Steel,7.85,1.66465
+Track dowel 33,Steel,7.85,1.66465
+Track dowel 34,Steel,7.85,1.66465
+Track dowel 35,Steel,7.85,1.66465
+Track dowel 36,Steel,7.85,1.66465
+Track dowel 37,Steel,7.85,1.66465
+Track dowel 38,Steel,7.85,1.66465
+Track dowel 39,Steel,7.85,1.66465
+Track dowel 40,Steel,7.85,1.66465
+Track dowel 41,Steel,7.85,1.66465
+Track dowel 42,Steel,7.85,1.66465
+Track dowel 43,Steel,7.85,1.66465
+Track dowel 44,Steel,7.85,1.66465
+Track dowel 45,Steel,7.85,1.66465
+Track dowel 46,Steel,7.85,1.66465
+Track dowel 47,Steel,7.85,1.66465
+Track dowel 48,Steel,7.85,1.66465
+Track dowel 49,Steel,7.85,1.66465
+Track dowel 50,Steel,7.85,1.66465
+Track dowel 51,Steel,7.85,1.66465
+Track dowel 52,Steel,7.85,1.66465
+Track dowel 53,Steel,7.85,1.66465
+Track dowel 54,Steel,7.85,1.66465
+Track dowel 55,Steel,7.85,1.66465
+Track dowel 56,Steel,7.85,1.66465
+Track dowel 57,Steel,7.85,1.66465
+Track dowel 58,Steel,7.85,1.66465
+Track dowel 59,Steel,7.85,1.66465
+Track dowel 60,Steel,7.85,1.66465
+Track dowel 61,Steel,7.85,1.66465
+Track dowel 62,Steel,7.85,1.66465
+Track dowel 63,Steel,7.85,1.66465
+Track dowel 64,Steel,7.85,1.66465
+Track dowel 65,Steel,7.85,1.66465
+Track dowel 66,Steel,7.85,1.66465

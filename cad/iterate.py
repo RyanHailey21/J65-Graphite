@@ -49,5 +49,5 @@ if args.export:
     run(cli, "snapshot", "J65.sc", "--out", "docs/preview.png", "--width", "1100",
         "--height", "800", "--no-grid", "--no-axes")
 elif args.mode == "rebuild":
-    run(sys.executable, root/"check.py", "--review", "graphite", "--model", "J65.sc")
+    run(sys.executable, root/"check.py", "--review", "--model", "J65.sc")
 print("Review", out / "J65.sc")

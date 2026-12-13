@@ -9279,6 +9279,241 @@
    }
   },
   {
+   "command": "material.create",
+   "params": {
+    "name": "PLA - K1 SE",
+    "density_g_cm3": 1.25
+   }
+  },
+  {
+   "command": "material.create",
+   "params": {
+    "name": "PETG - K2",
+    "density_g_cm3": 1.27
+   }
+  },
+  {
+   "command": "material.create",
+   "params": {
+    "name": "FR4 - board proxy",
+    "density_g_cm3": 1.85
+   }
+  },
+  {
+   "command": "material.create",
+   "params": {
+    "name": "Mold compound - IC proxy",
+    "density_g_cm3": 1.9
+   }
+  },
+  {
+   "command": "material.create",
+   "params": {
+    "name": "NdFeB - magnet proxy",
+    "density_g_cm3": 7.5
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "material": "Steel",
+    "bodies": [
+     "5010 stator",
+     "6005 crank inner",
+     "6005 crank outer",
+     "6005 inner",
+     "6005 out inner 0",
+     "6005 out inner 1",
+     "6005 out outer 0",
+     "6005 out outer 1",
+     "6005 outer",
+     "625ZZ roller 1-1",
+     "625ZZ roller 1-2",
+     "625ZZ roller 1-3",
+     "625ZZ roller 2-1",
+     "625ZZ roller 2-2",
+     "625ZZ roller 2-3",
+     "625ZZ roller 3-1",
+     "625ZZ roller 3-2",
+     "625ZZ roller 3-3",
+     "625ZZ roller 4-1",
+     "625ZZ roller 4-2",
+     "625ZZ roller 4-3",
+     "625ZZ roller 5-1",
+     "625ZZ roller 5-2",
+     "625ZZ roller 5-3",
+     "625ZZ roller 6-1",
+     "625ZZ roller 6-2",
+     "625ZZ roller 6-3",
+     "Bell screw 0",
+     "Bell screw 1",
+     "Bell screw 2",
+     "Bell screw 3",
+     "Bridge screw 0",
+     "Bridge screw 1",
+     "Bridge screw 2",
+     "Bridge screw 3",
+     "Bridge screw 4",
+     "Bridge screw 5",
+     "Cradle screw 0",
+     "Cradle screw 1",
+     "Cradle screw 2",
+     "Follower axle 1",
+     "Follower axle 2",
+     "Follower axle 3",
+     "Follower axle 4",
+     "Follower axle 5",
+     "Follower axle 6",
+     "Link screw 0",
+     "Link screw 1",
+     "Link screw 2",
+     "Link screw 3",
+     "Motor base screw 0",
+     "Motor base screw 1",
+     "Motor base screw 2",
+     "Motor base screw 3",
+     "Rear sensor screw 0",
+     "Rear sensor screw 1",
+     "Rear shaft end",
+     "Rotor shaft",
+     "Shell screw 0",
+     "Shell screw 1",
+     "Shell screw 2",
+     "Shell screw 3",
+     "Shell screw 4",
+     "Shell screw 5",
+     "Track dowel 01",
+     "Track dowel 02",
+     "Track dowel 03",
+     "Track dowel 04",
+     "Track dowel 05",
+     "Track dowel 06",
+     "Track dowel 07",
+     "Track dowel 08",
+     "Track dowel 09",
+     "Track dowel 10",
+     "Track dowel 11",
+     "Track dowel 12",
+     "Track dowel 13",
+     "Track dowel 14",
+     "Track dowel 15",
+     "Track dowel 16",
+     "Track dowel 17",
+     "Track dowel 18",
+     "Track dowel 19",
+     "Track dowel 20",
+     "Track dowel 21",
+     "Track dowel 22",
+     "Track dowel 23",
+     "Track dowel 24",
+     "Track dowel 25",
+     "Track dowel 26",
+     "Track dowel 27",
+     "Track dowel 28",
+     "Track dowel 29",
+     "Track dowel 30",
+     "Track dowel 31",
+     "Track dowel 32",
+     "Track dowel 33",
+     "Track dowel 34",
+     "Track dowel 35",
+     "Track dowel 36",
+     "Track dowel 37",
+     "Track dowel 38",
+     "Track dowel 39",
+     "Track dowel 40",
+     "Track dowel 41",
+     "Track dowel 42",
+     "Track dowel 43",
+     "Track dowel 44",
+     "Track dowel 45",
+     "Track dowel 46",
+     "Track dowel 47",
+     "Track dowel 48",
+     "Track dowel 49",
+     "Track dowel 50",
+     "Track dowel 51",
+     "Track dowel 52",
+     "Track dowel 53",
+     "Track dowel 54",
+     "Track dowel 55",
+     "Track dowel 56",
+     "Track dowel 57",
+     "Track dowel 58",
+     "Track dowel 59",
+     "Track dowel 60",
+     "Track dowel 61",
+     "Track dowel 62",
+     "Track dowel 63",
+     "Track dowel 64",
+     "Track dowel 65",
+     "Track dowel 66"
+    ]
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "material": "Aluminum",
+    "bodies": [
+     "5010 bell"
+    ]
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "material": "PLA - K1 SE",
+    "bodies": [
+     "P01 Track",
+     "P02 Motor cradle",
+     "P04 Front race",
+     "P10 Robot link"
+    ]
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "material": "PETG - K2",
+    "bodies": [
+     "P03 Rear sensor",
+     "P06 Magnet boss",
+     "P07 Eccentric",
+     "P08 Cycloid",
+     "P09 Output",
+     "P11 Axle bridge"
+    ]
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "material": "FR4 - board proxy",
+    "bodies": [
+     "Motor PCB"
+    ]
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "material": "Mold compound - IC proxy",
+    "bodies": [
+     "Motor AS5600"
+    ]
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "material": "NdFeB - magnet proxy",
+    "bodies": [
+     "Motor magnet"
+    ]
+   }
+  },
+  {
    "command": "appearance.assign",
    "params": {
     "bodies": [

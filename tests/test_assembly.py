@@ -5,7 +5,8 @@ from pathlib import Path
 import unittest
 from zipfile import ZipFile
 
-from cad.drive import ACTIVE as drive
+from cad.drive import ACTIVE as drive, PARTS
+from cad.materials import CUSTOM, PLA_PARTS, PETG_PARTS, material
 
 source = Path(__file__).resolve().parents[1]
 
@@ -29,3 +30,14 @@ class Assembly(unittest.TestCase):
             [(joints[l["a"]], joints[l["b"]], l["ratio"]) for l in assembly["links"]],
             [(p["a"], p["b"], p["ratio"]) for p in links],
         )
+
+    def test_physical_materials(self):
+        with ZipFile(source / "cad/J65.sc") as model:
+            saved = json.loads(model.read("document.json"))
+        bodies = json.loads((source / "reports/measure.json").read_bytes())["bodies"]
+        self.assertEqual(PLA_PARTS | PETG_PARTS, set(PARTS))
+        self.assertFalse(PLA_PARTS & PETG_PARTS)
+        self.assertEqual(saved["materials"], {b["name"]: material(b["name"]) for b in bodies})
+        self.assertEqual({m["name"]: m["density"] for m in saved["user_materials"]}, CUSTOM)
+        with self.assertRaises(ValueError):
+            material("P12 Unspecified")

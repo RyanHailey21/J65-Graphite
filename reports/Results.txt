@@ -11,6 +11,7 @@ Width mm, Hertz stress proxy MPa 15.0 64.93055330155089
 Width mm, Hertz stress proxy MPa 7.5 91.8256690914424
 Width mm, Hertz stress proxy MPa 3.75 129.86110660310177
 Eccentric force proxy N at 65% efficiency 236.68639053254435
-Rotor inertia force solid PETG only N 0.05379899223035103
+Rotor inertia force solid disc only N 0.05379899223035103
 Four output M3 equal tangential force N 147.05882352941177
-CAD PETG mass kg at 1.27 g/cc 0.5144897254
+PLA - K1 SE solid CAD reference g 258.97
+PETG - K2 solid CAD reference g 251.37

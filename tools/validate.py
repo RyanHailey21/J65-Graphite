@@ -1,6 +1,7 @@
 from math import *
 import json,csv
 from motion import check_pose, D
+from cad.materials import DENSITY, PLA, PETG, material
 R = D.pitch_radius
 ecc = D.eccentricity
 arm = D.lands * ecc
@@ -108,7 +109,21 @@ modulus=1/((1-.38**2)/1600+(1-.30**2)/193000)
 for b in [(D.disc_width-1)/factor for factor in (1,2,4)]:
  print('Width mm, Hertz stress proxy MPa',b,sqrt(load*modulus*(1/D.track_radius+k)/(pi*b)))
 print('Eccentric force proxy N at 65% efficiency',5000/D.ratio/.65/ecc)
-print('Rotor inertia force solid PETG only N',byname["P08 Cycloid"]["volume_mm3"]*1.27e-6*(ecc/1000)*(5*D.ratio*2*pi/60)**2)
+print('Rotor inertia force solid disc only N',byname["P08 Cycloid"]["volume_mm3"]*DENSITY[material("P08 Cycloid")]*1e-6*(ecc/1000)*(5*D.ratio*2*pi/60)**2)
 print('Four output M3 equal tangential force N',5000/8.5/4)
 # at reversal the sign of duty is independent of ratio magnitude
-print('CAD PETG mass kg at 1.27 g/cc',sum(float(i['CAD mm3']) for i in csv.DictReader(open('reports/Print-check.csv')))*1.27e-6)
+# Bulk mass is a CAD reference. Actual walls, infill and internal voids are absent.
+with open("reports/Materials.csv","w",newline="") as f:
+ w=csv.writer(f)
+ w.writerow(["Body","Physical material","Bulk density g/cm3","Solid CAD mass g"])
+ totals={PLA:0.,PETG:0.}
+ for name in sorted(byname):
+  mat=material(name)
+  mass=byname[name]["volume_mm3"]*DENSITY[mat]/1000
+  assert byname[name]["material"]==mat, name
+  assert byname[name]["density_g_cm3"]==DENSITY[mat], name
+  assert abs(byname[name]["mass_g"]-mass)<1e-6, name
+  w.writerow([name,mat,DENSITY[mat],round(mass,5)])
+  if mat in totals:totals[mat]+=mass
+for mat,mass in totals.items():
+ print(mat,"solid CAD reference g",round(mass,2))

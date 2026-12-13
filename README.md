@@ -1,21 +1,22 @@
-# J65 · Rev F
+# J65 · Rev G
 
-Single-stage 65:1 cycloidal robot joint. Rev F reduces mass with a shorter
-bearing stack and windows in the housing, cover, carrier and output link.
+Single-stage 65:1 cycloidal robot joint. Rev G assigns [physical materials](docs/materials.md)
+to the Rev F geometry. Part numbers, interfaces and print meshes are unchanged.
 
 [SolidCraft](cad/J65.sc) · [STEP](cad/J65.step) · [Parts and assembly](Print/README.md) · [Print log](Print/STATUS.md) · [Physical results](tests/physical.csv) · [Revision record](reports/Revision.json)
 
 ![J65 Rev F assembly](docs/Assembly.png)
 
-**Build F-01** completed four plates and ten parts. The housing, motor cradle,
+**[Build F-01](tests/data/F-01/physical.csv)** completed four plates and ten parts. The housing, motor cradle,
 cover and link are PLA. The other parts are PETG. Fit, retention, wear,
 temperature and 5 N·m continuous operation remain unverified. Keep power off.
-The motor is a 5010 360 KV with one AS5600 and manual homing.
+Rev G has no new physical tests. The motor is a 5010 360 KV with one AS5600 and manual homing.
 
 ## Engineering workflow
 
 | Task | Command |
 | --- | --- |
+| Verify the [parts library](Library/README.md) and [inventory](reports/Parts.csv) | `python tools/parts.py` |
 | Verify recorded evidence and generate the revision manifest | `python check.py -q` |
 | Replay 41 saved poses without collisions | `python check.py --review` |
 | Stage a new SolidCraft assembly and replay motion | `python tools/rebuild.py` |

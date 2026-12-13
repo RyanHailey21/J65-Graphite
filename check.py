@@ -77,7 +77,7 @@ with tempfile.TemporaryDirectory() as tmp:
         (d/"live.json").replace(d/"reports/Motion.json")
     for script in ("cad/make.py", "tools/validate.py"):
         run_check([sys.executable, "-X", "utf8", root/script], d)
-    for name in ("cad/J65.csv", "reports/Sweep.csv", "reports/Torque.csv", "reports/Axles.csv"):
+    for name in ("cad/J65.csv", "reports/Sweep.csv", "reports/Torque.csv", "reports/Axles.csv", "reports/Materials.csv"):
         require(rows(root/name) == rows(d/name), "stale " + name)
     def parse(path):
         return json.loads(path.read_text(encoding="utf-8"))
