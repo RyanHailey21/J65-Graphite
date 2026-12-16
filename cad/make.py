@@ -66,7 +66,7 @@ def assembly():
     place("Case", "Frame", outer)
     place("Case", "Frame", "P01")
     for x,y in circle(2*D.pitch_radius,D.lands):
-        place("Case", "Frame", f"Dowel-{2*D.track_radius:g}x{D.track_length}", (x,y,10+D.track_length))
+        place("Case", "Frame", f"Dowel-{2*D.track_radius:g}x{D.track_length}", (x,y,40))
 
     place("Bridge", "Load", "P11")
     for x,y in circle(D.follower_pitch,6,30):

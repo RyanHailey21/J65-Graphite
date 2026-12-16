@@ -69,81 +69,76 @@ M3x8 screw (Crank:1/Cam - Crank:1/M3x8-socket-head:4),Steel,7.85,0.94181
 Motor AS5600,Mold compound - IC proxy,1.9,0.0855
 Motor PCB,FR4 - board proxy,1.85,1.47062
 Motor magnet,NdFeB - magnet proxy,7.5,0.53014
-P01 Track,PLA - K1 SE,1.25,132.32565
+P01 Track,PLA - K1 SE,1.25,116.0736
 P02 Motor cradle,PLA - K1 SE,1.25,24.30076
 P03 Rear sensor,PETG - K2,1.27,7.22382
-P04 Front race,PLA - K1 SE,1.25,73.75751
+P04 Front race,PLA - K1 SE,1.25,70.16232
 P06 Magnet boss,PETG - K2,1.27,0.32297
 P07 Eccentric,PETG - K2,1.27,19.13575
-P08 Cycloid,PETG - K2,1.27,92.8924
-P09 Output,PETG - K2,1.27,96.14826
+P08 Cycloid,PETG - K2,1.27,88.06911
+P09 Output,PETG - K2,1.27,87.00829
 P10 Robot link,PLA - K1 SE,1.25,28.58999
 P11 Axle bridge,PETG - K2,1.27,35.54526
 Rear shaft end,Steel,7.85,0.2312
 Rotor shaft,Steel,7.85,0.46364
-Track dowel,Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:10),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:11),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:12),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:13),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:14),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:15),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:16),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:17),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:18),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:19),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:2),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:20),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:21),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:22),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:23),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:24),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:25),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:26),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:27),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:28),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:29),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:3),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:30),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:31),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:32),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:33),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:34),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:35),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:36),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:37),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:38),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:39),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:4),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:40),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:41),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:42),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:43),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:44),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:45),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:46),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:47),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:48),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:49),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:5),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:50),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:51),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:52),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:53),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:54),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:55),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:56),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:57),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:58),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:59),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:6),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:60),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:61),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:62),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:63),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:64),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:65),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:66),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:7),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:8),Steel,7.85,1.64298
-Track dowel (Frame:1/Case - Frame:1/Dowel-3x30:9),Steel,7.85,1.64298
+Track dowel,Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:10),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:11),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:12),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:13),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:14),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:15),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:16),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:17),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:18),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:19),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:2),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:20),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:21),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:22),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:23),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:24),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:25),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:26),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:27),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:28),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:29),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:3),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:30),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:31),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:32),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:33),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:34),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:35),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:36),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:37),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:38),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:39),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:4),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:40),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:41),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:42),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:43),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:44),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:45),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:46),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:47),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:48),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:49),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:5),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:50),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:51),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:52),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:53),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:54),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:55),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:56),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:57),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:58),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:59),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:6),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:60),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:61),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:7),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:8),Steel,7.85,1.36554
+Track dowel (Frame:1/Case - Frame:1/Dowel-3x25:9),Steel,7.85,1.36554

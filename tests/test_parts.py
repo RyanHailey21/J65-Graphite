@@ -16,13 +16,13 @@ class Parts(unittest.TestCase):
         self.assertEqual(len(qty), 23)
         self.assertEqual(sum(v for k,v in qty.items() if k.startswith("M3x")), 33)
         for item, count in [("Bearing-6005ZZ",4), ("Bearing-625ZZ",18),
-                            ("Dowel-3x30",66), ("Dowel-5x25",6)]:
+                            ("Dowel-3x25",61), ("Dowel-5x25",6)]:
             self.assertEqual(qty[item+".sc"], count)
         for part in PRINTED.values():
             self.assertEqual(qty[part+".sc"], 1)
 
     def test_only_linked_geometry(self):
-        self.assertEqual(verify(), (26,145))
+        self.assertEqual(verify(), (26,140))
         self.assertTrue(all(p["reuse"] for p in placements()))
         allowed = {"component.create", "component.insert_design", "joint.as_built",
                    "joint.motion_link", "joint.solve", "motion.study", "explode.create", "view.save"}

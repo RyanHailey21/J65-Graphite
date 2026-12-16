@@ -17,6 +17,10 @@ assert len([n for n in byname if n.startswith("M3x20 screw")])==6
 def check_z(name,lo,hi):
  bounds=byname[name]["bbox"]
  assert abs(bounds["min"][2]-lo)<1e-5 and abs(bounds["max"][2]-hi)<1e-5,name
+for name in byname:
+ if name.startswith("Track dowel"):
+  check_z(name,40-D.track_length,40)
+  assert abs(hypot(*byname[name]["center_of_mass"][:2])-R)<1e-5
 check_z("P11 Axle bridge",13.5,36)
 check_z("P09 Output",35.2,75)
 check_z("P08 Cycloid",19.5,35.5)

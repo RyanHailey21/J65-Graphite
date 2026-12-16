@@ -1,6 +1,7 @@
-# J65 Rev H · Fit prototype
+# J65 Rev I · Fit prototype
 
-Only P03 changes from [F-01](../tests/data/F-01/STATUS.md). The table shows the original plate grouping. Use the complete matched set. Each part ID stays with its function across
+Replace P01, P04, P07, P08 and P09 from Rev H. [F-01](../tests/data/F-01/STATUS.md)
+also needs the updated P03. The table shows the original grouping only. Use the complete matched set. Each part ID stays with its function across
 revisions. P05 is retired. The STL files are oriented for printing.
 
 | Build F-01 | Parts | Material |
@@ -10,9 +11,16 @@ revisions. P05 is retired. The STL files are oriented for printing.
 | K2 plate 1 | [P06 magnet boss](P06-magnet-boss.stl), [P07 eccentric](P07-eccentric.stl), [P08 cycloidal disc](P08-cycloidal-disc.stl) | PETG |
 | K2 plate 2 | [P03 encoder mount](P03-encoder-mount.stl), [P09 output carrier](P09-output-carrier.stl), [P11 axle bridge](P11-axle-bridge.stl) | PETG |
 
+## Work printers
+
+[Download the Rev I PLA plates for OctoPrint](https://github.com/RyanHailey21/J65-Graphite/releases/tag/rev-i-prusa-pla). Use XL A with CORE One B and C, or CORE One A with XL BC. The XL files require a single tool and a standard 0.4 mm nozzle. CORE One files require the 0.4 mm high-flow nozzle. Use PLA only for unpowered fit checks.
+
+## PETG study
+
 For a generic PETG fit study use a 0.4 mm nozzle, 0.28 mm layers and a
 0.20 mm first layer. Use [two walls and 6% gyroid](fit-core.ini) on P06–P08
-and [5% gyroid](fit-shell.ini) elsewhere. Use four walls on P03 for the
+and [5% gyroid](fit-shell.ini) elsewhere. For P01, P02, P04, P08, P09, P10 and P11 override the profiles with
+two top layers, two bottom layers and 4% gyroid. Use four walls on P03 for the
 tapped holes (`--perimeters 4`) and one wall on the remaining shells. Enable organic trees
 from the bed on P01, P04 and P09. [Fit estimates](../reports/Fit-slices.csv)
 use these settings. The [control slices](../reports/Slice-estimates.csv)
@@ -32,18 +40,24 @@ coatings off fits and running surfaces.
   the 2.55 mm pilots in P03. Tap the plastic M3 × 0.5 first. No inserts.
   Seat lightly. Expect 0.4 mm rear projection with a 1.6 mm board. Check the
   1.5 mm nominal chip gap by hand. The outer M3 × 16 pair secures P03 to P02.
-- P01 has 66 open grooves for 3 × 30 mm steel pins. The cover limits axial
-  travel. The pins still need inward retention. Use a centering fixture on
-  the 54 mm pitch radius and qualify a compatible bond before loading.
-  Keep adhesive off running faces. No fixture is included.
+- Leave the track pins out until the disc is inside P01. Clear any support
+  under the upper retaining lip and check each bore with a loose pin.
 - Place six 5 × 25 mm axles on P11 with three 625ZZ bearings per axle.
   Fit P08 over the stacks with its Ø47 pocket facing P11 and the motor.
   The centered 6005ZZ seats 2 mm below the pocket entrance against the
   shoulder at z = 33.5 mm. Check race retention and all four motor screw passages.
+- With the cover off, lower the bridge and disc concentrically through
+  P01. The retaining lip is too narrow for an arbitrary eccentric orientation.
+  Fit the crank from the cover side before fitting P09. Move the disc
+  laterally to seat the offset journal. Verify access and fit without forcing.
+- Align P08 with the track and slide 61 steel pins (3 × 25 mm) axially
+  into P01 from the cover side. Check each is seated. Upper and lower
+  shoulders limit inward movement. P04 limits end travel. Verify no drop,
+  pin migration or binding through a full turn before further assembly.
 - Seat P09 without force. Check that all six columns touch. Use six M3 × 20
   screws in opposing pairs after testing the pilots on scrap. Confirm free
   rotation, no shield rubbing, and no rocking or migration of the axles.
-- Fit the assembly to P07 and mount P04 with six M3 × 22 screws. Check wire
+- Mount P04 with six M3 × 22 screws. Check wire
   clearance, full travel by hand, and retention. Stop for binding, cracking,
   loose pins or plate separation. The 5 N·m continuous target remains unverified.
 

@@ -1,6 +1,7 @@
 # J65 · Motor encoder and manual home
 
 Follow the [P03 mounting checks](../Print/README.md#assembly-checks-with-power-isolated).
+Use this 60:1 firmware only with the 61-pin Rev I drive.
 Fit one AS5600 facing the motor magnet in P06. The firmware reads
 address 0x36 on Wire with SDA 19 and SCL 18. Leave the former output
 sensor bus unused. The existing board, current sensing and phase assignments
@@ -37,7 +38,7 @@ Telemetry fields in order are mode, rotor radians within a turn, estimated
 joint degrees or `UNHOMED`, estimated joint rpm, requested ramped current
 in the joint sign convention and measured motor q current in motor convention.
 Positive joint motion corresponds to decreasing raw motor counts. One rotor
-turn changes the estimate by 360/65 degrees. Position is relative to the last
+turn changes the estimate by 360/60 degrees. Position is relative to the last
 manual zero. It is never recovered from a single reading after power loss.
 
 The firmware accumulates successive 12-bit samples, including wraparound.

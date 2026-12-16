@@ -21,7 +21,7 @@ class Drive:
     follower_diameter: float
     follower_clearance: float
     axle_length: int = 25
-    track_length: int = 30
+    track_length: int = 25
     disc_base: float = 19.5
     bearing_width: int = 12
 
@@ -48,8 +48,8 @@ class Drive:
         return self.follower_diameter / 2 + self.eccentricity + self.follower_clearance
 
 
-REVISION = "H"
-CHANGE = "Link the assembly to reusable SolidCraft library parts. Add four provisional M3 pilots to P03 for the 17 mm encoder pattern."
+REVISION = "I"
+CHANGE = "Increase orbit to 0.60 mm at 60:1, capture 61 shorter pins and lighten the housing, cover, disc and carrier."
 PARTS = {
     "P01": "pin-housing", "P02": "motor-cradle", "P03": "encoder-mount",
     "P04": "front-cover", "P06": "magnet-boss", "P07": "eccentric",
@@ -66,6 +66,10 @@ PRINTED = {key: f"J65-RevG-{key}-{name}" for key, name in PARTS.items()}
 
 
 PRINTED["P03"] = "J65-RevH-P03-encoder-mount"
+
+for key in ("P01", "P04", "P07", "P08", "P09"):
+    PRINTED[key] = f"J65-RevI-{key}-{PARTS[key]}"
+
 
 def parameters(part):
     with ZipFile(LIBRARY / (PRINTED[part] + ".sc")) as archive:

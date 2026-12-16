@@ -1,18 +1,19 @@
-# J65 · Rev H
+# J65 · Rev I
 
-Single-stage 65:1 cycloidal robot joint. Rev H links all parts from the
+Single-stage 60:1 cycloidal robot joint. Rev I links all parts from the
 [SolidCraft library](Library/README.md). Keep cad/ and Library/ together.
-Only [P03](Print/P03-encoder-mount.stl) needs reprinting for the 17 mm square
-encoder mount. Confirm the board accepts M3 before printing.
+The 0.60 mm eccentric gives 1.20 mm of travel. Use P01, P04, P07, P08
+and P09 as a matched set with 61 new 3 × 25 mm track pins. Use the Rev I
+firmware ratio. Earlier 3 × 30 mm pins prevent cover seating.
 
-[SolidCraft](cad/J65.sc) · [STEP](cad/J65.step) · [Parts and assembly](Print/README.md) · [Print log](Print/STATUS.md) · [Physical results](tests/physical.csv) · [Revision record](reports/Revision.json)
+[Prusa PLA downloads](https://github.com/RyanHailey21/J65-Graphite/releases/tag/rev-i-prusa-pla) · [SolidCraft](cad/J65.sc) · [STEP](cad/J65.step) · [Parts and assembly](Print/README.md) · [Print log](Print/STATUS.md) · [Physical results](tests/physical.csv) · [Revision record](reports/Revision.json)
 
-![J65 Rev F assembly](docs/Assembly.png)
+![J65 Rev I assembly](docs/Assembly.png)
 
 **[Build F-01](tests/data/F-01/physical.csv)** completed four plates and ten parts. The housing, motor cradle,
 cover and link are PLA. The other parts are PETG. Fit, retention, wear,
 temperature and 5 N·m continuous operation remain unverified. Keep power off.
-Rev H has no new physical tests. The motor is a 5010 360 KV with one AS5600 and manual homing.
+Rev I has no new physical tests. The motor is a 5010 360 KV with one AS5600 and manual homing.
 
 ## Engineering workflow
 
@@ -53,19 +54,19 @@ across both channels and polarities, allowing for measurement uncertainty and of
 The calculation caps swing at 1.30 V and current at the firmware design guard of 4.9 A.
 The actual commissioning limit remains 0.5 A with power disabled.
 
-At 65% assumed efficiency, the moving estimate is 4.461 A. The largest modeled sensitivity
-at that current is 0.291 V/A before transient margin. With a 10 mΩ shunt the
+At 65% assumed efficiency, the moving estimate is 4.833 A. The largest modeled sensitivity
+at that current is 0.269 V/A before transient margin. With a 10 mΩ shunt the
 [TI device table, page 3](https://www.ti.com/lit/ds/symlink/ina181.pdf) gives these options.
 
 | Amplifier | Gain | Sensitivity | Swing needed | Sensing ceiling |
 | --- | ---: | ---: | ---: | ---: |
-| INA181A2 | 50 | 0.50 V/A | 2.231 V | 2.60 A |
-| INA181A1 | 20 | 0.20 V/A | 0.892 V | 6.50 A |
+| INA181A2 | 50 | 0.50 V/A | 2.417 V | 2.60 A |
+| INA181A1 | 20 | 0.20 V/A | 0.967 V | 6.50 A |
 
 Prefer a verified A1 assembly at the same price if available. The schematic and example
 disagree. Neither establishes what is fitted. Reject the 0.50 V/A option for this target.
 Do not substitute a lower software gain for physical verification. A 0.20 V/A board
-would still exceed the 4.9 A guard at 55% efficiency. The current proxy assumes compatible
+leaves just 0.067 A below the 4.9 A guard at 65% efficiency and exceeds it at 60%. The current proxy assumes compatible
 phase-current and torque conventions. Check actual torque per amp, peak excursions and
 thermal limits separately. Record board revision, shunt, amplifier, measured channel
 slopes, offsets, polarity, phase mapping and protection checks with each test.

@@ -1,5 +1,6 @@
 """Check the two exported STL seat patterns and ideal follower clearances."""
-from math import cos, sin, pi, hypot
+from motion import D
+from math import cos, sin, pi, hypot, sqrt
 from pathlib import Path
 from struct import iter_unpack
 
@@ -30,9 +31,20 @@ for part,bottom,top,face in [('P09',0,4.95,0),('P11',1.35,6.30,6.30)]:
             circle(vs,i*pi/3,1.7,.8)
             circle(vs,i*pi/3,3.15,12.8)
     print(part,'six aligned axle holes and lands, six tie positions verified')
+# Both cylindrical lips must retain a pin and clear a centered disc on insertion.
+housing=points('P01')
+lip=53.2
+for z in (13,18.5,36.5,40):
+ assert sum(abs(h-z)<.001 and abs(hypot(x,y)-lip)<.001 for x,y,h in housing)>=D.lands
+outer=max(hypot(x,y) for x,y,h in points('P08'))
+pin_bore=1.56
+chord=(D.pitch_radius**2+pin_bore**2-lip**2)/(2*D.pitch_radius)
+throat=2*sqrt(pin_bore**2-chord**2)
+assert throat<2*D.track_radius and outer<lip
+print('Centered disc entry radial margin / nominal pin throat mm',round(lip-outer,3),round(throat,3))
 print('Nominal model clearances in mm, before manufacturing error')
 print('Axle endplay / roller stack endplay',round(40.15-14.85-25,3),round(35.2-19.8-15,3))
 print('Minimum embedment past plate face at either axial stop',round(19-(40.15-25),3))
-print('Minimum column radial gap at nominal orbit',round(7-5.4-.5,3))
+print('Minimum column radial gap at nominal orbit',round(7.75-5.4-D.eccentricity,3))
 print('Disc axial gaps, rear and front',19.5-19,36-35.5)
 print('Output shift relative to Rev E',75-79)

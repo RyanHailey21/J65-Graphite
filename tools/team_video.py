@@ -4,6 +4,9 @@ from pathlib import Path
 import json,subprocess,os
 import shutil, tempfile, zipfile
 root=Path(__file__).resolve().parents[1]
+import sys
+sys.path.insert(0, str(root))
+from cad.drive import ACTIVE as D
 ff=shutil.which(os.getenv("FFMPEG","ffmpeg"))
 if not ff:
     raise SystemExit("Set FFMPEG or install ffmpeg with libass and libx264")
@@ -34,7 +37,7 @@ home=dict(target=[5,0,89],yaw=0,pitch=1.570796,distance=112,fov=.68)
 def clip(name,n,points,cam,extra=[]):
  run([study(name,n-1,points),*extra,export(name,name,n,1200,1080,cam)])
 
-clip('Sweep',217,[0,3250,0,-3250,0],whole)
+clip('Sweep',217,[0,50*D.ratio,0,-50*D.ratio,0],whole)
 clip('Drive',181,[0,1800],drive,[hide])
 clip('Home',91,[1800,0],home)
 
@@ -74,7 +77,7 @@ for a,b in [(0,7.2),(19.2,30)]:rect(a,b,74,169,572,2,dim)
 for a,b in [(0,7.2),(19.2,30)]: label(a,b,74,973,'SOLIDCRAFT   /   MOTION STUDY')
 for i,(start,end,kicker,a,b,lines,value,detail) in enumerate([
 (0,7.2,'OUTPUT MOTION','Cycloidal','robot joint',['A single reduction stage turns','the orange output arm.'],'±50°','Simulated sweep'),
-(19.2,25.2,'INSIDE THE DRIVE','65:1','reduction',['The eccentric moves a 65-lobe','disc against 66 fixed pins.'],'5 motor turns','The arm turns 27.7° the other way.'),
+(19.2,25.2,'INSIDE THE DRIVE',f'{D.ratio}:1','reduction',[f'The eccentric moves a {D.ratio}-lobe',f'disc against {D.lands} fixed pins.'],'5 motor turns',f'The arm turns {1800/D.ratio:.1f}° the other way.'),
 (25.2,30,'MANUAL HOMING','Setting','zero',['Align the two triangles by hand,','then send HOME to the controller.'],'1 encoder','Arm angle is estimated from turns.')]):
  if i:i+=1
  label(start,end,74,236,f'0{i+1}   /   '+kicker,orange)

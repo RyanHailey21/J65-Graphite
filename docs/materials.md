@@ -1,4 +1,4 @@
-# J65 Rev H material assignments
+# J65 Rev I material assignments
 
 Use **Physical Material** in SolidCraft to inspect a body. Display colors
 are independent. Edit the native [part](../Library/) and update the
@@ -16,7 +16,7 @@ are independent. Edit the native [part](../Library/) and update the
 | AS5600 package | [Molding compound proxy](https://www.krayden.com/products/linqsol-emc-1533) | 1.90 |
 | Motor encoder magnet | [NdFeB proxy](https://en.rmag.cn/technical) | 7.50 |
 
-The polymer assignments follow the four successful [F-01 plates](../tests/data/F-01/STATUS.md).
+The prototype material choices for Rev I follow the four successful [F-01 plates](../tests/data/F-01/STATUS.md).
 Densities come from their G-code profiles. Hardware uses SolidCraft bulk
 defaults or the cited representative values. Purchased grades are unknown.
 The older stainless parts list used different pin lengths.

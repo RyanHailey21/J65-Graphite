@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <math.h>
 
-constexpr int RATIO=65;
+constexpr int RATIO=60;
 constexpr float TWOPI_F=6.28318530718f;
 
 class JointReference {

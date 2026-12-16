@@ -5,19 +5,27 @@ from cad.drive import ACTIVE as D
 import mmap
 import numpy as np,re,csv,glob
 from scipy.signal import find_peaks
-w=csv.writer(open('reports/Slice-estimates.csv','w',newline=''));w.writerow(['part','g','time','features L8 (full P01 L125)','median rise mm','radial peaks','radial troughs','largest groove pitch error deg'])
-def selected(path,layer):
+w=csv.writer(open('reports/Slice-estimates.csv','w',newline=''));w.writerow(['part','g','time','features L8 (full P01 Z27.5)','median rise mm','radial peaks','radial troughs','largest groove pitch error deg'])
+def selected(path,layer=8,*,height=None):
  # Only read the inspected perimeter layer and the slicer summary.
  with open(path,'rb') as f, mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ) as m:
   start=-1
-  for _ in range(layer):
+  index=0
+  while height is not None or index<layer:
+   index+=1
    start=m.find(b';LAYER_CHANGE',start+1)
    if start<0:raise ValueError(path)
+   if height is not None:
+    # Support-only layers change the layer count. Sample a model perimeter at disc midplane.
+    z=re.search(rb';Z:([0-9.]+)',m[start:start+100])
+    if not z or float(z[1])<height:continue
+    if float(z[1])>height+1:raise ValueError(f"No model perimeter at {height} mm in {path}")
+    if m.find(b';TYPE:External perimeter',start,m.find(b';LAYER_CHANGE',start+1))>=0:break
   end=m.find(b';LAYER_CHANGE',start+1)
   return (m[start:end]+b'\n'+m[m.rfind(b'; filament used [mm]'):]).decode('utf8',errors='replace').splitlines()
 for fn in sorted(glob.glob('slice/*.gcode')):
  loops=[];active=False;x=y=0;tm='';n=h=g=mx=mn=err=''
- for l in selected(fn,125 if Path(fn).name=='P01.gcode' else 8):
+ for l in selected(fn,height=D.disc_base+D.disc_width/2 if Path(fn).name=="P01.gcode" else None):
   if l.startswith('; filament used [g] ='):g=float(l.split('=')[1])
   if l.startswith('; estimated printing time'):tm=l.split('=')[1].strip()
   if l.startswith(';LAYER_CHANGE'):active=False

@@ -436,9 +436,9 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/J65-RevG-P07-eccentric.sc",
+    "path": "../Library/J65-RevI-P07-eccentric.sc",
     "parent": "Cam - Crank",
-    "name": "J65-RevG-P07-eccentric",
+    "name": "J65-RevI-P07-eccentric",
     "translate": [
      0,
      0,
@@ -542,9 +542,9 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/J65-RevG-P01-pin-housing.sc",
+    "path": "../Library/J65-RevI-P01-pin-housing.sc",
     "parent": "Case - Frame",
-    "name": "J65-RevG-P01-pin-housing",
+    "name": "J65-RevI-P01-pin-housing",
     "translate": [
      0,
      0,
@@ -556,9 +556,9 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
      54.0,
      0.0,
@@ -570,12 +570,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     53.755483818946566,
-     5.133026338425863,
+     53.71379328318781,
+     5.552333845417462,
      40
     ],
     "reuse": true
@@ -584,12 +584,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     53.02414965218616,
-     10.219567195462151,
+     52.858206995149324,
+     11.045811570814845,
      40
     ],
     "reuse": true
@@ -598,12 +598,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     51.812620575182855,
-     15.213558069437202,
+     51.442310563382655,
+     16.422200945685965,
      40
     ],
     "reuse": true
@@ -612,12 +612,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     50.13186838286792,
-     20.069772605657686,
+     49.48111284229826,
+     21.62451090516839,
      40
     ],
     "reuse": true
@@ -626,12 +626,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     47.99711422736587,
-     24.74423217328016,
+     46.99540301562838,
+     26.597595669508678,
      40
     ],
     "reuse": true
@@ -640,12 +640,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     45.427690772883786,
-     29.19460414260227,
+     44.01153022590781,
+     31.288739303046437,
      40
     ],
     "reuse": true
@@ -654,12 +654,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     42.446867116110525,
-     33.38058525591268,
+     40.561124267008076,
+     35.64821451624651,
      40
     ],
     "reuse": true
@@ -668,12 +668,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     39.08163805767379,
-     37.26426662003404,
+     36.68076030045383,
+     39.62980978733876,
      40
     ],
     "reuse": true
@@ -682,12 +682,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     35.36247963304539,
-     40.81047701512995,
+     32.41157114961189,
+     43.191319215944844,
      40
     ],
     "reuse": true
@@ -696,12 +696,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     31.3230731168447,
-     43.98710141071813,
+     27.79881128153086,
+     46.29498991612194,
      40
     ],
     "reuse": true
@@ -710,12 +710,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     27.000000000000007,
-     46.76537180435968,
+     22.89137709833248,
+     48.907922206345454,
      40
     ],
     "reuse": true
@@ -724,12 +724,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     22.43241070210187,
-     49.12012774914399,
+     17.74128862318507,
+     51.00241835431771,
      40
     ],
     "reuse": true
@@ -738,12 +738,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     17.661670019140775,
-     51.030044210592095,
+     12.403138075116958,
+     52.55627617982066,
      40
     ],
     "reuse": true
@@ -752,12 +752,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     12.730982517509073,
-     52.47782468947125,
+     6.933511177913753,
+     53.55302440334948,
      40
     ],
     "reuse": true
@@ -766,12 +766,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     7.685001266757408,
-     53.45035786157037,
+     1.3903873373693876,
+     53.982097245772906,
      40
     ],
     "reuse": true
@@ -780,12 +780,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     2.5694234544820898,
-     53.93883631588243,
+     -4.167474954838906,
+     53.83894642822044,
      40
     ],
     "reuse": true
@@ -794,12 +794,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     -2.569423454482083,
-     53.93883631588243,
+     -9.681160975779726,
+     53.12508938496988,
      40
     ],
     "reuse": true
@@ -808,12 +808,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     -7.685001266757403,
-     53.45035786157037,
+     -15.092224281986907,
+     51.848093178266495,
      40
     ],
     "reuse": true
@@ -822,12 +822,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     -12.730982517509068,
-     52.47782468947125,
+     -20.34330625629999,
+     50.02149428558073,
      40
     ],
     "reuse": true
@@ -836,12 +836,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     -17.661670019140768,
-     51.030044210592095,
+     -25.378744123475283,
+     47.66465510957956,
      40
     ],
     "reuse": true
@@ -850,12 +850,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     -22.432410702101862,
-     49.120127749144,
+     -30.145160989450687,
+     44.80255873184143,
      40
     ],
     "reuse": true
@@ -864,12 +864,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     -26.99999999999999,
-     46.76537180435969,
+     -34.592031649701454,
+     41.465544085976404,
      40
     ],
     "reuse": true
@@ -878,12 +878,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     -31.323073116844693,
-     43.98710141071813,
+     -38.67221816897724,
+     37.68898435738255,
      40
     ],
     "reuse": true
@@ -892,12 +892,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     -35.36247963304539,
-     40.81047701512995,
+     -42.34246955514237,
+     33.51291201868082,
      40
     ],
     "reuse": true
@@ -906,12 +906,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     -39.08163805767379,
-     37.26426662003404,
+     -45.56388023045202,
+     28.981594475546427,
      40
     ],
     "reuse": true
@@ -920,12 +920,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     -42.44686711611051,
-     33.3805852559127,
+     -48.302302440354964,
+     24.14306482119615,
      40
     ],
     "reuse": true
@@ -934,12 +934,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     -45.42769077288379,
-     29.194604142602262,
+     -50.52870822818665,
+     19.04861267365113,
      40
     ],
     "reuse": true
@@ -948,12 +948,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     -47.99711422736586,
-     24.744232173280167,
+     -52.2194971387313,
+     13.752240493026354,
      40
     ],
     "reuse": true
@@ -962,12 +962,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     -50.13186838286792,
-     20.06977260565769,
+     -53.35674638891816,
+     8.310091142019356,
      40
     ],
     "reuse": true
@@ -976,12 +976,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     -51.812620575182855,
-     15.213558069437223,
+     -53.92840085378085,
+     2.7798527575987237,
      40
     ],
     "reuse": true
@@ -990,12 +990,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     -53.02414965218616,
-     10.219567195462144,
+     -53.92840085378085,
+     -2.7798527575987104,
      40
     ],
     "reuse": true
@@ -1004,12 +1004,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     -53.755483818946566,
-     5.133026338425876,
+     -53.35674638891817,
+     -8.310091142019342,
      40
     ],
     "reuse": true
@@ -1018,12 +1018,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     -54.0,
-     6.6130927153957075e-15,
+     -52.21949713873129,
+     -13.752240493026367,
      40
     ],
     "reuse": true
@@ -1032,12 +1032,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     -53.755483818946566,
-     -5.133026338425862,
+     -50.52870822818666,
+     -19.048612673651114,
      40
     ],
     "reuse": true
@@ -1046,12 +1046,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     -53.02414965218616,
-     -10.219567195462155,
+     -48.30230244035496,
+     -24.14306482119616,
      40
     ],
     "reuse": true
@@ -1060,12 +1060,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     -51.812620575182855,
-     -15.21355806943721,
+     -45.56388023045203,
+     -28.981594475546416,
      40
     ],
     "reuse": true
@@ -1074,12 +1074,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     -50.13186838286792,
-     -20.069772605657676,
+     -42.342469555142365,
+     -33.51291201868083,
      40
     ],
     "reuse": true
@@ -1088,12 +1088,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     -47.99711422736587,
-     -24.744232173280157,
+     -38.67221816897725,
+     -37.68898435738254,
      40
     ],
     "reuse": true
@@ -1102,12 +1102,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     -45.427690772883786,
-     -29.19460414260227,
+     -34.59203164970146,
+     -41.4655440859764,
      40
     ],
     "reuse": true
@@ -1116,12 +1116,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     -42.44686711611052,
-     -33.380585255912685,
+     -30.145160989450698,
+     -44.80255873184142,
      40
     ],
     "reuse": true
@@ -1130,12 +1130,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     -39.0816380576738,
-     -37.264266620034036,
+     -25.378744123475276,
+     -47.66465510957956,
      40
     ],
     "reuse": true
@@ -1144,12 +1144,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     -35.3624796330454,
-     -40.81047701512994,
+     -20.34330625630002,
+     -50.021494285580715,
      40
     ],
     "reuse": true
@@ -1158,12 +1158,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     -31.323073116844707,
-     -43.987101410718125,
+     -15.092224281986885,
+     -51.8480931782665,
      40
     ],
     "reuse": true
@@ -1172,12 +1172,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     -27.000000000000025,
-     -46.76537180435968,
+     -9.68116097577974,
+     -53.12508938496988,
      40
     ],
     "reuse": true
@@ -1186,12 +1186,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     -22.432410702101865,
-     -49.120127749144,
+     -4.167474954838907,
+     -53.83894642822044,
      40
     ],
     "reuse": true
@@ -1200,12 +1200,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     -17.661670019140782,
-     -51.03004421059209,
+     1.3903873373693862,
+     -53.982097245772906,
      40
     ],
     "reuse": true
@@ -1214,12 +1214,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     -12.730982517509057,
-     -52.477824689471255,
+     6.933511177913716,
+     -53.55302440334949,
      40
     ],
     "reuse": true
@@ -1228,12 +1228,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     -7.685001266757403,
-     -53.45035786157037,
+     12.403138075116981,
+     -52.55627617982065,
      40
     ],
     "reuse": true
@@ -1242,12 +1242,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     -2.5694234544821084,
-     -53.93883631588243,
+     17.741288623185103,
+     -51.0024183543177,
      40
     ],
     "reuse": true
@@ -1256,12 +1256,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     2.569423454482089,
-     -53.93883631588243,
+     22.89137709833247,
+     -48.90792220634546,
      40
     ],
     "reuse": true
@@ -1270,12 +1270,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     7.685001266757383,
-     -53.45035786157037,
+     27.798811281530856,
+     -46.29498991612194,
      40
     ],
     "reuse": true
@@ -1284,12 +1284,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     12.730982517509037,
-     -52.47782468947126,
+     32.41157114961189,
+     -43.191319215944844,
      40
     ],
     "reuse": true
@@ -1298,12 +1298,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     17.66167001914072,
-     -51.030044210592116,
+     36.68076030045384,
+     -39.62980978733874,
      40
     ],
     "reuse": true
@@ -1312,12 +1312,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     22.432410702101887,
-     -49.12012774914398,
+     40.561124267008054,
+     -35.64821451624653,
      40
     ],
     "reuse": true
@@ -1326,12 +1326,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     27.000000000000007,
-     -46.76537180435968,
+     44.011530225907805,
+     -31.28873930304645,
      40
     ],
     "reuse": true
@@ -1340,12 +1340,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     31.32307311684469,
-     -43.98710141071813,
+     46.995403015628376,
+     -26.597595669508685,
      40
     ],
     "reuse": true
@@ -1354,12 +1354,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     35.3624796330454,
-     -40.81047701512994,
+     49.48111284229826,
+     -21.62451090516839,
      40
     ],
     "reuse": true
@@ -1368,12 +1368,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     39.081638057673786,
-     -37.26426662003405,
+     51.44231056338264,
+     -16.422200945686004,
      40
     ],
     "reuse": true
@@ -1382,12 +1382,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     42.44686711611051,
-     -33.380585255912706,
+     52.85820699514933,
+     -11.045811570814827,
      40
     ],
     "reuse": true
@@ -1396,82 +1396,12 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Dowel-3x30.sc",
+    "path": "../Library/Dowel-3x25.sc",
     "parent": "Case - Frame",
-    "name": "Dowel-3x30",
+    "name": "Dowel-3x25",
     "translate": [
-     45.427690772883764,
-     -29.194604142602305,
-     40
-    ],
-    "reuse": true
-   }
-  },
-  {
-   "command": "component.insert_design",
-   "params": {
-    "path": "../Library/Dowel-3x30.sc",
-    "parent": "Case - Frame",
-    "name": "Dowel-3x30",
-    "translate": [
-     47.997114227365884,
-     -24.744232173280132,
-     40
-    ],
-    "reuse": true
-   }
-  },
-  {
-   "command": "component.insert_design",
-   "params": {
-    "path": "../Library/Dowel-3x30.sc",
-    "parent": "Case - Frame",
-    "name": "Dowel-3x30",
-    "translate": [
-     50.13186838286792,
-     -20.069772605657672,
-     40
-    ],
-    "reuse": true
-   }
-  },
-  {
-   "command": "component.insert_design",
-   "params": {
-    "path": "../Library/Dowel-3x30.sc",
-    "parent": "Case - Frame",
-    "name": "Dowel-3x30",
-    "translate": [
-     51.812620575182855,
-     -15.213558069437209,
-     40
-    ],
-    "reuse": true
-   }
-  },
-  {
-   "command": "component.insert_design",
-   "params": {
-    "path": "../Library/Dowel-3x30.sc",
-    "parent": "Case - Frame",
-    "name": "Dowel-3x30",
-    "translate": [
-     53.02414965218615,
-     -10.219567195462174,
-     40
-    ],
-    "reuse": true
-   }
-  },
-  {
-   "command": "component.insert_design",
-   "params": {
-    "path": "../Library/Dowel-3x30.sc",
-    "parent": "Case - Frame",
-    "name": "Dowel-3x30",
-    "translate": [
-     53.755483818946566,
-     -5.133026338425858,
+     53.71379328318781,
+     -5.5523338454174835,
      40
     ],
     "reuse": true
@@ -1850,7 +1780,7 @@
     "parent": "Cycloid - Crank",
     "name": "Bearing-6005-inner",
     "translate": [
-     0.5,
+     0.6,
      0,
      21.5
     ],
@@ -1872,7 +1802,7 @@
     "parent": "Cycloid - Disc",
     "name": "Bearing-6005-outer",
     "translate": [
-     0.5,
+     0.6,
      0,
      21.5
     ],
@@ -1882,9 +1812,9 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/J65-RevG-P08-cycloidal-disc.sc",
+    "path": "../Library/J65-RevI-P08-cycloidal-disc.sc",
     "parent": "Cycloid - Disc",
-    "name": "J65-RevG-P08-cycloidal-disc",
+    "name": "J65-RevI-P08-cycloidal-disc",
     "translate": [
      0,
      0,
@@ -1904,9 +1834,9 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/J65-RevG-P09-output-carrier.sc",
+    "path": "../Library/J65-RevI-P09-output-carrier.sc",
     "parent": "Carrier - Load",
-    "name": "J65-RevG-P09-output-carrier",
+    "name": "J65-RevI-P09-output-carrier",
     "translate": [
      0,
      0,
@@ -2028,9 +1958,9 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/J65-RevG-P04-front-cover.sc",
+    "path": "../Library/J65-RevI-P04-front-cover.sc",
     "parent": "Cover - Frame",
-    "name": "J65-RevG-P04-front-cover",
+    "name": "J65-RevI-P04-front-cover",
     "translate": [
      0,
      0,
@@ -2319,7 +2249,7 @@
     "at": {
      "occurrence": "Crank",
      "point": [
-      0.5,
+      0.6,
       0,
       0
      ],
@@ -2358,7 +2288,7 @@
    "params": {
     "a": "Input",
     "b": "Orbit",
-    "ratio": -1.0153846153846153
+    "ratio": -1.0166666666666666
    }
   },
   {
@@ -2366,7 +2296,7 @@
    "params": {
     "a": "Input",
     "b": "Output",
-    "ratio": -0.015384615384615385
+    "ratio": -0.016666666666666666
    }
   },
   {
@@ -2384,7 +2314,7 @@
       "points": [
        [
         0,
-        -6500
+        -6000
        ],
        [
         100,
@@ -2392,7 +2322,7 @@
        ],
        [
         200,
-        6500
+        6000
        ]
       ]
      }

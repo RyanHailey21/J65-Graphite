@@ -5,7 +5,7 @@ from motion import D
 R=D.pitch_radius;k=D.lands*D.eccentricity/R
 c=(3*(1+D.lands*k*k)-(D.lands+1)*(1+k*k))/((D.lands+1)*k)
 rho=R*(1+k*k-2*k*c)**1.5/(1+D.lands*k*k-(D.lands+1)*k*c)
-print('Analytical tightest shoulder, 65:1 mm',rho-D.tool_radius,flush=True)
+print(f'Analytical tightest shoulder, {D.ratio}:1 mm',rho-D.tool_radius,flush=True)
 s=next(x for x in cq.importers.importStep('cad/J65.step').val().Solids() if abs(x.BoundingBox().zlen-D.disc_width)<.01 and x.BoundingBox().xlen>105)
 edges=[e for e in s.Edges() if e.BoundingBox().zmin>35.49 and e.geomType()=='BSPLINE']
 print(len(edges),flush=True)
