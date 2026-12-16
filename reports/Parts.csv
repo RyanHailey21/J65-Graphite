@@ -1,6 +1,6 @@
 SolidCraft file,Qty per joint,Representation
 Bearing-6005ZZ.sc,4,Hardware envelope
-Bearing-625ZZ.sc,18,Hardware envelope
+Bearing-625ZZ.sc,6,Hardware envelope
 Dowel-3x25.sc,61,Hardware envelope
 Dowel-5x25.sc,6,Hardware envelope
 Encoder-AS5600.sc,1,Hardware envelope
@@ -14,6 +14,7 @@ J65-RevI-P04-front-cover.sc,1,Printed part
 J65-RevI-P07-eccentric.sc,1,Printed part
 J65-RevI-P08-cycloidal-disc.sc,1,Printed part
 J65-RevI-P09-output-carrier.sc,1,Printed part
+J65-RevJ-P12-roller-spacer.sc,12,Printed part
 M3x16-socket-head.sc,6,Hardware envelope
 M3x20-socket-head.sc,6,Hardware envelope
 M3x22-socket-head.sc,6,Hardware envelope

@@ -1,4 +1,10 @@
-# J65 Rev I · Fit prototype
+# J65 Rev J · Fit prototype
+
+**From Rev I, print 12 copies of [P12](P12-roller-spacer.stl) only.**
+Print flat at 0.20 mm, two walls, solid fill, no support. The slice tables
+list one spacer. The 12-piece plate needs just one run.
+
+![Orange P12 spacers on both sides of each bearing](../docs/Rollers.png)
 
 Replace P01, P04, P07, P08 and P09 from Rev H. [F-01](../tests/data/F-01/STATUS.md)
 also needs the updated P03. The table shows the original grouping only. Use the complete matched set. Each part ID stays with its function across
@@ -13,7 +19,9 @@ revisions. P05 is retired. The STL files are oriented for printing.
 
 ## Work printers
 
-[Download the Rev I PLA plates for OctoPrint](https://github.com/RyanHailey21/J65-Graphite/releases/tag/rev-i-prusa-pla). Use XL A with CORE One B and C, or CORE One A with XL BC. The XL files require a single tool and a standard 0.4 mm nozzle. CORE One files require the 0.4 mm high-flow nozzle. Use PLA only for unpowered fit checks.
+[Download Rev J PLA plates for OctoPrint](https://github.com/RyanHailey21/J65-Graphite/releases/tag/rev-j-prusa-pla).
+Print one P12 plate on either machine. The five W2plus files retain their Rev I
+names because the original ten parts are identical. Skip them if already printed. Use XL A with CORE One B and C, or CORE One A with XL BC. The XL files require a single tool and a standard 0.4 mm nozzle. CORE One files require the 0.4 mm high-flow nozzle. Use PLA only for unpowered fit checks.
 
 ## PETG study
 
@@ -42,7 +50,11 @@ coatings off fits and running surfaces.
   1.5 mm nominal chip gap by hand. The outer M3 × 16 pair secures P03 to P02.
 - Leave the track pins out until the disc is inside P01. Clear any support
   under the upper retaining lip and check each bore with a loose pin.
-- Place six 5 × 25 mm axles on P11 with three 625ZZ bearings per axle.
+- Place six 5 × 25 mm axles on P11. On each axle stack P12, one 625ZZ, then P12.
+  Each spacer is 5 mm long, 7 mm OD and 5.25 mm ID. Remove brim and check
+  that each slips freely onto the axle. Only the inner ring should touch.
+  Check for shield rub and free outer-ring rotation with P09 installed.
+  Nominal stack endplay is 0.4 mm. Stop if the stack binds or tilts.
   Fit P08 over the stacks with its Ø47 pocket facing P11 and the motor.
   The centered 6005ZZ seats 2 mm below the pocket entrance against the
   shoulder at z = 33.5 mm. Check race retention and all four motor screw passages.
@@ -61,11 +73,15 @@ coatings off fits and running surfaces.
   clearance, full travel by hand, and retention. Stop for binding, cracking,
   loose pins or plate separation. The 5 N·m continuous target remains unverified.
 
+The nominal roller contact width drops from 15 to 5 mm per axle. Under equal
+load sharing across the old stack, the new line load triples. Inspect P08
+for indentation, cracking and wear before considering powered tests.
+
 At midstroke the short end of P10 points to the fixed P04 triangle.
 Look down the shaft and align the triangle tips. Use the
 [manual home instructions](../Controller/README.md) after every reset.
 
-Use four 6005ZZ and eighteen 625ZZ bearings. The assembly uses 33 M3
+Use four 6005ZZ and six 625ZZ bearings. The assembly uses 33 M3
 screws. Under-head lengths and quantities are 6 mm × 8, 8 mm × 4,
 16 mm × 6, 20 mm × 6, 22 mm × 6 and 40 mm × 3. Verify fits and
 thread engagement before use. This mixed-material build is for unpowered checks.

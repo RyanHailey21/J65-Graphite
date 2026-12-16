@@ -13,23 +13,23 @@ class Parts(unittest.TestCase):
         self.assertEqual(inventory(), INDEX.read_text(encoding="utf8"))
         with INDEX.open(encoding="utf8", newline="") as f:
             qty = {row[0]: int(row[1]) for row in list(csv.reader(f))[1:]}
-        self.assertEqual(len(qty), 23)
+        self.assertEqual(len(qty), 24)
         self.assertEqual(sum(v for k,v in qty.items() if k.startswith("M3x")), 33)
-        for item, count in [("Bearing-6005ZZ",4), ("Bearing-625ZZ",18),
+        for item, count in [("Bearing-6005ZZ",4), ("Bearing-625ZZ",6),
                             ("Dowel-3x25",61), ("Dowel-5x25",6)]:
             self.assertEqual(qty[item+".sc"], count)
-        for part in PRINTED.values():
-            self.assertEqual(qty[part+".sc"], 1)
+        for key,part in PRINTED.items():
+            self.assertEqual(qty[part+".sc"], 12 if key=="P12" else 1)
 
     def test_only_linked_geometry(self):
-        self.assertEqual(verify(), (26,140))
+        self.assertEqual(verify(), (27,140))
         self.assertTrue(all(p["reuse"] for p in placements()))
         allowed = {"component.create", "component.insert_design", "joint.as_built",
                    "joint.motion_link", "joint.solve", "motion.study", "explode.create", "view.save"}
         self.assertEqual({c["command"] for c in assembly()}, allowed)
         saved = document(MODEL)
         self.assertTrue(all(f["type"] == "import" for f in saved["features"]))
-        self.assertEqual(len(sources()), 27)
+        self.assertEqual(len(sources()), 28)
 
     def test_part_links_and_finishes(self):
         saved = document(MODEL)

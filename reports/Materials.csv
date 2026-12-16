@@ -10,23 +10,11 @@ Body,Physical material,Bulk density g/cm3,Solid CAD mass g
 6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3),Steel,7.85,72.28212
 6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:4),Steel,7.85,72.28212
 625ZZ roller,Steel,7.85,6.79267
-625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:10),Steel,7.85,6.79267
-625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:11),Steel,7.85,6.79267
-625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:12),Steel,7.85,6.79267
-625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:13),Steel,7.85,6.79267
-625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:14),Steel,7.85,6.79267
-625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:15),Steel,7.85,6.79267
-625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:16),Steel,7.85,6.79267
-625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:17),Steel,7.85,6.79267
-625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:18),Steel,7.85,6.79267
 625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:2),Steel,7.85,6.79267
 625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:3),Steel,7.85,6.79267
 625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:4),Steel,7.85,6.79267
 625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:5),Steel,7.85,6.79267
 625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:6),Steel,7.85,6.79267
-625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:7),Steel,7.85,6.79267
-625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:8),Steel,7.85,6.79267
-625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:9),Steel,7.85,6.79267
 Follower axle,Steel,7.85,3.75256
 Follower axle (Load:1/Bridge - Load:1/Dowel-5x25:2),Steel,7.85,3.75256
 Follower axle (Load:1/Bridge - Load:1/Dowel-5x25:3),Steel,7.85,3.75256
@@ -79,6 +67,18 @@ P08 Cycloid,PETG - K2,1.27,88.06911
 P09 Output,PETG - K2,1.27,87.00829
 P10 Robot link,PLA - K1 SE,1.25,28.58999
 P11 Axle bridge,PETG - K2,1.27,35.54526
+P12 Roller spacer,PETG - K2,1.27,0.10691
+P12 Roller spacer (Load:1/Bridge - Load:1/J65-RevJ-P12-roller-spacer:10),PETG - K2,1.27,0.10691
+P12 Roller spacer (Load:1/Bridge - Load:1/J65-RevJ-P12-roller-spacer:11),PETG - K2,1.27,0.10691
+P12 Roller spacer (Load:1/Bridge - Load:1/J65-RevJ-P12-roller-spacer:12),PETG - K2,1.27,0.10691
+P12 Roller spacer (Load:1/Bridge - Load:1/J65-RevJ-P12-roller-spacer:2),PETG - K2,1.27,0.10691
+P12 Roller spacer (Load:1/Bridge - Load:1/J65-RevJ-P12-roller-spacer:3),PETG - K2,1.27,0.10691
+P12 Roller spacer (Load:1/Bridge - Load:1/J65-RevJ-P12-roller-spacer:4),PETG - K2,1.27,0.10691
+P12 Roller spacer (Load:1/Bridge - Load:1/J65-RevJ-P12-roller-spacer:5),PETG - K2,1.27,0.10691
+P12 Roller spacer (Load:1/Bridge - Load:1/J65-RevJ-P12-roller-spacer:6),PETG - K2,1.27,0.10691
+P12 Roller spacer (Load:1/Bridge - Load:1/J65-RevJ-P12-roller-spacer:7),PETG - K2,1.27,0.10691
+P12 Roller spacer (Load:1/Bridge - Load:1/J65-RevJ-P12-roller-spacer:8),PETG - K2,1.27,0.10691
+P12 Roller spacer (Load:1/Bridge - Load:1/J65-RevJ-P12-roller-spacer:9),PETG - K2,1.27,0.10691
 Rear shaft end,Steel,7.85,0.2312
 Rotor shaft,Steel,7.85,0.46364
 Track dowel,Steel,7.85,1.36554

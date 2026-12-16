@@ -4,7 +4,8 @@ Crank bearing to eccentric bearing center span mm 21.500000000000004
 41 CAD poses verified
 720 crank positions, 61 lands, sampled minimum profile gap mm 0.17999999999999794
 Pin radial margin, bore web, outside web mm 0.2 5.700000000000003 4.92
-One stack N / support spacing mm / centered peak MPa / center deflection mm 131.57894736842104 21 56.29059039881771 0.004287418025194925
+One stack N / support spacing mm / centered peak MPa / center deflection mm 131.57894736842104 21.0 56.29059039881771 0.004287418025194925
+Single roller nominal line load N/mm if one axle takes full torque 26.31578947368421
 Ideal projected pressure MPa at each 4 mm seat, centered load 3.289473684210526
 Land force N at favorable arm, inverse local disc radius 1/mm 140.11489421325484 0.026289961978886025
 Width mm, Hertz stress proxy MPa 15.0 61.80063897415038
@@ -14,4 +15,4 @@ Eccentric force proxy N at 65% efficiency 213.67521367521368
 Rotor inertia force solid disc only N 0.052152434410674506
 Four output M3 equal tangential force N 147.05882352941177
 PLA - K1 SE solid CAD reference g 239.13
-PETG - K2 solid CAD reference g 237.31
+PETG - K2 solid CAD reference g 238.59

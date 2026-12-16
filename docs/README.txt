@@ -5,7 +5,22 @@ The check regenerates the recipe, compares saved interfaces, verifies mesh
 hashes, recorded motion, print events, physical records and firmware defaults.
 It writes build/rev-<revision>/manifest.json. GitHub Actions attaches that
 record to the run identified by commit SHA. Text hashes use LF newlines.
-Machine G-code is identified by its exact SHA-256 and stays local.
+Keep G-code out of Git. Publish reviewed plates as release assets with hashes.
+
+Per-joint requirements
+
+Run python check.py to see hardware variety, quantity, PETG and pricing
+coverage. Compare the manifest joint section against the prior revision.
+Count each hardware specification once, including each fastener length.
+Keep the same slice profile for comparisons. Multiply unit estimates by
+the assembly quantities. Explain any increase and report plate totals separately.
+
+For each unsupplied hardware type, enter the Parts.csv filename, offer ID,
+units of that type per pack, whole-pack USD price, ISO date and source URL
+in reports/Pack-prices.csv. Use the same offer ID for all sizes in a kit.
+An incomplete list leaves the hardware subtotal unknown. Refresh quotes
+before purchasing. Include any required off-model purchases when checking
+the $60 goal. Record supplied items, tax and freight separately.
 
 Changing the design
 
@@ -30,7 +45,8 @@ Changing the design
 Recording a build
 
 Use the sliced and sent commands in AGENTS.md for actual jobs. Include each
-P number in the filename separated by hyphens. Add operator findings to
+P number in the filename separated by hyphens. For repeated parts use
+a quantity suffix as in J65-J-P12-x12.gcode. Add operator findings to
 Print/STATUS.md. Preserve retries. Only mark Finished after confirmation.
 Use the revision letter and a sequential build number, such as F-01.
 For a complete print record use the applicable full hashes

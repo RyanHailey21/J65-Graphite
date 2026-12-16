@@ -44,4 +44,4 @@ class Assembly(unittest.TestCase):
         self.assertEqual(saved["materials"], {definition_name(b["name"]): material(b["name"]) for b in bodies})
         self.assertEqual({m["name"]: m["density"] for m in saved["user_materials"]}, CUSTOM)
         with self.assertRaises(ValueError):
-            material("P12 Unspecified")
+            material("P13 Unspecified")

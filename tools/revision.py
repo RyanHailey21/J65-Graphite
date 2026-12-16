@@ -3,12 +3,14 @@ import argparse
 import csv
 from dataclasses import asdict
 from datetime import date
+from decimal import Decimal
 from hashlib import sha256
 import json
 from pathlib import Path
 import re
 
-from tools.parts import sources, live_links, verify
+from tools.parts import sources, live_links, verify, print_quantities, inventory, INDEX
+from collections import Counter
 from cad.drive import ACTIVE, CHANGE, PARTS, REVISION
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -69,7 +71,12 @@ def print_events(text):
             sliced[key] = file
         elif event not in {"Sent", "Restarted"} or sliced.get(key) != file:
             raise ValueError(f"Missing matching slice for {file}")
-        ids = re.findall(r"\bP[0-9]{2}\b", file)
+        ids = []
+        for part, copies in re.findall(r"\b(P[0-9]{2})\b(?:-x(\d+)\b)?", file):
+            count = int(copies or 1)
+            if not 1 <= count <= 999:
+                raise ValueError("Invalid plate quantity")
+            ids.extend([part] * count)
         if not ids or set(ids) - PARTS.keys():
             raise ValueError(f"Use hyphen-separated P numbers in {file}")
         events.append(dict(time=stamp, file=file.strip("`"), sha256=key,
@@ -95,7 +102,7 @@ def validate_row(row, identity, events):
         if not set(keys) <= completed.keys():
             raise ValueError("Unconfirmed plate")
         parts = [p for key in keys for p in completed[key]["parts"]]
-        if row["result"] == "pass" and sorted(parts) != sorted(PARTS):
+        if row["result"] == "pass" and Counter(parts) != print_quantities():
             raise ValueError("Incomplete or duplicate production parts")
     else:
         path = (ROOT / row["evidence"]).resolve()
@@ -108,6 +115,52 @@ def validate_row(row, identity, events):
 
 def encode(obj):
     return json.dumps(obj, indent=2, sort_keys=True) + "\n"
+
+
+def pack_cost(required, quotes):
+    """One joint, whole packs. Rows with a common offer share a mixed pack."""
+    offers = {}
+    missing = set(required)
+    for row in quotes:
+        item, offer = row["file"], row["offer"]
+        if item not in missing or not offer or not row["source"]:
+            raise ValueError(f"Duplicate, unknown or incomplete quote for {item}")
+        missing.remove(item)
+        size, price = int(row["units_in_pack"]), Decimal(row["pack_usd"])
+        stamp = date.fromisoformat(row["quoted_on"]).isoformat()
+        if size <= 0 or not price.is_finite() or price <= 0:
+            raise ValueError(f"Invalid pack for {item}")
+        terms = (price, stamp, row["source"])
+        previous, count = offers.get(offer, (terms, 0))
+        if terms != previous:
+            raise ValueError(f"Inconsistent terms for {offer}")
+        offers[offer] = (terms, max(count, (required[item] + size - 1) // size))
+    total = sum(terms[0] * count for terms, count in offers.values())
+    return dict(unpriced=sorted(missing), quoted_hardware_usd=None if missing else str(total),
+                packs={key: dict(count=count, quoted_on=terms[1]) for key, (terms, count) in offers.items()})
+
+
+def joint_metrics():
+    """Use the verified assembly quantities and one consistent PETG study."""
+    if INDEX.read_text(encoding="utf8") != inventory():
+        raise ValueError("Stale parts inventory")
+    with INDEX.open(encoding="utf8", newline="") as f:
+        hardware = {name: int(qty) for name, qty, kind in list(csv.reader(f))[1:]
+                    if kind == "Hardware envelope"}
+    qty = print_quantities()
+    with (ROOT/"reports/Fit-slices.csv").open(encoding="utf8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    grams = {r["part"]: Decimal(r["g"]) for r in rows}
+    if len(grams) != len(rows) or grams.keys() != qty.keys() or any(
+            not g.is_finite() or g <= 0 for g in grams.values()):
+        raise ValueError("Expected one positive PETG fit estimate per part")
+    supplied = {"Motor-5010-360KV.sc", "Encoder-AS5600.sc"}
+    required = {k: v for k, v in hardware.items() if k not in supplied}
+    with (ROOT/"reports/Pack-prices.csv").open(encoding="utf8", newline="") as f:
+        cost = pack_cost(required, csv.DictReader(f))
+    return dict(cots_types=len(hardware), cots_units=sum(hardware.values()),
+                supplied=sorted(supplied & hardware.keys()), printed_units=sum(qty.values()),
+                fit_petg_g=float(sum(grams[k] * n for k, n in qty.items())), **cost)
 
 
 def verify_revision(status=None):
@@ -131,7 +184,7 @@ def verify_revision(status=None):
     paths = [TESTS, *sorted((ROOT/"Print").glob("*.ini")),
              *sorted((ROOT/"reports").glob("*.csv")), *sorted((ROOT/"reports").glob("*.txt")),
              ROOT/"reports/Motion.json", ROOT/"reports/measure.json"]
-    report = dict(**spec, events=events, results=results,
+    report = dict(**spec, events=events, results=results, joint=joint_metrics(),
                   evidence={p.relative_to(ROOT).as_posix(): digest(p) for p in paths})
     report["evidence"]["Print/STATUS.md"] = sha256(status.encode("utf8")).hexdigest()
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)

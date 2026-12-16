@@ -1,5 +1,6 @@
 P09 six aligned axle holes and lands, six tie positions verified
 P11 six aligned axle holes and lands, six tie positions verified
+Spacer radial shield margin at full nominal bore offset mm 0.265
 Centered disc entry radial margin / nominal pin throat mm 0.28 2.658
 Nominal model clearances in mm, before manufacturing error
 Axle endplay / roller stack endplay 0.3 0.4

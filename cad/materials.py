@@ -3,7 +3,7 @@
 PLA = "PLA - K1 SE"
 PETG = "PETG - K2"
 PLA_PARTS = {"P01", "P02", "P04", "P10"}
-PETG_PARTS = {"P03", "P06", "P07", "P08", "P09", "P11"}
+PETG_PARTS = {"P03", "P06", "P07", "P08", "P09", "P11", "P12"}
 
 # SolidCraft's steel and aluminum are bulk properties, including for proxy solids.
 BUILTIN = {"Steel": 7.85, "Aluminum": 2.70}

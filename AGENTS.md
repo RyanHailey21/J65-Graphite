@@ -6,6 +6,7 @@ Preserve the user's design constraints unless explicitly changed.
 - Target 5 N·m continuous at the joint. Use 5 rpm as the moving design point and test hold separately. No continuous rating has been verified.
 - PETG with 0.4 mm nozzle. Favor low mass, easy assembly, few parts, four 6005ZZ bearings and standardized M3 hardware. Preserve mating interfaces.
 - Aim below $60 for one unit using whole packs. Prefer Amazon and fast shipping to the destination. Separate supplied items, taxes and freight. Never present old prices as current.
+- Minimize whole-pack cost, distinct commercial off-the-shelf (COTS) specifications and material per joint. Prefer stocked sizes. Compare against the previous revision with the same slice settings and explain increases. Track purchased pieces separately from distinct specifications. A smaller quantity saves money only if it reduces the purchase.
 - Keep replies concise. Report evidence, assumptions and unresolved constraints.
 
 ## Documents
@@ -48,6 +49,8 @@ For actual print jobs, after a successful production slice run
 `python tools/print_status.py sliced "<output file>"`. After a confirmed
 upload run `python tools/print_status.py sent "<output file>" --printer "<name>"`.
 Separate part IDs in filenames with hyphens, as in `J65-F-P01-P10.gcode`.
+Append `-xN` to a part ID when the plate has multiple copies, as in
+`J65-J-P12-x12.gcode`.
 Use the same file for both hooks, including when using MCP tools. Skip analysis
 slices and failed or uncertain transfers. These hooks and manual refreshes
 automatically commit and push only Print/STATUS.md on synchronized main.
@@ -82,6 +85,8 @@ Preserve existing links. See Library/README.md for fit-model limits.
 ## Revision control
 
 Read README.md and docs/README.txt. Run `python check.py -q` before and after edits.
+At each design handoff, review the per-joint metrics from `python check.py`.
+Follow the per-joint requirements in docs/README.txt.
 Keep one active design. Use the next sequential revision and a specific change
 in cad/drive.py. Preserve part IDs. Keep earlier geometry in Git history.
 Edit native parts in Library/ and placements in cad/make.py. Stage with `python tools/rebuild.py`.

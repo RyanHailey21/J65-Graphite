@@ -33,6 +33,11 @@ def placements():
     return [c["params"] for c in assembly() if c["command"] == "component.insert_design"]
 
 
+def print_quantities():
+    counts = Counter(p["name"] for p in placements())
+    return {key: counts[name] for key, name in PRINTED.items()}
+
+
 def sources():
     paths = {ROOT / "cad" / p["path"] for p in placements()}
     return sorted({p.resolve() for p in paths} | {LIBRARY / m for m in MODULES})

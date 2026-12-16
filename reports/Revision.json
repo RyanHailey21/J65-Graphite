@@ -1,6 +1,6 @@
 {
-  "change": "Increase orbit to 0.60 mm at 60:1, capture 61 shorter pins and lighten the housing, cover, disc and carrier.",
-  "design_sha256": "aed41a970345488ed6749cb552a44c7213a16bdfe8b79485da0939d6980198fb",
+  "change": "Center one 625ZZ on each output axle between two P12 inner-race spacers.",
+  "design_sha256": "5788208f73379e7c2a0fb0bbe88a4ed85431f6655567107313741c0766f610a5",
   "files": {
     "Library/Bearing-6005ZZ.sc": "0bb51f2723cc6f4deaa508d84ad26ac73520aa2edbac2e9e044077a6a931c02a",
     "Library/Bearing-625ZZ.sc": "4d7da2c5a8e162a7c71d1cc3c1575d7c4f8b47d69d1c82192b6cbe2464c3459b",
@@ -21,6 +21,7 @@
     "Library/J65-RevI-P07-eccentric.sc": "e5550f86f21b9d88a60b32168fd73d005b076b34a7fc241d5813c3aca3b600be",
     "Library/J65-RevI-P08-cycloidal-disc.sc": "1132dfc433d7a4612e1962dcd6f36f405d562a4b2c1abfb69474a05a325aa6f7",
     "Library/J65-RevI-P09-output-carrier.sc": "93651787d0acbe67f1d656337e01faaa34b469873fe2d0022fcec08f73c55b62",
+    "Library/J65-RevJ-P12-roller-spacer.sc": "65a1e33bc32a5327fa8c756e5a07d77a91a13efcfc25355911666cdcb7c889d1",
     "Library/M3x16-socket-head.sc": "7167e2ae8215cff79474f7c26fe78f8ea87a96805fb34ab683717df9beb5bee1",
     "Library/M3x20-socket-head.sc": "4b3c3d7103fa51a0af0e1d3100f5b26643d714d042ead450df0c0d0e2fb3ea7e",
     "Library/M3x22-socket-head.sc": "b5f83e01f24b50bfd72dfbd82cea029208648641d689622cb93b4f594c7f1218",
@@ -39,19 +40,21 @@
     "Print/P09-output-carrier.stl": "6362237c4e111f78537a79f5fcfd832c68dcc71bc04f993aab9722ab4521a35a",
     "Print/P10-output-link.stl": "4c2ce08ef7b7a09b29fcd9cf0962f88e503c5680c781c4441f92d292c8402e86",
     "Print/P11-axle-bridge.stl": "722918d90a10ded6ff9f46e9ba660e026d799a9b54f6c904e69ac45d85b2a4c0",
+    "Print/P12-roller-spacer.stl": "a1cf1c4c7e80fd9e85a0387be2c1b327811826fe86884e633954dc8cdf634fb6",
     "Print/trials/Pin-fit.stl": "59160f10b536278a5c18add91aa1da3af97b8c92fe412da0585b28888db7fd24",
     "Print/trials/Trial-P01.stl": "7b82b36c5c710b48d86d463dba012c48049eb089dc35100656af543d03a1a820",
     "Print/trials/Trial-P08.stl": "c727cc0eade9292bc90ee323ce5c9d6cd3479d9fcda3de59b7cbba2cc8d4d8fd",
     "cad/J65.csv": "fefa917723835139d5c579ee1c573b154b8de629f293d32e518eb15405194d70",
-    "cad/J65.json": "b7111f6676e87d4dbb5e47bc507d4d7853becbb064d3f936dfe9ce1d3cf29b2f",
-    "cad/J65.sc": "f4b788c0e38a3e3c6cb9b5dedc452f8983a8ef44dca5bb78e53e023ad291bd31",
-    "cad/J65.step": "7d4e5d47080250c4c376c9a7d2f2155f6c457af2c9e344de69052ef643dc72e4"
+    "cad/J65.json": "30ffb80838fd7327c2fb5285698bfabeddfb1e71c009bc20aec6a8f4df358d98",
+    "cad/J65.sc": "5353e3b5df358e235321c1e1ac1112603f9ed1e8c32216c1fc939d4925c53887",
+    "cad/J65.step": "88669c508d8a4603f8d2871d22067c27b27961abef074fccc351a85b43372c2b"
   },
   "parameters": {
     "axle_length": 25,
     "bearing_width": 12,
     "case_diameter": 115.6,
     "disc_base": 19.5,
+    "disc_width": 16.0,
     "eccentricity": 0.6,
     "follower_clearance": 0.2,
     "follower_diameter": 16.0,
@@ -59,7 +62,8 @@
     "lands": 61,
     "pitch_radius": 54.0,
     "relief": 0.18,
-    "rollers_per_axle": 3,
+    "roller_width": 5,
+    "spacer_length": 5.0,
     "track_length": 25,
     "track_radius": 1.5
   },
@@ -73,9 +77,10 @@
     "P08": "cycloidal-disc",
     "P09": "output-carrier",
     "P10": "output-link",
-    "P11": "axle-bridge"
+    "P11": "axle-bridge",
+    "P12": "roller-spacer"
   },
   "physical_tests": "tests/physical.csv",
   "print_log": "Print/STATUS.md",
-  "revision": "I"
+  "revision": "J"
 }

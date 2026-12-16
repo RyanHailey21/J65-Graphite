@@ -12,7 +12,9 @@ LIBRARY = Path(__file__).resolve().parents[1]/"Library"
 class Drive:
     pitch_radius: float
     eccentricity: float
-    rollers_per_axle: int
+    disc_width: float
+    spacer_length: float
+    roller_width: float
     case_diameter: float
     lands: int
     track_radius: float
@@ -30,14 +32,21 @@ class Drive:
         return self.lands - 1
 
     @property
-    def disc_width(self):
-        # 625ZZ bearings are 5 mm wide. Leave 0.5 mm per face.
-        return 5 * self.rollers_per_axle + 1
+    def midplane(self):
+        return self.disc_base + self.disc_width / 2
+
+    @property
+    def roller_base(self):
+        return self.midplane - self.roller_width / 2
+
+    @property
+    def stack_width(self):
+        return self.roller_width + 2 * self.spacer_length
 
     @property
     def body_count(self):
         # Fixed hardware and printed parts, plus the track and six roller stacks.
-        return 64 + self.lands + 6 * self.rollers_per_axle
+        return 64 + self.lands + 6 * 3
 
     @property
     def tool_radius(self):
@@ -48,13 +57,13 @@ class Drive:
         return self.follower_diameter / 2 + self.eccentricity + self.follower_clearance
 
 
-REVISION = "I"
-CHANGE = "Increase orbit to 0.60 mm at 60:1, capture 61 shorter pins and lighten the housing, cover, disc and carrier."
+REVISION = "J"
+CHANGE = "Center one 625ZZ on each output axle between two P12 inner-race spacers."
 PARTS = {
     "P01": "pin-housing", "P02": "motor-cradle", "P03": "encoder-mount",
     "P04": "front-cover", "P06": "magnet-boss", "P07": "eccentric",
     "P08": "cycloidal-disc", "P09": "output-carrier", "P10": "output-link",
-    "P11": "axle-bridge",
+    "P11": "axle-bridge", "P12": "roller-spacer",
 }
 
 
@@ -65,6 +74,7 @@ def mesh_name(part):
 PRINTED = {key: f"J65-RevG-{key}-{name}" for key, name in PARTS.items()}
 
 
+PRINTED["P12"] = "J65-RevJ-P12-roller-spacer"
 PRINTED["P03"] = "J65-RevH-P03-encoder-mount"
 
 for key in ("P01", "P04", "P07", "P08", "P09"):
@@ -82,11 +92,13 @@ def interface():
     def mm(name):
         return float(values[name].removesuffix(" mm"))
     case = next(p["expr"] for p in parameters("P01") if p["name"] == "caseDia")
-    rollers = (mm("discThick") - 1) / 5
-    if not rollers.is_integer() or rollers < 1:
-        raise ValueError("Disc thickness does not fit a whole 625 stack")
+    spacer = next(p["expr"] for p in parameters("P12") if p["name"] == "spacerLength")
+    length = float(spacer.removesuffix(" mm"))
+    if abs(2*length + 5 - (mm("discThick") - 1)) > 1e-6:
+        raise ValueError("One 625ZZ and two spacers must leave 0.5 mm per disc face")
     return Drive(pitch_radius=mm("pitchRad"), eccentricity=mm("ecc"),
-                 rollers_per_axle=int(rollers), case_diameter=float(case.removesuffix(" mm")),
+                 disc_width=mm("discThick"), spacer_length=length, roller_width=5,
+                 case_diameter=float(case.removesuffix(" mm")),
                  lands=int(values["ringCount"]), track_radius=mm("trackRad"),
                  relief=mm("relief"), follower_pitch=mm("outPitch"),
                  follower_diameter=mm("pinDia"), follower_clearance=mm("pinGap"))

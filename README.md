@@ -1,19 +1,38 @@
-# J65 · Rev I
+# J65 · Rev J
 
-Single-stage 60:1 cycloidal robot joint. Rev I links all parts from the
-[SolidCraft library](Library/README.md). Keep cad/ and Library/ together.
-The 0.60 mm eccentric gives 1.20 mm of travel. Use P01, P04, P07, P08
-and P09 as a matched set with 61 new 3 × 25 mm track pins. Use the Rev I
-firmware ratio. Earlier 3 × 30 mm pins prevent cover seating.
+Single-stage 60:1 cycloidal joint with one centered 625ZZ per output axle.
+Keep all ten Rev I parts and its firmware. Add twelve [P12 spacers](Print/P12-roller-spacer.stl)
+and use six 625ZZ bearings instead of eighteen. The four 6005ZZ bearings
+and 61 track pins (3 × 25 mm) stay unchanged. See [assembly checks](Print/README.md).
 
-[Prusa PLA downloads](https://github.com/RyanHailey21/J65-Graphite/releases/tag/rev-i-prusa-pla) · [SolidCraft](cad/J65.sc) · [STEP](cad/J65.step) · [Parts and assembly](Print/README.md) · [Print log](Print/STATUS.md) · [Physical results](tests/physical.csv) · [Revision record](reports/Revision.json)
+![Rev J output bridge with spacers in orange](docs/Rollers.png)
 
-![J65 Rev I assembly](docs/Assembly.png)
+[Rev J Prusa plates](https://github.com/RyanHailey21/J65-Graphite/releases/tag/rev-j-prusa-pla) · [SolidCraft](cad/J65.sc) · [STEP](cad/J65.step) · [Parts and assembly](Print/README.md) · [Print log](Print/STATUS.md) · [Physical results](tests/physical.csv) · [Revision record](reports/Revision.json)
 
 **[Build F-01](tests/data/F-01/physical.csv)** completed four plates and ten parts. The housing, motor cradle,
 cover and link are PLA. The other parts are PETG. Fit, retention, wear,
 temperature and 5 N·m continuous operation remain unverified. Keep power off.
-Rev I has no new physical tests. The motor is a 5010 360 KV with one AS5600 and manual homing.
+Rev J has no physical tests. The motor is a 5010 360 KV with one AS5600 and manual homing.
+
+## Design requirements
+
+Preserve engagement, bearing support and mating interfaces. Target 5 N·m
+continuous at 5 rpm and test holding separately. Minimize the cost of whole
+packs for one joint (target below $60), distinct commercial off-the-shelf
+specifications and total material. Prefer existing sizes and account for
+supports, spacers and hardware. Keep supplied items, tax and freight separate.
+
+| Per joint | Rev I | Rev J |
+| --- | ---: | ---: |
+| Distinct modeled hardware specifications | 13 | 13 |
+| Hardware pieces | 125 | 113 |
+| Printed pieces | 10 | 22 |
+| PETG fit estimate | 164.98 g | 166.18 g |
+
+Rev J replaces 12 bearings with 12 spacers. Six M3 lengths still account
+for six hardware specifications. The supplied motor and encoder count toward
+variety. The [whole-pack budget](reports/Pack-prices.csv) remains unverified.
+The PETG study uses per-part estimates. Actual PLA plate totals are separate.
 
 ## Engineering workflow
 

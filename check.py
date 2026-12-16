@@ -4,7 +4,7 @@ from headroom import limits
 from cad.materials import definition_name
 from cad.drive import ACTIVE as D, PARTS, mesh_name
 from tools.revision import compare_recipe, verify_revision
-from tools.parts import verify, live_links
+from tools.parts import verify, live_links, print_quantities
 import csv, json, pathlib, shutil, subprocess, sys, tempfile
 root = pathlib.Path(__file__).resolve().parent
 assembly = root/"cad/J65.sc"
@@ -110,14 +110,20 @@ with tempfile.TemporaryDirectory() as tmp:
     require(len(poses)==41 and all(p[4:]==["0"]*3 for p in poses), "motion report")
     if not args.quiet: print("PASS  Generator, torque table and", "live CAD replay" if args.live else "recorded motion replay")
 meshes = rows(root/"reports/Print-check.csv")[1:]
-require(len(meshes)==10 and all(p[5]=="0" and (root/"Print"/mesh_name(p[0])).is_file() for p in meshes), "mesh inventory or recorded edges")
+require({m[0]: int(m[1]) for m in meshes} == print_quantities(), "printed quantities differ from assembly")
+require(len(meshes)==len(PARTS) and all(p[5]=="0" and (root/"Print"/mesh_name(p[0])).is_file() for p in meshes), "mesh inventory or recorded edges")
 paths = {p[0]:p for p in rows(root/"reports/Slice-estimates.csv")[1:]}
 parts = set(PARTS)
 trials = {"Pin-fit", "Trial-P01", "Trial-P08"}
 require({m[0] for m in meshes} == parts and set(paths) == parts | trials, "J65 slice inventory")
 require({f.stem for f in (root/"Print/trials").glob("*.stl")} == trials, "trial meshes")
 require({f.name for f in (root/"Print").glob("*.stl")} == {mesh_name(p) for p in parts}, "production meshes")
-verify_revision()
+metrics = verify_revision()["joint"]
+if not args.quiet:
+    cost = metrics["quoted_hardware_usd"]
+    price = f"${cost} quoted" if cost is not None else f"{len(metrics['unpriced'])} unpriced"
+    print(f"Joint  {metrics['cots_types']} hardware types, {metrics['cots_units']} pieces, "
+          f"{metrics['fit_petg_g']:.2f} g PETG fit estimate, {price}")
 for prefix in ("", "Trial-"):
     require(paths[prefix+"P01"][3]==str(D.lands) and paths[prefix+"P08"][3]==str(D.ratio), "slice counts")
     require(abs(float(paths[prefix+"P08"][4])-2*D.eccentricity)<.02,"lobe rise")

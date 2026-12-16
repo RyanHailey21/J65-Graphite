@@ -71,8 +71,9 @@ def assembly():
     place("Bridge", "Load", "P11")
     for x,y in circle(D.follower_pitch,6,30):
         place("Bridge", "Load", f"Dowel-5x{D.axle_length}", (x,y,15+D.axle_length))
-        for j in range(D.rollers_per_axle):
-            place("Bridge", "Load", "Bearing-625ZZ", (x,y,20+5*j))
+        place("Bridge", "Load", "P12", (x,y,D.roller_base-D.spacer_length))
+        place("Bridge", "Load", "Bearing-625ZZ", (x,y,D.roller_base))
+        place("Bridge", "Load", "P12", (x,y,D.roller_base+D.roller_width))
     seat = (D.eccentricity, 0, D.disc_base + (D.disc_width-D.bearing_width)/2)
     place("Cycloid", "Crank", inner, seat)
     place("Cycloid", "Disc", outer, seat)

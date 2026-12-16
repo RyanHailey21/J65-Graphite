@@ -658,46 +658,45 @@
       "volume_mm3": 478.0333911635886
     },
     {
-      "area_mm2": 695.9227485570364,
+      "area_mm2": 226.09649628804044,
       "bbox": {
         "max": [
-          40.908965343808674,
-          26.999999999999996,
+          36.408965343808674,
+          22.499999999999996,
           25.0
         ],
         "min": [
-          24.908965343808674,
-          10.999999999999996,
+          29.408965343808674,
+          15.499999999999996,
           20.0
         ]
       },
       "center_of_mass": [
         32.908965343808674,
-        18.99999999999999,
+        18.999999999999996,
         22.5
       ],
       "closed": true,
-      "density_g_cm3": 7.85,
-      "edges": 26,
+      "density_g_cm3": 1.27,
+      "edges": 6,
       "face_types": {
-        "cone": 4,
-        "cylinder": 6,
-        "plane": 6
+        "cylinder": 2,
+        "plane": 2
       },
-      "faces": 16,
+      "faces": 4,
       "kernel": {
-        "edges": 26,
-        "faces": 16,
+        "edges": 6,
+        "faces": 4,
         "shells": 1,
-        "vertices": 16
+        "vertices": 4
       },
-      "mass_g": 6.792665555953138,
-      "material": "Steel",
+      "mass_g": 0.10691477936173825,
+      "material": "PETG - K2",
       "measured_by": "smlib",
-      "name": "625ZZ roller",
+      "name": "P12 Roller spacer",
       "notes": [],
-      "vertices": 16,
-      "volume_mm3": 865.3077141341578
+      "vertices": 4,
+      "volume_mm3": 84.18486563916397
     },
     {
       "area_mm2": 695.9227485570364,
@@ -736,52 +735,51 @@
       "mass_g": 6.792665555953138,
       "material": "Steel",
       "measured_by": "smlib",
-      "name": "625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:2)",
+      "name": "625ZZ roller",
       "notes": [],
       "vertices": 16,
       "volume_mm3": 865.3077141341578
     },
     {
-      "area_mm2": 695.9227485570364,
+      "area_mm2": 226.09649628804044,
       "bbox": {
         "max": [
-          40.908965343808674,
-          26.999999999999996,
+          36.408965343808674,
+          22.499999999999996,
           35.0
         ],
         "min": [
-          24.908965343808674,
-          10.999999999999996,
+          29.408965343808674,
+          15.499999999999996,
           30.0
         ]
       },
       "center_of_mass": [
         32.908965343808674,
-        18.99999999999999,
+        18.999999999999996,
         32.5
       ],
       "closed": true,
-      "density_g_cm3": 7.85,
-      "edges": 26,
+      "density_g_cm3": 1.27,
+      "edges": 6,
       "face_types": {
-        "cone": 4,
-        "cylinder": 6,
-        "plane": 6
+        "cylinder": 2,
+        "plane": 2
       },
-      "faces": 16,
+      "faces": 4,
       "kernel": {
-        "edges": 26,
-        "faces": 16,
+        "edges": 6,
+        "faces": 4,
         "shells": 1,
-        "vertices": 16
+        "vertices": 4
       },
-      "mass_g": 6.792665555953138,
-      "material": "Steel",
+      "mass_g": 0.10691477936173825,
+      "material": "PETG - K2",
       "measured_by": "smlib",
-      "name": "625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:3)",
+      "name": "P12 Roller spacer (Load:1/Bridge - Load:1/J65-RevJ-P12-roller-spacer:2)",
       "notes": [],
-      "vertices": 16,
-      "volume_mm3": 865.3077141341578
+      "vertices": 4,
+      "volume_mm3": 84.18486563916397
     },
     {
       "area_mm2": 413.74084097393785,
@@ -825,46 +823,45 @@
       "volume_mm3": 478.0333911635886
     },
     {
-      "area_mm2": 695.9227485570364,
+      "area_mm2": 226.09649628804044,
       "bbox": {
         "max": [
-          8.000000000000002,
-          46.0,
+          3.500000000000002,
+          41.5,
           25.0
         ],
         "min": [
-          -7.999999999999997,
-          30.0,
+          -3.4999999999999982,
+          34.5,
           20.0
         ]
       },
       "center_of_mass": [
-        1.3633345089310812e-15,
-        37.99999999999999,
+        1.8336816042199632e-15,
+        38.0,
         22.5
       ],
       "closed": true,
-      "density_g_cm3": 7.85,
-      "edges": 26,
+      "density_g_cm3": 1.27,
+      "edges": 6,
       "face_types": {
-        "cone": 4,
-        "cylinder": 6,
-        "plane": 6
+        "cylinder": 2,
+        "plane": 2
       },
-      "faces": 16,
+      "faces": 4,
       "kernel": {
-        "edges": 26,
-        "faces": 16,
+        "edges": 6,
+        "faces": 4,
         "shells": 1,
-        "vertices": 16
+        "vertices": 4
       },
-      "mass_g": 6.792665555953138,
-      "material": "Steel",
+      "mass_g": 0.10691477936173825,
+      "material": "PETG - K2",
       "measured_by": "smlib",
-      "name": "625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:4)",
+      "name": "P12 Roller spacer (Load:1/Bridge - Load:1/J65-RevJ-P12-roller-spacer:3)",
       "notes": [],
-      "vertices": 16,
-      "volume_mm3": 865.3077141341578
+      "vertices": 4,
+      "volume_mm3": 84.18486563916397
     },
     {
       "area_mm2": 695.9227485570364,
@@ -903,52 +900,51 @@
       "mass_g": 6.792665555953138,
       "material": "Steel",
       "measured_by": "smlib",
-      "name": "625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:5)",
+      "name": "625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:2)",
       "notes": [],
       "vertices": 16,
       "volume_mm3": 865.3077141341578
     },
     {
-      "area_mm2": 695.9227485570364,
+      "area_mm2": 226.09649628804044,
       "bbox": {
         "max": [
-          8.000000000000002,
-          46.0,
+          3.500000000000002,
+          41.5,
           35.0
         ],
         "min": [
-          -7.999999999999997,
-          30.0,
+          -3.4999999999999982,
+          34.5,
           30.0
         ]
       },
       "center_of_mass": [
-        1.3633345089310812e-15,
-        37.99999999999999,
+        1.8336816042199632e-15,
+        38.0,
         32.5
       ],
       "closed": true,
-      "density_g_cm3": 7.85,
-      "edges": 26,
+      "density_g_cm3": 1.27,
+      "edges": 6,
       "face_types": {
-        "cone": 4,
-        "cylinder": 6,
-        "plane": 6
+        "cylinder": 2,
+        "plane": 2
       },
-      "faces": 16,
+      "faces": 4,
       "kernel": {
-        "edges": 26,
-        "faces": 16,
+        "edges": 6,
+        "faces": 4,
         "shells": 1,
-        "vertices": 16
+        "vertices": 4
       },
-      "mass_g": 6.792665555953138,
-      "material": "Steel",
+      "mass_g": 0.10691477936173825,
+      "material": "PETG - K2",
       "measured_by": "smlib",
-      "name": "625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:6)",
+      "name": "P12 Roller spacer (Load:1/Bridge - Load:1/J65-RevJ-P12-roller-spacer:4)",
       "notes": [],
-      "vertices": 16,
-      "volume_mm3": 865.3077141341578
+      "vertices": 4,
+      "volume_mm3": 84.18486563916397
     },
     {
       "area_mm2": 413.74084097393785,
@@ -992,46 +988,45 @@
       "volume_mm3": 478.0333911635886
     },
     {
-      "area_mm2": 695.9227485570364,
+      "area_mm2": 226.09649628804044,
       "bbox": {
         "max": [
-          -24.908965343808674,
-          26.999999999999996,
+          -29.408965343808674,
+          22.499999999999996,
           25.0
         ],
         "min": [
-          -40.908965343808674,
-          10.999999999999996,
+          -36.408965343808674,
+          15.499999999999996,
           20.0
         ]
       },
       "center_of_mass": [
         -32.908965343808674,
-        18.99999999999999,
+        18.999999999999996,
         22.5
       ],
       "closed": true,
-      "density_g_cm3": 7.85,
-      "edges": 26,
+      "density_g_cm3": 1.27,
+      "edges": 6,
       "face_types": {
-        "cone": 4,
-        "cylinder": 6,
-        "plane": 6
+        "cylinder": 2,
+        "plane": 2
       },
-      "faces": 16,
+      "faces": 4,
       "kernel": {
-        "edges": 26,
-        "faces": 16,
+        "edges": 6,
+        "faces": 4,
         "shells": 1,
-        "vertices": 16
+        "vertices": 4
       },
-      "mass_g": 6.792665555953138,
-      "material": "Steel",
+      "mass_g": 0.10691477936173825,
+      "material": "PETG - K2",
       "measured_by": "smlib",
-      "name": "625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:7)",
+      "name": "P12 Roller spacer (Load:1/Bridge - Load:1/J65-RevJ-P12-roller-spacer:5)",
       "notes": [],
-      "vertices": 16,
-      "volume_mm3": 865.3077141341578
+      "vertices": 4,
+      "volume_mm3": 84.18486563916397
     },
     {
       "area_mm2": 695.9227485570364,
@@ -1070,52 +1065,51 @@
       "mass_g": 6.792665555953138,
       "material": "Steel",
       "measured_by": "smlib",
-      "name": "625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:8)",
+      "name": "625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:3)",
       "notes": [],
       "vertices": 16,
       "volume_mm3": 865.3077141341578
     },
     {
-      "area_mm2": 695.9227485570364,
+      "area_mm2": 226.09649628804044,
       "bbox": {
         "max": [
-          -24.908965343808674,
-          26.999999999999996,
+          -29.408965343808674,
+          22.499999999999996,
           35.0
         ],
         "min": [
-          -40.908965343808674,
-          10.999999999999996,
+          -36.408965343808674,
+          15.499999999999996,
           30.0
         ]
       },
       "center_of_mass": [
         -32.908965343808674,
-        18.99999999999999,
+        18.999999999999996,
         32.5
       ],
       "closed": true,
-      "density_g_cm3": 7.85,
-      "edges": 26,
+      "density_g_cm3": 1.27,
+      "edges": 6,
       "face_types": {
-        "cone": 4,
-        "cylinder": 6,
-        "plane": 6
+        "cylinder": 2,
+        "plane": 2
       },
-      "faces": 16,
+      "faces": 4,
       "kernel": {
-        "edges": 26,
-        "faces": 16,
+        "edges": 6,
+        "faces": 4,
         "shells": 1,
-        "vertices": 16
+        "vertices": 4
       },
-      "mass_g": 6.792665555953138,
-      "material": "Steel",
+      "mass_g": 0.10691477936173825,
+      "material": "PETG - K2",
       "measured_by": "smlib",
-      "name": "625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:9)",
+      "name": "P12 Roller spacer (Load:1/Bridge - Load:1/J65-RevJ-P12-roller-spacer:6)",
       "notes": [],
-      "vertices": 16,
-      "volume_mm3": 865.3077141341578
+      "vertices": 4,
+      "volume_mm3": 84.18486563916397
     },
     {
       "area_mm2": 413.74084097393785,
@@ -1159,46 +1153,45 @@
       "volume_mm3": 478.0333911635886
     },
     {
-      "area_mm2": 695.9227485570364,
+      "area_mm2": 226.09649628804044,
       "bbox": {
         "max": [
-          -24.908965343808667,
-          -11.000000000000004,
+          -29.408965343808667,
+          -15.500000000000004,
           25.0
         ],
         "min": [
-          -40.90896534380867,
-          -27.000000000000004,
+          -36.40896534380867,
+          -22.500000000000004,
           20.0
         ]
       },
       "center_of_mass": [
         -32.90896534380867,
-        -19.00000000000001,
+        -19.000000000000004,
         22.5
       ],
       "closed": true,
-      "density_g_cm3": 7.85,
-      "edges": 26,
+      "density_g_cm3": 1.27,
+      "edges": 6,
       "face_types": {
-        "cone": 4,
-        "cylinder": 6,
-        "plane": 6
+        "cylinder": 2,
+        "plane": 2
       },
-      "faces": 16,
+      "faces": 4,
       "kernel": {
-        "edges": 26,
-        "faces": 16,
+        "edges": 6,
+        "faces": 4,
         "shells": 1,
-        "vertices": 16
+        "vertices": 4
       },
-      "mass_g": 6.792665555953138,
-      "material": "Steel",
+      "mass_g": 0.10691477936173825,
+      "material": "PETG - K2",
       "measured_by": "smlib",
-      "name": "625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:10)",
+      "name": "P12 Roller spacer (Load:1/Bridge - Load:1/J65-RevJ-P12-roller-spacer:7)",
       "notes": [],
-      "vertices": 16,
-      "volume_mm3": 865.3077141341578
+      "vertices": 4,
+      "volume_mm3": 84.18486563916397
     },
     {
       "area_mm2": 695.9227485570364,
@@ -1237,52 +1230,51 @@
       "mass_g": 6.792665555953138,
       "material": "Steel",
       "measured_by": "smlib",
-      "name": "625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:11)",
+      "name": "625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:4)",
       "notes": [],
       "vertices": 16,
       "volume_mm3": 865.3077141341578
     },
     {
-      "area_mm2": 695.9227485570364,
+      "area_mm2": 226.09649628804044,
       "bbox": {
         "max": [
-          -24.908965343808667,
-          -11.000000000000004,
+          -29.408965343808667,
+          -15.500000000000004,
           35.0
         ],
         "min": [
-          -40.90896534380867,
-          -27.000000000000004,
+          -36.40896534380867,
+          -22.500000000000004,
           30.0
         ]
       },
       "center_of_mass": [
         -32.90896534380867,
-        -19.00000000000001,
+        -19.000000000000004,
         32.5
       ],
       "closed": true,
-      "density_g_cm3": 7.85,
-      "edges": 26,
+      "density_g_cm3": 1.27,
+      "edges": 6,
       "face_types": {
-        "cone": 4,
-        "cylinder": 6,
-        "plane": 6
+        "cylinder": 2,
+        "plane": 2
       },
-      "faces": 16,
+      "faces": 4,
       "kernel": {
-        "edges": 26,
-        "faces": 16,
+        "edges": 6,
+        "faces": 4,
         "shells": 1,
-        "vertices": 16
+        "vertices": 4
       },
-      "mass_g": 6.792665555953138,
-      "material": "Steel",
+      "mass_g": 0.10691477936173825,
+      "material": "PETG - K2",
       "measured_by": "smlib",
-      "name": "625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:12)",
+      "name": "P12 Roller spacer (Load:1/Bridge - Load:1/J65-RevJ-P12-roller-spacer:8)",
       "notes": [],
-      "vertices": 16,
-      "volume_mm3": 865.3077141341578
+      "vertices": 4,
+      "volume_mm3": 84.18486563916397
     },
     {
       "area_mm2": 413.74084097393785,
@@ -1326,46 +1318,45 @@
       "volume_mm3": 478.0333911635886
     },
     {
-      "area_mm2": 695.9227485570364,
+      "area_mm2": 226.09649628804044,
       "bbox": {
         "max": [
-          7.999999999999993,
-          -30.0,
+          3.499999999999993,
+          -34.5,
           25.0
         ],
         "min": [
-          -8.000000000000007,
-          -46.0,
+          -3.5000000000000075,
+          -41.5,
           20.0
         ]
       },
       "center_of_mass": [
-        -7.943981164588802e-15,
-        -38.00000000000001,
+        -7.47363406929992e-15,
+        -38.0,
         22.5
       ],
       "closed": true,
-      "density_g_cm3": 7.85,
-      "edges": 26,
+      "density_g_cm3": 1.27,
+      "edges": 6,
       "face_types": {
-        "cone": 4,
-        "cylinder": 6,
-        "plane": 6
+        "cylinder": 2,
+        "plane": 2
       },
-      "faces": 16,
+      "faces": 4,
       "kernel": {
-        "edges": 26,
-        "faces": 16,
+        "edges": 6,
+        "faces": 4,
         "shells": 1,
-        "vertices": 16
+        "vertices": 4
       },
-      "mass_g": 6.792665555953138,
-      "material": "Steel",
+      "mass_g": 0.10691477936173825,
+      "material": "PETG - K2",
       "measured_by": "smlib",
-      "name": "625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:13)",
+      "name": "P12 Roller spacer (Load:1/Bridge - Load:1/J65-RevJ-P12-roller-spacer:9)",
       "notes": [],
-      "vertices": 16,
-      "volume_mm3": 865.3077141341578
+      "vertices": 4,
+      "volume_mm3": 84.18486563916397
     },
     {
       "area_mm2": 695.9227485570364,
@@ -1404,52 +1395,51 @@
       "mass_g": 6.792665555953138,
       "material": "Steel",
       "measured_by": "smlib",
-      "name": "625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:14)",
+      "name": "625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:5)",
       "notes": [],
       "vertices": 16,
       "volume_mm3": 865.3077141341578
     },
     {
-      "area_mm2": 695.9227485570364,
+      "area_mm2": 226.09649628804044,
       "bbox": {
         "max": [
-          7.999999999999993,
-          -30.0,
+          3.499999999999993,
+          -34.5,
           35.0
         ],
         "min": [
-          -8.000000000000007,
-          -46.0,
+          -3.5000000000000075,
+          -41.5,
           30.0
         ]
       },
       "center_of_mass": [
-        -7.943981164588802e-15,
-        -38.00000000000001,
+        -7.47363406929992e-15,
+        -38.0,
         32.5
       ],
       "closed": true,
-      "density_g_cm3": 7.85,
-      "edges": 26,
+      "density_g_cm3": 1.27,
+      "edges": 6,
       "face_types": {
-        "cone": 4,
-        "cylinder": 6,
-        "plane": 6
+        "cylinder": 2,
+        "plane": 2
       },
-      "faces": 16,
+      "faces": 4,
       "kernel": {
-        "edges": 26,
-        "faces": 16,
+        "edges": 6,
+        "faces": 4,
         "shells": 1,
-        "vertices": 16
+        "vertices": 4
       },
-      "mass_g": 6.792665555953138,
-      "material": "Steel",
+      "mass_g": 0.10691477936173825,
+      "material": "PETG - K2",
       "measured_by": "smlib",
-      "name": "625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:15)",
+      "name": "P12 Roller spacer (Load:1/Bridge - Load:1/J65-RevJ-P12-roller-spacer:10)",
       "notes": [],
-      "vertices": 16,
-      "volume_mm3": 865.3077141341578
+      "vertices": 4,
+      "volume_mm3": 84.18486563916397
     },
     {
       "area_mm2": 413.74084097393785,
@@ -1493,46 +1483,45 @@
       "volume_mm3": 478.0333911635886
     },
     {
-      "area_mm2": 695.9227485570364,
+      "area_mm2": 226.09649628804044,
       "bbox": {
         "max": [
-          40.90896534380866,
-          -11.000000000000018,
+          36.40896534380866,
+          -15.500000000000018,
           25.0
         ],
         "min": [
-          24.90896534380866,
-          -27.000000000000018,
+          29.40896534380866,
+          -22.500000000000018,
           20.0
         ]
       },
       "center_of_mass": [
         32.90896534380866,
-        -19.000000000000025,
+        -19.000000000000018,
         22.5
       ],
       "closed": true,
-      "density_g_cm3": 7.85,
-      "edges": 26,
+      "density_g_cm3": 1.27,
+      "edges": 6,
       "face_types": {
-        "cone": 4,
-        "cylinder": 6,
-        "plane": 6
+        "cylinder": 2,
+        "plane": 2
       },
-      "faces": 16,
+      "faces": 4,
       "kernel": {
-        "edges": 26,
-        "faces": 16,
+        "edges": 6,
+        "faces": 4,
         "shells": 1,
-        "vertices": 16
+        "vertices": 4
       },
-      "mass_g": 6.792665555953138,
-      "material": "Steel",
+      "mass_g": 0.10691477936173825,
+      "material": "PETG - K2",
       "measured_by": "smlib",
-      "name": "625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:16)",
+      "name": "P12 Roller spacer (Load:1/Bridge - Load:1/J65-RevJ-P12-roller-spacer:11)",
       "notes": [],
-      "vertices": 16,
-      "volume_mm3": 865.3077141341578
+      "vertices": 4,
+      "volume_mm3": 84.18486563916397
     },
     {
       "area_mm2": 695.9227485570364,
@@ -1571,52 +1560,51 @@
       "mass_g": 6.792665555953138,
       "material": "Steel",
       "measured_by": "smlib",
-      "name": "625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:17)",
+      "name": "625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:6)",
       "notes": [],
       "vertices": 16,
       "volume_mm3": 865.3077141341578
     },
     {
-      "area_mm2": 695.9227485570364,
+      "area_mm2": 226.09649628804044,
       "bbox": {
         "max": [
-          40.90896534380866,
-          -11.000000000000018,
+          36.40896534380866,
+          -15.500000000000018,
           35.0
         ],
         "min": [
-          24.90896534380866,
-          -27.000000000000018,
+          29.40896534380866,
+          -22.500000000000018,
           30.0
         ]
       },
       "center_of_mass": [
         32.90896534380866,
-        -19.000000000000025,
+        -19.000000000000018,
         32.5
       ],
       "closed": true,
-      "density_g_cm3": 7.85,
-      "edges": 26,
+      "density_g_cm3": 1.27,
+      "edges": 6,
       "face_types": {
-        "cone": 4,
-        "cylinder": 6,
-        "plane": 6
+        "cylinder": 2,
+        "plane": 2
       },
-      "faces": 16,
+      "faces": 4,
       "kernel": {
-        "edges": 26,
-        "faces": 16,
+        "edges": 6,
+        "faces": 4,
         "shells": 1,
-        "vertices": 16
+        "vertices": 4
       },
-      "mass_g": 6.792665555953138,
-      "material": "Steel",
+      "mass_g": 0.10691477936173825,
+      "material": "PETG - K2",
       "measured_by": "smlib",
-      "name": "625ZZ roller (Load:1/Bridge - Load:1/Bearing-625ZZ:18)",
+      "name": "P12 Roller spacer (Load:1/Bridge - Load:1/J65-RevJ-P12-roller-spacer:12)",
       "notes": [],
-      "vertices": 16,
-      "volume_mm3": 865.3077141341578
+      "vertices": 4,
+      "volume_mm3": 84.18486563916397
     },
     {
       "area_mm2": 4629.749385632011,
@@ -5888,12 +5876,12 @@
   ],
   "body_count": 143,
   "total": {
-    "area_mm2": 258801.99553828515,
-    "edges": 5126,
-    "faces": 2230,
-    "mass_g": 1318.130119883408,
+    "area_mm2": 253164.0805110572,
+    "edges": 4886,
+    "faces": 2086,
+    "mass_g": 1237.901110564311,
     "open_bodies_skipped": 0,
-    "vertices": 3433,
-    "volume_mm3": 508234.2288532184
+    "vertices": 3289,
+    "volume_mm3": 498860.7546712784
   }
 }

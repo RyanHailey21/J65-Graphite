@@ -1,4 +1,4 @@
-# J65 Rev I material assignments
+# J65 Rev J material assignments
 
 Use **Physical Material** in SolidCraft to inspect a body. Display colors
 are independent. Edit the native [part](../Library/) and update the
@@ -8,7 +8,7 @@ are independent. Edit the native [part](../Library/) and update the
 | Bodies | Model | Bulk density (g/cm³) |
 | --- | --- | ---: |
 | P01, P02, P04, P10 | PLA, K1 SE | 1.25 |
-| P03, P06, P07, P08, P09, P11 | PETG, K2 | 1.27 |
+| P03, P06, P07, P08, P09, P11, P12 | PETG, K2 | 1.27 |
 | Track pins, axles, screws, shafts | Steel | 7.85 |
 | 6005 and 625 bearing envelopes, stator | Steel proxy | 7.85 |
 | Motor bell | Aluminum proxy | 2.70 |
@@ -16,7 +16,8 @@ are independent. Edit the native [part](../Library/) and update the
 | AS5600 package | [Molding compound proxy](https://www.krayden.com/products/linqsol-emc-1533) | 1.90 |
 | Motor encoder magnet | [NdFeB proxy](https://en.rmag.cn/technical) | 7.50 |
 
-The prototype material choices for Rev I follow the four successful [F-01 plates](../tests/data/F-01/STATUS.md).
+P12 uses the PETG design target. PLA spacer plates are for unpowered fit checks.
+The other prototype material choices follow the four successful [F-01 plates](../tests/data/F-01/STATUS.md).
 Densities come from their G-code profiles. Hardware uses SolidCraft bulk
 defaults or the cited representative values. Purchased grades are unknown.
 The older stainless parts list used different pin lengths.

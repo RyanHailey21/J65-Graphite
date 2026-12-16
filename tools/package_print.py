@@ -14,7 +14,7 @@ from tools.revision import OUTPUT
 if __name__ == "__main__":
     subprocess.run([sys.executable, root/"check.py", "-q"], cwd=root, check=True)
     files = [*sorted((root/"Print").rglob("*.stl")), root/"Print/README.md",
-             root/"Controller/README.md", root/"Controller/Home.png", root/"docs/Assembly.png",
+             root/"Controller/README.md", root/"Controller/Home.png", root/"docs/Assembly.png", root/"docs/Rollers.png",
              root/"docs/materials.md", root/"reports/Materials.csv", root/"tests/data/F-01/STATUS.md",
              root/"reports/Fit-slices.csv", root/"reports/Revision.json", OUTPUT]
     target = root/f"build/J65-Rev{REVISION}-print.zip"

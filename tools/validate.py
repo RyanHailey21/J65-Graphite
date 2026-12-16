@@ -10,7 +10,7 @@ from pathlib import Path
 if Path("check.py").exists(): raise SystemExit("Validate the assembly in the staging folder")
 bodies=json.load(open("reports/measure.json"))["bodies"]
 assert len(bodies)==expected and all(b["closed"] for b in bodies)
-for family,count in [("Track dowel",D.lands),("625ZZ",6*D.rollers_per_axle),("Follower axle",6)]:
+for family,count in [("Track dowel",D.lands),("625ZZ",6),("P12 ",12),("Follower axle",6)]:
  assert sum(b["name"].startswith(family) for b in bodies)==count
 byname={b["name"]:b for b in bodies}
 assert len([n for n in byname if n.startswith("M3x20 screw")])==6
@@ -51,10 +51,12 @@ for i in range(6):
  def here(n):
   return dist(byname[n]["center_of_mass"][:2],(x,y))<1.e-5
  assert sum(map(here,family("Follower axle")))==1
- stack=sorted(filter(here,rollers),key=midplane)
- assert len(stack)==D.rollers_per_axle
- for j,name in enumerate(stack):check_z(name,20+j*5,25+j*5)
- assert abs((midplane(stack[0])+midplane(stack[-1]))/2-plane)<1e-6
+ roller,=filter(here,rollers)
+ rear,front=sorted(filter(here,family("P12 Roller spacer")),key=midplane)
+ check_z(rear,20,25)
+ check_z(roller,25,30)
+ check_z(front,30,35)
+ assert abs(midplane(roller)-plane)<1e-6
 print(expected,"closed bodies")
 r=json.load(open('reports/Motion.json'))
 assert len(r)==82
@@ -110,15 +112,15 @@ E=193000
 L=D.disc_width+5
 I=pi*5**4/64
 print("One stack N / support spacing mm / centered peak MPa / center deflection mm",F,L,F*L/4*2.5/I,F*L**3/(48*E*I))
+print("Single roller nominal line load N/mm if one axle takes full torque", F/D.roller_width)
 print("Ideal projected pressure MPa at each 4 mm seat, centered load",F/2/(5*4))
 with open("reports/Axles.csv","w",newline="") as f:
  w=csv.writer(f)
  w.writerow(["Roller z mm","Old cantilever arm mm","Cantilever MPa","Supported MPa","Supported deflection at load mm","Rear reaction N","Front reaction N"])
- for j in range(D.rollers_per_axle):
-  z=22.5+5*j
-  a=z-17;b=L-a
-  old_arm=40-(z-5.5)
-  w.writerow([round(x,5) for x in (z,old_arm,F*old_arm*2.5/I,F*a*b/L*2.5/I,F*a*a*b*b/(3*E*I*L),F*b/L,F*a/L)])
+ z=D.midplane
+ a=z-17;b=L-a
+ old_arm=40-(z-5.5)
+ w.writerow([round(x,5) for x in (z,old_arm,F*old_arm*2.5/I,F*a*b/L*2.5/I,F*a*a*b*b/(3*E*I*L),F*b/L,F*a/L)])
 t=acos(arm/R)/D.ratio;h=1.e-6
 v=(profile(t+h)-profile(t-h))/(2*h);a=(profile(t+h)+profile(t-h)-2*profile(t))/h**2
 k=(v.conjugate()*a).imag/abs(v)**3

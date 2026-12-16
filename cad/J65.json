@@ -1446,27 +1446,13 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Bearing-625ZZ.sc",
+    "path": "../Library/J65-RevJ-P12-roller-spacer.sc",
     "parent": "Bridge - Load",
-    "name": "Bearing-625ZZ",
+    "name": "J65-RevJ-P12-roller-spacer",
     "translate": [
      32.908965343808674,
      18.999999999999996,
-     20
-    ],
-    "reuse": true
-   }
-  },
-  {
-   "command": "component.insert_design",
-   "params": {
-    "path": "../Library/Bearing-625ZZ.sc",
-    "parent": "Bridge - Load",
-    "name": "Bearing-625ZZ",
-    "translate": [
-     32.908965343808674,
-     18.999999999999996,
-     25
+     20.0
     ],
     "reuse": true
    }
@@ -1480,7 +1466,21 @@
     "translate": [
      32.908965343808674,
      18.999999999999996,
-     30
+     25.0
+    ],
+    "reuse": true
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "../Library/J65-RevJ-P12-roller-spacer.sc",
+    "parent": "Bridge - Load",
+    "name": "J65-RevJ-P12-roller-spacer",
+    "translate": [
+     32.908965343808674,
+     18.999999999999996,
+     30.0
     ],
     "reuse": true
    }
@@ -1502,27 +1502,13 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Bearing-625ZZ.sc",
+    "path": "../Library/J65-RevJ-P12-roller-spacer.sc",
     "parent": "Bridge - Load",
-    "name": "Bearing-625ZZ",
+    "name": "J65-RevJ-P12-roller-spacer",
     "translate": [
      2.326828918379971e-15,
      38.0,
-     20
-    ],
-    "reuse": true
-   }
-  },
-  {
-   "command": "component.insert_design",
-   "params": {
-    "path": "../Library/Bearing-625ZZ.sc",
-    "parent": "Bridge - Load",
-    "name": "Bearing-625ZZ",
-    "translate": [
-     2.326828918379971e-15,
-     38.0,
-     25
+     20.0
     ],
     "reuse": true
    }
@@ -1536,7 +1522,21 @@
     "translate": [
      2.326828918379971e-15,
      38.0,
-     30
+     25.0
+    ],
+    "reuse": true
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "../Library/J65-RevJ-P12-roller-spacer.sc",
+    "parent": "Bridge - Load",
+    "name": "J65-RevJ-P12-roller-spacer",
+    "translate": [
+     2.326828918379971e-15,
+     38.0,
+     30.0
     ],
     "reuse": true
    }
@@ -1558,13 +1558,13 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Bearing-625ZZ.sc",
+    "path": "../Library/J65-RevJ-P12-roller-spacer.sc",
     "parent": "Bridge - Load",
-    "name": "Bearing-625ZZ",
+    "name": "J65-RevJ-P12-roller-spacer",
     "translate": [
      -32.908965343808674,
      18.999999999999996,
-     20
+     20.0
     ],
     "reuse": true
    }
@@ -1578,7 +1578,7 @@
     "translate": [
      -32.908965343808674,
      18.999999999999996,
-     25
+     25.0
     ],
     "reuse": true
    }
@@ -1586,13 +1586,13 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Bearing-625ZZ.sc",
+    "path": "../Library/J65-RevJ-P12-roller-spacer.sc",
     "parent": "Bridge - Load",
-    "name": "Bearing-625ZZ",
+    "name": "J65-RevJ-P12-roller-spacer",
     "translate": [
      -32.908965343808674,
      18.999999999999996,
-     30
+     30.0
     ],
     "reuse": true
    }
@@ -1614,13 +1614,13 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Bearing-625ZZ.sc",
+    "path": "../Library/J65-RevJ-P12-roller-spacer.sc",
     "parent": "Bridge - Load",
-    "name": "Bearing-625ZZ",
+    "name": "J65-RevJ-P12-roller-spacer",
     "translate": [
      -32.90896534380867,
      -19.000000000000004,
-     20
+     20.0
     ],
     "reuse": true
    }
@@ -1634,7 +1634,7 @@
     "translate": [
      -32.90896534380867,
      -19.000000000000004,
-     25
+     25.0
     ],
     "reuse": true
    }
@@ -1642,13 +1642,13 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Bearing-625ZZ.sc",
+    "path": "../Library/J65-RevJ-P12-roller-spacer.sc",
     "parent": "Bridge - Load",
-    "name": "Bearing-625ZZ",
+    "name": "J65-RevJ-P12-roller-spacer",
     "translate": [
      -32.90896534380867,
      -19.000000000000004,
-     30
+     30.0
     ],
     "reuse": true
    }
@@ -1670,13 +1670,13 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Bearing-625ZZ.sc",
+    "path": "../Library/J65-RevJ-P12-roller-spacer.sc",
     "parent": "Bridge - Load",
-    "name": "Bearing-625ZZ",
+    "name": "J65-RevJ-P12-roller-spacer",
     "translate": [
      -6.980486755139913e-15,
      -38.0,
-     20
+     20.0
     ],
     "reuse": true
    }
@@ -1690,7 +1690,7 @@
     "translate": [
      -6.980486755139913e-15,
      -38.0,
-     25
+     25.0
     ],
     "reuse": true
    }
@@ -1698,13 +1698,13 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Bearing-625ZZ.sc",
+    "path": "../Library/J65-RevJ-P12-roller-spacer.sc",
     "parent": "Bridge - Load",
-    "name": "Bearing-625ZZ",
+    "name": "J65-RevJ-P12-roller-spacer",
     "translate": [
      -6.980486755139913e-15,
      -38.0,
-     30
+     30.0
     ],
     "reuse": true
    }
@@ -1726,13 +1726,13 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Bearing-625ZZ.sc",
+    "path": "../Library/J65-RevJ-P12-roller-spacer.sc",
     "parent": "Bridge - Load",
-    "name": "Bearing-625ZZ",
+    "name": "J65-RevJ-P12-roller-spacer",
     "translate": [
      32.90896534380866,
      -19.000000000000018,
-     20
+     20.0
     ],
     "reuse": true
    }
@@ -1746,7 +1746,7 @@
     "translate": [
      32.90896534380866,
      -19.000000000000018,
-     25
+     25.0
     ],
     "reuse": true
    }
@@ -1754,13 +1754,13 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/Bearing-625ZZ.sc",
+    "path": "../Library/J65-RevJ-P12-roller-spacer.sc",
     "parent": "Bridge - Load",
-    "name": "Bearing-625ZZ",
+    "name": "J65-RevJ-P12-roller-spacer",
     "translate": [
      32.90896534380866,
      -19.000000000000018,
-     30
+     30.0
     ],
     "reuse": true
    }
