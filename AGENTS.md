@@ -35,6 +35,25 @@ report the gap and perform the workflow review in the parent.
 
 ### Tools and operations
 
+At the first SolidCraft task in a session and after an update, run
+`solidcraft-cli --version` and `solidcraft-cli skill`. Read the relevant
+bundled guides with `solidcraft-cli skill NAME [FILE]` or MCP
+`skill_reference`. Before scripting, read solidcraft-modeling and its
+reference.md. Use live `find_commands` with detail or
+`solidcraft-cli commands --id ID` for exact parameters. Avoid copying
+guides into the repo. Reuse discoveries within the same build.
+
+After an update, reconnect stale MCP sessions, verify `document.list`
+against the intended desktop and check the official release notes for
+affected features. For plugin work, inspect `plugin.list` and
+`plugin.tools` in the live app and compare the relevant Workshop or
+upstream release. For approved installs, register the GitHub source for
+update checks via URL or, for multi-archive releases, the verified plugin
+ZIP and `plugin.install`'s `repository` parameter. Verify `manifest.updates`.
+Test changed operations on a copy before a full run.
+For interference sweeps, time one representative pose first and check
+for skipped or unchecked pairs before committing to the sweep.
+
 Before building custom tools, always check installed capabilities, current
 official documentation, the SolidCraft Workshop and maintained upstream
 projects. Verify release compatibility and test the relevant operation on
