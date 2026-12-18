@@ -1,4 +1,4 @@
-# J65 Rev L material assignments
+# J65 Rev M material assignments
 
 Use **Physical Material** in SolidCraft to inspect a body. Display colors
 are independent. Edit the native [part](../Library/) and update the
@@ -9,7 +9,7 @@ are independent. Edit the native [part](../Library/) and update the
 | --- | --- | ---: |
 | P01, P02, P04 | PLA, K1 SE | 1.25 |
 | P03, P06, P07, P08, P09, P11, P12 | PETG, K2 | 1.27 |
-| ARC shoulder frames | PETG frame | 1.27 |
+| ARC frames and A03 sleeves | PETG frame | 1.27 |
 | Track pins, axles, screws, shafts | Steel | 7.85 |
 | 6005 and 625 bearing envelopes, stator | Steel proxy | 7.85 |
 | Motor bell | Aluminum proxy | 2.70 |

@@ -1,3 +1,5 @@
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from tools.revision import compare_recipe, print_events, validate_row, pack_cost, joint_metrics
 from cad.drive import REVISION
@@ -35,6 +37,34 @@ class Traceability(unittest.TestCase):
         plate["parts"].extend(["P12"]*11)
         validate_row(self.row, self.identity, [plate])
 
+    def test_arc_only_plate_tracks_matching_upload(self):
+        from tools.print_status import record
+
+        with TemporaryDirectory() as folder:
+            plate = Path(folder) / f"J65-{REVISION}-K1SE-A02-A03-x6.gcode"
+            plate.write_text("; estimated printing time (normal mode) = 1h 2m\n"
+                             "; total filament used [g] = 20.0\n", encoding="utf8")
+            status = record("<!-- end print events -->\n", "sliced", plate, None, "now")
+            status = record(status, "sent", plate, "K1 SE", "later")
+
+        sliced, sent = print_events(status)
+        self.assertEqual(sent["parts"], ["A02"] + ["A03"] * 6)
+        self.assertEqual(sent["event"], "Sent")
+        self.assertEqual(sent["sha256"], sliced["sha256"])
+        self.assertEqual(sent["filament"], "20.0 g")
+
+    def test_arc_parts_do_not_substitute_for_actuator_parts(self):
+        from tools.parts import print_quantities
+
+        quantities = print_quantities()
+        parts = [part for part, quantity in quantities.items() for _ in range(quantity)]
+        plate = dict(sha256="a" * 64, event="Sent", status="Finished",
+                     parts=["A01", "A02"] + ["A03"] * 12 + parts)
+        validate_row(self.row, self.identity, [plate])
+        plate["parts"].remove("P04")
+        with self.assertRaisesRegex(ValueError, "Incomplete"):
+            validate_row(self.row, self.identity, [plate])
+
     def test_stale_record(self):
         with self.assertRaisesRegex(ValueError, "different design"):
             validate_row(self.row, "other", [])
@@ -57,8 +87,9 @@ class Traceability(unittest.TestCase):
             validate_row(self.row, self.identity, [])
 
     def test_unknown_part(self):
-        with self.assertRaisesRegex(ValueError, "P numbers"):
-            print_events("| 2026 | P05.gcode | " + "a" * 64 + " | Sliced | - | - | - | - |")
+        for part in ("P05", "A04"):
+            with self.subTest(part=part), self.assertRaisesRegex(ValueError, "ARC A numbers"):
+                print_events(f"| 2026 | {part}.gcode | " + "a" * 64 + " | Sliced | - | - | - | - |")
 
     def test_retry_is_preserved(self):
         from tools.print_status import update

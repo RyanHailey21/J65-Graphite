@@ -30,11 +30,27 @@ class ArcInterfaces(unittest.TestCase):
         self.assertEqual(len(screws), 6)
         for side in "LR":
             frame = document(LIBRARY / "ARC" / f"Shoulder-{side}.sc")
-            for diameter, start in [(3.4, 52), (6.6, 71)]:
+            for diameter, start in [(3.4, 67), (6.6, 71)]:
                 holes = {tuple(round(v, 4) for v in f["base"]) for f in frame["features"]
                          if f.get("radius") == f"({diameter} mm) / 2"
                          and f["operation"] == "cut" and not f["suppressed"]}
                 self.assertEqual(holes, {(x, y, start) for x, y, _ in screws})
+
+    def test_sleeves(self):
+        from tools.revision import print_events
+        line = "| date | A01-A03-x6-P04-P09.gcode | " + "a"*64 + " | Sliced | - | - | - | - |"
+        self.assertEqual(print_events(line)[0]["parts"], ["A01"]+["A03"]*6+["P04","P09"])
+        commands = stow(ROOT, dict(shoulder=[-160, 215], angles=[160, 10]))
+        sleeves = [c["params"]["translate"] for c in commands if c["params"].get("name") == "ARC sleeve"]
+        for sign in (-1, 1):
+            group = [(x,z) for x,y,z in sleeves if y == sign*78]
+            self.assertEqual(len(set(group)), 6)
+            for x,z in group:
+                self.assertAlmostEqual(hypot(x+160,z-215), 58.5)
+        data = (ROOT / "Print/ARC/Sleeve.stl").read_bytes()
+        self.assertEqual({(round(hypot(t[i], t[i+1]), 2), round(t[i+2], 2))
+                          for t in iter_unpack("<12fH", data[84:]) for i in (3,6,9)},
+                         {(r,z) for r in (1.7,5.3) for z in (0,15)})
 
     def test_opposed_hubs(self):
         commands = stow(ROOT, dict(shoulder=[-160, 215], angles=[160, 10]))

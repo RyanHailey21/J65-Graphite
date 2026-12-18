@@ -1,11 +1,13 @@
-# J65 Rev L · ARC fit prototype
+# J65 Rev M · ARC fit prototype
 
 Keep P01 and P04 from Rev K. For each shoulder, replace [P09](P09-output-carrier.stl),
 omit P10 and its four screws, and use twelve P12 spacers. Keep the ARC
 output hubs, their M4 × 8 screws and the inboard linkage bearings.
 Remove the original ARC reducers, 6804 bearings and frame mounting inserts.
-Retain the deck inserts. Use [L](ARC/Shoulder-L.stl) for J1 with the
-leveling pivot and [R](ARC/Shoulder-R.stl) for J2. Print one of each.
+Retain the deck inserts. Use [A01](ARC/Shoulder-L.stl) for J1 with the
+leveling pivot and [A02](ARC/Shoulder-R.stl) for J2. Print one of each.
+Print six [A03 sleeves](ARC/Sleeve.stl) per frame, upright on the end face.
+These 15 mm sleeves are different from the 5 mm P12 roller spacers.
 
 ![Shoulder assembly](../docs/Shoulders.png)
 
@@ -29,7 +31,8 @@ use heavier settings for comparison. Reslice for the actual machine.
 [Fit trials](trials/) check local interfaces only.
 
 Frame estimates use two walls, 4% gyroid and bed-only organic supports.
-These are fit settings only. Check support access at the bosses.
+These are fit settings only. Print each frame standing on its foot.
+Check the screw seats and bearing register for sag and remove any supports.
 
 ## Assembly checks with power isolated
 
@@ -69,9 +72,12 @@ These are fit settings only. Check support access at the bosses.
   rotation, no shield rubbing, and no rocking or migration of the axles.
 - Align the one raised screw boss with the larger recess in P04. Lower
   the cover straight over the pins. If the faces do not meet by hand, lift
-  it and check alignment. Never pull it down with screws. Align the frame
-  register with the Ø56 tower and fit six M3 × 40 screws through the frame
-  and P04 into P01 before the arm plates restrict tool access. The heads
+  it and check alignment. Never pull it down with screws.
+- Pass six M3 × 40 screws through the frame and slip one A03 sleeve over
+  each projecting shank. Align the frame register with the Ø56 tower on
+  P04. The tower supports the two output bearings. Keep each sleeve seated
+  between its frame boss and P04 while starting the screws into P01.
+  Fit the screws before the arm plates restrict tool access. The heads
   sit in the frame. Do not use these long screws without the frame. Check wire
   clearance, full travel by hand, and retention. Stop for binding, cracking,
   loose pins or plate separation. The 5 N·m continuous target remains unverified.

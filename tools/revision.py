@@ -11,7 +11,7 @@ import re
 
 from tools.parts import sources, live_links, verify, print_quantities, inventory, INDEX
 from collections import Counter
-from cad.drive import ACTIVE, CHANGE, PARTS, REVISION
+from cad.drive import ACTIVE, ARC_PARTS, CHANGE, PARTS, REVISION
 
 ROOT = Path(__file__).resolve().parents[1]
 SEAL = ROOT / "reports/Revision.json"
@@ -52,7 +52,7 @@ def design():
     files.extend((ROOT/"Library/ARC").glob("*.sc"))
     files.extend((ROOT / "Print").rglob("*.stl"))
     hashes = {p.relative_to(ROOT).as_posix(): digest(p) for p in sorted(files)}
-    inputs = dict(parameters=asdict(ACTIVE), parts=PARTS, files=hashes)
+    inputs = dict(parameters=asdict(ACTIVE), parts=PARTS, arc_parts=ARC_PARTS, files=hashes)
     identity = sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()
     return dict(revision=REVISION, change=CHANGE, design_sha256=identity, **inputs,
                 print_log="Print/STATUS.md", physical_tests="tests/physical.csv")
@@ -73,13 +73,13 @@ def print_events(text):
         elif event not in {"Sent", "Restarted"} or sliced.get(key) != file:
             raise ValueError(f"Missing matching slice for {file}")
         ids = []
-        for part, copies in re.findall(r"\b(P[0-9]{2})\b(?:-x(\d+)\b)?", file):
+        for part, copies in re.findall(r"\b([PA][0-9]{2})\b(?:-x(\d+)\b)?", file):
             count = int(copies or 1)
             if not 1 <= count <= 999:
                 raise ValueError("Invalid plate quantity")
             ids.extend([part] * count)
-        if not ids or set(ids) - PARTS.keys():
-            raise ValueError(f"Use hyphen-separated P numbers in {file}")
+        if not ids or set(ids) - PARTS.keys() - ARC_PARTS.keys():
+            raise ValueError(f"Use hyphen-separated P or ARC A numbers in {file}")
         events.append(dict(time=stamp, file=file.strip("`"), sha256=key,
                            parts=ids, event=event, printer=printer, estimate=duration,
                            filament=weight, status=state))
@@ -102,7 +102,7 @@ def validate_row(row, identity, events):
         keys = row["evidence"].split()
         if not set(keys) <= completed.keys():
             raise ValueError("Unconfirmed plate")
-        parts = [p for key in keys for p in completed[key]["parts"]]
+        parts = [p for key in keys for p in completed[key]["parts"] if p in PARTS]
         if row["result"] == "pass" and Counter(parts) != print_quantities():
             raise ValueError("Incomplete or duplicate production parts")
     else:

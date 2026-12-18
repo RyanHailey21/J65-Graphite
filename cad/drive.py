@@ -57,8 +57,11 @@ class Drive:
         return self.follower_diameter / 2 + self.eccentricity + self.follower_clearance
 
 
-REVISION = "L"
-CHANGE = "Drive either ARC shoulder hub through a common 17 mm hex carrier and frame through-bolts."
+REVISION = "M"
+CHANGE = "Split each ARC frame into self-supporting screw seats and six removable 15 mm sleeves."
+ARC_PARTS = {"A01": "Shoulder-L", "A02": "Shoulder-R", "A03": "Sleeve"}
+ARC_SLEEVE_LENGTH = 15
+ARC_COVER_FACE = 53
 PARTS = {
     "P01": "pin-housing", "P02": "motor-cradle", "P03": "encoder-mount",
     "P04": "front-cover", "P06": "magnet-boss", "P07": "eccentric",

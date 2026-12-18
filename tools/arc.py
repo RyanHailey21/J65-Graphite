@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from cad.drive import ACTIVE, LIBRARY, REVISION
+from cad.drive import ACTIVE, ARC_PARTS, ARC_SLEEVE_LENGTH, ARC_COVER_FACE, LIBRARY, REVISION
 from tools.motion import PLACEMENTS, check_pose
 from tools.revision import verify_revision
 
@@ -74,10 +74,20 @@ def stow(out, pose):
             options = {k:item[k] for k in ("name","parameters","reuse") if k in item}
             commands.append(command("component.insert_design", parent=joint,
                 path=Path(os.path.relpath(source, out)).as_posix(), matrix=matrix, **options))
-        mount = LIBRARY/"ARC"/f"Shoulder-{side}.sc"
+        mount = LIBRARY/"ARC"/(ARC_PARTS["A01" if sign < 0 else "A02"]+".sc")
         commands.append(command("component.insert_design", name="Shoulder "+side,
             path=Path(os.path.relpath(mount, out)).as_posix(), translate=[x,sign*131,z],
             axis=[1,0,0], angle=f"{sign*90} deg"))
+        # Use the actual cover screw centers, including their clocking.
+        sleeve = LIBRARY/"ARC"/(ARC_PARTS["A03"]+".sc")
+        for _, item in PLACEMENTS:
+            if item.get("name") != "M3x40-socket-head" or item["parent"] != "Cover - Frame":
+                continue
+            u, v, seat = item["translate"]
+            assert seat - ARC_COVER_FACE - ARC_SLEEVE_LENGTH == 3
+            commands.append(command("component.insert_design", name="ARC sleeve", reuse=True,
+                path=Path(os.path.relpath(sleeve, out)).as_posix(),
+                translate=[x+u,sign*(131-ARC_COVER_FACE),z+sign*v],axis=[1,0,0],angle=f"{sign*90} deg"))
     for f in sorted(out.glob("Arm-*.sc")):
         commands.append(command("component.insert_design", name=f.stem, path=f.name))
     for name, target, yaw, pitch, distance in [
@@ -107,5 +117,5 @@ if __name__ == "__main__":
     pose = json.loads((out/"pose.json").read_bytes())
     name = "ARC-Rev"+REVISION
     bodies = native(out, name, stow(out, pose))
-    assert len(bodies) == pose["solids"] + 2*(1+ACTIVE.body_count)
+    assert len(bodies) == pose["solids"] + 2*(1+6+ACTIVE.body_count)
     print(out/(name+".sc"), len(bodies), "closed solids")

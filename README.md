@@ -1,11 +1,11 @@
-# J65 · Rev L · ARC shoulders
+# J65 · Rev M · ARC shoulders
 
 Two opposed 60:1 drives replace the printed ARC arm's 30:1 base drives.
 Keep the Rev K housing and cover. One 17.2 mm socket in each P09 mates
 with either original 17 mm hex hub. J1 drives the upper arm and J2 drives
 the crank. Both motors face outboard.
 
-![Rev L SolidCraft assembly at STOW](docs/Assembly.png)
+![Rev M SolidCraft assembly at STOW](docs/Assembly.png)
 
 [Actuator](cad/J65.sc) · [STEP](cad/J65.step) · [Parts and assembly](Print/README.md) · [Print log](Print/STATUS.md) · [Revision record](reports/Revision.json)
 
@@ -13,9 +13,9 @@ the crank. Both motors face outboard.
 
 Place the [ARC checkout](https://github.com/RyanHailey21/arc-engineer-arm/tree/da6bff2)
 beside this repo. With FreeCAD 1.1 and SolidCraft CLI installed, run
-`python tools/arc.py` and open the resulting `ARC-RevL.sc` in its generated
+`python tools/arc.py` and open the resulting `ARC-RevM.sc` in its generated
 folder. The ARC exporter reads the printed arm at STOW. SolidCraft links
-both sets of actuators and the [shoulders](Library/ARC) to the library.
+both actuators, the [frames and twelve sleeves](Library/ARC) to the library.
 Use **Twin shoulder drives** for a close-up. The arm view is static.
 Use **Joint** in the single actuator for the geared motion study.
 
@@ -35,7 +35,7 @@ packs for one joint (target below $60), distinct commercial off-the-shelf
 specifications and total material. Prefer existing sizes and account for
 supports, spacers and hardware. Keep supplied items, tax and freight separate.
 
-| Per actuator | Rev K | Rev L |
+| Per actuator | Rev K | Rev L and M |
 | --- | ---: | ---: |
 | Distinct modeled hardware specifications | 13 | 12 |
 | Hardware pieces | 113 | 109 |
@@ -46,11 +46,12 @@ Retiring P10 saves 6.87 g and four screws. P09 adds 0.16 g. Six
 M3 × 40 screws replace M3 × 22 using a length already in the joint.
 [Whole-pack pricing](reports/Pack-prices.csv) remains unverified.
 
-The ARC frames are separate from those counts. At two walls, 4% gyroid
-and bed-only organic support, the earlier ARC frame pair used an estimated
-129.23 g versus 199.66 g for these wider frames with integral screw bosses.
-The two drives and frames together are estimated at 499.44 g of PETG.
-This comparison excludes retained arm hardware and links.
+The actuator is unchanged from Rev L. Separate from the counts above,
+each ARC frame now takes six loose sleeves. No new hardware is needed.
+At two walls, 4% gyroid and bed-only organic supports, the PETG estimate
+for the pair drops from 199.66 g to 189.06 g including all twelve sleeves.
+Both drives and mounts total 488.84 g, excluding retained arm components.
+The K1 SE PLA left plate with P04 and P09 drops from 153.77 g to 136.15 g.
 
 ## Engineering workflow
 

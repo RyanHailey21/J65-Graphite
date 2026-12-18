@@ -48,21 +48,20 @@ If an installed release stalls in interference checks, test a representative
 pose with a compatible portable build. Check the reopened geometry and require
 zero skipped or unchecked pairs. Use python tools/rebuild.py --release
 --inspection-cli PATH to run the interference sweep with that build. The
-default CLI still generates the CAD files. Both Rev K and Rev L used SolidCraft
+default CLI still generates the CAD files. Revisions K through M used SolidCraft
 0.67.1 to build the assembly and a portable 0.66.0 CLI for the read-only sweep.
 
-Rev L shoulder inspection
+Rev M shoulder inspection
 
 Run python tools/arc.py with arc-engineer-arm at da6bff2 beside this
 checkout. The printed cycloidal arm with four-bar gripper supplies 266
-retained solids. Two 138-solid actuators and two frames bring the total
-to 544. Use the saved Twin shoulder drives view in ARC-RevL.sc.
+retained solids. Two 138-solid actuators and two frames with six sleeves each
+bring the total to 556. Use Twin shoulder drives in ARC-RevM.sc.
 
-At STOW, SolidCraft checked both frames, P04s and P09s against the rest
-of the assembly. All 317 candidate pairs cleared with none skipped.
+At STOW, SolidCraft checked both frames, sleeves, P04s and P09s against the rest
+of the assembly. All 361 candidate pairs cleared with none skipped.
 The ARC geometry check also found no overlap above 0.0001 mm³ between
-the exposed drive parts and retained arm at its 14 named poses. This
-sample rotates the carriers and keeps the frames fixed. It excludes
+the new mounts and retained arm at its 14 named poses. This excludes
 wiring, tool access and motion between poses. Repeat on any change
 to the arm, frames or interfaces. The actuator sweep is separate.
 

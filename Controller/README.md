@@ -9,7 +9,7 @@ still need independent verification. Motor power is disabled in this build.
 
 ## Establish zero after every reset
 
-Rev L has no P10 pointer. Establish an independent mechanical datum
+Rev M has no P10 pointer. Establish an independent mechanical datum
 and joint limits for each side before commissioning. The former link
 procedure below applies only to Rev I through K. Do not use the ARC
 STOW pose as a firmware zero without checking offsets and direction.

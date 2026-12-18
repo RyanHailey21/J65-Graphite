@@ -1,9 +1,15 @@
 {
-  "change": "Drive either ARC shoulder hub through a common 17 mm hex carrier and frame through-bolts.",
-  "design_sha256": "ce2421dd8c51663c1907d3ce784e268ca9e05e147692754ae4f6d0181dae2c36",
+  "arc_parts": {
+    "A01": "Shoulder-L",
+    "A02": "Shoulder-R",
+    "A03": "Sleeve"
+  },
+  "change": "Split each ARC frame into self-supporting screw seats and six removable 15 mm sleeves.",
+  "design_sha256": "c3407c1c4568fbb5983284694b37daab39ed80c7e1694d1547d6bd540f4c0ef4",
   "files": {
-    "Library/ARC/Shoulder-L.sc": "afd9ceadcf6220edfbe4ef568bfd6f7c3d0c97b71aa788b85eef187236ef5f60",
-    "Library/ARC/Shoulder-R.sc": "706edbc8e4e795876aca56bfd9004b1ed4f26b051bd4f25c780fb245301dbe9d",
+    "Library/ARC/Shoulder-L.sc": "49c330e06255d1a346a51c4293ecbf7d1a928a677f906c3c6fddb95f5f0309d8",
+    "Library/ARC/Shoulder-R.sc": "1b27d1de9444adb98aed5fd66b154cf415ccebe144eb1f1a1d8d05f90133ffbe",
+    "Library/ARC/Sleeve.sc": "a736720e21a380c4560e29067de2031580de4c8b70fb715bb13b7aaa69d8b9f4",
     "Library/Bearing-6005ZZ.sc": "0bb51f2723cc6f4deaa508d84ad26ac73520aa2edbac2e9e044077a6a931c02a",
     "Library/Bearing-625ZZ.sc": "4d7da2c5a8e162a7c71d1cc3c1575d7c4f8b47d69d1c82192b6cbe2464c3459b",
     "Library/Components/Bearing-6005-inner.sc": "e38561b2622b930adacd3edcb5ccaab36ce2ea120e185a11aed6a003c9556c6a",
@@ -30,8 +36,9 @@
     "Library/M3x8-socket-head.sc": "c296c848fac3109f868eb6f4df4391c6abfc93c17d5f25a0777edd9b55f47e0f",
     "Library/Magnet-6x2.5.sc": "cc82b04a500158bec7aae8dde0f3a5dbab99f30239328322e7383204759d3d5f",
     "Library/Motor-5010-360KV.sc": "192c7189e616b0ce98dc6a3866f199fe2df894b886ccd051885fda17df15dd9f",
-    "Print/ARC/Shoulder-L.stl": "b4eb0013d315a368c5eb73e3f3db178a0dea69d9e928079d05aa5d0a4af6938f",
-    "Print/ARC/Shoulder-R.stl": "27b6d296b8bb4d1e7576c418a5ddffa7fe1faf3c580d484e5534f939f9a24a1b",
+    "Print/ARC/Shoulder-L.stl": "48e3c2be8708a723b769eae5657c25c035c41aca2fb93c7e1de26034335dc801",
+    "Print/ARC/Shoulder-R.stl": "ccf7b0e549356fc08b7b9b95823cb7de0647a0262c40c523ceb55aa95aee603d",
+    "Print/ARC/Sleeve.stl": "62b6e5dec4fe751b383265f88150e734dfac02769b23ff048d858d317add3d1c",
     "Print/P01-pin-housing.stl": "553c0650549c2cb33ed4cd9f6948c754130cc1149b670907fa21e80334fffdfa",
     "Print/P02-motor-cradle.stl": "3f614d70ac915e3c4ae4816503f77c00604411722d1d2f8fba16237780b80f4d",
     "Print/P03-encoder-mount.stl": "1a7daff31f56d511c73cd35d7197a753d33346a07a16ae8b48aaf656c727f5ef",
@@ -82,5 +89,5 @@
   },
   "physical_tests": "tests/physical.csv",
   "print_log": "Print/STATUS.md",
-  "revision": "L"
+  "revision": "M"
 }
