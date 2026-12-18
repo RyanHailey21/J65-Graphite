@@ -7,7 +7,7 @@ class Traceability(unittest.TestCase):
     def test_joint_metrics(self):
         m = joint_metrics()
         self.assertEqual((m["cots_types"], m["cots_units"], m["printed_units"]), (13, 113, 22))
-        self.assertEqual(m["fit_petg_g"], 166.18)
+        self.assertEqual(m["fit_petg_g"], 156.60)
 
     def test_whole_packs(self):
         quote = dict(offer="kit", units_in_pack="4", pack_usd="3.50",

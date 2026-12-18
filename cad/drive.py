@@ -57,8 +57,8 @@ class Drive:
         return self.follower_diameter / 2 + self.eccentricity + self.follower_clearance
 
 
-REVISION = "J"
-CHANGE = "Center one 625ZZ on each output axle between two P12 inner-race spacers."
+REVISION = "K"
+CHANGE = "Capture all 61 track dowels in paired blind sockets with a keyed cover."
 PARTS = {
     "P01": "pin-housing", "P02": "motor-cradle", "P03": "encoder-mount",
     "P04": "front-cover", "P06": "magnet-boss", "P07": "eccentric",
@@ -77,8 +77,12 @@ PRINTED = {key: f"J65-RevG-{key}-{name}" for key, name in PARTS.items()}
 PRINTED["P12"] = "J65-RevJ-P12-roller-spacer"
 PRINTED["P03"] = "J65-RevH-P03-encoder-mount"
 
-for key in ("P01", "P04", "P07", "P08", "P09"):
+for key in ("P07", "P08", "P09"):
     PRINTED[key] = f"J65-RevI-{key}-{PARTS[key]}"
+
+
+for key in ("P01", "P04"):
+    PRINTED[key] = f"J65-RevK-{key}-{PARTS[key]}"
 
 
 def parameters(part):

@@ -1,6 +1,6 @@
 {
-  "change": "Center one 625ZZ on each output axle between two P12 inner-race spacers.",
-  "design_sha256": "5788208f73379e7c2a0fb0bbe88a4ed85431f6655567107313741c0766f610a5",
+  "change": "Capture all 61 track dowels in paired blind sockets with a keyed cover.",
+  "design_sha256": "0195fd802023663c3107560b9ab1c72194ead76ed207cc4210350c75e64cdb67",
   "files": {
     "Library/Bearing-6005ZZ.sc": "0bb51f2723cc6f4deaa508d84ad26ac73520aa2edbac2e9e044077a6a931c02a",
     "Library/Bearing-625ZZ.sc": "4d7da2c5a8e162a7c71d1cc3c1575d7c4f8b47d69d1c82192b6cbe2464c3459b",
@@ -16,12 +16,12 @@
     "Library/J65-RevG-P10-output-link.sc": "35dabd966411820d5fdd0ebeed3ff914b79ba86ec5fbc5b630703a7a725e59af",
     "Library/J65-RevG-P11-axle-bridge.sc": "a1fc11e030400eaea53ca9929f4596401978df1968c930e17e8863edf5650168",
     "Library/J65-RevH-P03-encoder-mount.sc": "ff7e42a57ab26392c7300847c6cdbf6a7e4c2c808819a2edc72cc2a87ed73ac9",
-    "Library/J65-RevI-P01-pin-housing.sc": "7ab01e8a519fddba14137ae41e2e5d7a95da0b6a2c51619fef0f8dd789e4e2cc",
-    "Library/J65-RevI-P04-front-cover.sc": "ab993c9d09e18272cc97b63ede96442cdfaa5362915bd54d4a876890c6cfb07c",
     "Library/J65-RevI-P07-eccentric.sc": "e5550f86f21b9d88a60b32168fd73d005b076b34a7fc241d5813c3aca3b600be",
     "Library/J65-RevI-P08-cycloidal-disc.sc": "1132dfc433d7a4612e1962dcd6f36f405d562a4b2c1abfb69474a05a325aa6f7",
     "Library/J65-RevI-P09-output-carrier.sc": "93651787d0acbe67f1d656337e01faaa34b469873fe2d0022fcec08f73c55b62",
     "Library/J65-RevJ-P12-roller-spacer.sc": "65a1e33bc32a5327fa8c756e5a07d77a91a13efcfc25355911666cdcb7c889d1",
+    "Library/J65-RevK-P01-pin-housing.sc": "d1d817319dbed1fc1ad39f5ee25c8b5916486feea34e48e775c4e6a206b0c593",
+    "Library/J65-RevK-P04-front-cover.sc": "9f4cce1f6e52ce741e457fec862bafeafdc84efdddeeb33d435e4c01c49275c9",
     "Library/M3x16-socket-head.sc": "7167e2ae8215cff79474f7c26fe78f8ea87a96805fb34ab683717df9beb5bee1",
     "Library/M3x20-socket-head.sc": "4b3c3d7103fa51a0af0e1d3100f5b26643d714d042ead450df0c0d0e2fb3ea7e",
     "Library/M3x22-socket-head.sc": "b5f83e01f24b50bfd72dfbd82cea029208648641d689622cb93b4f594c7f1218",
@@ -30,10 +30,10 @@
     "Library/M3x8-socket-head.sc": "c296c848fac3109f868eb6f4df4391c6abfc93c17d5f25a0777edd9b55f47e0f",
     "Library/Magnet-6x2.5.sc": "cc82b04a500158bec7aae8dde0f3a5dbab99f30239328322e7383204759d3d5f",
     "Library/Motor-5010-360KV.sc": "192c7189e616b0ce98dc6a3866f199fe2df894b886ccd051885fda17df15dd9f",
-    "Print/P01-pin-housing.stl": "3a3dcad8ba3ac374aff3a7dd90048a0ee7758397f5b1f1844847dcc356146534",
+    "Print/P01-pin-housing.stl": "553c0650549c2cb33ed4cd9f6948c754130cc1149b670907fa21e80334fffdfa",
     "Print/P02-motor-cradle.stl": "3f614d70ac915e3c4ae4816503f77c00604411722d1d2f8fba16237780b80f4d",
     "Print/P03-encoder-mount.stl": "1a7daff31f56d511c73cd35d7197a753d33346a07a16ae8b48aaf656c727f5ef",
-    "Print/P04-front-cover.stl": "1b86b1611b5e432eef142a07b7e553574bc5f5e4182574b0c175a469cb8d0e74",
+    "Print/P04-front-cover.stl": "385a3503e6ad05aed01d008d28364d04ef82df21fbf30afbbc26dd4cf4ae1578",
     "Print/P06-magnet-boss.stl": "d2f5daaf2c0e85c017507ece531451da371828e44c1785ebbf85eb9f00c47995",
     "Print/P07-eccentric.stl": "9094539fcb362a3824094d5483bf8c231aa420c55515198daa7aded20b429787",
     "Print/P08-cycloidal-disc.stl": "36520b118e8c02844ebee95bb249d01e3d5e3d359f4acf5fe4d9a63e5e098b35",
@@ -42,12 +42,12 @@
     "Print/P11-axle-bridge.stl": "722918d90a10ded6ff9f46e9ba660e026d799a9b54f6c904e69ac45d85b2a4c0",
     "Print/P12-roller-spacer.stl": "a1cf1c4c7e80fd9e85a0387be2c1b327811826fe86884e633954dc8cdf634fb6",
     "Print/trials/Pin-fit.stl": "59160f10b536278a5c18add91aa1da3af97b8c92fe412da0585b28888db7fd24",
-    "Print/trials/Trial-P01.stl": "7b82b36c5c710b48d86d463dba012c48049eb089dc35100656af543d03a1a820",
+    "Print/trials/Trial-P01.stl": "04543203eecddde6db693f16b71ceb747d7934268dd734703154393fb57f7115",
     "Print/trials/Trial-P08.stl": "c727cc0eade9292bc90ee323ce5c9d6cd3479d9fcda3de59b7cbba2cc8d4d8fd",
     "cad/J65.csv": "fefa917723835139d5c579ee1c573b154b8de629f293d32e518eb15405194d70",
-    "cad/J65.json": "30ffb80838fd7327c2fb5285698bfabeddfb1e71c009bc20aec6a8f4df358d98",
-    "cad/J65.sc": "5353e3b5df358e235321c1e1ac1112603f9ed1e8c32216c1fc939d4925c53887",
-    "cad/J65.step": "88669c508d8a4603f8d2871d22067c27b27961abef074fccc351a85b43372c2b"
+    "cad/J65.json": "44320a97dadad1824523089bdf058533920dfdfdf8c6f53f831355e62f8716b1",
+    "cad/J65.sc": "8eb9d3d11ebefac3c6e43c752a979f4e401f92051d309738d763f541fe6e2235",
+    "cad/J65.step": "2d638827f10db79a2afdabe94cb5bd579810801d87f6f4ffa2c117600c6e83c1"
   },
   "parameters": {
     "axle_length": 25,
@@ -82,5 +82,5 @@
   },
   "physical_tests": "tests/physical.csv",
   "print_log": "Print/STATUS.md",
-  "revision": "J"
+  "revision": "K"
 }

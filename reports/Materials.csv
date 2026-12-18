@@ -57,10 +57,10 @@ M3x8 screw (Crank:1/Cam - Crank:1/M3x8-socket-head:4),Steel,7.85,0.94181
 Motor AS5600,Mold compound - IC proxy,1.9,0.0855
 Motor PCB,FR4 - board proxy,1.85,1.47062
 Motor magnet,NdFeB - magnet proxy,7.5,0.53014
-P01 Track,PLA - K1 SE,1.25,116.0736
+P01 Track,PLA - K1 SE,1.25,111.90092
 P02 Motor cradle,PLA - K1 SE,1.25,24.30076
 P03 Rear sensor,PETG - K2,1.27,7.22382
-P04 Front race,PLA - K1 SE,1.25,70.16232
+P04 Front race,PLA - K1 SE,1.25,84.4082
 P06 Magnet boss,PETG - K2,1.27,0.32297
 P07 Eccentric,PETG - K2,1.27,19.13575
 P08 Cycloid,PETG - K2,1.27,88.06911

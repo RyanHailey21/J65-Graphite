@@ -929,7 +929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -3479,7 +3479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -3922,16 +3922,16 @@
     ]
   },
   {
-    "boolean_ms": 16381.599,
+    "boolean_ms": 22464.649,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 2271.281,
+    "ms": 5595.004,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 457,
-    "pairs_cleared": 352,
+    "pairs_candidate": 524,
+    "pairs_cleared": 419,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -3940,57 +3940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
-        "b": "P01 Track",
-        "boolean_ms": 752.219,
-        "ms": 752.859,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "6005 crank outer",
-        "b": "P01 Track",
-        "boolean_ms": 716.474,
-        "ms": 717.009,
+        "a": "P09 Output",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 887.547,
+        "ms": 887.566,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
         "b": "P01 Track",
-        "boolean_ms": 705.51,
-        "ms": 707.839,
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 681.687,
-        "ms": 683.384,
+        "boolean_ms": 607.068,
+        "ms": 607.081,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
-        "b": "P01 Track",
-        "boolean_ms": 647.257,
-        "ms": 647.906,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw",
-        "b": "P01 Track",
-        "boolean_ms": 574.221,
-        "ms": 574.913,
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "boolean_ms": 558.36,
+        "ms": 558.406,
         "tessellate_ms": 0.0
       }
     ],
@@ -4929,7 +4929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -7479,7 +7479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -7922,16 +7922,16 @@
     ]
   },
   {
-    "boolean_ms": 17151.733,
+    "boolean_ms": 23373.007,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 1140.567,
+    "ms": 1733.853,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 456,
-    "pairs_cleared": 351,
+    "pairs_candidate": 523,
+    "pairs_cleared": 418,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -7940,57 +7940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
-        "b": "P01 Track",
-        "boolean_ms": 752.219,
-        "ms": 752.859,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "6005 crank outer",
-        "b": "P01 Track",
-        "boolean_ms": 716.474,
-        "ms": 717.009,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
         "b": "P01 Track",
-        "boolean_ms": 705.51,
-        "ms": 707.839,
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P09 Output",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 610.406,
+        "ms": 610.44,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 681.687,
-        "ms": 683.384,
+        "boolean_ms": 607.068,
+        "ms": 607.081,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
-        "b": "P01 Track",
-        "boolean_ms": 647.257,
-        "ms": 647.906,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw",
-        "b": "P01 Track",
-        "boolean_ms": 574.221,
-        "ms": 574.913,
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "boolean_ms": 558.36,
+        "ms": 558.406,
         "tessellate_ms": 0.0
       }
     ],
@@ -8929,7 +8929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -11479,7 +11479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -11922,16 +11922,16 @@
     ]
   },
   {
-    "boolean_ms": 17638.317,
+    "boolean_ms": 23610.684,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 1116.665,
+    "ms": 1453.658,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 458,
-    "pairs_cleared": 353,
+    "pairs_candidate": 525,
+    "pairs_cleared": 420,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -11940,57 +11940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
-        "b": "P01 Track",
-        "boolean_ms": 752.219,
-        "ms": 752.859,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "6005 crank outer",
-        "b": "P01 Track",
-        "boolean_ms": 716.474,
-        "ms": 717.009,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
         "b": "P01 Track",
-        "boolean_ms": 705.51,
-        "ms": 707.839,
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 681.687,
-        "ms": 683.384,
+        "boolean_ms": 607.068,
+        "ms": 607.081,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
-        "b": "P01 Track",
-        "boolean_ms": 647.257,
-        "ms": 647.906,
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "boolean_ms": 558.36,
+        "ms": 558.406,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw",
-        "b": "P01 Track",
-        "boolean_ms": 574.221,
-        "ms": 574.913,
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:4)",
+        "boolean_ms": 541.072,
+        "ms": 541.087,
         "tessellate_ms": 0.0
       }
     ],
@@ -12929,7 +12929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -15479,7 +15479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -15922,16 +15922,16 @@
     ]
   },
   {
-    "boolean_ms": 16690.659,
+    "boolean_ms": 23658.021,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 947.911,
+    "ms": 1626.042,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 456,
-    "pairs_cleared": 351,
+    "pairs_candidate": 523,
+    "pairs_cleared": 418,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -15940,57 +15940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
-        "b": "P01 Track",
-        "boolean_ms": 752.219,
-        "ms": 752.859,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "6005 crank outer",
-        "b": "P01 Track",
-        "boolean_ms": 716.474,
-        "ms": 717.009,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
         "b": "P01 Track",
-        "boolean_ms": 705.51,
-        "ms": 707.839,
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 681.687,
-        "ms": 683.384,
+        "boolean_ms": 607.068,
+        "ms": 607.081,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
-        "b": "P01 Track",
-        "boolean_ms": 647.257,
-        "ms": 647.906,
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "boolean_ms": 558.36,
+        "ms": 558.406,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw",
-        "b": "P01 Track",
-        "boolean_ms": 574.221,
-        "ms": 574.913,
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:4)",
+        "boolean_ms": 541.072,
+        "ms": 541.087,
         "tessellate_ms": 0.0
       }
     ],
@@ -16929,7 +16929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -19479,7 +19479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -19922,16 +19922,16 @@
     ]
   },
   {
-    "boolean_ms": 16798.256,
+    "boolean_ms": 23878.292,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 1012.386,
+    "ms": 1693.852,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 457,
-    "pairs_cleared": 352,
+    "pairs_candidate": 524,
+    "pairs_cleared": 419,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -19940,57 +19940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
-        "b": "P01 Track",
-        "boolean_ms": 752.219,
-        "ms": 752.859,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "6005 crank outer",
-        "b": "P01 Track",
-        "boolean_ms": 716.474,
-        "ms": 717.009,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
         "b": "P01 Track",
-        "boolean_ms": 705.51,
-        "ms": 707.839,
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 681.687,
-        "ms": 683.384,
+        "boolean_ms": 607.068,
+        "ms": 607.081,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
-        "b": "P01 Track",
-        "boolean_ms": 647.257,
-        "ms": 647.906,
+        "a": "P09 Output",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 596.248,
+        "ms": 596.272,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw",
-        "b": "P01 Track",
-        "boolean_ms": 574.221,
-        "ms": 574.913,
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "boolean_ms": 558.36,
+        "ms": 558.406,
         "tessellate_ms": 0.0
       }
     ],
@@ -20929,7 +20929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -23479,7 +23479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -23922,16 +23922,16 @@
     ]
   },
   {
-    "boolean_ms": 16917.027,
+    "boolean_ms": 23622.505,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 1132.079,
+    "ms": 1560.817,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 463,
-    "pairs_cleared": 358,
+    "pairs_candidate": 530,
+    "pairs_cleared": 425,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -23940,57 +23940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
-        "b": "P01 Track",
-        "boolean_ms": 752.219,
-        "ms": 752.859,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "6005 crank outer",
-        "b": "P01 Track",
-        "boolean_ms": 716.474,
-        "ms": 717.009,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
         "b": "P01 Track",
-        "boolean_ms": 705.51,
-        "ms": 707.839,
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 681.687,
-        "ms": 683.384,
+        "boolean_ms": 607.068,
+        "ms": 607.081,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
-        "b": "P01 Track",
-        "boolean_ms": 647.257,
-        "ms": 647.906,
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "boolean_ms": 558.36,
+        "ms": 558.406,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw",
-        "b": "P01 Track",
-        "boolean_ms": 574.221,
-        "ms": 574.913,
+        "a": "P09 Output",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 554.797,
+        "ms": 554.824,
         "tessellate_ms": 0.0
       }
     ],
@@ -24929,7 +24929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -27479,7 +27479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -27922,16 +27922,16 @@
     ]
   },
   {
-    "boolean_ms": 17245.181,
+    "boolean_ms": 23907.393,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 1178.497,
+    "ms": 1616.978,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 457,
-    "pairs_cleared": 352,
+    "pairs_candidate": 524,
+    "pairs_cleared": 419,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -27940,57 +27940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
-        "b": "P01 Track",
-        "boolean_ms": 752.219,
-        "ms": 752.859,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "6005 crank outer",
-        "b": "P01 Track",
-        "boolean_ms": 716.474,
-        "ms": 717.009,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
         "b": "P01 Track",
-        "boolean_ms": 705.51,
-        "ms": 707.839,
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 681.687,
-        "ms": 683.384,
+        "boolean_ms": 607.068,
+        "ms": 607.081,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
-        "b": "P01 Track",
-        "boolean_ms": 647.257,
-        "ms": 647.906,
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "boolean_ms": 558.36,
+        "ms": 558.406,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw",
-        "b": "P01 Track",
-        "boolean_ms": 574.221,
-        "ms": 574.913,
+        "a": "P09 Output",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 546.544,
+        "ms": 546.569,
         "tessellate_ms": 0.0
       }
     ],
@@ -28929,7 +28929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -31479,7 +31479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -31922,16 +31922,16 @@
     ]
   },
   {
-    "boolean_ms": 16988.532,
+    "boolean_ms": 23549.402,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 1046.65,
+    "ms": 1528.419,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 457,
-    "pairs_cleared": 352,
+    "pairs_candidate": 524,
+    "pairs_cleared": 419,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -31940,57 +31940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
-        "b": "P01 Track",
-        "boolean_ms": 752.219,
-        "ms": 752.859,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "6005 crank outer",
-        "b": "P01 Track",
-        "boolean_ms": 716.474,
-        "ms": 717.009,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
         "b": "P01 Track",
-        "boolean_ms": 705.51,
-        "ms": 707.839,
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 681.687,
-        "ms": 683.384,
+        "boolean_ms": 607.068,
+        "ms": 607.081,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
-        "b": "P01 Track",
-        "boolean_ms": 647.257,
-        "ms": 647.906,
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "boolean_ms": 558.36,
+        "ms": 558.406,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw",
-        "b": "P01 Track",
-        "boolean_ms": 574.221,
-        "ms": 574.913,
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:4)",
+        "boolean_ms": 541.072,
+        "ms": 541.087,
         "tessellate_ms": 0.0
       }
     ],
@@ -32929,7 +32929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -35479,7 +35479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -35922,16 +35922,16 @@
     ]
   },
   {
-    "boolean_ms": 17178.286,
+    "boolean_ms": 24544.324,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 1197.438,
+    "ms": 1700.628,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 458,
-    "pairs_cleared": 353,
+    "pairs_candidate": 525,
+    "pairs_cleared": 420,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -35940,57 +35940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
-        "b": "P01 Track",
-        "boolean_ms": 752.219,
-        "ms": 752.859,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "6005 crank outer",
-        "b": "P01 Track",
-        "boolean_ms": 716.474,
-        "ms": 717.009,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
         "b": "P01 Track",
-        "boolean_ms": 705.51,
-        "ms": 707.839,
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 681.687,
-        "ms": 683.384,
+        "boolean_ms": 607.068,
+        "ms": 607.081,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
-        "b": "P01 Track",
-        "boolean_ms": 647.257,
-        "ms": 647.906,
+        "a": "P09 Output",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 573.398,
+        "ms": 573.418,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw",
-        "b": "P01 Track",
-        "boolean_ms": 574.221,
-        "ms": 574.913,
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "boolean_ms": 558.36,
+        "ms": 558.406,
         "tessellate_ms": 0.0
       }
     ],
@@ -36929,7 +36929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -39479,7 +39479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -39922,16 +39922,16 @@
     ]
   },
   {
-    "boolean_ms": 17507.707,
+    "boolean_ms": 24159.909,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 1189.004,
+    "ms": 1705.18,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 457,
-    "pairs_cleared": 352,
+    "pairs_candidate": 524,
+    "pairs_cleared": 419,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -39940,57 +39940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
-        "b": "P01 Track",
-        "boolean_ms": 752.219,
-        "ms": 752.859,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "6005 crank outer",
-        "b": "P01 Track",
-        "boolean_ms": 716.474,
-        "ms": 717.009,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
         "b": "P01 Track",
-        "boolean_ms": 705.51,
-        "ms": 707.839,
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P09 Output",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 629.49,
+        "ms": 629.507,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 681.687,
-        "ms": 683.384,
+        "boolean_ms": 607.068,
+        "ms": 607.081,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
-        "b": "P01 Track",
-        "boolean_ms": 647.257,
-        "ms": 647.906,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw",
-        "b": "P01 Track",
-        "boolean_ms": 574.221,
-        "ms": 574.913,
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "boolean_ms": 558.36,
+        "ms": 558.406,
         "tessellate_ms": 0.0
       }
     ],
@@ -40929,7 +40929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -43479,7 +43479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -43922,16 +43922,16 @@
     ]
   },
   {
-    "boolean_ms": 17056.561,
+    "boolean_ms": 24483.67,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 1022.712,
+    "ms": 1668.497,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 457,
-    "pairs_cleared": 352,
+    "pairs_candidate": 524,
+    "pairs_cleared": 419,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -43940,57 +43940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
-        "b": "P01 Track",
-        "boolean_ms": 752.219,
-        "ms": 752.859,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "6005 crank outer",
-        "b": "P01 Track",
-        "boolean_ms": 716.474,
-        "ms": 717.009,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
         "b": "P01 Track",
-        "boolean_ms": 705.51,
-        "ms": 707.839,
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P09 Output",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 615.14,
+        "ms": 615.156,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 681.687,
-        "ms": 683.384,
+        "boolean_ms": 607.068,
+        "ms": 607.081,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
-        "b": "P01 Track",
-        "boolean_ms": 647.257,
-        "ms": 647.906,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw",
-        "b": "P01 Track",
-        "boolean_ms": 574.221,
-        "ms": 574.913,
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "boolean_ms": 558.36,
+        "ms": 558.406,
         "tessellate_ms": 0.0
       }
     ],
@@ -44929,7 +44929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -47479,7 +47479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -47922,16 +47922,16 @@
     ]
   },
   {
-    "boolean_ms": 17693.15,
+    "boolean_ms": 25047.123,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 1199.514,
+    "ms": 1889.719,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 463,
-    "pairs_cleared": 358,
+    "pairs_candidate": 530,
+    "pairs_cleared": 425,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -47940,57 +47940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
-        "b": "P01 Track",
-        "boolean_ms": 752.219,
-        "ms": 752.859,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "6005 crank outer",
-        "b": "P01 Track",
-        "boolean_ms": 716.474,
-        "ms": 717.009,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
         "b": "P01 Track",
-        "boolean_ms": 705.51,
-        "ms": 707.839,
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P09 Output",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 657.563,
+        "ms": 657.588,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 681.687,
-        "ms": 683.384,
+        "boolean_ms": 607.068,
+        "ms": 607.081,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
-        "b": "P01 Track",
-        "boolean_ms": 647.257,
-        "ms": 647.906,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw",
-        "b": "P01 Track",
-        "boolean_ms": 574.221,
-        "ms": 574.913,
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "boolean_ms": 558.36,
+        "ms": 558.406,
         "tessellate_ms": 0.0
       }
     ],
@@ -48929,7 +48929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -51479,7 +51479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -51922,16 +51922,16 @@
     ]
   },
   {
-    "boolean_ms": 17302.638,
+    "boolean_ms": 27066.732,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 1075.242,
+    "ms": 1988.178,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 457,
-    "pairs_cleared": 352,
+    "pairs_candidate": 524,
+    "pairs_cleared": 419,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -51940,57 +51940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
-        "b": "P01 Track",
-        "boolean_ms": 752.219,
-        "ms": 752.859,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "6005 crank outer",
-        "b": "P01 Track",
-        "boolean_ms": 716.474,
-        "ms": 717.009,
+        "a": "P09 Output",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 793.387,
+        "ms": 793.438,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
         "b": "P01 Track",
-        "boolean_ms": 705.51,
-        "ms": 707.839,
+        "boolean_ms": 769.375,
+        "ms": 769.395,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "P02 Motor cradle",
-        "boolean_ms": 681.687,
-        "ms": 683.384,
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
         "b": "P01 Track",
-        "boolean_ms": 647.257,
-        "ms": 647.906,
+        "boolean_ms": 738.082,
+        "ms": 738.096,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw",
-        "b": "P01 Track",
-        "boolean_ms": 574.221,
-        "ms": 574.913,
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:4)",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 634.523,
+        "ms": 634.539,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x20 screw",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 610.875,
+        "ms": 610.893,
         "tessellate_ms": 0.0
       }
     ],
@@ -52929,7 +52929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -55479,7 +55479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -55922,16 +55922,16 @@
     ]
   },
   {
-    "boolean_ms": 17410.371,
+    "boolean_ms": 24837.881,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 1075.422,
+    "ms": 1942.941,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 456,
-    "pairs_cleared": 351,
+    "pairs_candidate": 523,
+    "pairs_cleared": 418,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -55940,57 +55940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
-        "b": "P01 Track",
-        "boolean_ms": 752.219,
-        "ms": 752.859,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "6005 crank outer",
-        "b": "P01 Track",
-        "boolean_ms": 716.474,
-        "ms": 717.009,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
         "b": "P01 Track",
-        "boolean_ms": 705.51,
-        "ms": 707.839,
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P09 Output",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 627.143,
+        "ms": 627.167,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 681.687,
-        "ms": 683.384,
+        "boolean_ms": 607.068,
+        "ms": 607.081,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
-        "b": "P01 Track",
-        "boolean_ms": 647.257,
-        "ms": 647.906,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw",
-        "b": "P01 Track",
-        "boolean_ms": 574.221,
-        "ms": 574.913,
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "boolean_ms": 558.36,
+        "ms": 558.406,
         "tessellate_ms": 0.0
       }
     ],
@@ -56929,7 +56929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -59479,7 +59479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -59922,16 +59922,16 @@
     ]
   },
   {
-    "boolean_ms": 17333.765,
+    "boolean_ms": 27405.747,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 1027.863,
+    "ms": 2076.604,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 458,
-    "pairs_cleared": 353,
+    "pairs_candidate": 525,
+    "pairs_cleared": 420,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -59940,57 +59940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
-        "b": "P01 Track",
-        "boolean_ms": 752.219,
-        "ms": 752.859,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "6005 crank outer",
-        "b": "P01 Track",
-        "boolean_ms": 716.474,
-        "ms": 717.009,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
         "b": "P01 Track",
-        "boolean_ms": 705.51,
-        "ms": 707.839,
+        "boolean_ms": 769.375,
+        "ms": 769.395,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "P02 Motor cradle",
-        "boolean_ms": 681.687,
-        "ms": 683.384,
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
         "b": "P01 Track",
-        "boolean_ms": 647.257,
-        "ms": 647.906,
+        "boolean_ms": 738.082,
+        "ms": 738.096,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw",
-        "b": "P01 Track",
-        "boolean_ms": 574.221,
-        "ms": 574.913,
+        "a": "P09 Output",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 715.356,
+        "ms": 715.386,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:5)",
+        "b": "P09 Output",
+        "boolean_ms": 672.925,
+        "ms": 673.031,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:3)",
+        "b": "P09 Output",
+        "boolean_ms": 663.596,
+        "ms": 663.666,
         "tessellate_ms": 0.0
       }
     ],
@@ -60929,7 +60929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -63479,7 +63479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -63922,16 +63922,16 @@
     ]
   },
   {
-    "boolean_ms": 17477.364,
+    "boolean_ms": 24936.826,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 1070.982,
+    "ms": 2186.771,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 456,
-    "pairs_cleared": 351,
+    "pairs_candidate": 523,
+    "pairs_cleared": 418,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -63940,57 +63940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
-        "b": "P01 Track",
-        "boolean_ms": 752.219,
-        "ms": 752.859,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "6005 crank outer",
-        "b": "P01 Track",
-        "boolean_ms": 716.474,
-        "ms": 717.009,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
         "b": "P01 Track",
-        "boolean_ms": 705.51,
-        "ms": 707.839,
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P09 Output",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 654.727,
+        "ms": 654.761,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 681.687,
-        "ms": 683.384,
+        "boolean_ms": 607.068,
+        "ms": 607.081,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
-        "b": "P01 Track",
-        "boolean_ms": 647.257,
-        "ms": 647.906,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw",
-        "b": "P01 Track",
-        "boolean_ms": 574.221,
-        "ms": 574.913,
+        "a": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:6)",
+        "b": "P09 Output",
+        "boolean_ms": 569.519,
+        "ms": 569.554,
         "tessellate_ms": 0.0
       }
     ],
@@ -64929,7 +64929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -67479,7 +67479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -67922,16 +67922,16 @@
     ]
   },
   {
-    "boolean_ms": 17275.727,
+    "boolean_ms": 24769.733,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 1139.651,
+    "ms": 1987.27,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 457,
-    "pairs_cleared": 352,
+    "pairs_candidate": 524,
+    "pairs_cleared": 419,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -67940,57 +67940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
-        "b": "P01 Track",
-        "boolean_ms": 752.219,
-        "ms": 752.859,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "6005 crank outer",
-        "b": "P01 Track",
-        "boolean_ms": 716.474,
-        "ms": 717.009,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
         "b": "P01 Track",
-        "boolean_ms": 705.51,
-        "ms": 707.839,
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 681.687,
-        "ms": 683.384,
+        "boolean_ms": 607.068,
+        "ms": 607.081,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
-        "b": "P01 Track",
-        "boolean_ms": 647.257,
-        "ms": 647.906,
+        "a": "P09 Output",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 559.6,
+        "ms": 559.621,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw",
-        "b": "P01 Track",
-        "boolean_ms": 574.221,
-        "ms": 574.913,
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "boolean_ms": 558.36,
+        "ms": 558.406,
         "tessellate_ms": 0.0
       }
     ],
@@ -68929,7 +68929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -71479,7 +71479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -71922,16 +71922,16 @@
     ]
   },
   {
-    "boolean_ms": 18182.843,
+    "boolean_ms": 27549.868,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 1174.793,
+    "ms": 2167.917,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 463,
-    "pairs_cleared": 358,
+    "pairs_candidate": 530,
+    "pairs_cleared": 425,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -71940,57 +71940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
-        "b": "P01 Track",
-        "boolean_ms": 752.219,
-        "ms": 752.859,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "6005 crank outer",
-        "b": "P01 Track",
-        "boolean_ms": 716.474,
-        "ms": 717.009,
+        "a": "P09 Output",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 774.279,
+        "ms": 774.331,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
         "b": "P01 Track",
-        "boolean_ms": 705.51,
-        "ms": 707.839,
+        "boolean_ms": 769.375,
+        "ms": 769.395,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "P02 Motor cradle",
-        "boolean_ms": 681.687,
-        "ms": 683.384,
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
         "b": "P01 Track",
-        "boolean_ms": 647.257,
-        "ms": 647.906,
+        "boolean_ms": 738.082,
+        "ms": 738.096,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw",
-        "b": "P01 Track",
-        "boolean_ms": 574.221,
-        "ms": 574.913,
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P10 Robot link",
+        "b": "P09 Output",
+        "boolean_ms": 640.384,
+        "ms": 640.44,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:3)",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 635.489,
+        "ms": 635.524,
         "tessellate_ms": 0.0
       }
     ],
@@ -72929,7 +72929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -75479,7 +75479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -75922,16 +75922,16 @@
     ]
   },
   {
-    "boolean_ms": 18112.537,
+    "boolean_ms": 25336.924,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 1262.888,
+    "ms": 2102.983,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 457,
-    "pairs_cleared": 352,
+    "pairs_candidate": 524,
+    "pairs_cleared": 419,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -75940,57 +75940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
-        "b": "P01 Track",
-        "boolean_ms": 752.219,
-        "ms": 752.859,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "6005 crank outer",
-        "b": "P01 Track",
-        "boolean_ms": 716.474,
-        "ms": 717.009,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
         "b": "P01 Track",
-        "boolean_ms": 705.51,
-        "ms": 707.839,
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P09 Output",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 724.838,
+        "ms": 724.861,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 681.687,
-        "ms": 683.384,
+        "boolean_ms": 607.068,
+        "ms": 607.081,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
-        "b": "P01 Track",
-        "boolean_ms": 647.257,
-        "ms": 647.906,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw",
-        "b": "P01 Track",
-        "boolean_ms": 574.221,
-        "ms": 574.913,
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "boolean_ms": 558.36,
+        "ms": 558.406,
         "tessellate_ms": 0.0
       }
     ],
@@ -76929,7 +76929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -79479,7 +79479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -79922,16 +79922,16 @@
     ]
   },
   {
-    "boolean_ms": 18329.509,
+    "boolean_ms": 25907.942,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 1192.124,
+    "ms": 1979.189,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 457,
-    "pairs_cleared": 352,
+    "pairs_candidate": 524,
+    "pairs_cleared": 419,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -79940,57 +79940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
-        "b": "P01 Track",
-        "boolean_ms": 752.219,
-        "ms": 752.859,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "6005 crank outer",
-        "b": "P01 Track",
-        "boolean_ms": 716.474,
-        "ms": 717.009,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
         "b": "P01 Track",
-        "boolean_ms": 705.51,
-        "ms": 707.839,
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P09 Output",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 668.199,
+        "ms": 668.223,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 681.687,
-        "ms": 683.384,
+        "boolean_ms": 607.068,
+        "ms": 607.081,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
-        "b": "P01 Track",
-        "boolean_ms": 647.257,
-        "ms": 647.906,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw",
-        "b": "P01 Track",
-        "boolean_ms": 574.221,
-        "ms": 574.913,
+        "a": "M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:2)",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 562.667,
+        "ms": 562.682,
         "tessellate_ms": 0.0
       }
     ],
@@ -80929,7 +80929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -83479,7 +83479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -83922,16 +83922,16 @@
     ]
   },
   {
-    "boolean_ms": 17972.664,
+    "boolean_ms": 26019.094,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 1242.936,
+    "ms": 2150.495,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 458,
-    "pairs_cleared": 353,
+    "pairs_candidate": 525,
+    "pairs_cleared": 420,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -83940,57 +83940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
-        "b": "P01 Track",
-        "boolean_ms": 752.219,
-        "ms": 752.859,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "6005 crank outer",
-        "b": "P01 Track",
-        "boolean_ms": 716.474,
-        "ms": 717.009,
+        "a": "P09 Output",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 804.116,
+        "ms": 804.14,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
         "b": "P01 Track",
-        "boolean_ms": 705.51,
-        "ms": 707.839,
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 681.687,
-        "ms": 683.384,
+        "boolean_ms": 607.068,
+        "ms": 607.081,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
-        "b": "P01 Track",
-        "boolean_ms": 647.257,
-        "ms": 647.906,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw",
-        "b": "P01 Track",
-        "boolean_ms": 574.221,
-        "ms": 574.913,
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "boolean_ms": 558.36,
+        "ms": 558.406,
         "tessellate_ms": 0.0
       }
     ],
@@ -84929,7 +84929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -87479,7 +87479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -87922,16 +87922,16 @@
     ]
   },
   {
-    "boolean_ms": 17450.5,
+    "boolean_ms": 24201.133,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 1363.268,
+    "ms": 1860.908,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 457,
-    "pairs_cleared": 352,
+    "pairs_candidate": 524,
+    "pairs_cleared": 419,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -87940,57 +87940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
-        "b": "P01 Track",
-        "boolean_ms": 752.219,
-        "ms": 752.859,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "6005 crank outer",
-        "b": "P01 Track",
-        "boolean_ms": 716.474,
-        "ms": 717.009,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
         "b": "P01 Track",
-        "boolean_ms": 705.51,
-        "ms": 707.839,
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P09 Output",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 620.261,
+        "ms": 620.288,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 681.687,
-        "ms": 683.384,
+        "boolean_ms": 607.068,
+        "ms": 607.081,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
-        "b": "P01 Track",
-        "boolean_ms": 647.257,
-        "ms": 647.906,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw",
-        "b": "P01 Track",
-        "boolean_ms": 574.221,
-        "ms": 574.913,
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "boolean_ms": 558.36,
+        "ms": 558.406,
         "tessellate_ms": 0.0
       }
     ],
@@ -88929,7 +88929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -91479,7 +91479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -91922,16 +91922,16 @@
     ]
   },
   {
-    "boolean_ms": 17889.499,
+    "boolean_ms": 24819.239,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 1219.731,
+    "ms": 1654.835,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 457,
-    "pairs_cleared": 352,
+    "pairs_candidate": 524,
+    "pairs_cleared": 419,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -91940,57 +91940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
-        "b": "P01 Track",
-        "boolean_ms": 752.219,
-        "ms": 752.859,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "6005 crank outer",
-        "b": "P01 Track",
-        "boolean_ms": 716.474,
-        "ms": 717.009,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
         "b": "P01 Track",
-        "boolean_ms": 705.51,
-        "ms": 707.839,
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 681.687,
-        "ms": 683.384,
+        "boolean_ms": 607.068,
+        "ms": 607.081,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
-        "b": "P01 Track",
-        "boolean_ms": 647.257,
-        "ms": 647.906,
+        "a": "P09 Output",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 569.593,
+        "ms": 569.619,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw",
-        "b": "P01 Track",
-        "boolean_ms": 574.221,
-        "ms": 574.913,
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "boolean_ms": 558.36,
+        "ms": 558.406,
         "tessellate_ms": 0.0
       }
     ],
@@ -92929,7 +92929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -95479,7 +95479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -95922,16 +95922,16 @@
     ]
   },
   {
-    "boolean_ms": 18203.766,
+    "boolean_ms": 24940.693,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 1153.11,
+    "ms": 1955.808,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 463,
-    "pairs_cleared": 358,
+    "pairs_candidate": 530,
+    "pairs_cleared": 425,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -95940,57 +95940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
-        "b": "P01 Track",
-        "boolean_ms": 752.219,
-        "ms": 752.859,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "6005 crank outer",
-        "b": "P01 Track",
-        "boolean_ms": 716.474,
-        "ms": 717.009,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
         "b": "P01 Track",
-        "boolean_ms": 705.51,
-        "ms": 707.839,
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P09 Output",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 716.866,
+        "ms": 716.895,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 681.687,
-        "ms": 683.384,
+        "boolean_ms": 607.068,
+        "ms": 607.081,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
-        "b": "P01 Track",
-        "boolean_ms": 647.257,
-        "ms": 647.906,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw",
-        "b": "P01 Track",
-        "boolean_ms": 574.221,
-        "ms": 574.913,
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "boolean_ms": 558.36,
+        "ms": 558.406,
         "tessellate_ms": 0.0
       }
     ],
@@ -96929,7 +96929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -99479,7 +99479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -99922,16 +99922,16 @@
     ]
   },
   {
-    "boolean_ms": 17694.436,
+    "boolean_ms": 25245.08,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 1094.476,
+    "ms": 1790.49,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 457,
-    "pairs_cleared": 352,
+    "pairs_candidate": 524,
+    "pairs_cleared": 419,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -99940,57 +99940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
-        "b": "P01 Track",
-        "boolean_ms": 752.219,
-        "ms": 752.859,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "6005 crank outer",
-        "b": "P01 Track",
-        "boolean_ms": 716.474,
-        "ms": 717.009,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
         "b": "P01 Track",
-        "boolean_ms": 705.51,
-        "ms": 707.839,
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P09 Output",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 648.838,
+        "ms": 648.856,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 681.687,
-        "ms": 683.384,
+        "boolean_ms": 607.068,
+        "ms": 607.081,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
-        "b": "P01 Track",
-        "boolean_ms": 647.257,
-        "ms": 647.906,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw",
-        "b": "P01 Track",
-        "boolean_ms": 574.221,
-        "ms": 574.913,
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "boolean_ms": 558.36,
+        "ms": 558.406,
         "tessellate_ms": 0.0
       }
     ],
@@ -100929,7 +100929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -103479,7 +103479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -103922,16 +103922,16 @@
     ]
   },
   {
-    "boolean_ms": 17407.328,
+    "boolean_ms": 25096.918,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 1105.251,
+    "ms": 1801.845,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 456,
-    "pairs_cleared": 351,
+    "pairs_candidate": 523,
+    "pairs_cleared": 418,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -103940,57 +103940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
-        "b": "P01 Track",
-        "boolean_ms": 752.219,
-        "ms": 752.859,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "6005 crank outer",
-        "b": "P01 Track",
-        "boolean_ms": 716.474,
-        "ms": 717.009,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
         "b": "P01 Track",
-        "boolean_ms": 705.51,
-        "ms": 707.839,
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:5)",
+        "b": "P09 Output",
+        "boolean_ms": 612.751,
+        "ms": 612.781,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 681.687,
-        "ms": 683.384,
+        "boolean_ms": 607.068,
+        "ms": 607.081,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
-        "b": "P01 Track",
-        "boolean_ms": 647.257,
-        "ms": 647.906,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw",
-        "b": "P01 Track",
-        "boolean_ms": 574.221,
-        "ms": 574.913,
+        "a": "M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:2)",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 560.15,
+        "ms": 560.162,
         "tessellate_ms": 0.0
       }
     ],
@@ -104929,7 +104929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -107479,7 +107479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -107922,16 +107922,16 @@
     ]
   },
   {
-    "boolean_ms": 17505.704,
+    "boolean_ms": 25342.305,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 1160.779,
+    "ms": 1880.931,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 458,
-    "pairs_cleared": 353,
+    "pairs_candidate": 525,
+    "pairs_cleared": 420,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -107940,57 +107940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
-        "b": "P01 Track",
-        "boolean_ms": 752.219,
-        "ms": 752.859,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "6005 crank outer",
-        "b": "P01 Track",
-        "boolean_ms": 716.474,
-        "ms": 717.009,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
         "b": "P01 Track",
-        "boolean_ms": 705.51,
-        "ms": 707.839,
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P09 Output",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 640.723,
+        "ms": 640.764,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 681.687,
-        "ms": 683.384,
+        "boolean_ms": 607.068,
+        "ms": 607.081,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
-        "b": "P01 Track",
-        "boolean_ms": 647.257,
-        "ms": 647.906,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw",
-        "b": "P01 Track",
-        "boolean_ms": 574.221,
-        "ms": 574.913,
+        "a": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:5)",
+        "b": "P09 Output",
+        "boolean_ms": 558.986,
+        "ms": 559.018,
         "tessellate_ms": 0.0
       }
     ],
@@ -108929,7 +108929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -111479,7 +111479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -111922,16 +111922,16 @@
     ]
   },
   {
-    "boolean_ms": 17492.036,
+    "boolean_ms": 27230.286,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 1189.387,
+    "ms": 2960.976,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 456,
-    "pairs_cleared": 351,
+    "pairs_candidate": 523,
+    "pairs_cleared": 418,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -111940,57 +111940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
-        "b": "P01 Track",
-        "boolean_ms": 752.219,
-        "ms": 752.859,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "6005 crank outer",
-        "b": "P01 Track",
-        "boolean_ms": 716.474,
-        "ms": 717.009,
+        "a": "P09 Output",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 832.587,
+        "ms": 832.619,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
         "b": "P01 Track",
-        "boolean_ms": 705.51,
-        "ms": 707.839,
+        "boolean_ms": 769.375,
+        "ms": 769.395,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P01 Track",
-        "b": "P02 Motor cradle",
-        "boolean_ms": 681.687,
-        "ms": 683.384,
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
         "b": "P01 Track",
-        "boolean_ms": 647.257,
-        "ms": 647.906,
+        "boolean_ms": 738.082,
+        "ms": 738.096,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw",
-        "b": "P01 Track",
-        "boolean_ms": 574.221,
-        "ms": 574.913,
+        "a": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:3)",
+        "b": "P09 Output",
+        "boolean_ms": 736.634,
+        "ms": 736.649,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:6)",
+        "b": "P09 Output",
+        "boolean_ms": 657.004,
+        "ms": 657.037,
         "tessellate_ms": 0.0
       }
     ],
@@ -112929,7 +112929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -115479,7 +115479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -115922,16 +115922,16 @@
     ]
   },
   {
-    "boolean_ms": 22316.646,
+    "boolean_ms": 26853.451,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 1513.264,
+    "ms": 2826.343,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 457,
-    "pairs_cleared": 352,
+    "pairs_candidate": 524,
+    "pairs_cleared": 419,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -115940,57 +115940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
-        "b": "P01 Track",
-        "boolean_ms": 752.219,
-        "ms": 752.859,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "6005 crank outer",
-        "b": "P01 Track",
-        "boolean_ms": 716.474,
-        "ms": 717.009,
+        "a": "P09 Output",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 864.48,
+        "ms": 864.513,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
         "b": "P01 Track",
-        "boolean_ms": 705.51,
-        "ms": 707.839,
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:3)",
+        "b": "P09 Output",
+        "boolean_ms": 633.265,
+        "ms": 633.29,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 681.687,
-        "ms": 683.384,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
-        "b": "P01 Track",
-        "boolean_ms": 647.257,
-        "ms": 647.906,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:6)",
-        "b": "P09 Output",
-        "boolean_ms": 580.491,
-        "ms": 580.498,
+        "boolean_ms": 607.068,
+        "ms": 607.081,
         "tessellate_ms": 0.0
       }
     ],
@@ -116929,7 +116929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -119479,7 +119479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -119922,75 +119922,75 @@
     ]
   },
   {
-    "boolean_ms": 73613.771,
+    "boolean_ms": 31008.7,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 6481.304,
+    "ms": 2605.746,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 463,
-    "pairs_cleared": 358,
+    "pairs_candidate": 530,
+    "pairs_cleared": 425,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
+        "a": "P04 Front race",
+        "b": "P01 Track",
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
+        "tessellate_ms": 0.0
+      },
+      {
         "a": "P09 Output",
         "b": "P11 Axle bridge",
-        "boolean_ms": 3284.314,
-        "ms": 3284.327,
+        "boolean_ms": 1067.022,
+        "ms": 1067.078,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:5)",
-        "b": "P09 Output",
-        "boolean_ms": 2539.942,
-        "ms": 2539.951,
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "b": "P01 Track",
+        "boolean_ms": 769.375,
+        "ms": 769.395,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P10 Robot link",
-        "b": "P09 Output",
-        "boolean_ms": 2255.564,
-        "ms": 2255.583,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x20 screw",
-        "b": "P11 Axle bridge",
-        "boolean_ms": 2217.672,
-        "ms": 2217.681,
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:6)",
         "b": "P09 Output",
-        "boolean_ms": 2179.861,
-        "ms": 2179.871,
+        "boolean_ms": 754.861,
+        "ms": 754.932,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:2)",
+        "a": "M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:3)",
         "b": "P11 Axle bridge",
-        "boolean_ms": 2162.531,
-        "ms": 2162.544,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:6)",
-        "b": "P11 Axle bridge",
-        "boolean_ms": 2066.396,
-        "ms": 2066.403,
+        "boolean_ms": 750.208,
+        "ms": 750.306,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:4)",
         "b": "P09 Output",
-        "boolean_ms": 2065.824,
-        "ms": 2065.835,
+        "boolean_ms": 750.105,
+        "ms": 750.135,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
         "tessellate_ms": 0.0
       }
     ],
@@ -120929,7 +120929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -123479,7 +123479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -123922,75 +123922,75 @@
     ]
   },
   {
-    "boolean_ms": 77937.251,
+    "boolean_ms": 27851.48,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 8938.071,
+    "ms": 3096.303,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 457,
-    "pairs_cleared": 352,
+    "pairs_candidate": 524,
+    "pairs_cleared": 419,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
-        "a": "P09 Output",
-        "b": "P11 Axle bridge",
-        "boolean_ms": 3519.225,
-        "ms": 3519.243,
+        "a": "P04 Front race",
+        "b": "P01 Track",
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "b": "P01 Track",
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:6)",
         "b": "P09 Output",
-        "boolean_ms": 3124.126,
-        "ms": 3124.135,
+        "boolean_ms": 735.945,
+        "ms": 735.963,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:5)",
-        "b": "P09 Output",
-        "boolean_ms": 2911.357,
-        "ms": 2911.365,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:5)",
+        "a": "P09 Output",
         "b": "P11 Axle bridge",
-        "boolean_ms": 2424.768,
-        "ms": 2424.78,
+        "boolean_ms": 725.156,
+        "ms": 725.184,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:6)",
-        "b": "P11 Axle bridge",
-        "boolean_ms": 2343.512,
-        "ms": 2343.524,
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:2)",
-        "b": "P11 Axle bridge",
-        "boolean_ms": 2300.166,
-        "ms": 2300.177,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P10 Robot link",
-        "b": "P09 Output",
-        "boolean_ms": 2298.802,
-        "ms": 2298.82,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:4)",
-        "b": "P09 Output",
-        "boolean_ms": 2210.312,
-        "ms": 2210.322,
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 607.068,
+        "ms": 607.081,
         "tessellate_ms": 0.0
       }
     ],
@@ -124929,7 +124929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -127479,7 +127479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -127922,16 +127922,16 @@
     ]
   },
   {
-    "boolean_ms": 23031.757,
+    "boolean_ms": 26319.713,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 3787.536,
+    "ms": 2453.262,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 457,
-    "pairs_cleared": 352,
+    "pairs_candidate": 524,
+    "pairs_cleared": 419,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -127940,57 +127940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
-        "b": "P01 Track",
-        "boolean_ms": 752.219,
-        "ms": 752.859,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "6005 crank outer",
-        "b": "P01 Track",
-        "boolean_ms": 716.474,
-        "ms": 717.009,
+        "a": "P09 Output",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 812.623,
+        "ms": 812.647,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
         "b": "P01 Track",
-        "boolean_ms": 705.51,
-        "ms": 707.839,
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 681.687,
-        "ms": 683.384,
+        "boolean_ms": 607.068,
+        "ms": 607.081,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
-        "b": "P01 Track",
-        "boolean_ms": 647.257,
-        "ms": 647.906,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:5)",
-        "b": "P11 Axle bridge",
-        "boolean_ms": 644.623,
-        "ms": 644.629,
+        "a": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:6)",
+        "b": "P09 Output",
+        "boolean_ms": 603.302,
+        "ms": 603.325,
         "tessellate_ms": 0.0
       }
     ],
@@ -128929,7 +128929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -131479,7 +131479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -131922,16 +131922,16 @@
     ]
   },
   {
-    "boolean_ms": 19980.822,
+    "boolean_ms": 25804.035,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 1825.309,
+    "ms": 1839.268,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 458,
-    "pairs_cleared": 353,
+    "pairs_candidate": 525,
+    "pairs_cleared": 420,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -131940,57 +131940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
-        "b": "P01 Track",
-        "boolean_ms": 752.219,
-        "ms": 752.859,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "6005 crank outer",
-        "b": "P01 Track",
-        "boolean_ms": 716.474,
-        "ms": 717.009,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
         "b": "P01 Track",
-        "boolean_ms": 705.51,
-        "ms": 707.839,
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
         "tessellate_ms": 0.0
       },
       {
         "a": "P09 Output",
         "b": "P11 Axle bridge",
-        "boolean_ms": 700.647,
-        "ms": 700.66,
+        "boolean_ms": 695.358,
+        "ms": 695.378,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 681.687,
-        "ms": 683.384,
+        "boolean_ms": 607.068,
+        "ms": 607.081,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
-        "b": "P01 Track",
-        "boolean_ms": 647.257,
-        "ms": 647.906,
+        "a": "M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:6)",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 572.22,
+        "ms": 572.239,
         "tessellate_ms": 0.0
       }
     ],
@@ -132929,7 +132929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -135479,7 +135479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -135922,16 +135922,16 @@
     ]
   },
   {
-    "boolean_ms": 29653.685,
+    "boolean_ms": 30126.651,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 1917.347,
+    "ms": 2638.156,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 457,
-    "pairs_cleared": 352,
+    "pairs_candidate": 524,
+    "pairs_cleared": 419,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -135940,57 +135940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
         "a": "P09 Output",
         "b": "P11 Axle bridge",
-        "boolean_ms": 1050.179,
-        "ms": 1050.19,
+        "boolean_ms": 1411.878,
+        "ms": 1411.906,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:6)",
+        "a": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:3)",
         "b": "P09 Output",
-        "boolean_ms": 1044.587,
-        "ms": 1044.604,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:5)",
-        "b": "P09 Output",
-        "boolean_ms": 1033.758,
-        "ms": 1034.097,
+        "boolean_ms": 841.958,
+        "ms": 841.973,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:2)",
         "b": "P11 Axle bridge",
-        "boolean_ms": 981.934,
-        "ms": 981.945,
+        "boolean_ms": 831.172,
+        "ms": 831.194,
         "tessellate_ms": 0.0
       },
       {
-        "a": "P10 Robot link",
+        "a": "M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:6)",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 828.686,
+        "ms": 828.72,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:5)",
         "b": "P09 Output",
-        "boolean_ms": 912.246,
-        "ms": 912.264,
+        "boolean_ms": 801.912,
+        "ms": 801.953,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x20 screw",
-        "b": "P11 Axle bridge",
-        "boolean_ms": 899.379,
-        "ms": 899.39,
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "b": "P01 Track",
+        "boolean_ms": 769.375,
+        "ms": 769.395,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:3)",
-        "b": "P11 Axle bridge",
-        "boolean_ms": 898.702,
-        "ms": 898.711,
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
         "tessellate_ms": 0.0
       }
     ],
@@ -136929,7 +136929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -139479,7 +139479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -139922,16 +139922,16 @@
     ]
   },
   {
-    "boolean_ms": 21467.709,
+    "boolean_ms": 24915.637,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 3065.116,
+    "ms": 2068.458,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 457,
-    "pairs_cleared": 352,
+    "pairs_candidate": 524,
+    "pairs_cleared": 419,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -139940,57 +139940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
-        "b": "P01 Track",
-        "boolean_ms": 752.219,
-        "ms": 752.859,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "6005 crank outer",
-        "b": "P01 Track",
-        "boolean_ms": 716.474,
-        "ms": 717.009,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
         "b": "P01 Track",
-        "boolean_ms": 705.51,
-        "ms": 707.839,
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 681.687,
-        "ms": 683.384,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
-        "b": "P01 Track",
-        "boolean_ms": 647.257,
-        "ms": 647.906,
+        "boolean_ms": 607.068,
+        "ms": 607.081,
         "tessellate_ms": 0.0
       },
       {
         "a": "P09 Output",
         "b": "P11 Axle bridge",
-        "boolean_ms": 599.299,
-        "ms": 599.315,
+        "boolean_ms": 580.202,
+        "ms": 580.228,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "boolean_ms": 558.36,
+        "ms": 558.406,
         "tessellate_ms": 0.0
       }
     ],
@@ -140929,7 +140929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -143479,7 +143479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -143922,16 +143922,16 @@
     ]
   },
   {
-    "boolean_ms": 20718.621,
+    "boolean_ms": 27366.759,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 1675.497,
+    "ms": 2187.884,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 463,
-    "pairs_cleared": 358,
+    "pairs_candidate": 530,
+    "pairs_cleared": 425,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -143940,57 +143940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
-        "b": "P01 Track",
-        "boolean_ms": 752.219,
-        "ms": 752.859,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "6005 crank outer",
-        "b": "P01 Track",
-        "boolean_ms": 716.474,
-        "ms": 717.009,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
-        "b": "P01 Track",
-        "boolean_ms": 705.51,
-        "ms": 707.839,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "P01 Track",
-        "b": "P02 Motor cradle",
-        "boolean_ms": 681.687,
-        "ms": 683.384,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
         "a": "P09 Output",
         "b": "P11 Axle bridge",
-        "boolean_ms": 671.02,
-        "ms": 671.035,
+        "boolean_ms": 933.15,
+        "ms": 933.176,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
         "b": "P01 Track",
-        "boolean_ms": 647.257,
-        "ms": 647.906,
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:5)",
+        "b": "P09 Output",
+        "boolean_ms": 672.999,
+        "ms": 673.013,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 607.068,
+        "ms": 607.081,
         "tessellate_ms": 0.0
       }
     ],
@@ -144929,7 +144929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -147479,7 +147479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -147922,75 +147922,75 @@
     ]
   },
   {
-    "boolean_ms": 77833.628,
+    "boolean_ms": 24231.522,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 7858.2,
+    "ms": 1869.32,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 457,
-    "pairs_cleared": 352,
+    "pairs_candidate": 524,
+    "pairs_cleared": 419,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
+        "a": "P04 Front race",
+        "b": "P01 Track",
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "b": "P01 Track",
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
+        "tessellate_ms": 0.0
+      },
+      {
         "a": "P09 Output",
         "b": "P11 Axle bridge",
-        "boolean_ms": 3514.164,
-        "ms": 3514.175,
+        "boolean_ms": 624.559,
+        "ms": 624.579,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:5)",
-        "b": "P09 Output",
-        "boolean_ms": 2530.757,
-        "ms": 2530.769,
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 607.068,
+        "ms": 607.081,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:6)",
-        "b": "P11 Axle bridge",
-        "boolean_ms": 2327.743,
-        "ms": 2327.752,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:2)",
-        "b": "P11 Axle bridge",
-        "boolean_ms": 2303.334,
-        "ms": 2303.345,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:3)",
-        "b": "P11 Axle bridge",
-        "boolean_ms": 2234.899,
-        "ms": 2234.911,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:5)",
-        "b": "P11 Axle bridge",
-        "boolean_ms": 2179.818,
-        "ms": 2179.83,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:3)",
-        "b": "P09 Output",
-        "boolean_ms": 2138.582,
-        "ms": 2138.594,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:6)",
-        "b": "P09 Output",
-        "boolean_ms": 2044.947,
-        "ms": 2044.957,
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "boolean_ms": 558.36,
+        "ms": 558.406,
         "tessellate_ms": 0.0
       }
     ],
@@ -148929,7 +148929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -151479,7 +151479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -151922,16 +151922,16 @@
     ]
   },
   {
-    "boolean_ms": 32216.562,
+    "boolean_ms": 27407.467,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 3484.506,
+    "ms": 2187.268,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 456,
-    "pairs_cleared": 351,
+    "pairs_candidate": 523,
+    "pairs_cleared": 418,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -151940,57 +151940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "b": "P01 Track",
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
         "tessellate_ms": 0.0
       },
       {
         "a": "P09 Output",
         "b": "P11 Axle bridge",
-        "boolean_ms": 1246.281,
-        "ms": 1246.291,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:6)",
-        "b": "P11 Axle bridge",
-        "boolean_ms": 1027.125,
-        "ms": 1027.136,
+        "boolean_ms": 695.673,
+        "ms": 695.694,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:6)",
         "b": "P09 Output",
-        "boolean_ms": 991.804,
-        "ms": 991.815,
+        "boolean_ms": 677.237,
+        "ms": 677.259,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:5)",
         "b": "P11 Axle bridge",
-        "boolean_ms": 972.143,
-        "ms": 972.152,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:3)",
-        "b": "P11 Axle bridge",
-        "boolean_ms": 881.304,
-        "ms": 881.313,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x20 screw",
-        "b": "P11 Axle bridge",
-        "boolean_ms": 756.185,
-        "ms": 756.202,
+        "boolean_ms": 664.872,
+        "ms": 664.912,
         "tessellate_ms": 0.0
       }
     ],
@@ -152929,7 +152929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -155479,7 +155479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -155922,16 +155922,16 @@
     ]
   },
   {
-    "boolean_ms": 21402.287,
+    "boolean_ms": 24895.14,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 4447.467,
+    "ms": 1830.561,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 458,
-    "pairs_cleared": 353,
+    "pairs_candidate": 525,
+    "pairs_cleared": 420,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
@@ -155940,57 +155940,57 @@
       {
         "a": "P04 Front race",
         "b": "P01 Track",
-        "boolean_ms": 1413.611,
-        "ms": 1414.266,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
-        "b": "P01 Track",
-        "boolean_ms": 770.767,
-        "ms": 771.513,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
-        "b": "P01 Track",
-        "boolean_ms": 752.219,
-        "ms": 752.859,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "6005 crank outer",
-        "b": "P01 Track",
-        "boolean_ms": 716.474,
-        "ms": 717.009,
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
         "b": "P01 Track",
-        "boolean_ms": 705.51,
-        "ms": 707.839,
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
         "tessellate_ms": 0.0
       },
       {
         "a": "P01 Track",
         "b": "P02 Motor cradle",
-        "boolean_ms": 681.687,
-        "ms": 683.384,
+        "boolean_ms": 607.068,
+        "ms": 607.081,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
-        "b": "P01 Track",
-        "boolean_ms": 647.257,
-        "ms": 647.906,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:2)",
+        "a": "M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:3)",
         "b": "P11 Axle bridge",
-        "boolean_ms": 580.586,
-        "ms": 580.6,
+        "boolean_ms": 600.393,
+        "ms": 600.41,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P09 Output",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 562.556,
+        "ms": 562.571,
         "tessellate_ms": 0.0
       }
     ],
@@ -156929,7 +156929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -159479,7 +159479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -159922,75 +159922,75 @@
     ]
   },
   {
-    "boolean_ms": 64495.067,
+    "boolean_ms": 27564.001,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 6847.041,
+    "ms": 2304.355,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 456,
-    "pairs_cleared": 351,
+    "pairs_candidate": 523,
+    "pairs_cleared": 418,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
-        "a": "P09 Output",
-        "b": "P11 Axle bridge",
-        "boolean_ms": 2666.875,
-        "ms": 2666.886,
+        "a": "P04 Front race",
+        "b": "P01 Track",
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:5)",
-        "b": "P09 Output",
-        "boolean_ms": 2330.599,
-        "ms": 2330.61,
+        "a": "P09 Output",
+        "b": "P11 Axle bridge",
+        "boolean_ms": 912.712,
+        "ms": 912.732,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "b": "P01 Track",
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:3)",
         "b": "P11 Axle bridge",
-        "boolean_ms": 1971.979,
-        "ms": 1971.991,
+        "boolean_ms": 664.279,
+        "ms": 664.299,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:6)",
-        "b": "P11 Axle bridge",
-        "boolean_ms": 1967.001,
-        "ms": 1967.014,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x20 screw",
-        "b": "P11 Axle bridge",
-        "boolean_ms": 1949.432,
-        "ms": 1949.441,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:4)",
-        "b": "P11 Axle bridge",
-        "boolean_ms": 1849.676,
-        "ms": 1849.684,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:2)",
-        "b": "P11 Axle bridge",
-        "boolean_ms": 1832.019,
-        "ms": 1832.03,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:4)",
-        "b": "P09 Output",
-        "boolean_ms": 1812.266,
-        "ms": 1812.275,
+        "a": "P01 Track",
+        "b": "P02 Motor cradle",
+        "boolean_ms": 607.068,
+        "ms": 607.081,
         "tessellate_ms": 0.0
       }
     ],
@@ -160929,7 +160929,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P01-pin-housing:1",
+        "occurrence": "J65-RevK-P01-pin-housing:1",
         "pose": {
           "origin": [
             0.0,
@@ -163479,7 +163479,7 @@
         }
       },
       {
-        "occurrence": "J65-RevI-P04-front-cover:1",
+        "occurrence": "J65-RevK-P04-front-cover:1",
         "pose": {
           "origin": [
             0.0,
@@ -163922,75 +163922,75 @@
     ]
   },
   {
-    "boolean_ms": 65213.779,
+    "boolean_ms": 28851.471,
     "budget_exceeded": false,
     "budget_s": 240.0,
     "checked": 143,
     "count": 0,
     "interferences": [],
-    "ms": 7608.143,
+    "ms": 3229.178,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 457,
-    "pairs_cleared": 352,
+    "pairs_candidate": 524,
+    "pairs_cleared": 419,
     "pairs_excluded": 0,
     "pairs_intersected": 105,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
+        "a": "P04 Front race",
+        "b": "P01 Track",
+        "boolean_ms": 4367.025,
+        "ms": 4367.08,
+        "tessellate_ms": 0.0
+      },
+      {
         "a": "P09 Output",
         "b": "P11 Axle bridge",
-        "boolean_ms": 2634.222,
-        "ms": 2634.233,
+        "boolean_ms": 1147.396,
+        "ms": 1147.429,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "b": "P01 Track",
+        "boolean_ms": 769.375,
+        "ms": 769.395,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+        "boolean_ms": 756.475,
+        "ms": 756.501,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+        "b": "P01 Track",
+        "boolean_ms": 738.082,
+        "ms": 738.096,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "P04 Front race",
+        "b": "6005 crank outer (Frame:1/Cover - Frame:1/Bearing-6005-outer:3)",
+        "boolean_ms": 711.213,
+        "ms": 711.227,
         "tessellate_ms": 0.0
       },
       {
         "a": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:6)",
         "b": "P09 Output",
-        "boolean_ms": 2080.071,
-        "ms": 2080.08,
+        "boolean_ms": 704.876,
+        "ms": 704.893,
         "tessellate_ms": 0.0
       },
       {
-        "a": "M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:3)",
+        "a": "M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:4)",
         "b": "P11 Axle bridge",
-        "boolean_ms": 1958.906,
-        "ms": 1958.919,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:6)",
-        "b": "P11 Axle bridge",
-        "boolean_ms": 1873.002,
-        "ms": 1873.013,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:3)",
-        "b": "P09 Output",
-        "boolean_ms": 1871.464,
-        "ms": 1871.472,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:5)",
-        "b": "P11 Axle bridge",
-        "boolean_ms": 1855.79,
-        "ms": 1855.797,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:5)",
-        "b": "P09 Output",
-        "boolean_ms": 1855.213,
-        "ms": 1855.224,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:4)",
-        "b": "P09 Output",
-        "boolean_ms": 1680.229,
-        "ms": 1680.241,
+        "boolean_ms": 692.281,
+        "ms": 692.3,
         "tessellate_ms": 0.0
       }
     ],

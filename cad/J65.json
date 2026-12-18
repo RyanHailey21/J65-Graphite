@@ -542,9 +542,9 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/J65-RevI-P01-pin-housing.sc",
+    "path": "../Library/J65-RevK-P01-pin-housing.sc",
     "parent": "Case - Frame",
-    "name": "J65-RevI-P01-pin-housing",
+    "name": "J65-RevK-P01-pin-housing",
     "translate": [
      0,
      0,
@@ -1958,9 +1958,9 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/J65-RevI-P04-front-cover.sc",
+    "path": "../Library/J65-RevK-P04-front-cover.sc",
     "parent": "Cover - Frame",
-    "name": "J65-RevI-P04-front-cover",
+    "name": "J65-RevK-P04-front-cover",
     "translate": [
      0,
      0,

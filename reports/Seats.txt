@@ -1,7 +1,12 @@
 P09 six aligned axle holes and lands, six tie positions verified
 P11 six aligned axle holes and lands, six tie positions verified
 Spacer radial shield margin at full nominal bore offset mm 0.265
-Centered disc entry radial margin / nominal pin throat mm 0.28 2.658
+61 closed socket circles at local Z (14.9,) diameter 3.16
+61 closed socket circles at local Z (18.45,) diameter 3.16
+61 closed socket circles at local Z (0.6, 3.6) diameter 3.24
+61 closed socket circles at local Z (0, 0.6) diameter 3.8
+Centered disc entry radial margin mm 0.88
+Pin endplay / minimum straight engagement each end mm 0.3 3.3 2.7
 Nominal model clearances in mm, before manufacturing error
 Axle endplay / roller stack endplay 0.3 0.4
 Minimum embedment past plate face at either axial stop 3.85

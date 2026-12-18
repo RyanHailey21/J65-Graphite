@@ -30,7 +30,7 @@ def flat_groups(part,height):
 
 assert not flat_groups('P01',5)
 assert abs(np.linalg.norm(mesh('P01').reshape(-1,3)[:,:2],axis=1).max()-62)<.025
-ticks=flat_groups('P04',12.25)
+ticks=flat_groups('P04',15.85)
 angles=sorted(np.degrees(np.arctan2(-g[:,1].mean(),-g[:,0].mean())) for g in ticks)
 assert len(angles)==21 and np.allclose(angles,np.arange(-100,101,10),atol=.02)
 print('P04 engraved arc, positions and spacing deg',len(angles),round(np.diff(angles).mean(),2))
@@ -40,7 +40,7 @@ assert len(letters)==4
 pointer=max(letters,key=lambda g:g[:,0].max())
 letters=[g for g in letters if g is not pointer]
 assert all(abs(np.ptp(g[:,1])-4.32)<.01 for g in letters)
-fixed,=flat_groups('P04',33.16)
+fixed,=flat_groups('P04',36.76)
 for triangle,x in [(pointer,62.5),(fixed,24.1)]:
  assert len(triangle)==3 and min(np.linalg.norm(triangle-[x,0],axis=1))<.01
  assert abs(triangle[:,1].mean())<.01

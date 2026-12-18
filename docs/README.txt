@@ -42,6 +42,13 @@ Changing the design
    tests/physical.csv to its header. Git retains prior evidence. Run the
    offline checks and python check.py --review before publishing.
 
+Rev K verification
+SolidCraft 0.67.1 built the assembly. Its first interference check timed out
+after 240 seconds. The portable 0.66.0 CLI inspected the same file read-only.
+It ignored newer records_blob metadata. All 143 body names, volumes and
+centers of mass matched the 0.67.1 export. Check one pose before repeating
+the full sweep on a different version.
+
 Recording a build
 
 Use the sliced and sent commands in AGENTS.md for actual jobs. Include each

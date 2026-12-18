@@ -1,18 +1,18 @@
-# J65 · Rev J
+# J65 · Rev K
 
-Single-stage 60:1 cycloidal joint with one centered 625ZZ per output axle.
-Keep all ten Rev I parts and its firmware. Add twelve [P12 spacers](Print/P12-roller-spacer.stl)
-and use six 625ZZ bearings instead of eighteen. The four 6005ZZ bearings
-and 61 track pins (3 × 25 mm) stay unchanged. See [assembly checks](Print/README.md).
+Replace **P01 and P04 together** on Rev J. The 61 steel dowels now seat in
+blind sockets at both ends. One screw boss keys the cover. Keep the 60:1 disc,
+six centered 625ZZ rollers, twelve spacers, four 6005ZZ bearings and firmware.
+See [assembly checks](Print/README.md).
 
-![Rev J output bridge with spacers in orange](docs/Rollers.png)
+![Rev K lower sockets with one dowel seated](docs/Sockets.png)
 
-[Rev J Prusa plates](https://github.com/RyanHailey21/J65-Graphite/releases/tag/rev-j-prusa-pla) · [SolidCraft](cad/J65.sc) · [STEP](cad/J65.step) · [Parts and assembly](Print/README.md) · [Print log](Print/STATUS.md) · [Physical results](tests/physical.csv) · [Revision record](reports/Revision.json)
+[Rev K Prusa replacement plates](https://github.com/RyanHailey21/J65-Graphite/releases/tag/rev-k-prusa-pla) · [SolidCraft](cad/J65.sc) · [STEP](cad/J65.step) · [Parts and assembly](Print/README.md) · [Print log](Print/STATUS.md) · [Physical results](tests/physical.csv) · [Revision record](reports/Revision.json)
 
 **[Build F-01](tests/data/F-01/physical.csv)** completed four plates and ten parts. The housing, motor cradle,
 cover and link are PLA. The other parts are PETG. Fit, retention, wear,
 temperature and 5 N·m continuous operation remain unverified. Keep power off.
-Rev J has no physical tests. The motor is a 5010 360 KV with one AS5600 and manual homing.
+Rev K has no physical tests. The motor is a 5010 360 KV with one AS5600 and manual homing.
 
 ## Design requirements
 
@@ -22,14 +22,15 @@ packs for one joint (target below $60), distinct commercial off-the-shelf
 specifications and total material. Prefer existing sizes and account for
 supports, spacers and hardware. Keep supplied items, tax and freight separate.
 
-| Per joint | Rev I | Rev J |
+| Per joint | Rev J | Rev K |
 | --- | ---: | ---: |
 | Distinct modeled hardware specifications | 13 | 13 |
-| Hardware pieces | 125 | 113 |
-| Printed pieces | 10 | 22 |
-| PETG fit estimate | 164.98 g | 166.18 g |
+| Hardware pieces | 113 | 113 |
+| Printed pieces | 22 | 22 |
+| PETG fit estimate | 166.18 g | 156.60 g |
 
-Rev J replaces 12 bearings with 12 spacers. Six M3 lengths still account
+Moving the split below the pin tips removes the upper housing overhang.
+P01 saves 11.92 g including supports and P04 adds 2.34 g for the sockets. Six M3 lengths still account
 for six hardware specifications. The supplied motor and encoder count toward
 variety. The [whole-pack budget](reports/Pack-prices.csv) remains unverified.
 The PETG study uses per-part estimates. Actual PLA plate totals are separate.
@@ -40,7 +41,7 @@ The PETG study uses per-part estimates. Actual PLA plate totals are separate.
 | --- | --- |
 | Verify the [parts library](Library/README.md) and [inventory](reports/Parts.csv) | `python tools/parts.py` |
 | Verify recorded evidence and generate the revision manifest | `python check.py -q` |
-| Replay 41 saved poses without collisions | `python check.py --review` |
+| Replay 41 saved poses (motion only) | `python check.py --review` |
 | Stage a new SolidCraft assembly and replay motion | `python tools/rebuild.py` |
 | Stage a full release with interference checks and analysis slices | `python tools/rebuild.py --release` |
 | Package the checked print set | `python tools/package_print.py` |

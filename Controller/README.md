@@ -1,7 +1,7 @@
 # J65 · Motor encoder and manual home
 
 Follow the [P03 mounting checks](../Print/README.md#assembly-checks-with-power-isolated).
-Use this 60:1 firmware only with the 61-pin Rev I or Rev J drive.
+Use this 60:1 firmware only with the 61-pin Rev I, J or K drive.
 Fit one AS5600 facing the motor magnet in P06. The firmware reads
 address 0x36 on Wire with SDA 19 and SCL 18. Leave the former output
 sensor bus unused. The existing board, current sensing and phase assignments

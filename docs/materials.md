@@ -1,4 +1,4 @@
-# J65 Rev J material assignments
+# J65 Rev K material assignments
 
 Use **Physical Material** in SolidCraft to inspect a body. Display colors
 are independent. Edit the native [part](../Library/) and update the

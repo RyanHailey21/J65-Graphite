@@ -14,5 +14,5 @@ Width mm, Hertz stress proxy MPa 3.75 123.60127794830076
 Eccentric force proxy N at 65% efficiency 213.67521367521368
 Rotor inertia force solid disc only N 0.052152434410674506
 Four output M3 equal tangential force N 147.05882352941177
-PLA - K1 SE solid CAD reference g 239.13
+PLA - K1 SE solid CAD reference g 249.2
 PETG - K2 solid CAD reference g 238.59

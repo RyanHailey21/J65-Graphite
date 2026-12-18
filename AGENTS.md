@@ -66,6 +66,8 @@ session and frame the changed area before waiting for release checks.
 Confirm the active path with `document.list`. If the configured MCP server
 misses the desktop session, use `solidcraft-cli mcp --connect` with the
 enabled local listener. Report if the live preview is unavailable.
+Save inspection views in a staged copy under `build/`. Saving visibility
+changes in `cad/J65.sc` changes the sealed assembly hash.
 Use SolidCraft's native MCP or CLI for CAD, assemblies, exploded views, sections,
 animations and renders. Use FieldCraft for structural FEA and SolidCraft's
 TopOpt plugin for topology studies.
@@ -90,7 +92,7 @@ Follow the per-joint requirements in docs/README.txt.
 Keep one active design. Use the next sequential revision and a specific change
 in cad/drive.py. Preserve part IDs. Keep earlier geometry in Git history.
 Edit native parts in Library/ and placements in cad/make.py. Stage with `python tools/rebuild.py`.
-Use `python check.py --review` for saved-file motion without collisions.
+Use `python check.py --review` for saved-file kinematics.
 Use `python tools/rebuild.py --release` and inspect all outputs before promotion.
 Follow docs/README.txt for sealing and evidence. Never transfer physical results
 to changed geometry. Record only observed results with their build and source.
