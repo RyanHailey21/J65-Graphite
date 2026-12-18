@@ -1834,9 +1834,9 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/J65-RevI-P09-output-carrier.sc",
+    "path": "../Library/J65-RevL-P09-output-carrier.sc",
     "parent": "Carrier - Load",
-    "name": "J65-RevI-P09-output-carrier",
+    "name": "J65-RevL-P09-output-carrier",
     "translate": [
      0,
      0,
@@ -1972,13 +1972,13 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/M3x22-socket-head.sc",
+    "path": "../Library/M3x40-socket-head.sc",
     "parent": "Cover - Frame",
-    "name": "M3x22-socket-head",
+    "name": "M3x40-socket-head",
     "translate": [
      50.66248612138966,
      29.249999999999996,
-     53
+     71
     ],
     "reuse": true,
     "parameters": {
@@ -1989,13 +1989,13 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/M3x22-socket-head.sc",
+    "path": "../Library/M3x40-socket-head.sc",
     "parent": "Cover - Frame",
-    "name": "M3x22-socket-head",
+    "name": "M3x40-socket-head",
     "translate": [
      3.582091887506008e-15,
      58.5,
-     53
+     71
     ],
     "reuse": true,
     "parameters": {
@@ -2006,13 +2006,13 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/M3x22-socket-head.sc",
+    "path": "../Library/M3x40-socket-head.sc",
     "parent": "Cover - Frame",
-    "name": "M3x22-socket-head",
+    "name": "M3x40-socket-head",
     "translate": [
      -50.66248612138966,
      29.249999999999996,
-     53
+     71
     ],
     "reuse": true,
     "parameters": {
@@ -2023,13 +2023,13 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/M3x22-socket-head.sc",
+    "path": "../Library/M3x40-socket-head.sc",
     "parent": "Cover - Frame",
-    "name": "M3x22-socket-head",
+    "name": "M3x40-socket-head",
     "translate": [
      -50.662486121389655,
      -29.250000000000007,
-     53
+     71
     ],
     "reuse": true,
     "parameters": {
@@ -2040,13 +2040,13 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/M3x22-socket-head.sc",
+    "path": "../Library/M3x40-socket-head.sc",
     "parent": "Cover - Frame",
-    "name": "M3x22-socket-head",
+    "name": "M3x40-socket-head",
     "translate": [
      -1.0746275662518023e-14,
      -58.5,
-     53
+     71
     ],
     "reuse": true,
     "parameters": {
@@ -2057,13 +2057,13 @@
   {
    "command": "component.insert_design",
    "params": {
-    "path": "../Library/M3x22-socket-head.sc",
+    "path": "../Library/M3x40-socket-head.sc",
     "parent": "Cover - Frame",
-    "name": "M3x22-socket-head",
+    "name": "M3x40-socket-head",
     "translate": [
      50.66248612138965,
      -29.250000000000025,
-     53
+     71
     ],
     "reuse": true,
     "parameters": {
@@ -2125,96 +2125,6 @@
      62
     ],
     "reuse": true
-   }
-  },
-  {
-   "command": "component.create",
-   "params": {
-    "name": "Arm - Load",
-    "parent": "Load",
-    "activate": false
-   }
-  },
-  {
-   "command": "component.insert_design",
-   "params": {
-    "path": "../Library/J65-RevG-P10-output-link.sc",
-    "parent": "Arm - Load",
-    "name": "J65-RevG-P10-output-link",
-    "translate": [
-     0,
-     0,
-     0
-    ],
-    "reuse": true
-   }
-  },
-  {
-   "command": "component.insert_design",
-   "params": {
-    "path": "../Library/M3x16-socket-head.sc",
-    "parent": "Arm - Load",
-    "name": "M3x16-socket-head",
-    "translate": [
-     6.0104076400856545,
-     6.0104076400856545,
-     81.6
-    ],
-    "reuse": true,
-    "parameters": {
-     "shankDia": "2.55 mm"
-    }
-   }
-  },
-  {
-   "command": "component.insert_design",
-   "params": {
-    "path": "../Library/M3x16-socket-head.sc",
-    "parent": "Arm - Load",
-    "name": "M3x16-socket-head",
-    "translate": [
-     -6.010407640085654,
-     6.0104076400856545,
-     81.6
-    ],
-    "reuse": true,
-    "parameters": {
-     "shankDia": "2.55 mm"
-    }
-   }
-  },
-  {
-   "command": "component.insert_design",
-   "params": {
-    "path": "../Library/M3x16-socket-head.sc",
-    "parent": "Arm - Load",
-    "name": "M3x16-socket-head",
-    "translate": [
-     -6.010407640085655,
-     -6.010407640085654,
-     81.6
-    ],
-    "reuse": true,
-    "parameters": {
-     "shankDia": "2.55 mm"
-    }
-   }
-  },
-  {
-   "command": "component.insert_design",
-   "params": {
-    "path": "../Library/M3x16-socket-head.sc",
-    "parent": "Arm - Load",
-    "name": "M3x16-socket-head",
-    "translate": [
-     6.010407640085653,
-     -6.010407640085655,
-     81.6
-    ],
-    "reuse": true,
-    "parameters": {
-     "shankDia": "2.55 mm"
-    }
    }
   },
   {
@@ -2420,14 +2330,6 @@
        0,
        0,
        307
-      ]
-     },
-     {
-      "occurrence": "Arm - Load:1",
-      "translate": [
-       0,
-       0,
-       381
       ]
      }
     ]

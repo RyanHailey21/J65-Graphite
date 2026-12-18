@@ -1,213 +1,7 @@
 {
   "bodies": [
     {
-      "area_mm2": 9836.350386733055,
-      "bbox": {
-        "max": [
-          17.000000000000004,
-          17.000000000000007,
-          85.0000000000003
-        ],
-        "min": [
-          -111.00000000000003,
-          -17.0,
-          74.99999999999967
-        ]
-      },
-      "center_of_mass": [
-        -39.472639917496025,
-        0.0001268957186327286,
-        79.91875832655487
-      ],
-      "closed": true,
-      "density_g_cm3": 1.25,
-      "edges": 232,
-      "face_types": {
-        "cone": 9,
-        "cylinder": 17,
-        "plane": 66
-      },
-      "faces": 92,
-      "kernel": {
-        "edges": 237,
-        "faces": 94,
-        "shells": 1,
-        "vertices": 154
-      },
-      "mass_g": 28.589991522069518,
-      "material": "PLA - K1 SE",
-      "measured_by": "smlib",
-      "name": "P10 Robot link",
-      "notes": [],
-      "vertices": 151,
-      "volume_mm3": 22871.993217655614
-    },
-    {
-      "area_mm2": 240.08721629111506,
-      "bbox": {
-        "max": [
-          8.760407640085655,
-          8.760407640085655,
-          84.6
-        ],
-        "min": [
-          3.260407640085655,
-          3.2604076400856545,
-          65.6
-        ]
-      },
-      "center_of_mass": [
-        6.010407640085654,
-        6.0104076400856545,
-        77.7096334610683
-      ],
-      "closed": true,
-      "density_g_cm3": 7.85,
-      "edges": 24,
-      "face_types": {
-        "cylinder": 2,
-        "plane": 10
-      },
-      "faces": 12,
-      "kernel": {
-        "edges": 24,
-        "faces": 12,
-        "shells": 1,
-        "vertices": 16
-      },
-      "mass_g": 1.139343921257181,
-      "material": "Steel",
-      "measured_by": "smlib",
-      "name": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:3)",
-      "notes": [],
-      "vertices": 16,
-      "volume_mm3": 145.13935302639248
-    },
-    {
-      "area_mm2": 240.08721629111506,
-      "bbox": {
-        "max": [
-          -3.2604076400856536,
-          8.760407640085655,
-          84.6
-        ],
-        "min": [
-          -8.760407640085653,
-          3.2604076400856545,
-          65.6
-        ]
-      },
-      "center_of_mass": [
-        -6.0104076400856545,
-        6.0104076400856545,
-        77.7096334610683
-      ],
-      "closed": true,
-      "density_g_cm3": 7.85,
-      "edges": 24,
-      "face_types": {
-        "cylinder": 2,
-        "plane": 10
-      },
-      "faces": 12,
-      "kernel": {
-        "edges": 24,
-        "faces": 12,
-        "shells": 1,
-        "vertices": 16
-      },
-      "mass_g": 1.139343921257181,
-      "material": "Steel",
-      "measured_by": "smlib",
-      "name": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:4)",
-      "notes": [],
-      "vertices": 16,
-      "volume_mm3": 145.13935302639248
-    },
-    {
-      "area_mm2": 240.08721629111506,
-      "bbox": {
-        "max": [
-          -3.2604076400856554,
-          -3.260407640085654,
-          84.6
-        ],
-        "min": [
-          -8.760407640085655,
-          -8.760407640085653,
-          65.6
-        ]
-      },
-      "center_of_mass": [
-        -6.010407640085656,
-        -6.010407640085654,
-        77.7096334610683
-      ],
-      "closed": true,
-      "density_g_cm3": 7.85,
-      "edges": 24,
-      "face_types": {
-        "cylinder": 2,
-        "plane": 10
-      },
-      "faces": 12,
-      "kernel": {
-        "edges": 24,
-        "faces": 12,
-        "shells": 1,
-        "vertices": 16
-      },
-      "mass_g": 1.139343921257181,
-      "material": "Steel",
-      "measured_by": "smlib",
-      "name": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:5)",
-      "notes": [],
-      "vertices": 16,
-      "volume_mm3": 145.13935302639248
-    },
-    {
-      "area_mm2": 240.08721629111506,
-      "bbox": {
-        "max": [
-          8.760407640085653,
-          -3.260407640085656,
-          84.6
-        ],
-        "min": [
-          3.260407640085653,
-          -8.760407640085656,
-          65.6
-        ]
-      },
-      "center_of_mass": [
-        6.010407640085652,
-        -6.010407640085655,
-        77.7096334610683
-      ],
-      "closed": true,
-      "density_g_cm3": 7.85,
-      "edges": 24,
-      "face_types": {
-        "cylinder": 2,
-        "plane": 10
-      },
-      "faces": 12,
-      "kernel": {
-        "edges": 24,
-        "faces": 12,
-        "shells": 1,
-        "vertices": 16
-      },
-      "mass_g": 1.139343921257181,
-      "material": "Steel",
-      "measured_by": "smlib",
-      "name": "M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:6)",
-      "notes": [],
-      "vertices": 16,
-      "volume_mm3": 145.13935302639248
-    },
-    {
-      "area_mm2": 23663.286780429975,
+      "area_mm2": 23776.381866685057,
       "bbox": {
         "max": [
           47.0,
@@ -221,31 +15,31 @@
         ]
       },
       "center_of_mass": [
-        -5.667727914337784e-15,
-        -2.4045078302570477e-15,
-        45.20363363674622
+        -6.082638132679643e-15,
+        -2.5298436647833688e-15,
+        44.24767724326744
       ],
       "closed": true,
       "density_g_cm3": 1.27,
-      "edges": 348,
+      "edges": 360,
       "face_types": {
-        "cylinder": 32,
-        "plane": 110
+        "cylinder": 30,
+        "plane": 115
       },
-      "faces": 142,
+      "faces": 145,
       "kernel": {
-        "edges": 348,
-        "faces": 142,
+        "edges": 360,
+        "faces": 145,
         "shells": 1,
-        "vertices": 232
+        "vertices": 240
       },
-      "mass_g": 87.00829419038187,
+      "mass_g": 83.69624595226264,
       "material": "PETG - K2",
       "measured_by": "smlib",
       "name": "P09 Output",
       "notes": [],
-      "vertices": 232,
-      "volume_mm3": 68510.46786644241
+      "vertices": 240,
+      "volume_mm3": 65902.55586792334
     },
     {
       "area_mm2": 272.13146135773115,
@@ -2224,12 +2018,12 @@
       "volume_mm3": 67526.56227657788
     },
     {
-      "area_mm2": 288.1535838910391,
+      "area_mm2": 432.3526866908106,
       "bbox": {
         "max": [
           53.41248612138966,
           31.999999999999996,
-          56.0
+          74.0
         ],
         "min": [
           47.91248612138966,
@@ -2240,7 +2034,7 @@
       "center_of_mass": [
         50.66248612138966,
         29.249999999999996,
-        46.47571786169937
+        56.07114051489136
       ],
       "closed": true,
       "density_g_cm3": 7.85,
@@ -2256,21 +2050,21 @@
         "shells": 1,
         "vertices": 16
       },
-      "mass_g": 1.3798860496150507,
+      "mass_g": 2.101512434688657,
       "material": "Steel",
       "measured_by": "smlib",
-      "name": "M3x22 screw",
+      "name": "M3x40 screw (Frame:1/Cover - Frame:1/M3x40-socket-head:4)",
       "notes": [],
       "vertices": 16,
-      "volume_mm3": 175.78166237134405
+      "volume_mm3": 267.7085904061984
     },
     {
-      "area_mm2": 288.1535838910391,
+      "area_mm2": 432.3526866908106,
       "bbox": {
         "max": [
           2.7500000000000036,
           61.25,
-          56.0
+          74.0
         ],
         "min": [
           -2.749999999999996,
@@ -2279,9 +2073,9 @@
         ]
       },
       "center_of_mass": [
-        2.5299659729487142e-15,
+        2.9214192030617236e-15,
         58.5,
-        46.47571786169937
+        56.07114051489136
       ],
       "closed": true,
       "density_g_cm3": 7.85,
@@ -2297,21 +2091,21 @@
         "shells": 1,
         "vertices": 16
       },
-      "mass_g": 1.3798860496150507,
+      "mass_g": 2.101512434688657,
       "material": "Steel",
       "measured_by": "smlib",
-      "name": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2)",
+      "name": "M3x40 screw (Frame:1/Cover - Frame:1/M3x40-socket-head:5)",
       "notes": [],
       "vertices": 16,
-      "volume_mm3": 175.78166237134405
+      "volume_mm3": 267.7085904061984
     },
     {
-      "area_mm2": 288.1535838910391,
+      "area_mm2": 432.3526866908106,
       "bbox": {
         "max": [
           -47.91248612138966,
           31.999999999999996,
-          56.0
+          74.0
         ],
         "min": [
           -53.41248612138966,
@@ -2322,7 +2116,7 @@
       "center_of_mass": [
         -50.66248612138966,
         29.249999999999996,
-        46.47571786169937
+        56.07114051489136
       ],
       "closed": true,
       "density_g_cm3": 7.85,
@@ -2338,21 +2132,21 @@
         "shells": 1,
         "vertices": 16
       },
-      "mass_g": 1.3798860496150507,
+      "mass_g": 2.101512434688657,
       "material": "Steel",
       "measured_by": "smlib",
-      "name": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3)",
+      "name": "M3x40 screw (Frame:1/Cover - Frame:1/M3x40-socket-head:6)",
       "notes": [],
       "vertices": 16,
-      "volume_mm3": 175.78166237134405
+      "volume_mm3": 267.7085904061984
     },
     {
-      "area_mm2": 288.1535838910391,
+      "area_mm2": 432.3526866908106,
       "bbox": {
         "max": [
           -47.912486121389655,
           -26.500000000000007,
-          56.0
+          74.0
         ],
         "min": [
           -53.412486121389655,
@@ -2363,7 +2157,7 @@
       "center_of_mass": [
         -50.662486121389655,
         -29.250000000000007,
-        46.47571786169937
+        56.07114051489136
       ],
       "closed": true,
       "density_g_cm3": 7.85,
@@ -2379,21 +2173,21 @@
         "shells": 1,
         "vertices": 16
       },
-      "mass_g": 1.3798860496150507,
+      "mass_g": 2.101512434688657,
       "material": "Steel",
       "measured_by": "smlib",
-      "name": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4)",
+      "name": "M3x40 screw (Frame:1/Cover - Frame:1/M3x40-socket-head:7)",
       "notes": [],
       "vertices": 16,
-      "volume_mm3": 175.78166237134405
+      "volume_mm3": 267.7085904061984
     },
     {
-      "area_mm2": 288.1535838910391,
+      "area_mm2": 432.3526866908106,
       "bbox": {
         "max": [
           2.7499999999999893,
           -55.75,
-          56.0
+          74.0
         ],
         "min": [
           -2.75000000000001,
@@ -2402,9 +2196,9 @@
         ]
       },
       "center_of_mass": [
-        -1.1798401577075317e-14,
+        -1.1406948346962307e-14,
         -58.5,
-        46.47571786169937
+        56.07114051489136
       ],
       "closed": true,
       "density_g_cm3": 7.85,
@@ -2420,21 +2214,21 @@
         "shells": 1,
         "vertices": 16
       },
-      "mass_g": 1.3798860496150507,
+      "mass_g": 2.101512434688657,
       "material": "Steel",
       "measured_by": "smlib",
-      "name": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5)",
+      "name": "M3x40 screw (Frame:1/Cover - Frame:1/M3x40-socket-head:8)",
       "notes": [],
       "vertices": 16,
-      "volume_mm3": 175.78166237134405
+      "volume_mm3": 267.7085904061984
     },
     {
-      "area_mm2": 288.1535838910391,
+      "area_mm2": 432.3526866908106,
       "bbox": {
         "max": [
           53.41248612138965,
           -26.500000000000025,
-          56.0
+          74.0
         ],
         "min": [
           47.91248612138965,
@@ -2445,7 +2239,7 @@
       "center_of_mass": [
         50.66248612138965,
         -29.250000000000025,
-        46.47571786169937
+        56.07114051489136
       ],
       "closed": true,
       "density_g_cm3": 7.85,
@@ -2461,13 +2255,13 @@
         "shells": 1,
         "vertices": 16
       },
-      "mass_g": 1.3798860496150507,
+      "mass_g": 2.101512434688657,
       "material": "Steel",
       "measured_by": "smlib",
-      "name": "M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6)",
+      "name": "M3x40 screw (Frame:1/Cover - Frame:1/M3x40-socket-head:9)",
       "notes": [],
       "vertices": 16,
-      "volume_mm3": 175.78166237134405
+      "volume_mm3": 267.7085904061984
     },
     {
       "area_mm2": 4629.749385632011,
@@ -5874,14 +5668,14 @@
       "volume_mm3": 145.13935302639248
     }
   ],
-  "body_count": 143,
+  "body_count": 138,
   "total": {
-    "area_mm2": 254390.38155818643,
-    "edges": 4340,
-    "faces": 2028,
-    "mass_g": 1247.9743170149666,
+    "area_mm2": 244571.9720093425,
+    "edges": 4024,
+    "faces": 1891,
+    "mass_g": 1215.8446598801906,
     "open_bodies_skipped": 0,
-    "vertices": 2925,
-    "volume_mm3": 506919.31983180286
+    "vertices": 2718,
+    "volume_mm3": 481410.41877173167
   }
 }

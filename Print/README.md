@@ -1,21 +1,13 @@
-# J65 Rev K · Fit prototype
+# J65 Rev L · ARC fit prototype
 
-Replace only [P01](P01-pin-housing.stl) and [P04](P04-front-cover.stl) on Rev J.
-Do not mix these with earlier shells. From Rev I also add twelve [P12](P12-roller-spacer.stl)
-spacers and use one 625ZZ per axle.
+Keep P01 and P04 from Rev K. For each shoulder, replace [P09](P09-output-carrier.stl),
+omit P10 and its four screws, and use twelve P12 spacers. Keep the ARC
+output hubs, their M4 × 8 screws and the inboard linkage bearings.
+Remove the original ARC reducers, 6804 bearings and frame mounting inserts.
+Retain the deck inserts. Use [L](ARC/Shoulder-L.stl) for J1 with the
+leveling pivot and [R](ARC/Shoulder-R.stl) for J2. Print one of each.
 
-![Orange P12 spacers on both sides of each bearing](../docs/Rollers.png)
-
-Replace P01, P04, P07, P08 and P09 from Rev H. [F-01](../tests/data/F-01/STATUS.md)
-also needs the updated P03. The table shows the original grouping only. Use the complete matched set. Each part ID stays with its function across
-revisions. P05 is retired. The STL files are oriented for printing.
-
-| Build F-01 | Parts | Material |
-| --- | --- | --- |
-| K1 SE plate 1 | [P01 pin housing](P01-pin-housing.stl), [P10 output link](P10-output-link.stl) | PLA |
-| K1 SE plate 2 | [P02 motor cradle](P02-motor-cradle.stl), [P04 front cover](P04-front-cover.stl) | PLA |
-| K2 plate 1 | [P06 magnet boss](P06-magnet-boss.stl), [P07 eccentric](P07-eccentric.stl), [P08 cycloidal disc](P08-cycloidal-disc.stl) | PETG |
-| K2 plate 2 | [P03 encoder mount](P03-encoder-mount.stl), [P09 output carrier](P09-output-carrier.stl), [P11 axle bridge](P11-axle-bridge.stl) | PETG |
+![Shoulder assembly](../docs/Shoulders.png)
 
 ## Work printers
 
@@ -28,7 +20,7 @@ supports from the bed. Use PLA only for unpowered fit checks.
 
 For a generic PETG fit study use a 0.4 mm nozzle, 0.28 mm layers and a
 0.20 mm first layer. Use [two walls and 6% gyroid](fit-core.ini) on P06–P08
-and [5% gyroid](fit-shell.ini) elsewhere. For P01, P02, P04, P08, P09, P10 and P11 override the profiles with
+and [5% gyroid](fit-shell.ini) elsewhere. For P01, P02, P04, P08, P09 and P11 override the profiles with
 two top layers, two bottom layers and 4% gyroid. Use four walls on P03 for the
 tapped holes (`--perimeters 4`) and one wall on the remaining shells. Enable organic trees
 from the bed on P01, P04 and P09. [Fit estimates](../reports/Fit-slices.csv)
@@ -36,9 +28,8 @@ use these settings. The [control slices](../reports/Slice-estimates.csv)
 use heavier settings for comparison. Reslice for the actual machine.
 [Fit trials](trials/) check local interfaces only.
 
-Print P10 with lettering up. Clear the opposing triangular marks on P04
-and P10. A contrasting paint fill makes them easier to align. Keep
-coatings off fits and running surfaces.
+Frame estimates use two walls, 4% gyroid and bed-only organic supports.
+These are fit settings only. Check support access at the bosses.
 
 ## Assembly checks with power isolated
 
@@ -68,13 +59,20 @@ coatings off fits and running surfaces.
 - Align P08 with the track and slide 61 steel pins (3 × 25 mm) axially
   into P01 from the cover side. Seat each in its blind socket. A bottomed pin projects 3.3 mm
   above the split face. Stop if any pin tips inward or sits high.
+- With P09 loose, seat the original hub journal in the Ø20.3 pilot and
+  engage the hex. Install the ARC M4 × 8 from the gearbox side through
+  the Ø9 access bore into the hub. The screw is inaccessible after closing.
+  Fit the output bearings before closing P04. Check the hub passes the
+  cover opening and the bearing inner races remain free.
 - Seat P09 without force. Check that all six columns touch. Use six M3 × 20
   screws in opposing pairs after testing the pilots on scrap. Confirm free
   rotation, no shield rubbing, and no rocking or migration of the axles.
 - Align the one raised screw boss with the larger recess in P04. Lower
   the cover straight over the pins. If the faces do not meet by hand, lift
-  it and check alignment. Never pull it down with screws. Mount P04 with
-  six M3 × 22 screws. Check wire
+  it and check alignment. Never pull it down with screws. Align the frame
+  register with the Ø56 tower and fit six M3 × 40 screws through the frame
+  and P04 into P01 before the arm plates restrict tool access. The heads
+  sit in the frame. Do not use these long screws without the frame. Check wire
   clearance, full travel by hand, and retention. Stop for binding, cracking,
   loose pins or plate separation. The 5 N·m continuous target remains unverified.
 
@@ -82,11 +80,7 @@ The nominal roller contact width drops from 15 to 5 mm per axle. Under equal
 load sharing across the old stack, the new line load triples. Inspect P08
 for indentation, cracking and wear before considering powered tests.
 
-At midstroke the short end of P10 points to the fixed P04 triangle.
-Look down the shaft and align the triangle tips. Use the
-[manual home instructions](../Controller/README.md) after every reset.
-
-Use four 6005ZZ and six 625ZZ bearings. The assembly uses 33 M3
-screws. Under-head lengths and quantities are 6 mm × 8, 8 mm × 4,
-16 mm × 6, 20 mm × 6, 22 mm × 6 and 40 mm × 3. Verify fits and
-thread engagement before use. This mixed-material build is for unpowered checks.
+The actuator uses four 6005ZZ, six 625ZZ and 29 M3 screws.
+Under-head lengths and quantities are 6 mm × 8, 8 mm × 4, 16 mm × 2,
+20 mm × 6 and 40 mm × 9. Check all fits and fastener engagement.
+See [manual home](../Controller/README.md) before commissioning.

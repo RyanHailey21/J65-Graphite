@@ -1,6 +1,6 @@
 Disc, followers and eccentric bearing midplane mm 27.500000000000004
 Crank bearing to eccentric bearing center span mm 21.500000000000004
-143 closed bodies
+138 closed bodies
 41 CAD poses verified
 720 crank positions, 61 lands, sampled minimum profile gap mm 0.17999999999999794
 Pin radial margin, bore web, outside web mm 0.2 5.700000000000003 4.92
@@ -13,6 +13,5 @@ Width mm, Hertz stress proxy MPa 7.5 87.39930180056675
 Width mm, Hertz stress proxy MPa 3.75 123.60127794830076
 Eccentric force proxy N at 65% efficiency 213.67521367521368
 Rotor inertia force solid disc only N 0.052152434410674506
-Four output M3 equal tangential force N 147.05882352941177
-PLA - K1 SE solid CAD reference g 249.2
-PETG - K2 solid CAD reference g 238.59
+PLA - K1 SE solid CAD reference g 220.61
+PETG - K2 solid CAD reference g 235.28

@@ -24,7 +24,7 @@ for name in byname:
 check_z("P11 Axle bridge",13.5,36)
 check_z("P09 Output",35.2,75)
 check_z("P08 Cycloid",19.5,35.5)
-check_z("P10 Robot link",75,85)
+assert sum(n.startswith("M3x40 screw") for n in byname)==9
 check_z("P07 Eccentric",-5,33.5)
 def midplane(name):
  box=byname[name]["bbox"]
@@ -132,7 +132,6 @@ for b in [(D.disc_width-1)/factor for factor in (1,2,4)]:
  print('Width mm, Hertz stress proxy MPa',b,sqrt(load*modulus*(1/D.track_radius+k)/(pi*b)))
 print('Eccentric force proxy N at 65% efficiency',5000/D.ratio/.65/ecc)
 print('Rotor inertia force solid disc only N',byname["P08 Cycloid"]["volume_mm3"]*DENSITY[material("P08 Cycloid")]*1e-6*(ecc/1000)*(5*D.ratio*2*pi/60)**2)
-print('Four output M3 equal tangential force N',5000/8.5/4)
 # at reversal the sign of duty is independent of ratio magnitude
 # Bulk mass is a CAD reference. Actual walls, infill and internal voids are absent.
 with open("reports/Materials.csv","w",newline="") as f:

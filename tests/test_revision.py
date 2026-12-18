@@ -6,8 +6,8 @@ from cad.drive import REVISION
 class Traceability(unittest.TestCase):
     def test_joint_metrics(self):
         m = joint_metrics()
-        self.assertEqual((m["cots_types"], m["cots_units"], m["printed_units"]), (13, 113, 22))
-        self.assertEqual(m["fit_petg_g"], 156.60)
+        self.assertEqual((m["cots_types"], m["cots_units"], m["printed_units"]), (12, 109, 21))
+        self.assertEqual(m["fit_petg_g"], 149.89)
 
     def test_whole_packs(self):
         quote = dict(offer="kit", units_in_pack="4", pack_usd="3.50",

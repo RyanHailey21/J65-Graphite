@@ -13,11 +13,19 @@ parser = argparse.ArgumentParser(description=__doc__)
 mode = parser.add_mutually_exclusive_group()
 mode.add_argument("--cad-only", action="store_true", help="Export SC, STEP and measurements only")
 mode.add_argument("--release", action="store_true", help="Run full interference, engineering, mesh and slice checks")
+parser.add_argument("--inspection-cli", type=Path,
+                    help="Use a compatible SolidCraft CLI for the read-only interference replay")
 args = parser.parse_args()
 cli = shutil.which("solidcraft-cli") or Path(os.getenv("LOCALAPPDATA","")) / "Programs/SolidCraft/solidcraft-cli.exe"
 slicer = shutil.which("prusa-slicer") or Path(os.getenv("ProgramFiles","")) / "Prusa3D/PrusaSlicer/prusa-slicer-console.exe"
 if not Path(cli).is_file() or (args.release and not Path(slicer).is_file()):
     parser.error("Install SolidCraft CLI and, for a full run, PrusaSlicer")
+if args.inspection_cli is not None:
+    if not args.release:
+        parser.error("--inspection-cli requires --release")
+    if not args.inspection_cli.is_file():
+        parser.error(f"Inspection CLI does not exist: {args.inspection_cli}")
+inspection_cli = args.inspection_cli.resolve() if args.inspection_cli is not None else cli
 mode_name = "release" if args.release else "cad" if args.cad_only else "preview"
 for run_id in range(1, 10000):
     out = root / "build" / f"rev-{REVISION}" / f"{mode_name}-{run_id:03}"
@@ -56,7 +64,8 @@ if not (args.release or args.cad_only):
 run(cli, "run", "cad/J65.json", "--script-relative", "--save", model, "--out", "cad/J65.step", "--json-out", "reports/measure.json")
 if args.cad_only:
     sys.exit()
-run(cli, "run", root/"tests/J65-test.json", "--in", model, "--results", "--json-out", "reports/Motion.json", log="motion.log")
+run(inspection_cli, "--version", log="inspection-cli.log")
+run(inspection_cli, "run", root/"tests/J65-test.json", "--in", model, "--results", "--json-out", "reports/Motion.json", log="motion.log")
 for tool in ("print","verify","coupon","curvature","quick"):
     run(py,root/"tools"/(tool+".py"),log=tool+".log")
 for tool, log in [("check_seats","Seats.txt"), ("check_disc","Disc.txt"), ("check_finish","Finish.txt"), ("validate","Results.txt")]:
@@ -66,7 +75,7 @@ for mesh in sorted((out/"Print").rglob("*.stl")):
     part = mesh.stem
     support = part in ("P01","P04","P09")
     opts = ["--support-material"] if support else []
-    if part in ("P06","P07","P08","P09","P10","P11"):
+    if part in ("P06","P07","P08","P09","P11"):
         opts.extend(["--fill-density","100%","--fill-pattern","rectilinear"])
     run(slicer,"--load",root/"Print/profile.ini","--export-gcode",*opts,"-o","slice/"+part+".gcode",mesh,log=part+".log")
 run(py,root/"tools/fastpaths.py",log="pathcheck.log")

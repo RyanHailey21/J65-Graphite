@@ -34,15 +34,7 @@ ticks=flat_groups('P04',15.85)
 angles=sorted(np.degrees(np.arctan2(-g[:,1].mean(),-g[:,0].mean())) for g in ticks)
 assert len(angles)==21 and np.allclose(angles,np.arange(-100,101,10),atol=.02)
 print('P04 engraved arc, positions and spacing deg',len(angles),round(np.diff(angles).mean(),2))
-# P10 is centered for printing, shifting its hub by 47 mm.
-letters=flat_groups('P10',9.36)
-assert len(letters)==4
-pointer=max(letters,key=lambda g:g[:,0].max())
-letters=[g for g in letters if g is not pointer]
-assert all(abs(np.ptp(g[:,1])-4.32)<.01 for g in letters)
 fixed,=flat_groups('P04',36.76)
-for triangle,x in [(pointer,62.5),(fixed,24.1)]:
- assert len(triangle)==3 and min(np.linalg.norm(triangle-[x,0],axis=1))<.01
- assert abs(triangle[:,1].mean())<.01
-print('P10 signature 3 glyphs, height 4.32 mm')
-print('P04 and P10 opposing home marks on +X. Depth 0.64 mm.')
+assert len(fixed)==3 and min(np.linalg.norm(fixed-[24.1,0],axis=1))<.01
+assert abs(fixed[:,1].mean())<.01
+print('P04 stationary home mark on +X. Depth 0.64 mm.')

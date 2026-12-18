@@ -1,4 +1,4 @@
-# J65 Rev K material assignments
+# J65 Rev L material assignments
 
 Use **Physical Material** in SolidCraft to inspect a body. Display colors
 are independent. Edit the native [part](../Library/) and update the
@@ -7,8 +7,9 @@ are independent. Edit the native [part](../Library/) and update the
 
 | Bodies | Model | Bulk density (g/cm³) |
 | --- | --- | ---: |
-| P01, P02, P04, P10 | PLA, K1 SE | 1.25 |
+| P01, P02, P04 | PLA, K1 SE | 1.25 |
 | P03, P06, P07, P08, P09, P11, P12 | PETG, K2 | 1.27 |
+| ARC shoulder frames | PETG frame | 1.27 |
 | Track pins, axles, screws, shafts | Steel | 7.85 |
 | 6005 and 625 bearing envelopes, stator | Steel proxy | 7.85 |
 | Motor bell | Aluminum proxy | 2.70 |
@@ -28,3 +29,5 @@ Use weighed components before sizing the drive from mass or inertia.
 Strength, stiffness and thermal properties require grade, print direction,
 wall structure and test conditions. Existing contact and axle calculations
 use assumed elastic properties. They do not qualify a printed joint.
+
+The imported arm is a placement reference. Its colors do not supply measured physical properties.

@@ -1,18 +1,31 @@
-# J65 · Rev K
+# J65 · Rev L · ARC shoulders
 
-Replace **P01 and P04 together** on Rev J. The 61 steel dowels now seat in
-blind sockets at both ends. One screw boss keys the cover. Keep the 60:1 disc,
-six centered 625ZZ rollers, twelve spacers, four 6005ZZ bearings and firmware.
-See [assembly checks](Print/README.md).
+Two opposed 60:1 drives replace the printed ARC arm's 30:1 base drives.
+Keep the Rev K housing and cover. One 17.2 mm socket in each P09 mates
+with either original 17 mm hex hub. J1 drives the upper arm and J2 drives
+the crank. Both motors face outboard.
 
-![Rev K lower sockets with one dowel seated](docs/Sockets.png)
+![Rev L SolidCraft assembly at STOW](docs/Assembly.png)
 
-[Rev K Prusa replacement plates](https://github.com/RyanHailey21/J65-Graphite/releases/tag/rev-k-prusa-pla) · [SolidCraft](cad/J65.sc) · [STEP](cad/J65.step) · [Parts and assembly](Print/README.md) · [Print log](Print/STATUS.md) · [Physical results](tests/physical.csv) · [Revision record](reports/Revision.json)
+[Actuator](cad/J65.sc) · [STEP](cad/J65.step) · [Parts and assembly](Print/README.md) · [Print log](Print/STATUS.md) · [Revision record](reports/Revision.json)
 
-**[Build F-01](tests/data/F-01/physical.csv)** completed four plates and ten parts. The housing, motor cradle,
-cover and link are PLA. The other parts are PETG. Fit, retention, wear,
-temperature and 5 N·m continuous operation remain unverified. Keep power off.
-Rev K has no physical tests. The motor is a 5010 360 KV with one AS5600 and manual homing.
+## Open the integrated arm
+
+Place the [ARC checkout](https://github.com/RyanHailey21/arc-engineer-arm/tree/da6bff2)
+beside this repo. With FreeCAD 1.1 and SolidCraft CLI installed, run
+`python tools/arc.py` and open the resulting `ARC-RevL.sc` in its generated
+folder. The ARC exporter reads the printed arm at STOW. SolidCraft links
+both sets of actuators and the [shoulders](Library/ARC) to the library.
+Use **Twin shoulder drives** for a close-up. The arm view is static.
+Use **Joint** in the single actuator for the geared motion study.
+
+![Shoulder interfaces](docs/Shoulders.png)
+
+The assembly spans 353.2 mm including the rear screws, before cables.
+Confirm chassis clearance, access, frame stiffness, hex fit and retention
+before powered work. The 14 sampled ARC poses and 41 actuator positions
+do not establish continuous clearance or a torque rating. Keep power off.
+The ARC source still uses its original drive ratio and control assumptions.
 
 ## Design requirements
 
@@ -22,18 +35,22 @@ packs for one joint (target below $60), distinct commercial off-the-shelf
 specifications and total material. Prefer existing sizes and account for
 supports, spacers and hardware. Keep supplied items, tax and freight separate.
 
-| Per joint | Rev J | Rev K |
+| Per actuator | Rev K | Rev L |
 | --- | ---: | ---: |
-| Distinct modeled hardware specifications | 13 | 13 |
-| Hardware pieces | 113 | 113 |
-| Printed pieces | 22 | 22 |
-| PETG fit estimate | 166.18 g | 156.60 g |
+| Distinct modeled hardware specifications | 13 | 12 |
+| Hardware pieces | 113 | 109 |
+| Printed pieces | 22 | 21 |
+| PETG fit estimate | 156.60 g | 149.89 g |
 
-Moving the split below the pin tips removes the upper housing overhang.
-P01 saves 11.92 g including supports and P04 adds 2.34 g for the sockets. Six M3 lengths still account
-for six hardware specifications. The supplied motor and encoder count toward
-variety. The [whole-pack budget](reports/Pack-prices.csv) remains unverified.
-The PETG study uses per-part estimates. Actual PLA plate totals are separate.
+Retiring P10 saves 6.87 g and four screws. P09 adds 0.16 g. Six
+M3 × 40 screws replace M3 × 22 using a length already in the joint.
+[Whole-pack pricing](reports/Pack-prices.csv) remains unverified.
+
+The ARC frames are separate from those counts. At two walls, 4% gyroid
+and bed-only organic support, the earlier ARC frame pair used an estimated
+129.23 g versus 199.66 g for these wider frames with integral screw bosses.
+The two drives and frames together are estimated at 499.44 g of PETG.
+This comparison excludes retained arm hardware and links.
 
 ## Engineering workflow
 

@@ -91,13 +91,13 @@ with tempfile.TemporaryDirectory() as tmp:
     with zipfile.ZipFile(assembly) as model:
         design = json.loads(model.read("document.json"))
         views = {v["name"]: v for v in design["assembly"]["exploded"]}
-        require("Axial stack" in views and len({move[1][2] for move in views["Axial stack"]["moves"]}) == 9,
+        require("Axial stack" in views and len({move[1][2] for move in views["Axial stack"]["moves"]}) == 8,
                 "missing exploded groups")
         require(any(v["name"] == "Assembly overview" for v in design["named_views"]), "missing assembly camera")
         appearance = design["appearances"]
         looks = appearance["bodies"]
-        marks = [f for f in appearance["faces"] if f["body"].startswith(("P04 ", "P10 "))]
-        require(len(marks) == 5, "link signature and home indices")
+        marks = [f for f in appearance["faces"] if f["body"].startswith("P04 ")]
+        require(len(marks) == 1, "cover home index")
     names = {body["name"] for body in parse(root/"reports/measure.json")["bodies"]}
     require(len(names) == D.body_count and {definition_name(n) for n in names} == set(looks),
             "appearance coverage")

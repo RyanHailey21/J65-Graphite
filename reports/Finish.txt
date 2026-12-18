@@ -1,3 +1,2 @@
 P04 engraved arc, positions and spacing deg 21 10.0
-P10 signature 3 glyphs, height 4.32 mm
-P04 and P10 opposing home marks on +X. Depth 0.64 mm.
+P04 stationary home mark on +X. Depth 0.64 mm.

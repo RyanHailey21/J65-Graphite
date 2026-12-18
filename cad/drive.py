@@ -46,7 +46,7 @@ class Drive:
     @property
     def body_count(self):
         # Fixed hardware and printed parts, plus the track and six roller stacks.
-        return 64 + self.lands + 6 * 3
+        return 59 + self.lands + 6 * 3
 
     @property
     def tool_radius(self):
@@ -57,12 +57,12 @@ class Drive:
         return self.follower_diameter / 2 + self.eccentricity + self.follower_clearance
 
 
-REVISION = "K"
-CHANGE = "Capture all 61 track dowels in paired blind sockets with a keyed cover."
+REVISION = "L"
+CHANGE = "Drive either ARC shoulder hub through a common 17 mm hex carrier and frame through-bolts."
 PARTS = {
     "P01": "pin-housing", "P02": "motor-cradle", "P03": "encoder-mount",
     "P04": "front-cover", "P06": "magnet-boss", "P07": "eccentric",
-    "P08": "cycloidal-disc", "P09": "output-carrier", "P10": "output-link",
+    "P08": "cycloidal-disc", "P09": "output-carrier",
     "P11": "axle-bridge", "P12": "roller-spacer",
 }
 
@@ -74,10 +74,11 @@ def mesh_name(part):
 PRINTED = {key: f"J65-RevG-{key}-{name}" for key, name in PARTS.items()}
 
 
+PRINTED["P09"] = "J65-RevL-P09-output-carrier"
 PRINTED["P12"] = "J65-RevJ-P12-roller-spacer"
 PRINTED["P03"] = "J65-RevH-P03-encoder-mount"
 
-for key in ("P07", "P08", "P09"):
+for key in ("P07", "P08"):
     PRINTED[key] = f"J65-RevI-{key}-{PARTS[key]}"
 
 

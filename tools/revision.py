@@ -49,6 +49,7 @@ def digest(path):
 def design():
     files = [ROOT / "cad" / ("J65." + ext) for ext in ("sc", "step", "json", "csv")]
     files.extend(sources())
+    files.extend((ROOT/"Library/ARC").glob("*.sc"))
     files.extend((ROOT / "Print").rglob("*.stl"))
     hashes = {p.relative_to(ROOT).as_posix(): digest(p) for p in sorted(files)}
     inputs = dict(parameters=asdict(ACTIVE), parts=PARTS, files=hashes)

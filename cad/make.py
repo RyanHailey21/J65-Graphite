@@ -9,7 +9,7 @@ else:
     from drive import ACTIVE as D, PRINTED, parameters
 
 LAYERS = dict(Sensor=-335, Motor=-265, Cam=-196, Case=-90, Bridge=22,
-              Cycloid=122, Carrier=216, Cover=307, Arm=381)
+              Cycloid=122, Carrier=216, Cover=307)
 
 
 def circle(diameter, count, offset=0):
@@ -81,12 +81,10 @@ def assembly():
     place("Carrier", "Load", "P09")
     screws("Carrier", "Load", circle(D.follower_pitch,6), 20, 44.6, tapped=True)
     place("Cover", "Frame", "P04")
-    screws("Cover", "Frame", circle(117,6,30), 22, 53, tapped=True)
+    screws("Cover", "Frame", circle(117,6,30), 40, 71, tapped=True)
     for z in (49,62):
         place("Carrier", "Load", inner, (0,0,z))
         place("Cover", "Frame", outer, (0,0,z))
-    place("Arm", "Load", "P10")
-    screws("Arm", "Load", circle(17,4,45), 16, 81.6, tapped=True)
 
     for name,a,b,x in [("Input","Frame","Crank",0),("Orbit","Crank","Disc",D.eccentricity),
                        ("Output","Frame","Load",0)]:

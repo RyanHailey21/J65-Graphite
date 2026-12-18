@@ -1,7 +1,7 @@
 # J65 · Motor encoder and manual home
 
 Follow the [P03 mounting checks](../Print/README.md#assembly-checks-with-power-isolated).
-Use this 60:1 firmware only with the 61-pin Rev I, J or K drive.
+Use this 60:1 firmware only with the 61-pin Rev I through L drive.
 Fit one AS5600 facing the motor magnet in P06. The firmware reads
 address 0x36 on Wire with SDA 19 and SCL 18. Leave the former output
 sensor bus unused. The existing board, current sensing and phase assignments
@@ -9,7 +9,10 @@ still need independent verification. Motor power is disabled in this build.
 
 ## Establish zero after every reset
 
-![Both tips point at each other when viewed along the shaft](Home.png)
+Rev L has no P10 pointer. Establish an independent mechanical datum
+and joint limits for each side before commissioning. The former link
+procedure below applies only to Rev I through K. Do not use the ARC
+STOW pose as a firmware zero without checking offsets and direction.
 
 1. Isolate the motor supply and support the unloaded arm. Use logic power
    only. Connect the serial terminal at 115200 baud with newline termination.

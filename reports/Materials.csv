@@ -23,23 +23,19 @@ Follower axle (Load:1/Bridge - Load:1/Dowel-5x25:5),Steel,7.85,3.75256
 Follower axle (Load:1/Bridge - Load:1/Dowel-5x25:6),Steel,7.85,3.75256
 M3x16 screw,Steel,7.85,1.13934
 M3x16 screw (Frame:1/Sensor - Frame:1/M3x16-socket-head:2),Steel,7.85,1.13934
-M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:3),Steel,7.85,1.13934
-M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:4),Steel,7.85,1.13934
-M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:5),Steel,7.85,1.13934
-M3x16 screw (Load:1/Arm - Load:1/M3x16-socket-head:6),Steel,7.85,1.13934
 M3x20 screw,Steel,7.85,1.29971
 M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:2),Steel,7.85,1.29971
 M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:3),Steel,7.85,1.29971
 M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:4),Steel,7.85,1.29971
 M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:5),Steel,7.85,1.29971
 M3x20 screw (Load:1/Carrier - Load:1/M3x20-socket-head:6),Steel,7.85,1.29971
-M3x22 screw,Steel,7.85,1.37989
-M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:2),Steel,7.85,1.37989
-M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:3),Steel,7.85,1.37989
-M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:4),Steel,7.85,1.37989
-M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:5),Steel,7.85,1.37989
-M3x22 screw (Frame:1/Cover - Frame:1/M3x22-socket-head:6),Steel,7.85,1.37989
 M3x40 screw,Steel,7.85,2.10151
+M3x40 screw (Frame:1/Cover - Frame:1/M3x40-socket-head:4),Steel,7.85,2.10151
+M3x40 screw (Frame:1/Cover - Frame:1/M3x40-socket-head:5),Steel,7.85,2.10151
+M3x40 screw (Frame:1/Cover - Frame:1/M3x40-socket-head:6),Steel,7.85,2.10151
+M3x40 screw (Frame:1/Cover - Frame:1/M3x40-socket-head:7),Steel,7.85,2.10151
+M3x40 screw (Frame:1/Cover - Frame:1/M3x40-socket-head:8),Steel,7.85,2.10151
+M3x40 screw (Frame:1/Cover - Frame:1/M3x40-socket-head:9),Steel,7.85,2.10151
 M3x40 screw (Frame:1/Motor - Frame:1/M3x40-socket-head:2),Steel,7.85,2.10151
 M3x40 screw (Frame:1/Motor - Frame:1/M3x40-socket-head:3),Steel,7.85,2.10151
 M3x6 screw,Steel,7.85,0.73844
@@ -64,8 +60,7 @@ P04 Front race,PLA - K1 SE,1.25,84.4082
 P06 Magnet boss,PETG - K2,1.27,0.32297
 P07 Eccentric,PETG - K2,1.27,19.13575
 P08 Cycloid,PETG - K2,1.27,88.06911
-P09 Output,PETG - K2,1.27,87.00829
-P10 Robot link,PLA - K1 SE,1.25,28.58999
+P09 Output,PETG - K2,1.27,83.69625
 P11 Axle bridge,PETG - K2,1.27,35.54526
 P12 Roller spacer,PETG - K2,1.27,0.10691
 P12 Roller spacer (Load:1/Bridge - Load:1/J65-RevJ-P12-roller-spacer:10),PETG - K2,1.27,0.10691
