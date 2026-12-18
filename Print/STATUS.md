@@ -12,6 +12,7 @@ Rev L carriers and Rev M frames with six A03 sleeves each. PLA is for fit only.
 | 2026-12-17 22:12 -0600 | `J65-M-K1SE-PLA-PEO-A01-A03-x6-P04-P09.gcode` | 4d70c9d70fd22e7378c389b090f537c63d0bb7e5a13c007cba72f6728b08c636 | Sliced | - | 4h 43m 9s | 136.15 g | - |
 | 2026-12-17 22:13 -0600 | `J65-M-K1SE-PLA-PEO-A01-A03-x6-P04-P09.gcode` | 4d70c9d70fd22e7378c389b090f537c63d0bb7e5a13c007cba72f6728b08c636 | Sent | K1 SE | 4h 43m 9s | 136.15 g | Starting 0% at 2026-12-17 22:13 -0600 |
 | 2026-12-17 22:13 -0600 | `J65-M-K1SE-PLA-PEO-A02-A03-x6-P04-P09.gcode` | 23926a9a770b1ec3814f345de3a1461fc07ad1385a6b5c1eaab023b1a28dbd21 | Sliced | - | 4h 41m 43s | 134.62 g | - |
+| 2026-12-17 22:14 -0600 | `J65-M-K1SE-PLA-PEO-C-P01.gcode` | ee1767b97ce5fef1f2a5e3724700173602a47e8a62843d99e829c7d5b6cbd190 | Sliced | - | 1h 49m 5s | 52.72 g | - |
 <!-- end print events -->
 
 ## Inspection log
