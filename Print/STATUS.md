@@ -24,4 +24,4 @@ Rev L carriers and Rev M frames with six A03 sleeves each. PLA is for fit only.
   SHA-256 `23cdcdb521b89f5a45937c143d4c3e65a4db90e4b87a236d608ff52dad46f6b8`.
 - 2026-12-18 20:31 -0600 · Sent to Saed. OctoPrint confirmed the active file. Outside the Rev M production count.
 - Operator fit report for the Saed PLA pair above. Inner-9 fits. Outer-10p2 reportedly seats snugly outside P04. Installed, its shoulder leaves a gap at the bearing face and the output is off-center. Gap size unmeasured.
-- Bearing identification is unresolved. The package says 30 × 42 × 7 mm. The operator measured approximately 37.2 mm OD. Confirm bore, full rim diameter and width on the same bearing before using either 42.1 mm pocket.
+- The package says 30 × 42 × 7 mm. The operator measured approximately 25 mm bore, 37.2 mm OD and 7 mm width and confirmed a bare bearing slides onto P09. These dimensions suggest a 6805. Do not use Inner-9 or either 42.1 mm pocket with this bearing.
