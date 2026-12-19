@@ -23,3 +23,4 @@ Rev L carriers and Rev M frames with six A03 sleeves each. PLA is for fit only.
 - 2026-12-18 20:31 -0600 · Sliced `J65-M-Bench-6806-Single-Inner-Outer-PLA-Saed.gcode` for one 6806ZZ. Inner and outer adapters only, PLA, 1h 32m 51s, 15.17 g.
   SHA-256 `23cdcdb521b89f5a45937c143d4c3e65a4db90e4b87a236d608ff52dad46f6b8`.
 - 2026-12-18 20:31 -0600 · Sent to Saed. OctoPrint confirmed the active file. Outside the Rev M production count.
+- Operator fit report for the Saed PLA pair above. Inner-9 fits. Outer-10p2 seats snugly on the 30 × 42 × 7 mm 6806ZZ outside P04. Installed, its shoulder leaves a gap at the bearing face and the output is off-center. Gap size unmeasured.
