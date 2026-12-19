@@ -58,7 +58,7 @@ solids. Two 138-solid actuators and two frames with six sleeves each bring
 the total to 556. Use Twin shoulder drives for a close-up. Run
 python tools/arc.py --review to check the 17 groups and both 60:1 drives at
 14 named poses. These comparisons use the printed ARC model at da6bff2.
-The STOW comparison matched all solid centers and volumes to within
+The original translation at STOW matched all solid centers and volumes to within
 0.00001 mm and 0.00001 mm³ of the Rev M assembly.
 
 At STOW, SolidCraft checked both frames, sleeves, P04s and P09s against the rest
@@ -69,6 +69,18 @@ The original Rev M ARC geometry check found no overlap above 0.0001 mm³ between
 the new mounts and retained arm at its 14 named poses. This excludes
 wiring, tool access and motion between poses. Repeat on any change
 to the arm, frames or interfaces. The actuator sweep is separate.
+
+ARC-01 modifies nine arm definitions. The saved arm passed the 14 pose
+and drive checks. The 0.66.0 read-only inspection matched all 556 centers
+and volumes from 0.67.1 at STOW. Across the 14 poses, the 18 frame, sleeve,
+cover and carrier bodies cleared the 266 retained arm bodies in all 469
+candidate pairs. None were skipped. See Library/README.md for fit changes.
+
+Against 5de393a on the same 22-part layout, the PETG estimate fell from
+171.73 to 170.55 g and from 21 h 13 min to 21 h. Both used PrusaSlicer
+for the Ender-3 S1 Pro, 0.4 mm nozzle, 0.20 mm layers, four walls, five
+top and bottom layers, 25% gyroid, organic supports and 4 mm brims.
+The parts are for unloaded assembly checks. No new hardware is required.
 
 Recording a build
 

@@ -1,4 +1,4 @@
-"""Guard the interfaces to the unchanged ARC hubs and Rev K covers."""
+"""Guard the ARC arm interfaces and the Rev M drive baseline."""
 from math import cos, hypot, pi, sin, sqrt
 from struct import iter_unpack
 import unittest
@@ -11,6 +11,31 @@ from tools.parts import document, placements
 
 
 class ArcInterfaces(unittest.TestCase):
+    def test_arm_fit_plate(self):
+        from tools.arm_plate import plate
+        data = json.loads(LAYOUT.read_bytes())
+        parts = {p["name"]: p["path"] for p in data["parts"]}
+        inserts = [c["params"] for c in plate(data)
+                   if c["command"] == "component.insert_design"]
+        names = {p["name"] for p in inserts}
+        self.assertEqual(len(inserts), 22)
+        self.assertEqual(len(names), len(inserts))
+        self.assertTrue({"J1_Output_Hub", "J2_Output_Hub_Journal",
+                         "Level_Hub_Elbow", "Level_Hub_Wrist",
+                         "Roll_Hub", "Wrist_Shaft_Coupler"} <= names)
+        for p in inserts:
+            self.assertEqual(p["path"], "../../Library/Arm/" + parts[p["name"]])
+            self.assertTrue(p["reuse"])
+
+    def test_socket_relief(self):
+        for name, faces, relief in [("Level_Rocker_CF3", 6, .1),
+                                    ("Wrist_Level_Member_CF3", 6, .1),
+                                    ("Crank_L", 1, .075)]:
+            features = document(LIBRARY / "Arm/Parts" / (name + ".sc"))["features"]
+            cuts = [f for f in features if f["type"] == "offset_face"
+                    and not f["suppressed"] and len(f["faces"]) == faces]
+            self.assertIn(-relief, [float(f["distance"]) for f in cuts], name)
+
     def test_carrier_socket(self):
         data = (ROOT / "Print/P09-output-carrier.stl").read_bytes()
         vertices = {(round(t[i], 3), round(t[i+1], 3), round(t[i+2], 3))

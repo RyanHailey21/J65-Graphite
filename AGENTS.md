@@ -64,7 +64,10 @@ Use the ERB 335 printer skill for lab jobs and the Creality slicer MCP for
 home printer status and dispatch. Check the target printer, material and
 slice preview. Confirm the live filename after a requested start.
 
-For actual print jobs, after a successful production slice run
+For unloaded fit plates, compare a light slice before dispatch. Report the
+chosen walls, infill, time and material with the preview.
+
+For print jobs with registered P or A part IDs, after a successful slice run
 `python tools/print_status.py sliced "<output file>"`. After a confirmed
 upload run `python tools/print_status.py sent "<output file>" --printer "<name>"`.
 Separate part IDs in filenames with hyphens, as in `J65-F-P01-P10.gcode`.
@@ -77,6 +80,9 @@ For a read-only printer check, query the native status tool directly. Use
 `--local` before a subcommand for a private update. If publication fails,
 check Git and publish only the pending status change. Never resend a job to
 fix a tracking error.
+Record standalone fit jobs without registered IDs in a separate section of
+`Print/STATUS.md`. Include the filename, SHA-256, slice estimate and confirmed
+printer state. Refresh these jobs by matching the live filename directly.
 
 For live SolidCraft work, use native MCP in the existing session and check
 the active document before editing. CLI rebuilds run in a separate process.

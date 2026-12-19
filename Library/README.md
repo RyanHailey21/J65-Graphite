@@ -42,3 +42,24 @@ Any physical changes require a new revision and new evidence.
 
 [Source conversion](../tools/migration/README.md) is for reproducing the original
 import only. Normal editing and review use SolidCraft and Python.
+
+### ARC-01 · Arm fit plate
+
+Run `python tools/arm_plate.py` to generate the linked plate and STL under
+`build/arc-petg/`. Keep the 22 placements together and disable auto-orientation.
+Check the sliced supports and brims against the bed. The geometry check covers
+the solids only. PETG substitutes for the steel, aluminum and carbon parts on
+this unloaded fit plate. The design materials and Rev M drives are unchanged.
+
+Both shoulder hubs retain 17 mm flats and a 20 mm pilot. Remove brim and
+support residue before seating them in P09. Check by hand before fastening.
+The revised hubs have beveled entries and sloped flange undersides. The two
+19 mm leveling hubs now enter 19.2 mm sockets. The left crank bearing seat
+is 18.15 mm. Check for play and retention before using any bearing seat.
+The right crank, roll hub and leveling hubs have new lead-ins.
+
+Two wrist cradle bosses cleared the servo after local relief. SolidCraft
+checked 49 selected bodies against the assembly at STOW, with zero overlaps
+in 471 candidate pairs and none skipped. A separate check of the frames,
+sleeves, P04s and P09s against the arm cleared all 14 named poses. Motion
+between poses, printed fit and strength remain unverified.
