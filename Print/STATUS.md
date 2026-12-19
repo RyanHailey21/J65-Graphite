@@ -31,3 +31,9 @@ Rev L carriers and Rev M frames with six A03 sleeves each. PLA is for fit only.
 - 2026-12-19 10:36 -0600 · Sliced `J65-M-Bench-6805-Cover-sleeve-37-PLA-Saed.gcode` in PLA, 1h 40m 22s, 15.52 g.
   SHA-256 `5fd077a5f236d8c521a2102e13d06af0a27c58aa9c91de14e3c1e967821c0783`.
 - 2026-12-19 10:36 -0600 · Sent to Saed. OctoPrint confirmed printing.
+
+## ARC-01 · Unloaded fit plate
+
+- 2026-12-19 11:02 -0600 · Sliced `ARC-01-Hubs-Arm-22-PETG-Steve.gcode` in PETG, 20h 59m 30s, 170.55 g. [22 placements](../tools/arm_plate.py), separate from Rev M production.
+  SHA-256 `a3e47d955d5b70034ece21e9132439ba9197ef5e15f57b64cdef3e705ec1e5d3`.
+- 2026-12-19 11:03 -0600 · Sent to Steve. OctoPrint confirmed printing.
