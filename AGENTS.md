@@ -64,8 +64,16 @@ Use the ERB 335 printer skill for lab jobs and the Creality slicer MCP for
 home printer status and dispatch. Check the target printer, material and
 slice preview. Confirm the live filename after a requested start.
 
-For unloaded fit plates, compare a light slice before dispatch. Report the
-chosen walls, infill, time and material with the preview.
+During rapid prototyping, prioritize short prints and low filament use for
+unloaded fit and hand-motion checks, including one-off adapters and spacers.
+Accept a possible reprint. Start with two walls, 4% gyroid, two top and two
+bottom layers, and 0.28 mm layers where the machine and geometry allow.
+Keep printer-specific first-layer settings. Use lighter existing profiles
+where suitable. Check the actual paths since thin rings can be all walls.
+Add material locally only for a specific fit problem or observed failure.
+Compare any heavier choice with the light slice and explain the tradeoff.
+Report walls, infill, time and material with the preview. Keep loaded tests
+and fixed comparison profiles separate.
 
 For print jobs with registered P or A part IDs, after a successful slice run
 `python tools/print_status.py sliced "<output file>"`. After a confirmed
