@@ -38,3 +38,6 @@ Rev L carriers and Rev M frames with six A03 sleeves each. PLA is for fit only.
   SHA-256 `a3e47d955d5b70034ece21e9132439ba9197ef5e15f57b64cdef3e705ec1e5d3`.
 - 2026-12-19 11:03 -0600 · Sent to Steve. OctoPrint confirmed printing.
 - 2026-12-19 11:08 -0600 · Canceled on Steve after the operator reported a first-layer scraping sound. OctoPrint confirmed idle with both heater targets off. Nozzle contact and bed damage unverified.
+- Operator reported thin or ridged first-layer plastic and smoothing along the nozzle path. Possible sheet contact. Steve reported leveling on, 10 mm fade, a 0.234 mm mesh range and a −2.00 mm Z probe offset. Calibration unchanged.
+- 2026-12-19 11:12 -0600 · Sliced `ARC-01-Hubs-Arm-22-PETG-Steve-W2-I10-L1.gcode` in PETG, 16h 55m 29s, 133.24 g. Two walls, 10% gyroid, 0.24 mm first layer and 0.4 mm lift on first-layer retractions. Both previews checked. Held locally pending sheet, nozzle and first-layer clearance checks. No upload.
+  SHA-256 `022869b4185f9525016b13eda0783f0d4556adecc298444ee6722347bdf3834e`.
