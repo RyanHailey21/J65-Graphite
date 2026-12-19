@@ -25,12 +25,7 @@ Rev L carriers and Rev M frames with six A03 sleeves each. PLA is for fit only.
 - 2026-12-18 20:31 -0600 · Sent to Saed. OctoPrint confirmed the active file. Outside the Rev M production count.
 - Operator fit report for the Saed PLA pair above. Inner-9 fits. Outer-10p2 reportedly seats snugly outside P04. Installed, its shoulder leaves a gap at the bearing face and the output is off-center. Gap size unmeasured.
 - The package says 30 × 42 × 7 mm. The operator measured approximately 25 mm bore, 37.2 mm OD and 7 mm width and confirmed a bare bearing slides onto P09. These dimensions suggest a 6805. Do not use Inner-9 or either 42.1 mm pocket with this bearing.
-- 2026-12-19 10:36 -0600 · Sliced `J65-M-Bench-6805-Axial-spacer-25-PLA-Kate.gcode` in PLA, 10m 28s, 1.84 g.
-  SHA-256 `18187150fde19fdc9179a606136d6218ff775f8785e9b4559857767cdeec3f6e`.
-- 2026-12-19 10:36 -0600 · Sent to Kate. OctoPrint confirmed printing.
-- 2026-12-19 10:36 -0600 · Sliced `J65-M-Bench-6805-Cover-sleeve-37-PLA-Saed.gcode` in PLA, 1h 40m 22s, 15.52 g.
-  SHA-256 `5fd077a5f236d8c521a2102e13d06af0a27c58aa9c91de14e3c1e967821c0783`.
-- 2026-12-19 10:36 -0600 · Sent to Saed. OctoPrint confirmed printing.
+- The 6805 PLA spacer and sleeve transfers are listed under standalone fit jobs below. OctoPrint confirmed both starts.
 
 ## ARC-01 · Unloaded fit plate
 
@@ -47,6 +42,10 @@ Rev L carriers and Rev M frames with six A03 sleeves each. PLA is for fit only.
 
 Local time | File | SHA-256 | Event | Printer | Estimate | Filament | Last observed
 --- | --- | --- | --- | --- | --- | --- | ---
+2026-12-19 10:36 -0600 | `J65-M-Bench-6805-Axial-spacer-25-PLA-Kate.gcode` | 18187150fde19fdc9179a606136d6218ff775f8785e9b4559857767cdeec3f6e | Sliced | - | 10m 28s | 1.84 g | - |
+2026-12-19 10:36 -0600 | `J65-M-Bench-6805-Axial-spacer-25-PLA-Kate.gcode` | 18187150fde19fdc9179a606136d6218ff775f8785e9b4559857767cdeec3f6e | Sent | Kate | 10m 28s | 1.84 g | Idle, verify outcome 100% at 2026-12-19 11:35 -0600 |
+2026-12-19 10:36 -0600 | `J65-M-Bench-6805-Cover-sleeve-37-PLA-Saed.gcode` | 5fd077a5f236d8c521a2102e13d06af0a27c58aa9c91de14e3c1e967821c0783 | Sliced | - | 1h 40m 22s | 15.52 g | - |
+2026-12-19 10:36 -0600 | `J65-M-Bench-6805-Cover-sleeve-37-PLA-Saed.gcode` | 5fd077a5f236d8c521a2102e13d06af0a27c58aa9c91de14e3c1e967821c0783 | Sent | Saed | 1h 40m 22s | 15.52 g | Printing 56% at 2026-12-19 11:35 -0600 |
 2026-12-19 11:12 -0600 | `ARC-01-Hubs-Arm-22-PETG-Steve-W2-I10-L1.gcode` | 022869b4185f9525016b13eda0783f0d4556adecc298444ee6722347bdf3834e | Sliced | - | 16h 55m 29s | 133.24 g | - |
 2026-12-19 11:21 -0600 | `ARC-01-Hubs-Arm-22-PETG-Steve-W2-I10-L1.gcode` | 022869b4185f9525016b13eda0783f0d4556adecc298444ee6722347bdf3834e | Sent | Steve | 16h 55m 29s | 133.24 g | Printing 0% at 2026-12-19 11:34 -0600 |
 <!-- end standalone fit jobs -->
