@@ -37,3 +37,4 @@ Rev L carriers and Rev M frames with six A03 sleeves each. PLA is for fit only.
 - 2026-12-19 11:02 -0600 · Sliced `ARC-01-Hubs-Arm-22-PETG-Steve.gcode` in PETG, 20h 59m 30s, 170.55 g. [22 placements](../tools/arm_plate.py), separate from Rev M production.
   SHA-256 `a3e47d955d5b70034ece21e9132439ba9197ef5e15f57b64cdef3e705ec1e5d3`.
 - 2026-12-19 11:03 -0600 · Sent to Steve. OctoPrint confirmed printing.
+- 2026-12-19 11:08 -0600 · Canceled on Steve after the operator reported a first-layer scraping sound. OctoPrint confirmed idle with both heater targets off. Nozzle contact and bed damage unverified.
