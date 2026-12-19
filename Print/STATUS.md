@@ -48,5 +48,5 @@ Rev L carriers and Rev M frames with six A03 sleeves each. PLA is for fit only.
 Local time | File | SHA-256 | Event | Printer | Estimate | Filament | Last observed
 --- | --- | --- | --- | --- | --- | --- | ---
 2026-12-19 11:12 -0600 | `ARC-01-Hubs-Arm-22-PETG-Steve-W2-I10-L1.gcode` | 022869b4185f9525016b13eda0783f0d4556adecc298444ee6722347bdf3834e | Sliced | - | 16h 55m 29s | 133.24 g | - |
-2026-12-19 11:21 -0600 | `ARC-01-Hubs-Arm-22-PETG-Steve-W2-I10-L1.gcode` | 022869b4185f9525016b13eda0783f0d4556adecc298444ee6722347bdf3834e | Sent | Steve | 16h 55m 29s | 133.24 g | Printing 0% at 2026-12-19 11:30 -0600 |
+2026-12-19 11:21 -0600 | `ARC-01-Hubs-Arm-22-PETG-Steve-W2-I10-L1.gcode` | 022869b4185f9525016b13eda0783f0d4556adecc298444ee6722347bdf3834e | Sent | Steve | 16h 55m 29s | 133.24 g | Printing 0% at 2026-12-19 11:34 -0600 |
 <!-- end standalone fit jobs -->
