@@ -103,16 +103,26 @@ Check reports/Parts.csv and SolidCraft's standard parts before modeling hardware
 Run `python tools/parts.py` to verify linked sources and inventory.
 Preserve existing links. See Library/README.md for fit-model limits.
 
+## Integrated arm
+
+Open cad/ARC.sc for the full printed arm. Both drives reference cad/J65.sc.
+For arm edits, follow Library/README.md from staging through saved-file review.
+Repeat the arm checks after changing either drive or its interfaces.
+Keep the sealed Rev M evidence in Library/ARC. The source converter under
+tools/migration is only for reproducing the original import.
+
 ## Revision control
 
 Read README.md and docs/README.txt. Run `python check.py -q` before and after edits.
 At each design handoff, review the per-joint metrics from `python check.py`.
 Follow the per-joint requirements in docs/README.txt.
-Keep one active design. Use the next sequential revision and a specific change
-in cad/drive.py. Preserve part IDs. Keep earlier geometry in Git history.
-Edit native parts in Library/ and placements in cad/make.py. Stage with `python tools/rebuild.py`.
-Use `python check.py --review` for saved-file kinematics.
-Use `python tools/rebuild.py --release` and inspect all outputs before promotion.
+Keep one active design. Preserve part IDs. Keep earlier geometry in Git history.
+For physical changes to the actuator or its mounts, use the next sequential
+revision and a specific change in cad/drive.py. Edit actuator parts in
+Library/ and actuator placements in cad/make.py. Stage the actuator with
+`python tools/rebuild.py` and check its saved kinematics with `python check.py --review`.
+Before promoting an actuator release, run `python tools/rebuild.py --release`
+and inspect its outputs.
 Follow docs/README.txt for sealing and evidence. Never transfer physical results
 to changed geometry. Record only observed results with their build and source.
 Tie prototype material assignments to the build record. Keep the PETG design

@@ -1,7 +1,8 @@
-"""Build an ARC STOW inspection assembly with live links to J65 parts."""
+"""Build or inspect the linked SolidCraft arm without editing the physical baseline."""
+
 import argparse
 import json
-import os
+import math
 from pathlib import Path
 import shutil
 import subprocess
@@ -9,113 +10,159 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from cad.drive import ACTIVE, ARC_PARTS, ARC_SLEEVE_LENGTH, ARC_COVER_FACE, LIBRARY, REVISION
-from tools.motion import PLACEMENTS, check_pose
-from tools.revision import verify_revision
+from cad.arm import LAYOUT, assembly, command, multiply
+from cad.drive import ACTIVE
+from tools.parts import document, live_links, MODULES
 
-CLI = shutil.which("solidcraft-cli")
-COLORS = dict(pla="#556D80", cf="#384E61", steel="#A0ADBB", alu="#B8CADA",
-              brass="#C69643", pom="#DD6629", motor="#222D37", pad="#212633")
-
-
-def command(op, **kwargs):
-    return dict(command=op, params=kwargs)
+MODEL = ROOT / "cad/ARC.sc"
+STAGE = ROOT / "build/arm"
 
 
-def native(out, name, commands, source=None):
-    args = [CLI, "run", "-", "--quiet", "--save", name+".sc",
-            "--json-out", name+".json"]
+def run(folder, commands, result, source=None, save=None, measure=False):
+    args = ["solidcraft-cli", "run", "-", "--quiet", "--json-out", result]
+    if not measure:
+        args += ["--results"]
     if source:
-        args.extend(["--in", str(source)])
-    subprocess.run(args, cwd=out, input=json.dumps(dict(commands=commands)),
-                   text=True, check=True)
-    result = json.loads((out/(name+".json")).read_bytes())["bodies"]
-    if not result or not all(b["closed"] for b in result):
-        raise ValueError(f"Open geometry in {name}")
-    return result
+        args += ["--in", source]
+    if save:
+        args += ["--save", save]
+    subprocess.run(
+        args,
+        cwd=folder,
+        input=json.dumps(dict(commands=commands)),
+        text=True,
+        check=True,
+    )
+    return json.loads(result.read_bytes())
 
 
-def export_reference(arm, out):
-    env = dict(os.environ, ARC_ROOT=str(arm), ARC_OUT=str(out), BUILD="PRINTED",
-               BASE_DRIVE="CYCLOIDAL", GRIP="FOURBAR")
-    subprocess.run([sys.executable, "-I", arm/"cad/tools/run.py", "--timeout", "300",
-                    Path(__file__).with_name("arc_reference.py")], env=env, check=True)
-    for step in sorted(out.glob("*.step")):
-        n = step.stem
-        bodies = native(out, n, [], step)
-        native(out, "Arm-"+n, [command("appearance.assign", name=n,
-               color=COLORS.get(n, "#8B99A1"), bodies=[b["name"] for b in bodies])], n+".sc")
+def check_frame(data, name, results):
+    frame, solve, *drives = results
+    if (
+        frame["conflicts"]
+        or frame["stopped_by_loop"]
+        or frame["stopped_by_contact"]
+        or solve["conflicts"]
+        or solve["errors"]
+    ):
+        raise ValueError(f"{name}: motion stopped or conflicted")
+    poses = {x["occurrence"]: x["pose"] for x in frame["positions"]}
+    expected = data["poses"][name]
+    for group, matrix in data["poses"]["STOW"]["frames"].items():
+        p = poses[group + ":1"]
+        transform = [p[k][i] for i in range(3) for k in ("x", "y", "z", "origin")]
+        actual = multiply(transform, matrix)
+        if max(abs(a - b) for a, b in zip(actual, expected["frames"][group])) > 1e-5:
+            raise ValueError(f"{name}: wrong placement of {group}")
+    # The opposite shoulder axes reverse the sign of one output.
+    lift, reach = expected["q"][:2]
+    for i, angle in enumerate([180 - lift, reach]):
+        for j, target in enumerate([angle, -ACTIVE.ratio * angle]):
+            part = drives[2 * i + j]
+            m = part["placement"]["in_parent"]["matrix"]
+            actual = math.degrees(math.atan2(m[1][0], m[0][0]))
+            if abs(math.remainder(actual - target, 360)) > 1e-5:
+                raise ValueError(
+                    f"{name}: {part['name']} at {actual}, expected {target}"
+                )
 
 
-def stow(out, pose):
-    # Local +Z points inboard. The hub's six flats repeat every 60 degrees.
-    x, z = pose["shoulder"]
-    q1, q2 = pose["angles"][:2]
-    if (x, z, q1, q2) != (-160, 215, 160, 10):
-        raise ValueError("Review the changed ARC shoulder or STOW pose")
-    motion = json.loads((ROOT/"reports/Motion.json").read_bytes())[::2]
-    commands = []
-    for sign, side, angle in [(-1, "L", -q1), (1, "R", q2+180)]:
-        joint = "J1" if sign < 0 else "J2"
-        commands.append(command("component.create", name=joint, grounded=True, activate=False))
-        index = 20 - (angle % 60)//5
-        frame = motion[int(index)]
-        rotation, _ = check_pose(frame, int(index))
-        assert abs(rotation - angle % 60) < 1e-6
-        poses = {p["occurrence"]: p["pose"] for p in frame["positions"]}
-        for name, item in PLACEMENTS:
-            p = poses[name]
-            u, v, w = p["origin"]
-            axes = [p[k] for k in "xyz"]
-            matrix = ([a[0] for a in axes] + [x+u] +
-                      [-sign*a[2] for a in axes] + [sign*(131-w)] +
-                      [sign*a[1] for a in axes] + [z+sign*v])
-            source = (ROOT/"cad"/item["path"]).resolve()
-            options = {k:item[k] for k in ("name","parameters","reuse") if k in item}
-            commands.append(command("component.insert_design", parent=joint,
-                path=Path(os.path.relpath(source, out)).as_posix(), matrix=matrix, **options))
-        mount = LIBRARY/"ARC"/(ARC_PARTS["A01" if sign < 0 else "A02"]+".sc")
-        commands.append(command("component.insert_design", name="Shoulder "+side,
-            path=Path(os.path.relpath(mount, out)).as_posix(), translate=[x,sign*131,z],
-            axis=[1,0,0], angle=f"{sign*90} deg"))
-        # Use the actual cover screw centers, including their clocking.
-        sleeve = LIBRARY/"ARC"/(ARC_PARTS["A03"]+".sc")
-        for _, item in PLACEMENTS:
-            if item.get("name") != "M3x40-socket-head" or item["parent"] != "Cover - Frame":
-                continue
-            u, v, seat = item["translate"]
-            assert seat - ARC_COVER_FACE - ARC_SLEEVE_LENGTH == 3
-            commands.append(command("component.insert_design", name="ARC sleeve", reuse=True,
-                path=Path(os.path.relpath(sleeve, out)).as_posix(),
-                translate=[x+u,sign*(131-ARC_COVER_FACE),z+sign*v],axis=[1,0,0],angle=f"{sign*90} deg"))
-    for f in sorted(out.glob("Arm-*.sc")):
-        commands.append(command("component.insert_design", name=f.stem, path=f.name))
-    for name, target, yaw, pitch, distance in [
-        ("ARC - STOW", [-232,0,274], -.45,.32,980),
-        ("Twin shoulder drives", [x,0,z], -1.06,.5,810),
-        ("Hub interfaces", [x,0,z], 1.92,.34,700)]:
-        camera = dict(target=target, yaw=yaw, pitch=pitch, distance=distance, fov=.53)
-        commands.append(command("view.save", name=name, camera=camera))
-        if name == "ARC - STOW":
-            commands.append(command("view.set_home", camera=camera))
-    return commands
+def review(model, data, names, save=None):
+    commands = [command("component.links")]
+    for name in names:
+        commands.append(
+            command(
+                "motion.play", study="Inspection", step=list(data["poses"]).index(name)
+            )
+        )
+        # Refresh both flexible drive subassemblies after moving the arm.
+        commands.append(command("joint.solve"))
+        commands.extend(
+            command("occurrence.properties", occurrence=f"{part}:{side}")
+            for side in (1, 2)
+            for part in ("Load", "Crank")
+        )
+    results = run(
+        model.parent, commands, model.parent.parent / "review.json", model, save
+    )
+    links = results[0]["links"]
+    if len(links) != len(document(model)["links"]) or any(
+        not p["found"] or p["changed"] for p in links
+    ):
+        raise ValueError("Missing or stale arm links")
+    for i, name in enumerate(names):
+        check_frame(data, name, results[1 + 6 * i : 7 + 6 * i])
+    print(
+        f"{len(links)} links current, {len(names)} poses checked including both drive inputs and outputs."
+    )
+
+
+def stage(model, folder=STAGE):
+    # Copy only the linked documents. Preserve relative paths and test portability.
+    pending = [model, *(ROOT / "Library" / name for name in MODULES)]
+    copied = set()
+    while pending:
+        source = pending.pop()
+        if source in copied:
+            continue
+        dest = folder / source.relative_to(ROOT)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, dest)
+        copied.add(source)
+        for link in document(source).get("links", {}).values():
+            pending.append((source.parent / link["path"]).resolve())
+    return folder / model.relative_to(ROOT)
+
+
+def build(data):
+    folder = stage(ROOT / "cad/J65.sc").parent
+    commands = assembly(data)
+    copied = set()
+    for item in commands:
+        if item["command"] != "component.insert_design":
+            continue
+        path = item["params"]["path"]
+        if path in copied:
+            continue
+        copied.add(path)
+        src = (ROOT / "cad" / path).resolve()
+        src.relative_to(ROOT)
+        dest = folder / path
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, dest)
+    model = folder / "ARC.sc"
+    output = run(folder, commands, STAGE / "solids.json", save=model, measure=True)
+    bodies = output["bodies"]
+    if len(bodies) != 556 or not all(b["closed"] for b in bodies):
+        raise ValueError("Rev M requires 556 closed solids")
+    print("556 closed solids")
+    return model
+
+
+def main():
+    data = json.loads(LAYOUT.read_bytes())
+    parser = argparse.ArgumentParser(description=__doc__)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument(
+        "--build", action="store_true", help="rebuild under build/arm and review"
+    )
+    group.add_argument(
+        "--review", action="store_true", help="review the saved arm (default)"
+    )
+    group.add_argument(
+        "--pose", choices=list(data["poses"]), help="save a solved inspection copy"
+    )
+    args = parser.parse_args()
+    model = build(data) if args.build else stage(MODEL, ROOT / "build/arm-review")
+    if args.pose:
+        output = model.with_name(args.pose + ".sc")
+        review(model, data, [args.pose], output)
+        print(output)
+    else:
+        live_links(model.with_name("J65.sc"))
+        review(model, data, list(data["poses"]))
+        print(model)
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--arm", type=Path, default=ROOT.parent/"arc-engineer-arm")
-    args = parser.parse_args()
-    verify_revision()
-    arm = args.arm.resolve()
-    for run in range(1, 10000):
-        out = ROOT/"build"/f"rev-{REVISION}"/f"ARC-{run:03}"
-        if not out.exists():
-            break
-    out.mkdir(parents=True)
-    print(out, flush=True)
-    export_reference(arm, out)
-    pose = json.loads((out/"pose.json").read_bytes())
-    name = "ARC-Rev"+REVISION
-    bodies = native(out, name, stow(out, pose))
-    assert len(bodies) == pose["solids"] + 2*(1+6+ACTIVE.body_count)
-    print(out/(name+".sc"), len(bodies), "closed solids")
+    main()

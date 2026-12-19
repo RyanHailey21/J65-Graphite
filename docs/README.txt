@@ -53,14 +53,19 @@ default CLI still generates the CAD files. Revisions K through M used SolidCraft
 
 Rev M shoulder inspection
 
-Run python tools/arc.py with arc-engineer-arm at da6bff2 beside this
-checkout. The printed cycloidal arm with four-bar gripper supplies 266
-retained solids. Two 138-solid actuators and two frames with six sleeves each
-bring the total to 556. Use Twin shoulder drives in ARC-RevM.sc.
+Open cad/ARC.sc. The printed arm with four-bar gripper supplies 266 retained
+solids. Two 138-solid actuators and two frames with six sleeves each bring
+the total to 556. Use Twin shoulder drives for a close-up. Run
+python tools/arc.py --review to check the 17 groups and both 60:1 drives at
+14 named poses. These comparisons use the printed ARC model at da6bff2.
+The STOW comparison matched all solid centers and volumes to within
+0.00001 mm and 0.00001 mm³ of the Rev M assembly.
 
 At STOW, SolidCraft checked both frames, sleeves, P04s and P09s against the rest
-of the assembly. All 361 candidate pairs cleared with none skipped.
-The ARC geometry check also found no overlap above 0.0001 mm³ between
+of the translated assembly. The 0.67.1 inspection timed out. The read-only
+0.66.0 check matched all 556 solid centers and volumes, and completed all
+361 candidate pairs with no overlaps or skipped pairs.
+The original Rev M ARC geometry check found no overlap above 0.0001 mm³ between
 the new mounts and retained arm at its 14 named poses. This excludes
 wiring, tool access and motion between poses. Repeat on any change
 to the arm, frames or interfaces. The actuator sweep is separate.

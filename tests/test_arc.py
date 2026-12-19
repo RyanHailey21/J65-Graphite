@@ -3,8 +3,10 @@ from math import cos, hypot, pi, sin, sqrt
 from struct import iter_unpack
 import unittest
 
-from cad.drive import LIBRARY, PRINTED
-from tools.arc import ROOT, stow
+import json
+from cad.drive import LIBRARY, ACTIVE
+from cad.arm import assembly, LAYOUT
+from tools.arc import ROOT, MODEL
 from tools.parts import document, placements
 
 
@@ -29,7 +31,7 @@ class ArcInterfaces(unittest.TestCase):
                   if p["name"] == "M3x40-socket-head" and p["translate"][2] == 71}
         self.assertEqual(len(screws), 6)
         for side in "LR":
-            frame = document(LIBRARY / "ARC" / f"Shoulder-{side}.sc")
+            frame = document(LIBRARY / "Arm/Parts" / f"Shoulder-{side}.sc")
             for diameter, start in [(3.4, 67), (6.6, 71)]:
                 holes = {tuple(round(v, 4) for v in f["base"]) for f in frame["features"]
                          if f.get("radius") == f"({diameter} mm) / 2"
@@ -40,7 +42,7 @@ class ArcInterfaces(unittest.TestCase):
         from tools.revision import print_events
         line = "| date | A01-A03-x6-P04-P09.gcode | " + "a"*64 + " | Sliced | - | - | - | - |"
         self.assertEqual(print_events(line)[0]["parts"], ["A01"]+["A03"]*6+["P04","P09"])
-        commands = stow(ROOT, dict(shoulder=[-160, 215], angles=[160, 10]))
+        commands = assembly(json.loads(LAYOUT.read_bytes()))
         sleeves = [c["params"]["translate"] for c in commands if c["params"].get("name") == "ARC sleeve"]
         for sign in (-1, 1):
             group = [(x,z) for x,y,z in sleeves if y == sign*78]
@@ -53,12 +55,46 @@ class ArcInterfaces(unittest.TestCase):
                          {(r,z) for r in (1.7,5.3) for z in (0,15)})
 
     def test_opposed_hubs(self):
-        commands = stow(ROOT, dict(shoulder=[-160, 215], angles=[160, 10]))
-        carriers = {p["parent"]: p["matrix"] for c in commands
-                    if (p := c["params"]).get("name") == PRINTED["P09"]}
-        for joint, sign, angle in [("J1", -1, 20), ("J2", 1, 10)]:
-            m = carriers[joint]
-            self.assertEqual(m[3::4], [-160, sign*131, 215])
-            self.assertEqual(m[2::4], [0, -sign, 0])
-            self.assertAlmostEqual(m[0], cos(angle*pi/180))
-            self.assertAlmostEqual(m[1], -sin(angle*pi/180))
+        commands = assembly(json.loads(LAYOUT.read_bytes()))
+        drives = [c["params"] for c in commands if c["params"].get("flexible")]
+        links = [c["params"] for c in commands if c["command"] == "joint.motion_link"]
+        self.assertEqual(len(drives), 2)
+        for i, sign, angle in [(0, -1, 20), (1, 1, 10)]:
+            self.assertEqual(drives[i]["path"], "J65.sc")
+            self.assertEqual(drives[i]["translate"], [-160, sign*131, 215])
+            self.assertEqual(drives[i]["angle"], f"{sign*90} deg")
+            self.assertEqual(links[i]["ratio"], -sign*ACTIVE.ratio)
+            self.assertEqual(links[i]["offset"], -angle*ACTIVE.ratio)
+
+    def test_linked_arm(self):
+        data = json.loads(LAYOUT.read_bytes())
+        parts = data["parts"]
+        self.assertEqual((len(parts), sum(p["solids"] for p in parts)), (206, 266))
+        self.assertEqual(len(data["poses"]), 14)
+        self.assertEqual(len(data["poses"]["STOW"]["frames"]), 17)
+        sources = {p["path"] for p in parts}
+        self.assertEqual(len(sources), 92)
+        saved = document(MODEL)
+        links = saved["links"]
+        expected = [c["params"] for c in assembly(data) if c["command"]=="component.insert_design"]
+        placements = [o for o in saved["occurrences"] if str(o["component"]) in links]
+        parents = {c["id"]: c["name"] for c in saved["components"]}
+        self.assertEqual((len(links), len(placements)), (97, 222))
+        self.assertEqual(len(expected), len(placements))
+        for item, occurrence in zip(expected, placements):
+            path = links[str(occurrence["component"])]["path"]
+            self.assertEqual(path.replace(chr(92), "/"), item["path"])
+            self.assertTrue((MODEL.parent/path).is_file())
+            self.assertEqual(parents[occurrence["parent"]], item["parent"])
+            if "matrix" in item:
+                actual = [v for row in list(zip(*occurrence["transform"]))[:3] for v in row]
+                for a, b in zip(actual, item["matrix"]):
+                    self.assertAlmostEqual(a, b)
+        native = list((LIBRARY/"Arm/Parts").glob("*.sc"))
+        self.assertEqual(len(native), 49)
+        for part in native:
+            types = {f["type"] for f in document(part)["features"]}
+            self.assertNotIn("import", types, part)
+            self.assertIn("extrude", types, part)
+        self.assertEqual(len(saved["assembly"]["joints"]), 27)
+        self.assertEqual({s["name"] for s in saved["assembly"]["studies"]}, {"Donut","Pipe","Inspection"})

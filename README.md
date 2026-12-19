@@ -11,13 +11,17 @@ the crank. Both motors face outboard.
 
 ## Open the integrated arm
 
-Place the [ARC checkout](https://github.com/RyanHailey21/arc-engineer-arm/tree/da6bff2)
-beside this repo. With FreeCAD 1.1 and SolidCraft CLI installed, run
-`python tools/arc.py` and open the resulting `ARC-RevM.sc` in its generated
-folder. The ARC exporter reads the printed arm at STOW. SolidCraft links
-both actuators, the [frames and twelve sleeves](Library/ARC) to the library.
-Use **Twin shoulder drives** for a close-up. The arm view is static.
-Use **Joint** in the single actuator for the geared motion study.
+Open [cad/ARC.sc](cad/ARC.sc) in SolidCraft with the repository folder layout intact.
+It links [J65.sc](cad/J65.sc) twice. Rev M remains the physical baseline.
+The full printed arm and four-bar gripper are editable from this checkout.
+Use **Twin shoulder drives** or **Gripper** for detail.
+
+- **Donut** and **Pipe** play the task sequences. **Inspection** steps through 14 poses.
+- `python tools/arc.py --pose DONUT_PICK` saves a solved inspection copy under
+  `build/arm-review/cad/`. Use this for gearbox inspection. Playback alone can leave
+  the nested drives at the previous position in SolidCraft 0.67.1.
+- `python tools/arc.py --review` checks the saved links, arm poses and drive angles.
+  [Editing and rebuild instructions](Library/README.md#arc-arm) cover the library and layout.
 
 ![Shoulder interfaces](docs/Shoulders.png)
 
@@ -25,7 +29,7 @@ The assembly spans 353.2 mm including the rear screws, before cables.
 Confirm chassis clearance, access, frame stiffness, hex fit and retention
 before powered work. The 14 sampled ARC poses and 41 actuator positions
 do not establish continuous clearance or a torque rating. Keep power off.
-The ARC source still uses its original drive ratio and control assumptions.
+The original ARC controls still assume the previous gearing.
 
 ## Design requirements
 

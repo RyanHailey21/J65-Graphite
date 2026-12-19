@@ -18,3 +18,27 @@ See [assembly checks](../Print/README.md#assembly-checks-with-power-isolated).
 Run `python tools/parts.py` to check placement, source fingerprints and
 inventory. Use `--refresh` to update the CSV after a reviewed rebuild.
 Use `--package` to bundle the assembly and its links and test the extracted copy.
+
+## ARC arm
+
+Open [ARC.sc](../cad/ARC.sc). Edit the 49 custom designs in [Arm/Parts](Arm/Parts).
+[Arm/Catalog](Arm/Catalog) holds 45 purchased-part envelopes. These retain imported
+solids. Converted sketches preserve geometry, with no guarantee of the original
+design constraints. Source densities are estimates, including effective print
+densities. They do not establish measured mass or structural properties.
+
+The two editable shoulder frames match the sealed Rev M copies in [ARC](ARC).
+Leave the sealed copies intact. Both sides still share its Sleeve.sc. The drives
+share [J65.sc](../cad/J65.sc) and the actuator library above.
+
+Edit placements, axes, limits and named poses in [arm.json](../cad/arm.json).
+The matrices use row-major 3 × 4 transforms in mm. STOW defines the initial
+groups. The other frames are independent checks against the source arm.
+[arm.py](../cad/arm.py) assembles the mechanism and studies. Run
+`python tools/arc.py --build` and inspect `build/arm/cad/ARC.sc`.
+Copy the reviewed assembly to `cad/ARC.sc` and run
+`python tools/arc.py --review` on the saved file. Keep the relative library paths.
+Any physical changes require a new revision and new evidence.
+
+[Source conversion](../tools/migration/README.md) is for reproducing the original
+import only. Normal editing and review use SolidCraft and Python.
