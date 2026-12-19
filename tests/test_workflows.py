@@ -1,7 +1,13 @@
+import hashlib
+import io
+import json
+import runpy
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from tools.print_status import record, save_status, update
 
@@ -21,6 +27,60 @@ class PrintLog(unittest.TestCase):
         self.assertEqual(matches, {"steve"})
         self.assertIn("12.34 g | Printing 37% at T2", log)
         self.assertEqual(log, record(log, "sent", self.path, "Steve", "T3"))
+
+    def test_fit_receipt_and_refresh(self):
+        from tools.revision import print_events
+        log = record("<!-- end print events -->\n", "sliced", self.path, None, "T1", fit=True)
+        receipt = dict(printer="steve", state="Printing", file=self.path.name,
+                       sha256=hashlib.sha256(self.path.read_bytes()).hexdigest(),
+                       bytes=self.path.stat().st_size)
+        for key in receipt:
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                record(log, "sent", self.path, "Steve", "T2", fit=True,
+                       receipt={**receipt, key: "incorrect"})
+        sent = record(log, "sent", self.path, "Steve", "T2", fit=True, receipt=receipt)
+        self.assertIn("Printing at T2", sent)
+        refreshed, matched = update(sent, "Steve Printing - - 7% part one.gcode", "T3")
+        self.assertEqual(matched, {"steve"})
+        self.assertIn("Printing 7% at T3", refreshed)
+        self.assertEqual(print_events(refreshed), [])
+        self.assertEqual(record(refreshed, "sent", self.path, "Steve", "T4",
+                                fit=True, receipt=receipt), refreshed)
+        self.path.write_text("different slice")
+        with self.assertRaisesRegex(ValueError, "matching standalone"):
+            record(log, "sent", self.path, "Steve", "T2", fit=True)
+
+    def test_newer_production_job_beats_fit_table(self):
+        log = record(self.log, "sliced", self.path, None, "T2", fit=True)
+        log = record(log, "sent", self.path, "Steve", "T3", fit=True)
+        part = self.path.with_name("P01.gcode")
+        part.write_text("G28")
+        log = record(log, "sent", part, "Steve", "T4")
+        self.assertEqual(update(log, "Steve Printing - - 5% part one.gcode", "T5"), (log, set()))
+        self.assertEqual(update(log, "Steve Printing - - 7% P01.gcode", "T5")[1], {"steve"})
+
+    def test_start_hook_reads_status_after_waiting_for_receipt(self):
+        log = record("<!-- end print events -->\n", "sliced", self.path, None, "T1", fit=True)
+        receipt = dict(printer="steve", state="Printing", file=self.path.name,
+                       sha256=hashlib.sha256(self.path.read_bytes()).hexdigest(),
+                       bytes=self.path.stat().st_size)
+
+        class ReceiptStream(io.StringIO):
+            def read(stream):
+                # A different job was logged while OctoPrint checked the start.
+                read_status.return_value += "\nOperator checked Saed.\n"
+                return super().read()
+
+        argv = ["print_status.py", "--local", "sent", str(self.path),
+                "--printer", "Steve", "--fit", "--from-ender"]
+        with (patch.object(sys, "argv", argv),
+              patch.object(sys, "stdin", ReceiptStream(json.dumps(receipt))),
+              patch.object(Path, "read_text", return_value=log) as read_status,
+              patch.object(Path, "write_text") as write_status,
+              patch("tools.revision.verify_revision")):
+            runpy.run_path(str(Path(__file__).resolve().parents[1] / "tools/print_status.py"),
+                           run_name="__main__")
+        self.assertIn("Operator checked Saed.", write_status.call_args.args[0])
 
     def test_only_latest_transfer(self):
         second = self.path.with_name("second.gcode")

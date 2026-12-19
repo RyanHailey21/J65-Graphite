@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import json
 import re
 import shutil
 import subprocess
@@ -9,11 +10,18 @@ from datetime import datetime
 from pathlib import Path
 
 report = Path(__file__).resolve().parents[1] / "Print" / "STATUS.md"
+FIT_END = "<!-- end standalone fit jobs -->"
+FIT_TABLE = """## Standalone fit jobs
+
+Local time | File | SHA-256 | Event | Printer | Estimate | Filament | Last observed
+--- | --- | --- | --- | --- | --- | --- | ---
+""" + FIT_END
 
 
 def latest_jobs(rows):
     """Index the last confirmed transfer per printer, including pre-log plates."""
     jobs = {}
+    latest = {}
     for i, row in enumerate(rows):
         cells = [part.strip() for part in row.strip("|").split("|")]
         if (
@@ -23,7 +31,11 @@ def latest_jobs(rows):
         ):
             jobs[cells[0].casefold()] = (match[1], i, 3)
         if len(cells) == 8 and cells[3] in {"Sent", "Restarted"}:
-            jobs[cells[4].casefold()] = (cells[1].strip("`"), i, 2)
+            printer = cells[4].casefold()
+            # Production and fit tables are separate, each in event order.
+            if cells[0] >= latest.get(printer, ""):
+                jobs[printer] = (cells[1].strip("`"), i, 2)
+                latest[printer] = cells[0]
     return jobs
 
 
@@ -64,8 +76,10 @@ def update(markdown, output, stamp):
     return "\n".join(rows) + "\n", matched
 
 
-def record(markdown, event, path, printer, stamp):
-    marker = "<!-- end print events -->"
+def record(markdown, event, path, printer, stamp, *, fit=False, receipt=None):
+    marker = FIT_END if fit else "<!-- end print events -->"
+    if fit and marker not in markdown:
+        markdown = markdown.rstrip() + "\n\n" + FIT_TABLE + "\n"
     if markdown.count(marker) != 1:
         raise ValueError("Missing or duplicate print events marker")
     if not path.name.lower().endswith((".gcode", ".gcode.3mf", ".bgcode")):
@@ -101,12 +115,26 @@ def record(markdown, event, path, printer, stamp):
     )
     estimate = duration[1].strip() if duration else "-"
     grams = weight[1] + " g" if weight else "-"
+    if receipt is not None:
+        expected = dict(printer=printer.casefold(), file=path.name, state="Printing",
+                        sha256=digest.hexdigest(), bytes=path.stat().st_size)
+        if receipt != expected:
+            raise ValueError("OctoPrint receipt does not match printer, file or contents. Do not resend.")
     before, after = markdown.split(marker)
+    # Without the leading pipe these GitHub table rows never enter the
+    # numbered production evidence parser. Match both filename and hash.
+    if fit and event == "sent":
+        identity = f"| `{path.name}` | {digest.hexdigest()} | Sliced |"
+        if not any(identity in line and not line.startswith("|")
+                   for line in before.rsplit("## Standalone fit jobs\n", 1)[-1].splitlines()):
+            raise ValueError("Missing matching standalone slice. Do not resend the job.")
     details = f"| `{path.name}` | {digest.hexdigest()} | {event.title()} | {printer or '-'} | {estimate} | {grams} |"
     last = before.rstrip().rpartition("\n")[2]
     if last.rsplit("|", 2)[0].endswith(details[:-1]):
         return markdown
-    return f"{before}| {stamp} {details} - |\n{marker}{after}"
+    prefix = "" if fit else "| "
+    state = f"Printing at {stamp}" if receipt is not None else "-"
+    return f"{before}{prefix}{stamp} {details} {state} |\n{marker}{after}"
 
 
 def refresh(old, stamp):
@@ -171,15 +199,28 @@ if __name__ == "__main__":
         command = commands.add_parser(name)
         command.add_argument("file", type=Path)
         command.add_argument("--printer", required=name == "sent")
+        command.add_argument("--fit", action="store_true", help="Standalone fit plate outside production evidence")
+        if name == "sent":
+            command.add_argument("--from-ender", action="store_true", help="Verify a lab Ender start receipt from stdin")
     args = parser.parse_args()
-    stamp = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M %z")
-    old = report.read_text(encoding="utf-8")
     if args.event:
         try:
-            new = record(old, args.event, args.file, args.printer, stamp)
+            receipt = None
+            if getattr(args, "from_ender", False):
+                receipt = json.load(sys.stdin)
+                if not isinstance(receipt, dict):
+                    raise ValueError("Expected an Ender start receipt")
+            # The upload can block the receipt stream. Read the log after
+            # it arrives so updates during the upload survive.
+            old = report.read_text(encoding="utf-8")
+            stamp = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M %z")
+            new = record(old, args.event, args.file, args.printer, stamp,
+                         fit=args.fit, receipt=receipt)
         except (ValueError, OSError) as exc:
-            parser.error(str(exc))
+            parser.error(f"{exc}. Check the live job before any retry. Never resend to repair a log.")
     else:
+        old = report.read_text(encoding="utf-8")
+        stamp = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M %z")
         new = refresh(old, stamp)
     if new != old:
         try:

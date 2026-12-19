@@ -80,9 +80,20 @@ For a read-only printer check, query the native status tool directly. Use
 `--local` before a subcommand for a private update. If publication fails,
 check Git and publish only the pending status change. Never resend a job to
 fix a tracking error.
-Record standalone fit jobs without registered IDs in a separate section of
-`Print/STATUS.md`. Include the filename, SHA-256, slice estimate and confirmed
-printer state. Refresh these jobs by matching the live filename directly.
+For standalone fit jobs without registered IDs, add `--fit` to both hooks.
+This keeps them separate from Rev M production and supports normal refresh.
+For lab Enders, inspect `erb335-printers preflight FILE --material PETG`
+with the actual material and both previews. After authorization and on-site
+checks, pipe the confirmed start receipt directly into the sent hook, e.g.
+
+```powershell
+erb335-printers upload steve FILE --print --material PETG --sha256 DIGEST |
+    python tools/print_status.py sent FILE --printer Steve --from-ender --fit
+```
+
+Use the reviewed digest. Omit `--fit` for numbered production jobs. If
+either command fails, check live status and the log before taking action.
+Never repeat an upload to repair a missing receipt or failed push.
 
 For live SolidCraft work, use native MCP in the existing session and check
 the active document before editing. CLI rebuilds run in a separate process.
