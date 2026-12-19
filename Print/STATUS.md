@@ -14,6 +14,7 @@ Rev L carriers and Rev M frames with six A03 sleeves each. PLA is for fit only.
 | 2026-12-17 22:13 -0600 | `J65-M-K1SE-PLA-PEO-A02-A03-x6-P04-P09.gcode` | 23926a9a770b1ec3814f345de3a1461fc07ad1385a6b5c1eaab023b1a28dbd21 | Sliced | - | 4h 41m 43s | 134.62 g | - |
 | 2026-12-17 22:14 -0600 | `J65-M-K1SE-PLA-PEO-C-P01.gcode` | ee1767b97ce5fef1f2a5e3724700173602a47e8a62843d99e829c7d5b6cbd190 | Sliced | - | 1h 49m 5s | 52.72 g | - |
 | 2026-12-17 22:15 -0600 | `J65-M-K1SE-PLA-PEO-D-P02-P03-P06-P07-P08-P11-P12-x12.gcode` | 8ac1a4f08f728b9593996d9e3813c62c5dc02f6929ff180f28db276ff5adf4c5 | Sliced | - | 2h 44m 47s | 85.90 g | - |
+| 2026-12-19 11:44 -0600 | `J65-M-P02-P03-P06-P07-P08-P09-P11-P12-x12-A03-x6-PLA-Kate.gcode` | f5f731e2e0f902858c9fee3862901036274675e0c78292ca6cc3ccc1afda2eb7 | Sliced | - | 8h 40m 15s | 94.80 g | - |
 <!-- end print events -->
 
 ## Inspection log
