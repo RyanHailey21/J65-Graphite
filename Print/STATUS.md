@@ -17,3 +17,9 @@ Rev L carriers and Rev M frames with six A03 sleeves each. PLA is for fit only.
 <!-- end print events -->
 
 ## Inspection log
+
+## Temporary bench prints
+
+- 2026-12-18 20:31 -0600 · Sliced `J65-M-Bench-6806-Single-Inner-Outer-PLA-Saed.gcode` for one 6806ZZ. Inner and outer adapters only, PLA, 1h 32m 51s, 15.17 g.
+  SHA-256 `23cdcdb521b89f5a45937c143d4c3e65a4db90e4b87a236d608ff52dad46f6b8`.
+- 2026-12-18 20:31 -0600 · Sent to Saed. OctoPrint confirmed the active file. Outside the Rev M production count.
