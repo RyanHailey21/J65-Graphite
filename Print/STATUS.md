@@ -16,6 +16,7 @@ Rev L carriers and Rev M frames with six A03 sleeves each. PLA is for fit only.
 | 2026-12-17 22:15 -0600 | `J65-M-K1SE-PLA-PEO-D-P02-P03-P06-P07-P08-P11-P12-x12.gcode` | 8ac1a4f08f728b9593996d9e3813c62c5dc02f6929ff180f28db276ff5adf4c5 | Sliced | - | 2h 44m 47s | 85.90 g | - |
 | 2026-12-19 11:44 -0600 | `J65-M-P02-P03-P06-P07-P08-P09-P11-P12-x12-A03-x6-PLA-Kate.gcode` | f5f731e2e0f902858c9fee3862901036274675e0c78292ca6cc3ccc1afda2eb7 | Sliced | - | 8h 40m 15s | 94.80 g | - |
 | 2026-12-19 11:50 -0600 | `J65-M-P02-P03-P06-P07-P08-P09-P11-P12-x12-A03-x6-PLA-Kate-B0.gcode` | af49102aebaae85f61b4f0f959ca17dd5a24688d697317043e7117ccbced3532 | Sliced | - | 8h 21m 55s | 91.99 g | - |
+| 2026-12-19 11:51 -0600 | `J65-M-P02-P03-P06-P07-P08-P09-P11-P12-x12-A03-x6-PLA-Kate-B0.gcode` | af49102aebaae85f61b4f0f959ca17dd5a24688d697317043e7117ccbced3532 | Sent | Kate | 8h 21m 55s | 91.99 g | Printing at 2026-12-19 11:51 -0600 |
 <!-- end print events -->
 
 ## Inspection log
