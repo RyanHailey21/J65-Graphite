@@ -22,11 +22,14 @@ Keep Markdown instructions brief. Use fresh analysis inputs for each geometry re
 The parent Codex agent must use the `$astra-harness-audit` skill before
 baseline or release commits and major revision handoffs, after material
 Codex or engineering-tool upgrades, after repeated workflow failures,
-and when explicitly requested. At the first major checkpoint use a
+during scheduled maintenance passes, and when explicitly requested. At the
+first major checkpoint use a
 comprehensive baseline if none has been completed in this checkout.
 Otherwise use a focused audit. Run once per checkpoint when changes are
 ready, before Sol review; skip routine printer/status tasks and minor edits.
-Reviewers must never invoke the audit recursively.
+Reviewers must never invoke the audit recursively. Scheduled maintenance
+follows the skill's scheduled maintenance reference, including its no-change
+skip rule and isolation constraints.
 
 Neon actively makes improvements in a detached audit worktree. The parent
 inspects and integrates only verified changes, reruns affected checks and
