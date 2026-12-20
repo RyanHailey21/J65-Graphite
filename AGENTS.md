@@ -108,8 +108,16 @@ the active document before editing. CLI rebuilds run in a separate process.
 When the first staged CAD preview is usable, open it in the existing live
 session and frame the changed area before waiting for release checks.
 Confirm the active path with `document.list`. If the configured MCP server
-misses the desktop session, use `solidcraft-cli mcp --connect` with the
-enabled local listener. Report if the live preview is unavailable.
+misses the desktop session or cannot open an authorized staged folder,
+connect to the enabled local listener with
+`solidcraft-cli mcp --connect 127.0.0.1:PORT --allow-path STAGE`.
+Open the stage directly. Avoid copying designs into another preview folder.
+Activate each superseded clean preview and close it with `document.close`,
+the expected ID and `discard=false`. Keep dirty and unrelated tabs. Recheck
+the active path with `document.list`. Reuse the current staging folder when
+closed. For approved cleanup, retire superseded generated folders after
+their tabs are closed. Keep physical build records and release evidence.
+Report if the live preview is unavailable.
 Save inspection views in a staged copy under `build/`. Saving visibility
 changes in `cad/J65.sc` changes the sealed assembly hash.
 Use SolidCraft's native MCP or CLI for CAD, assemblies, exploded views, sections,
@@ -130,7 +138,16 @@ Preserve existing links. See Library/README.md for fit-model limits.
 
 ## Integrated arm
 
-Open cad/ARC.sc for the full printed arm. Both drives reference cad/J65.sc.
+Keep cad/ARC.sc as the Rev M physical baseline. Use `python tools/printed_arm.py`
+for the current prototype or add `--wrist` for the two gripper plates.
+The builder owns placement, supports, analysis slices and packaging. Open
+the resulting 3MF as a project. Reuse `--slice-only` for staged meshes
+after profile changes. Do not dispatch the comparison G-code.
+For ARC lab prints, run `python tools/arm_lab.py` for transfer history and
+`--prepare next` for the next unsent group. Add `--local` to record slices
+without a Git commit or push. Use `--verify` for temporary checks without
+logging. Follow the ERB preview, on-site and receipt steps above.
+Sent does not confirm a usable print.
 For arm edits, follow Library/README.md from staging through saved-file review.
 Repeat the arm checks after changing either drive or its interfaces.
 Keep the sealed Rev M evidence in Library/ARC. The source converter under

@@ -61,6 +61,10 @@ The K1 SE PLA left plate with P04 and P09 drops from 153.77 g to 136.15 g.
 
 | Task | Command |
 | --- | --- |
+| Build, check and slice the [printed arm prototype](Library/README.md#arc-07--printed-arm-and-wrist) | `python tools/printed_arm.py` |
+| Rebuild only the two wrist plates | `python tools/printed_arm.py --wrist` |
+| Refresh analysis slices from existing plates | `python tools/printed_arm.py --slice-only` |
+| Check the [ERB arm print order](Library/README.md#erb-335-fit-plates) and prior transfers | `python tools/arm_lab.py` |
 | Verify the [parts library](Library/README.md) and [inventory](reports/Parts.csv) | `python tools/parts.py` |
 | Verify recorded evidence and generate the revision manifest | `python check.py -q` |
 | Replay 41 saved poses (motion only) | `python check.py --review` |
