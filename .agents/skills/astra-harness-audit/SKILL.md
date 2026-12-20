@@ -1,6 +1,6 @@
 ---
 name: astra-harness-audit
-description: Invoke Gemini Neon to actively improve Graphite's CAD representations, codebase and Astra harness at major review checkpoints, tooling upgrades scheduled maintenance or explicit requests; integrate verified fixes.
+description: Invoke Gemini Neon to actively improve Graphite's CAD representations, codebase and Astra harness at major review checkpoints, tooling upgrades, scheduled maintenance or explicit requests; integrate verified fixes.
 ---
 
 # Invoke and integrate Neon
