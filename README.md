@@ -115,6 +115,17 @@ headless conversations can be inspected in Agent View where supported.
 Do not commit archives. Routine print updates and Git commands outside
 Codex do not trigger the review workflow.
 
+### Scheduled maintenance
+
+After a successful manual audit, create a local Codex scheduled task using
+the [scheduled maintenance instructions](.agents/skills/astra-harness-audit/references/scheduled-maintenance.md).
+The recommended schedule is daily at 9 AM local time, with a broader
+Monday pass. Use a dedicated worktree; check updates daily and invoke Neon
+only when actionable changes warrant it or during the broader weekly pass.
+Report archive and worktree paths, and never install or publish unattended.
+The Windows host and ChatGPT desktop app must be running. Creating a
+repository skill does not itself register the scheduled task.
+
 ## Controller selection
 
 Run `python headroom.py` for the sensitivity comparison over the moving efficiency table.
