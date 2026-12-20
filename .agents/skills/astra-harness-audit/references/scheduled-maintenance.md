@@ -1,5 +1,9 @@
 # Scheduled Neon maintenance
 
+This is the optional Codex-initiated alternative. Prefer the
+[Antigravity-owned sidecar](antigravity-sidecar.md) for directly scheduled
+Neon audits followed immediately by Astra. Do not enable both schedules.
+
 Use from a project-scoped Codex scheduled task on the Windows host, after a
 successful manual audit and permission check. Recommended: daily at 9 AM
 local time, with a broad weekly pass on Mondays; adjust to when the machine is
