@@ -1,6 +1,6 @@
 ---
 name: astra-harness-audit
-description: Invoke Gemini Neon to actively improve Graphite's CAD representations, codebase and Astra harness at major review checkpoints, tooling upgrades or explicit requests; integrate verified fixes.
+description: Invoke Gemini Neon to actively improve Graphite's CAD representations, codebase and Astra harness at major review checkpoints, tooling upgrades scheduled maintenance or explicit requests; integrate verified fixes.
 ---
 
 # Invoke and integrate Neon
@@ -9,6 +9,8 @@ Use only from the parent Codex agent in J65-Graphite. Follow AGENTS.md's
 review triggers. Use a full baseline once initially, then focused change,
 upgrade or failure investigations. Do not invoke from a reviewer or repeat
 an audit of the same checkpoint. Skip trivial/status/print operations.
+For a scheduled maintenance pass, first follow [scheduled maintenance](references/scheduled-maintenance.md)
+to determine whether a focused audit is warranted.
 
 1. Inspect the task, Git status, relevant paths and existing review results.
    Supply a concise, sanitized focus with expected performance/quality gains
