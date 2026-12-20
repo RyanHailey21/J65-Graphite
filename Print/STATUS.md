@@ -56,4 +56,5 @@ Local time | File | SHA-256 | Event | Printer | Estimate | Filament | Last obser
 2026-12-20 14:17 -0600 | `ARC-07-Upper-Keyed-Ties-PLA-Kate.gcode` | f9f5ff95b8dded994aab0fb63623e8015c496b7374dcd6873d7387121ec34326 | Sliced | - | 3h 31m 8s | 46.36 g | - |
 2026-12-20 14:17 -0600 | `ARC-07-Upper-Keyed-Ties-PLA-Kate.gcode` | f9f5ff95b8dded994aab0fb63623e8015c496b7374dcd6873d7387121ec34326 | Sent | Kate | 3h 31m 8s | 46.36 g | Printing at 2026-12-20 14:17 -0600 |
 2026-12-20 14:17 -0600 | `ARC-07-Drive-Level-Rods-PLA-Saed.gcode` | 523967e6a7734344c21a1bfe857162ac06bb2d213193c116def2ed31f0875d80 | Sliced | - | 3h 21m 29s | 42.90 g | - |
+2026-12-20 14:17 -0600 | `ARC-07-Drive-Level-Rods-PLA-Saed.gcode` | 523967e6a7734344c21a1bfe857162ac06bb2d213193c116def2ed31f0875d80 | Sent | Saed | 3h 21m 29s | 42.90 g | Printing at 2026-12-20 14:17 -0600 |
 <!-- end standalone fit jobs -->
