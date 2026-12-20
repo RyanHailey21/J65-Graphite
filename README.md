@@ -80,12 +80,40 @@ use different hardware. Their FEA, prices and print instructions do not apply.
 
 ## Codex workflow review
 
-[AGENTS.md](AGENTS.md) directs Codex to call
-[sol_reviewer](.codex/agents/sol_reviewer.toml) before baseline or release
-commits and major revision handoffs. The parent reviews Sol's workflow edits
-and reruns affected checks. Routine print updates and Git commands outside
-Codex do not trigger Sol. For an extra review, ask Codex to “Run the Sol
-reviewer.”
+[AGENTS.md](AGENTS.md) instructs parent Codex to run the
+[Neon audit skill](.agents/skills/astra-harness-audit/SKILL.md) at major
+checkpoints, relevant tool upgrades and repeated workflow failures.
+Gemini Neon actively improves the CAD representations, codebase and Astra
+harness via the [Antigravity agent](.agents/agents/astra-harness-auditor.md).
+Astra reviews the candidate patch, integrates accepted improvements and
+validates them. The existing [Sol reviewer](.codex/agents/sol_reviewer.toml)
+then verifies major revisions; neither reviewer runs recursively.
+
+On the Windows execution host, install and sign in to the Antigravity CLI,
+then from the repository root verify discovery and test the runner:
+
+```powershell
+agy --version
+agy agents
+python -m unittest discover -s tests -p test_neon_audit.py
+```
+
+Confirm the local CLI recognizes the auditor and its sandbox/model flags
+before the first real audit. Start a fresh Codex conversation in Graphite
+and ask it to use `$astra-harness-audit` for the initial baseline, or run
+the isolation runner directly:
+
+```powershell
+python tools/neon_audit.py --mode baseline --focus "Improve CAD context, workflow latency and discoverability"
+```
+
+The direct command only stages a candidate in an isolated worktree; Codex
+must inspect, integrate and validate it. Review archives remain in ignored
+`build/neon-audits/`, including the full JSON response, conversation ID,
+review and patch. Open the archive from Antigravity's file panel; native
+headless conversations can be inspected in Agent View where supported.
+Do not commit archives. Routine print updates and Git commands outside
+Codex do not trigger the review workflow.
 
 ## Controller selection
 
