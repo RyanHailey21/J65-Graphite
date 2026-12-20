@@ -52,4 +52,5 @@ Local time | File | SHA-256 | Event | Printer | Estimate | Filament | Last obser
 2026-12-19 11:12 -0600 | `ARC-01-Hubs-Arm-22-PETG-Steve-W2-I10-L1.gcode` | 022869b4185f9525016b13eda0783f0d4556adecc298444ee6722347bdf3834e | Sliced | - | 16h 55m 29s | 133.24 g | - |
 2026-12-19 11:21 -0600 | `ARC-01-Hubs-Arm-22-PETG-Steve-W2-I10-L1.gcode` | 022869b4185f9525016b13eda0783f0d4556adecc298444ee6722347bdf3834e | Sent | Steve | 16h 55m 29s | 133.24 g | Printing 0% at 2026-12-19 11:34 -0600 |
 2026-12-20 14:17 -0600 | `ARC-07-Base-Locks-PETG-Steve.gcode` | 59ce45746b26b90c7bda212505a7b26db129b5e50dc2149724095f729ed9bae9 | Sliced | - | 4h 13m 58s | 55.96 g | - |
+2026-12-20 14:17 -0600 | `ARC-07-Base-Locks-PETG-Steve.gcode` | 59ce45746b26b90c7bda212505a7b26db129b5e50dc2149724095f729ed9bae9 | Sent | Steve | 4h 13m 58s | 55.96 g | Printing at 2026-12-20 14:17 -0600 |
 <!-- end standalone fit jobs -->
