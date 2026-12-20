@@ -4,7 +4,7 @@ description: Independent, evidence-led, read-only audit of the J65-Graphite Code
 mainAgent: true
 subagent: false
 model: inherit
-commandExecutionPolicy: off
+commandExecutionPolicy: "off"
 excludeDefaultComponents: true
 inheritMcp: false
 inheritCustomizations: false
