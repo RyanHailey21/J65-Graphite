@@ -117,14 +117,28 @@ Codex do not trigger the review workflow.
 
 ### Scheduled maintenance
 
-After a successful manual audit, create a local Codex scheduled task using
-the [scheduled maintenance instructions](.agents/skills/astra-harness-audit/references/scheduled-maintenance.md).
-The recommended schedule is daily at 9 AM local time, with a broader
-Monday pass. Use a dedicated worktree; check updates daily and invoke Neon
-only when actionable changes warrant it or during the broader weekly pass.
-Report archive and worktree paths, and never install or publish unattended.
-The Windows host and ChatGPT desktop app must be running. Creating a
-repository skill does not itself register the scheduled task.
+Prefer [Antigravity-owned scheduled audits](.agents/skills/astra-harness-audit/references/antigravity-sidecar.md).
+Its native sidecar starts Neon directly, then launches Astra immediately
+when there are candidate changes. The review happens in a detached
+worktree; the accepted delta, reports and logs remain in an ignored local
+archive. Neither agent automatically publishes or merges.
+
+After a successful manual audit, use a dedicated clean launcher checkout
+with both signed-in CLIs. Test the handoff and enable the sidecar in
+Antigravity's Automations view:
+
+```powershell
+python -m unittest discover -s tests -p "test_neon*.py"
+python tools/neon_sidecar.py --ref HEAD
+python tools/neon_sidecar.py --install-sidecar
+```
+
+The last command creates the disabled scheduler config, default daily at
+9 AM local time, with a broader Monday audit. It fetches remote main
+before scheduled runs; merge this configuration to main first, or use the
+documented draft-test ref. Complete the Windows smoke test before enabling.
+The [Codex-initiated schedule](.agents/skills/astra-harness-audit/references/scheduled-maintenance.md)
+is an alternative; do not enable both.
 
 ## Controller selection
 
