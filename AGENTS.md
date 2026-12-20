@@ -29,7 +29,10 @@ Otherwise use a focused audit. Run once per checkpoint when changes are
 ready, before Sol review; skip routine printer/status tasks and minor edits.
 Reviewers must never invoke the audit recursively. Scheduled maintenance
 follows the skill's scheduled maintenance reference, including its no-change
-skip rule and isolation constraints.
+skip rule and isolation constraints. For an Antigravity-initiated handoff,
+Astra must review and integrate the supplied patch in the designated review
+worktree without invoking Neon again; the completed audit already covers
+that checkpoint. Preserve the original Sol review requirements.
 
 Neon actively makes improvements in a detached audit worktree. The parent
 inspects and integrates only verified changes, reruns affected checks and
