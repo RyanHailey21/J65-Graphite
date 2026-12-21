@@ -1,6 +1,7 @@
 """Exercise patch isolation without launching a real model or touching J65."""
 from argparse import Namespace
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -11,6 +12,12 @@ from tools import neon_audit
 
 class NeonAuditTests(unittest.TestCase):
     def setUp(self):
+        # These fixtures simulate a separate agent process. An actual nested
+        # audit must still be blocked, including when the suite runs in AGY.
+        original_env = patch.dict(os.environ)
+        original_env.start()
+        self.addCleanup(original_env.stop)
+        os.environ.pop("J65_NEON_AUDIT", None)
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.repo = Path(self.temp.name) / "repo"
@@ -87,6 +94,11 @@ class NeonAuditTests(unittest.TestCase):
             neon_audit.run_audit(self.repo, self.args, "fake")
         archive = next((self.repo / "build" / "neon-audits").iterdir())
         self.assertFalse((archive / "candidate.patch").exists())
+
+    def test_recursion_guard_blocks_real_nested_invocation(self):
+        with patch.dict(os.environ, {"J65_NEON_AUDIT": "1"}), \
+                self.assertRaisesRegex(RuntimeError, "Do not invoke an audit"):
+            neon_audit.run_audit(self.repo, self.args, "fake")
 
 
 if __name__ == "__main__":

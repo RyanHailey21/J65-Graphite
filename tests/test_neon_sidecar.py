@@ -1,6 +1,7 @@
 """Fixture tests: real Git worktrees, mocked Neon and Astra processes."""
 from pathlib import Path
 import json
+import os
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -10,6 +11,10 @@ from tools import neon_audit, neon_sidecar
 
 class SidecarTests(unittest.TestCase):
     def setUp(self):
+        original_env = patch.dict(os.environ)
+        original_env.start()
+        self.addCleanup(original_env.stop)
+        os.environ.pop("J65_NEON_AUDIT", None)
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.repo = Path(tmp.name) / "repo"
@@ -81,6 +86,11 @@ class SidecarTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "already active"):
             neon_sidecar.run(self.repo, "HEAD", "fake-agy", "fake-codex")
         self.assertTrue(lock.is_dir())
+
+    def test_recursive_handoff_is_blocked(self):
+        with patch.dict(os.environ, {"J65_NEON_AUDIT": "1"}), \
+                self.assertRaisesRegex(RuntimeError, "Recursive audit prohibited"):
+            neon_sidecar.run(self.repo, "HEAD", "fake-agy", "fake-codex")
 
     def test_sidecar_config_uses_absolute_executables(self):
         config = neon_sidecar.sidecar_config(Path("C:/repo/tools/neon_sidecar.py"),
