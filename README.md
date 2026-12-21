@@ -117,6 +117,15 @@ Codex do not trigger the review workflow.
 
 ### Scheduled maintenance
 
+For maintenance and engineering work across computers, use the
+[cloud setup and handoff](docs/cloud-maintenance.md). It runs the Antigravity
+Remote Agents producer on its native remote schedule, invokes Astra on an
+owner-authored draft PR, verifies the accepted patch in an isolated offline
+job and creates a separate reviewed draft. The opt-in is disabled until the
+owner configures credentials and activation. No automated main merge.
+
+For Windows-only local maintenance:
+
 Prefer [Antigravity-owned scheduled audits](.agents/skills/astra-harness-audit/references/antigravity-sidecar.md).
 Its native sidecar starts Neon directly, then launches Astra immediately
 when there are candidate changes. The review happens in a detached

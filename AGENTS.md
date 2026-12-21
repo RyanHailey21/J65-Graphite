@@ -33,6 +33,11 @@ skip rule and isolation constraints. For an Antigravity-initiated handoff,
 Astra must review and integrate the supplied patch in the designated review
 worktree without invoking Neon again; the completed audit already covers
 that checkpoint. Preserve the original Sol review requirements.
+For the explicitly enabled Antigravity Remote Agents schedule, use the
+`graphite-cloud-audit` skill. Its narrow authorization covers one same-repo
+`neon-audit/` draft proposal, not direct changes to main. The cloud Astra
+handoff reviews it without recursively invoking Neon. All native engineering
+and safety gates remain in force.
 
 Neon actively makes improvements in a detached audit worktree. The parent
 inspects and integrates only verified changes, reruns affected checks and

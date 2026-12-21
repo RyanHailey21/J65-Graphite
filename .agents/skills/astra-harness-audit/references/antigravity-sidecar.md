@@ -1,5 +1,9 @@
 # Antigravity-owned scheduled audits
 
+For unattended operation without the Windows host, use the separate
+[cloud handoff](../../../../docs/cloud-maintenance.md) instead. Do not run
+both recurring schedules for the same repository.
+
 Preferred when Neon should initiate regular maintenance rather than Codex.
 The Antigravity desktop app's native sidecar scheduler starts the trusted
 repository runner. The runner uses the existing isolation code to invoke

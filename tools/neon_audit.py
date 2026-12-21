@@ -186,6 +186,12 @@ def main():
     try:
         agy = shutil.which("agy") or shutil.which("agy.exe")
         if not agy:
+            # The official Linux installer uses this location; cloud setup
+            # and task shells need not share their exported PATH.
+            installed = Path.home() / ".local" / "bin" / "agy"
+            if installed.is_file() and os.access(installed, os.X_OK):
+                agy = str(installed)
+        if not agy:
             raise RuntimeError("Install/sign in to Antigravity CLI on the execution host first")
         root = Path(os.fsdecode(git(Path.cwd(), "rev-parse", "--show-toplevel")).strip())
         run_audit(root, args, agy)
