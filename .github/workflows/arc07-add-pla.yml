@@ -1,0 +1,37 @@
+name: ARC-07 PLA upload
+on:
+  push:
+    branches: [automation/arc-07-prusa-pla]
+    paths:
+      - Print/ARC-07/PLA/PLA-SHA256SUMS.txt
+      - .github/workflows/arc07-add-pla.yml
+      - tools/arc07_add_pla.py
+
+permissions: {}
+concurrency:
+  group: arc07-add-pla
+  cancel-in-progress: false
+
+jobs:
+  append:
+    if: github.repository == 'RyanHailey21/J65-Graphite'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Download the exact reviewed artifact from run 50845710047
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17457032520/zip" > pla.zip
+          echo 'a80c410a5f82eee3b4154b960b248545f6b5fd496772d00c7845411c848f74f5  pla.zip' | sha256sum -c -
+          unzip -q pla.zip -d build/pla
+      - name: Check reviewed hashes and append only missing PLA files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -m tools.arc07_add_pla build/pla --upload
