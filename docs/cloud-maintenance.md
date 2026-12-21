@@ -18,8 +18,11 @@ below succeed. Leave the API workflow repository variable
 
 1. At https://chatgpt.com/codex/ create a private `J65-Graphite Cloud`
    environment attached to this repo and `main`. Use the setup command
-   `bash tools/setup_graphite_cloud.sh codex-native` and publish it. It
-   verifies the offline baseline without installing AGY or changing auth.
+   `bash tools/setup_graphite_cloud.sh codex-cad` and publish it after the
+   CAD smoke checks below pass. It installs the pinned Python project
+   dependencies into a user-local Python 3.12 virtual environment and
+   the latest stable official SolidCraft CLI for Linux. For offline-only
+   review, use `codex-native` instead. Neither mode installs AGY or changes auth.
    Enable native automatic PR review in Codex's code review settings.
 2. At https://antigravity.google.com/ open/create the remote project and
    attach this repo. Connect GitHub as the repository owner; use Request
@@ -41,6 +44,52 @@ below succeed. Leave the API workflow repository variable
    AGY must be able to reach the official npm registry and ChatGPT sign-in
    and Cloud endpoints. Do not turn on unrestricted networking to fix an
    authentication failure.
+
+### Headless SolidCraft
+
+The CAD lane resolves the latest stable release from the official
+[Tangency Labs releases](https://github.com/tangency-labs/solidcraft/releases),
+verifies the exact Linux CLI archive against the release asset SHA-256,
+and records the installed version and checksum outside the repository.
+It does not use a Python wrapper as the CLI. Existing Rev M evidence records
+the historical engineering tool version; new releases must pass native
+checks before being relied on. Allow HTTPS to `api.github.com`,
+`github.com` and the official release CDN `release-assets.githubusercontent.com`
+during setup and in CAD tasks that refresh the CLI. Allow PyPI package
+hosts during setup. No model API keys are needed.
+
+Configure the published environment start skill to run the following before
+each CAD task (not during an in-progress design change). The version check
+fails closed if the latest release cannot be verified; do not silently use
+an older build. Ensure the paths are available in subsequent command
+shells through the environment configuration or use the explicit export.
+
+```bash
+export PATH="$HOME/.local/share/graphite-python/bin:$HOME/.local/bin:$PATH"
+python3 tools/graphite_cloud_solidcraft.py
+solidcraft-cli --version
+solidcraft-cli skill
+python3 check.py -q
+python3 tools/parts.py
+python3 tools/arc.py --review
+```
+
+Run the full native checks at initial environment qualification and after
+each SolidCraft upgrade; reuse their observed results for subsequent tasks
+on the same version and commit. For the non-destructive preview, inspect
+`solidcraft-cli snapshot --help` first:
+
+```bash
+mkdir -p build/cloud-review
+solidcraft-cli snapshot cad/ARC.sc --out build/cloud-review/ARC.png --view iso
+```
+
+Keep the preview and staged assembly under ignored `build/`, and verify
+that the sealed CAD and release files remain unchanged. If the renderer or
+native checks fail, report the exact blocker; offline CI is not a native
+CAD validation. Do not publish an environment as CAD-ready if they fail.
+A previously published filesystem does not automatically advance to the
+latest CLI without the start-skill refresh or an environment update.
 
 ### Authentication persistence experiment (no API key)
 
