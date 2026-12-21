@@ -37,13 +37,13 @@ below succeed. Leave the API workflow repository variable
    The script requires Node/npm and access to the official registry. If an
    already installed newer compatible CLI is used, the wrapper checks its
    actual `exec --help` options (including --env or --cloud-env).
-3. Keep internet permissions narrow. Codex Cloud must be able to fetch the
-   public PR metadata/diff from `api.github.com` at the exact pinned SHAs;
-   this deliberately uses read-only unauthenticated access for the public repo.
-   If visibility changes or GitHub rate-limits the request, stop and review manually;
-   AGY must be able to reach the official npm registry and ChatGPT sign-in
-   and Cloud endpoints. Do not turn on unrestricted networking to fix an
-   authentication failure.
+3. In the native Codex Cloud environment, turn on Agent internet access and
+   select **All (unrestricted)**. Use the normal project tools and configured
+   MCP connections on both providers. Codex Cloud fetches public PR metadata
+   and immutable diffs from `api.github.com` without credentials. Antigravity
+   needs the npm registry and ChatGPT endpoints for the optional CLI dispatch.
+   Network access does not change account or connector permissions. See
+   [Codex Cloud internet access](https://learn.chatgpt.com/docs/cloud/internet-access).
 
 ### Headless SolidCraft
 
@@ -81,7 +81,7 @@ on the same version and commit. For the non-destructive preview, inspect
 
 ```bash
 mkdir -p build/cloud-review
-solidcraft-cli snapshot cad/ARC.sc --out build/cloud-review/ARC.png --view iso
+solidcraft-cli snapshot --in cad/ARC.sc --out build/cloud-review/ARC.png --width 1600 --height 1200 --no-grid --no-axes
 ```
 
 Keep the preview and staged assembly under ignored `build/`, and verify
@@ -142,8 +142,9 @@ Codex account UI to confirm allowance usage and model.
 
 Only after the above passes, enable `GRAPHITE_CODEX_DIRECT_ENABLED=1` in the
 remote project's ordinary environment variables. Run the `graphite-cloud-audit`
-skill manually before enabling an automation. When a real owner-authored
-`neon-audit/` draft PR is open, pass its verified PR number and exact head SHA:
+skill manually before enabling an automation. For an owner-authored
+`neon-audit/` draft eligible for the bounded text-patch gate, pass its PR
+number and exact head SHA:
 
 ```bash
 python3 tools/graphite_cloud_codex.py dispatch --pr 123 --head FULL_40_CHARACTER_SHA
@@ -154,16 +155,14 @@ checks live GitHub metadata, owner, same-repository branches, draft state and
 bounds, and submits only a fixed instruction plus trusted IDs to Codex Cloud
 using the official CLI. The Cloud task rechecks the pinned base/head and
 validates the downloaded patch on the trusted main checkout without executing
-candidate code, with an additional native-lane restriction on agent routing
-files (including AGENTS.md and .codex/agents/). Proposed skill contents are data
-until a human approves them. It reviews or prepares justified unstaged changes. Existing
-Sol review and patch policy still apply. The CLI is not an authorization
-bypass: if it starts read-only, cannot establish the model, or needs input,
-inspect the task in Codex and finish manually. Do not retry an uncertain
-dispatch; look for the original task. Only publish a separately reviewed draft
-PR after inspecting the result and confirming independent `J65 revision` CI;
-never auto-merge. The existing GitHub Action is the optional API-billed route
-for automatic independent validated publication, not a fallback.
+candidate code. Use native Codex PR review or an Astra Cloud task for broader
+drafts, including native CAD, CI, agent routing or handoff policy. An owner can
+request `@codex review` on a draft if automatic review has not started.
+Start an Astra Cloud review on the trusted base and validate candidate changes
+in a separate workspace. Apply the normal Sol, CI and engineering checks before
+integration. If a CLI result
+is uncertain, look for the original task before opening another. The paid
+GitHub Action remains a separately configured alternative.
 
 To pause, unset `GRAPHITE_CODEX_DIRECT_ENABLED` and pause the AGY schedule.
 If the live login persistence experiment fails, native auto-review plus a
@@ -264,39 +263,34 @@ GitHub Actions artifact, and accepted changes are accessible on GitHub.
 
 At https://antigravity.google.com/ create a **remote** project named
 `J65-Graphite`, attach the GitHub repo, connect the GitHub plugin as the owner,
-and confirm the repository setup in `.agents/environment.json` runs the
-offline check. Configure remote permissions to request review/sandbox, not
-Turbo. Create a fresh remote conversation on main and run the
-`graphite-cloud-audit` skill manually. Choose Gemini 4 Neon Extra if the
-model picker supports it; verify the model in the actual run. A generic
-Pro automation tier may not guarantee exact Neon/effort; if the automation
-UI cannot select or demonstrate the requested model, do not claim it does.
+and confirm `.agents/environment.json` runs the offline check. Connect the
+needed plugins and MCP tools in the remote project. The auditor uses default
+tools, workspace MCP and customizations that the runtime exposes. Desktop-only
+MCP servers and plugins need their own remote setup. Run `graphite-cloud-audit`
+manually on `main`. Choose Gemini 4 Neon Extra or Extra High when exposed and
+verify the model and effort from the actual run. See
+[Antigravity custom agents](https://antigravity.google/docs/subagents/) and
+[Remote Agents](https://antigravity.google/docs/remote-agents/).
 
-The manual audit should create a meaningful, policy-compliant draft proposal
-on `neon-audit/…` only if changes are needed. Verify the actor, selected model,
-source diff and checks. In the native lane, use the two-session smoke and
-dispatch procedure above; inspect the Codex task and submit its accepted
-changes manually. In the optional paid lane, verify the independent offline
-job and output draft PR. Do not invent changes just to trigger a test.
+The manual audit should create a `neon-audit/…` draft only if it finds a
+justified change. Verify the actor, model, source diff and checks. Use native
+Astra review for broad changes and the verified CLI handoff for eligible
+drafts. Follow the repository revision process for CAD proposals.
 
 Then use Antigravity's `/automation` or Automations tab to save a daily 9 AM
 local-time remote automation, with a fresh conversation per run. Suggested
-prompt (keep the schedule paused until smoke test and permissions pass):
+prompt after the manual producer check passes:
 
 > Use the repository's graphite-cloud-audit skill in the J65-Graphite remote
-> project. Follow the auditor profile, run focused daily update audits and a
-> broader Monday audit, actively implement evidence-backed low-risk fixes,
-> and publish one bounded draft PR on a new neon-audit/ branch targeting main
-> only when the patch gate and offline checks pass. Skip no-op or duplicate
-> audits. Never merge or modify main, use hardware, alter permissions, install
-> global tools, or change sealed CAD/firmware. Link the PR and list limitations.
+> project. Implement and verify evidence-backed fixes with the normal tools.
+> Run focused daily audits and a broader Monday pass. Publish one draft on a
+> new neon-audit/ branch when the audit produces a justified change. Link the
+> PR for native Astra review and report the checks and remaining limits.
 
-Approve only the permissions necessary for the GitHub branch/PR operation,
-repository commands and approved docs lookups. Do not add broad personal
-tokens or copy the Windows configuration. The schedule and conversation
-history live in Antigravity Remote Agents, not the desktop sidecar.
+The schedule and conversation history live in Antigravity Remote Agents.
+Use provider sign-in and keep credentials out of project files and audit logs.
 
-## 4. Handoff guarantees and limits
+## 4. Paid GitHub Action boundary and engineering checks
 
 - The trusted base workflow treats the proposal patch as data and checks
   its exact source SHA, file count, size, paths and modes using an isolated
@@ -304,7 +298,7 @@ history live in Antigravity Remote Agents, not the desktop sidecar.
   write-token jobs. The maintenance lane accepts text docs, offline helper
   tools, skills and tests. All native CAD, authoritative CAD inputs, firmware,
   release evidence, workflow/handoff controls, binary files and suspicious
-  paths require a separate human-reviewed route. This is intentional.
+  paths use the native review route rather than this automated gate.
 - Astra uses a read-only repository token and the official action's API
   proxy, workspace-write sandbox and drop-sudo protection to make local
   edits on the trusted base. It must not execute candidate code. A separate
