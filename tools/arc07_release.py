@@ -40,6 +40,7 @@ class ReviewedLayers:
         timing = project.with_suffix(".timing.json.gz")
         self.schedule = json.loads(gzip.decompress(timing.read_bytes())) if timing.exists() else None
         self.matched = {}
+        self.features = {}
 
     def collect(self, data):
         if not self.schedule:
@@ -59,6 +60,14 @@ class ReviewedLayers:
             values = [next(rates) for _ in range(count)]
             if index in self.matched:
                 continue
+            # Independent islands near the tops of the jaws may be visited
+            # in different orders. Accept only complete, reviewed features.
+            order = self.schedule["features"].get(str(index))
+            if order:
+                for feature in re.split(rb"(?=;TYPE:|;WIPE_END|;WIPE_START)", layer):
+                    self.features[hashlib.sha256(feature).hexdigest()] = feature
+                if all(key in self.features for key in order):
+                    layer = b"".join(self.features[key] for key in order)
             if hashlib.sha256(layer).hexdigest() != sha:
                 if len(speed.findall(layer)) != count:
                     continue
