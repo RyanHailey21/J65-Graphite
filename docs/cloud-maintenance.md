@@ -6,7 +6,127 @@ conversation inherits the Windows desktop's native tools or local files.
 The existing interactive Codex audit and desktop sidecar remain alternative
 local workflows. Do not enable competing recurring schedules.
 
-## 1. Codex Cloud (interactive Astra)
+## Native subscription lane (preferred, experimental CLI dispatch)
+
+No Dot, API key or Windows machine is required for the native Antigravity
+producer and manual Codex Cloud integration. Direct unattended CLI dispatch
+is experimental until the account-specific auth/model/permissions smoke tests
+below succeed. Leave the API workflow repository variable
+`NEON_CLOUD_HANDOFF_ENABLED` unset/false; do not enable both lanes.
+
+### Configure the two native projects
+
+1. At https://chatgpt.com/codex/ create a private `J65-Graphite Cloud`
+   environment attached to this repo and `main`. Use the setup command
+   `bash tools/setup_graphite_cloud.sh codex-native` and publish it. It
+   verifies the offline baseline without installing AGY or changing auth.
+   Enable native automatic PR review in Codex's code review settings.
+2. At https://antigravity.google.com/ open/create the remote project and
+   attach this repo. Connect GitHub as the repository owner; use Request
+   Review/sandbox. In **Project Settings > Environment**, set the ordinary
+   non-secret variable `GRAPHITE_CODEX_NATIVE_CLI=1`. Set
+   `GRAPHITE_CODEX_CLOUD_ENV` to the actual private published Codex Cloud
+   environment ID (not the display name; use the environment settings/CLI
+   selector, never guess it). Leave `GRAPHITE_CODEX_DIRECT_ENABLED` unset.
+   The committed environment setup conditionally installs the official
+   `@openai/codex@0.175.0` CLI under the remote user's home. This version
+   introduced `codex exec --cloud`; review new versions before upgrading.
+   The script requires Node/npm and access to the official registry. If an
+   already installed newer compatible CLI is used, the wrapper checks its
+   actual `exec --help` options (including --env or --cloud-env).
+3. Keep internet permissions narrow. Codex Cloud must be able to fetch the
+   public PR metadata/diff from `api.github.com` at the exact pinned SHAs;
+   this deliberately uses read-only unauthenticated access for the public repo.
+   If visibility changes or GitHub rate-limits the request, stop and review manually;
+   AGY must be able to reach the official npm registry and ChatGPT sign-in
+   and Cloud endpoints. Do not turn on unrestricted networking to fix an
+   authentication failure.
+
+### Authentication persistence experiment (no API key)
+
+**Do not run this in an agent prompt or capture a login transcript.** The
+user performs the device-code sign-in in a remote conversation's interactive
+Terminal; the code is secret. Enable device code login in ChatGPT Settings >
+Security if required. Confirm both services are signed in to the right
+personal accounts. In conversation A, open the J65 repository terminal:
+
+```bash
+export PATH="$HOME/.local/share/graphite-codex/node_modules/.bin:$PATH"
+codex --version
+python3 tools/graphite_cloud_codex.py status
+# Only if status reports no saved ChatGPT login:
+codex login --device-auth
+# Complete the displayed device authorization only at the official OpenAI site.
+python3 tools/graphite_cloud_codex.py status
+python3 tools/graphite_cloud_codex.py smoke
+```
+
+Record only the nonsecret status, thread ID, and whether the expected reply
+was received. In Codex web, verify the task used the intended environment,
+requested model `gpt-6.3-astra`, and appropriate permissions from the actual
+UI. The requested model is not proof it was served. Do not print, copy,
+read or migrate `auth.json`, OAuth/access/refresh tokens, or login logs into
+AGY, GitHub, environment variables, or persistent Gemini settings.
+
+In the **same project**, start a completely new remote conversation B (do
+not resume A). Allow normal environment setup to finish; do **not** log in
+again or copy credentials. In its terminal, run:
+
+```bash
+python3 tools/graphite_cloud_codex.py status
+python3 tools/graphite_cloud_codex.py smoke
+```
+
+The status check only examines the official CLI's login mode and supported
+flags; a real smoke run additionally verifies the authenticated cloud
+request. If either fails, the fresh-conversation login is not established,
+so keep direct dispatch disabled. Repeat after the scheduled-run boundary
+and a typical idle interval; a one-time success is not proof of indefinite
+refresh. Google documents fresh environments for new conversations. The
+supported sign-in cache must remain private to the intended runtime.
+Do not attempt to persist it in `.gemini`, repository files, uploaded files,
+project environment variables, or network secrets. A nonsecret probe alone
+is not proof of subscription billing or of the model. Consult the actual
+Codex account UI to confirm allowance usage and model.
+
+### Dispatch a real proposal
+
+Only after the above passes, enable `GRAPHITE_CODEX_DIRECT_ENABLED=1` in the
+remote project's ordinary environment variables. Run the `graphite-cloud-audit`
+skill manually before enabling an automation. When a real owner-authored
+`neon-audit/` draft PR is open, pass its verified PR number and exact head SHA:
+
+```bash
+python3 tools/graphite_cloud_codex.py dispatch --pr 123 --head FULL_40_CHARACTER_SHA
+```
+
+The numerals above are examples; substitute the actual values. The wrapper
+checks live GitHub metadata, owner, same-repository branches, draft state and
+bounds, and submits only a fixed instruction plus trusted IDs to Codex Cloud
+using the official CLI. The Cloud task rechecks the pinned base/head and
+validates the downloaded patch on the trusted main checkout without executing
+candidate code, with an additional native-lane restriction on agent routing
+files (including AGENTS.md and .codex/agents/). Proposed skill contents are data
+until a human approves them. It reviews or prepares justified unstaged changes. Existing
+Sol review and patch policy still apply. The CLI is not an authorization
+bypass: if it starts read-only, cannot establish the model, or needs input,
+inspect the task in Codex and finish manually. Do not retry an uncertain
+dispatch; look for the original task. Only publish a separately reviewed draft
+PR after inspecting the result and confirming independent `J65 revision` CI;
+never auto-merge. The existing GitHub Action is the optional API-billed route
+for automatic independent validated publication, not a fallback.
+
+To pause, unset `GRAPHITE_CODEX_DIRECT_ENABLED` and pause the AGY schedule.
+If the live login persistence experiment fails, native auto-review plus a
+manual Astra Cloud task remains the supported keyless workflow. No accounts,
+keys, authorizations, live model behavior or schedules are provisioned by this
+repository alone. See [Codex authentication](https://learn.chatgpt.com/docs/auth),
+[CLI cloud support](https://github.com/openai/codex/pull/65586) and
+[Antigravity Remote Agents](https://antigravity.google/docs/remote-agents/).
+
+---
+
+## 1. Optional API-based Codex Cloud (interactive Astra)
 
 Connect `RyanHailey21/J65-Graphite` to Codex. In ChatGPT/Codex, choose
 Work in > Cloud > Create environment, select the repository, name the
@@ -52,7 +172,7 @@ Codex process in the cloud task. Cloud workspaces are per-task; open a
 reviewable PR to transfer accepted work and preserve useful reports rather
 than relying on an ignored local build folder across providers.
 
-## 2. Enable the GitHub handoff (after reviewing and merging this setup)
+## 2. Optional API-billed GitHub handoff (alternative only)
 
 The trusted base-branch workflow `.github/workflows/astra-neon-handoff.yml`
 is **disabled by default**. It accepts only the repository owner's new or
@@ -91,7 +211,7 @@ API; it does not consume a signed-in Codex Cloud chat or guarantee the review
 appears in ChatGPT's task list. API billing is separate. Reports live in the
 GitHub Actions artifact, and accepted changes are accessible on GitHub.
 
-## 3. Antigravity Remote Agents producer
+## 3. Antigravity Remote Agents producer (both lanes)
 
 At https://antigravity.google.com/ create a **remote** project named
 `J65-Graphite`, attach the GitHub repo, connect the GitHub plugin as the owner,
@@ -103,10 +223,12 @@ model picker supports it; verify the model in the actual run. A generic
 Pro automation tier may not guarantee exact Neon/effort; if the automation
 UI cannot select or demonstrate the requested model, do not claim it does.
 
-The manual smoke run should create a small, meaningful, policy-compliant
-draft proposal on `neon-audit/…` and finish the Astra workflow. Verify the
-actor, exact model, accepted diff, report, offline test job and output draft
-PR. Do not invent a pointless repository change just to trigger the test.
+The manual audit should create a meaningful, policy-compliant draft proposal
+on `neon-audit/…` only if changes are needed. Verify the actor, selected model,
+source diff and checks. In the native lane, use the two-session smoke and
+dispatch procedure above; inspect the Codex task and submit its accepted
+changes manually. In the optional paid lane, verify the independent offline
+job and output draft PR. Do not invent changes just to trigger a test.
 
 Then use Antigravity's `/automation` or Automations tab to save a daily 9 AM
 local-time remote automation, with a fresh conversation per run. Suggested

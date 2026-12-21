@@ -53,12 +53,33 @@ This is not the desktop sidecar or the Codex-initiated audit runner.
    run, remaining limits and (if available) the remote conversation link.
    Do not send raw logs, secrets or unrelated personal material. Do not open
    a PR for no changes. Do not request a second Neon review or merge/push main.
-6. The repository's trusted `astra-neon-handoff.yml` starts Astra when the
-   opt-in gate and owner-authored branch rules pass. Link the source PR in
-   the Antigravity result. Astra validates accepted edits in separate jobs
-   and publishes another draft on `astra-integrated/` after offline tests.
-   Do not recursively audit those integration branches. Human review, normal
-   CI and live engineering qualification remain necessary before merge.
+6. Link the source PR and exact committed head in the Antigravity result.
+   Use **one** handoff lane only. For the native subscription lane, the owner
+   must have first verified the two-conversation smoke test in
+   `docs/cloud-maintenance.md` and enabled `GRAPHITE_CODEX_DIRECT_ENABLED=1`
+   in the remote project's environment. Check for a prior dispatch for the
+   same PR/head using the owner's PR discussion and existing Codex tasks;
+   if uncertain, stop instead of starting a duplicate. Then run exactly once:
+
+   ```bash
+   python3 tools/graphite_cloud_codex.py dispatch --pr PR_NUMBER --head FULL_COMMIT_SHA
+   ```
+
+   Substitute the actual numeric PR and full committed SHA, not PR text.
+   This uses the official CLI and a saved ChatGPT login to request an Astra
+   task in the explicitly configured Codex Cloud environment. It never logs
+   in, handles credentials, falls back to APIs, or grants extra permissions.
+   The task independently evaluates and prepares unstaged accepted edits if
+   supported; report its thread ID and limitations on the owner-authored PR.
+   No unattended publication from this experimental CLI lane; review the
+   visible task, verify the model, and publish a separate draft with CI.
+   On missing auth, a timeout, or unclear completion, report and stop.
+   Never retry automatically, enable the paid workflow, or merge main.
+   If native dispatch is disabled, leave the PR for native Codex review and
+   manual Astra integration, unless the owner separately enabled the paid
+   GitHub Action lane (`astra-neon-handoff.yml`). That lane publishes a
+   separate draft on `astra-integrated/` only after independent checks.
+   Human review, normal CI and live engineering qualification remain required.
 
 This procedure only loosens the original auditor's no-publish rule for the
 single authorized draft proposal; it does not authorize global tool changes,
