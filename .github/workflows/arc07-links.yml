@@ -4,7 +4,7 @@ on:
     branches: [automation/arc-07-prusa-links]
     paths:
       - .github/workflows/arc07-links.yml
-      - Print/ARC-07/Links/*.stl
+      - tools/fixtures/arc07/*.stl
       - Print/ARC-07/PLA/*.json
       - Print/ARC-07/**/*Forearm-1-Sleeve.3mf
       - tools/arm_slices.py

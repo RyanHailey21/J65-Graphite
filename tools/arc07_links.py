@@ -39,7 +39,12 @@ def build(k):
     profile = json.loads((SOURCE / "PLA" / f"{k}.json").read_text())
     for plate in PLATES:
         # Quarter-turn the upper plate to leave room for organic supports on short beds.
-        mesh = SOURCE / "Links" / f"ARC-07-{plate}.stl"
+        mesh = (
+            Path(__file__).resolve().parent
+            / "fixtures"
+            / "arc07"
+            / f"ARC-07-{plate}.stl"
+        )
         if plate == "Upper":
             # PrusaSlicer 2.9.2 applies --center before --rotate in one invocation.
             rotated = Path(f"{k}-Upper.stl")
