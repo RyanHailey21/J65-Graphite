@@ -1,4 +1,4 @@
-"""Append only reviewed link assets to the published ARC-07 prerelease."""
+"""Append only reviewed link or base assets to the published ARC-07 prerelease."""
 
 import argparse
 import json
@@ -28,24 +28,33 @@ def checksums(group):
     return expected
 
 
-def inventory(folder):
-    expected = checksums("Links")
-    names = {"Links-PLA-layouts.png", "Links-PETG-layouts.png", "Links-SHA256SUMS.txt"}
+def inventory(folder, group="Links"):
+    expected = checksums(group)
+    plates = (
+        ("Ribbed-deck",)
+        if group == "Base"
+        else ("Upper-Keyed-Ties-Locks", "Drive-Level-Rods-Locks")
+    )
+    names = {
+        f"{group}-PLA-layouts.png",
+        f"{group}-PETG-layouts.png",
+        f"{group}-SHA256SUMS.txt",
+    }
     for machine in ("COREONE", "XLIS", "MK4IS", "MK4S"):
         nozzle = "HF04" if machine in ("COREONE", "MK4S") else "04"
         for density in (4, 10):
             for material in ("PLA", "PETG"):
-                names.add(f"ARC07-Links-{machine}-{material}-I{density}.zip")
-                for plate in ("Upper-Keyed-Ties-Locks", "Drive-Level-Rods-Locks"):
+                names.add(f"ARC07-{group}-{machine}-{material}-I{density}.zip")
+                for plate in plates:
                     names.add(
                         f"ARC07-{machine}-{nozzle}-{material}-I{density}-{plate}.gcode"
                     )
     if set(expected) != names or {p.name for p in folder.iterdir()} != names:
-        raise ValueError("link file list differs from review")
+        raise ValueError("plate file list differs from review")
     for name, sha in expected.items():
         path = folder / name
         if path.is_symlink() or digest(path) != sha:
-            raise ValueError(f"Unverified link file: {name}")
+            raise ValueError(f"Unverified plate file: {name}")
     return expected
 
 
@@ -65,7 +74,7 @@ def assets():
         page += 1
 
 
-def missing(links):
+def missing(batch, group="Links"):
     release = fetch(RELEASE_ID)
     if (
         release["id"] != RELEASE_ID
@@ -77,9 +86,14 @@ def missing(links):
     ):
         raise ValueError("Unexpected ARC-07 or latest release state")
     original = manifest() | checksums("PLA")
-    if len(original) != 84 or original.keys() & links.keys():
+    if group == "Base":
+        original |= checksums("Links")
+    if (
+        len(original) != (135 if group == "Base" else 84)
+        or original.keys() & batch.keys()
+    ):
         raise ValueError("Unexpected original inventory")
-    expected = original | links
+    expected = original | batch
     found = set()
     for asset in assets():
         name = asset["name"]
@@ -93,17 +107,18 @@ def missing(links):
         found.add(name)
     if not found.issuperset(original):
         raise ValueError("Incomplete original release")
-    return sorted(links.keys() - found)
+    return sorted(batch.keys() - found)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("--upload", action="store_true")
+    parser.add_argument("--group", choices=["Links", "Base"], default="Links")
     args = parser.parse_args()
-    links = inventory(args.folder)
-    names = missing(links)
-    print(f"Verified review set. {len(names)} link files remaining.")
+    batch = inventory(args.folder, args.group)
+    names = missing(batch, args.group)
+    print(f"Verified review set. {len(names)} plate files remaining.")
     if args.upload:
         for name in names:
             url = f"https://uploads.github.com/repos/{REPO}/releases/{RELEASE_ID}/assets?name={name}"
@@ -117,11 +132,11 @@ if __name__ == "__main__":
             )
             with urllib.request.urlopen(request, timeout=240) as response:
                 asset = json.load(response)
-            if asset["name"] != name or asset.get("digest") != "sha256:" + links[name]:
+            if asset["name"] != name or asset.get("digest") != "sha256:" + batch[name]:
                 raise ValueError(f"Unexpected upload result for {name}")
             print("Verified", name, flush=True)
-        if missing(links):
+        if missing(batch, args.group):
             raise ValueError("Incomplete upload")
         print(
-            "All 135 assets verified. ARC-07 remains a prerelease and Rev K is latest."
+            f"All {170 if args.group=='Base' else 135} assets verified. ARC-07 remains a prerelease and Rev K is latest."
         )
