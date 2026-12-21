@@ -16,7 +16,7 @@ from tools.arm_slices import CONFIG, settings
 font = "/usr/share/fonts/truetype/dejavu/DejaVuSans"
 
 
-def drawfile(g):
+def drawfile(g, material="PLA"):
     s = g.read_text()
     k = g.parent.parent.name
     core = k in ["COREONE", "MK4S"]
@@ -37,9 +37,21 @@ def drawfile(g):
     assert get("post_process") == "" and get("filament_type") in g.name
     with zipfile.ZipFile(g.with_suffix(".3mf")) as z:
         assert z.testzip() == None
-    assert get("first_layer_bed_temperature") == "60" and get("bed_temperature") == "60"
-    assert get("first_layer_temperature") == "230"
-    assert get("temperature") == ("225" if core else "220")
+    if material == "PETG":
+        assert get("first_layer_bed_temperature") == ("80" if k == "XLIS" else "85")
+        assert get("bed_temperature") == {"XLIS": "80", "COREONE": "85"}.get(k, "90")
+        assert (
+            get("first_layer_temperature")
+            == get("temperature")
+            == ("240" if k == "XLIS" else "245")
+        )
+    else:
+        assert (
+            get("first_layer_bed_temperature") == "60"
+            and get("bed_temperature") == "60"
+        )
+        assert get("first_layer_temperature") == "230"
+        assert get("temperature") == ("225" if core else "220")
     out = Image.new("RGB", (1520, 930), "#f0f4f8")
     d = ImageDraw.Draw(out)
 
@@ -125,7 +137,7 @@ def drawfile(g):
         get("support_material_style") == "organic"
         and get("support_material_buildplate_only") == "1"
     )
-    assert get("filament_type") == "PLA" and get("nozzle_diameter") == "0.4"
+    assert get("filament_type") == material and get("nozzle_diameter") == "0.4"
     assert get("support_material") == str(int("Forks-Palm" not in g.name))
     label(
         36,
@@ -153,10 +165,20 @@ def hms(secs):
 
 def package(k, inf):
     p = Path(k) / ("I" + inf)
-    gs = [
-        next(p.glob("*" + n + ".gcode"))
-        for n in ["Forearm-1-Sleeve", "Forearm-2", "Forks-Palm", "Cradle-Jaws"]
-    ]
+    gs = [next(p.glob("*" + n + ".gcode")) for n in PLATES]
+    return pack_plates(
+        k,
+        inf,
+        gs,
+        "PLA",
+        "Forearm, wrist and gripper",
+        OUT / f"ARC07-{k}-PLA-I{inf}.zip",
+        FOREARM_NOTES,
+    )
+
+
+def pack_plates(k, inf, gs, material, title, zpath, notes):
+    p = gs[0].parent
     lines = []
     duration = 0
     mass = 0
@@ -177,19 +199,37 @@ def package(k, inf):
         assert get("printer_model") == k and get("fill_density") == inf + "%"
         with Image.open(g.with_suffix(".png")) as im:
             im.verify()
-    summary = f"{k}  {inf}%  {hms(duration)}  {mass:.2f} g"
+    summary = f"{k} {material}  {inf}%  {hms(duration)}  {mass:.2f} g"
     print(summary, flush=True)
-    info = (
-        f"""ARC-07    Forearm, wrist and gripper    |    J65-Graphite b85e296
+    info = f"""ARC-07    {title}    |    J65-Graphite b85e296
 {get('printer_settings_id')}   |   Input Shaper   |   Single tool
-PrusaSlicer 2.9.2   |   Generic PLA 1.75 mm   |   0.4 mm nozzle
+PrusaSlicer 2.9.2   |   Generic {material} 1.75 mm   |   0.4 mm nozzle
 2 walls, {inf}% gyroid, two top and bottom layers, 0.28 mm layers after a 0.20 mm first layer.
 Nozzle {get('first_layer_temperature')} C first layer, then {get('temperature')} C. Bed {get('first_layer_bed_temperature')} C first layer, then {get('bed_temperature')} C.
 Estimated total for one set   {hms(duration)}   {mass:.2f} g
 
-"""
-        + "\n".join(lines)
-        + """
+""" + "\n".join(lines) + notes
+    r = p / "README.txt"
+    r.write_text(info)
+    files = [g.with_suffix(x) for g in gs for x in [".gcode", ".3mf", ".png"]] + [r]
+    sha = p / "SHA256SUMS.txt"
+    sha.write_text(
+        "".join(
+            hashlib.sha256(f.read_bytes()).hexdigest() + "  " + f.name + "\n"
+            for f in files
+        )
+    )
+    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED, compresslevel=2) as z:
+        for f in files + [sha]:
+            z.write(f, f.name)
+    with zipfile.ZipFile(zpath) as z:
+        assert len(z.namelist()) == len(files) + 1 and z.testzip() is None
+        for f in files:
+            assert z.read(f.name) == f.read_bytes()
+    return gs
+
+
+FOREARM_NOTES = """
 
 For unpowered fit checks only. Use PETG for working spring tabs and the clip.
 Do not force PLA catches or rely on them to hold a load.
@@ -209,27 +249,6 @@ Plates 1, 2 and 4 use automatic organic supports from the build plate.
 See Library/README.md for ARC-07 assembly and reused hardware.
 Unloaded prototype only. Keep power off and check motion by hand.
 """
-    )
-    r = p / "README.txt"
-    r.write_text(info)
-    files = [g.with_suffix(x) for g in gs for x in [".gcode", ".3mf", ".png"]] + [r]
-    sha = p / "SHA256SUMS.txt"
-    sha.write_text(
-        "".join(
-            hashlib.sha256(f.read_bytes()).hexdigest() + "  " + f.name + "\n"
-            for f in files
-        )
-    )
-    zpath = OUT / Path(f"ARC07-{k}-PLA-I{inf}.zip")
-    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED, compresslevel=2) as z:
-        for f in files + [sha]:
-            z.write(f, f.name)
-    with zipfile.ZipFile(zpath) as z:
-        assert len(z.namelist()) == 14 and z.testzip() is None
-        for f in files:
-            assert z.read(f.name) == f.read_bytes()
-    return gs
-
 
 SOURCE = Path(__file__).resolve().parents[1] / "Print/ARC-07"
 OUT = Path("assets")
