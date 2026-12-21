@@ -30,6 +30,7 @@ jobs:
         run: |
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17457032520/zip" > pla.zip
           echo 'a80c410a5f82eee3b4154b960b248545f6b5fd496772d00c7845411c848f74f5  pla.zip' | sha256sum -c -
+          mkdir -p build/pla
           unzip -q pla.zip -d build/pla
       - name: Check reviewed hashes and append only missing PLA files
         env:
