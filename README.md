@@ -122,11 +122,12 @@ Codex do not trigger the review workflow.
 ### Scheduled maintenance
 
 For maintenance and engineering work across computers, use the
-[cloud setup and handoff](docs/cloud-maintenance.md). It runs the Antigravity
-Remote Agents producer on its native remote schedule, invokes Astra on an
-owner-authored draft PR, verifies the accepted patch in an isolated offline
-job and creates a separate reviewed draft. The opt-in is disabled until the
-owner configures credentials and activation. No automated main merge.
+[cloud setup and handoff](docs/cloud-maintenance.md). The native subscription
+lane uses Antigravity Remote Agents to propose improvements and Codex Cloud
+to review and prepare accepted edits. Direct CLI dispatch is opt-in only after
+a two-conversation login and model smoke test. The separate API-billed GitHub
+Action is optional and stays disabled when using the native lane. Never merge
+main automatically; review the integration and its CI checks.
 
 For Windows-only local maintenance:
 
