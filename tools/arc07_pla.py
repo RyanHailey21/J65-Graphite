@@ -38,6 +38,7 @@ def drawfile(g):
     with zipfile.ZipFile(g.with_suffix(".3mf")) as z:
         assert z.testzip() == None
     assert get("first_layer_bed_temperature") == "60" and get("bed_temperature") == "60"
+    assert get("first_layer_temperature") == "230"
     assert get("temperature") == ("225" if core else "220")
     out = Image.new("RGB", (1520, 930), "#f0f4f8")
     d = ImageDraw.Draw(out)
@@ -79,6 +80,7 @@ def drawfile(g):
     typ = ""
     small = 1000
     support = 0
+    part_layers = set()
     for l in s.splitlines():
         if l.startswith(";TYPE:"):
             typ = l[6:]
@@ -95,6 +97,8 @@ def drawfile(g):
             sup = typ.startswith("Support")
             if sup:
                 support += v["E"]
+            else:
+                part_layers.add(layer)
             for offset in ([35, 784] if layer == 1 else [784]):
                 d.line(
                     (
@@ -107,7 +111,7 @@ def drawfile(g):
                     width=2,
                 )
         x, y = a, b
-    assert small > 0.5 and layer > 1
+    assert small > 0.5 and len(part_layers) > 1 and 1 in part_layers
     assert (support == 0) == ("Forks-Palm" in g.name), support
     assert get("printer_model") == k and get("first_layer_height") == "0.2"
     assert (
@@ -180,7 +184,7 @@ def package(k, inf):
 {get('printer_settings_id')}   |   Input Shaper   |   Single tool
 PrusaSlicer 2.9.2   |   Generic PLA 1.75 mm   |   0.4 mm nozzle
 2 walls, {inf}% gyroid, two top and bottom layers, 0.28 mm layers after a 0.20 mm first layer.
-Nozzle {get('temperature')} C. Bed {get('first_layer_bed_temperature')} C first layer, then {get('bed_temperature')} C.
+Nozzle {get('first_layer_temperature')} C first layer, then {get('temperature')} C. Bed {get('first_layer_bed_temperature')} C first layer, then {get('bed_temperature')} C.
 Estimated total for one set   {hms(duration)}   {mass:.2f} g
 
 """
