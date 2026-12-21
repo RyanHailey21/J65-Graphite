@@ -33,24 +33,49 @@ def manifest():
     return entries
 
 
-def restore_timing(project, data):
-    """Restore reviewed cooling speeds and display times, never motion or extrusion."""
-    timing = project.with_suffix(".timing.json.gz")
-    if not timing.exists():
-        return data
-    schedule = json.loads(gzip.decompress(timing.read_bytes()))
-    rates = schedule["feed_mm_min"]
-    # Other seam choices can change the move count. Reject those candidates.
-    speed = re.compile(rb"^G1 F[0-9.]+$", re.MULTILINE)
-    if len(speed.findall(data)) != len(rates):
-        return None
-    values = iter(rates)
-    data = speed.sub(lambda _: b"G1 F" + next(values).encode("ascii"), data)
-    lines = re.sub(rb"^M73 [^\n]*\n", b"", data, flags=re.MULTILINE).split(b"\n")
-    for index, silent, percent, minutes in schedule["progress"]:
-        mode, remaining = ("Q", "S") if silent else ("P", "R")
-        lines.insert(index, f"M73 {mode}{percent} {remaining}{minutes}".encode("ascii"))
-    return b"\n".join(lines)
+class ReviewedLayers:
+    """Keep only byte-identical layers when the slicer varies seam order."""
+
+    def __init__(self, project):
+        timing = project.with_suffix(".timing.json.gz")
+        self.schedule = json.loads(gzip.decompress(timing.read_bytes())) if timing.exists() else None
+        self.matched = {}
+
+    def collect(self, data):
+        if not self.schedule:
+            return None
+        # M73 display updates and time estimates depend on every preceding move.
+        data = re.sub(rb"^M73 [^\n]*\n", b"", data, flags=re.MULTILINE)
+        start = data.index(b"; filament used [mm] = ") + len(b"; filament used [mm] = ")
+        end = data.index(b"; prusaslicer_config = begin", start)
+        data = data[:start] + self.schedule["statistics"].encode("ascii") + data[end:]
+        candidates = data.split(b";LAYER_CHANGE")
+        expected = self.schedule["layers"]
+        if len(candidates) != len(expected):
+            raise ValueError("Layer count changed")
+        rates = iter(self.schedule["feed_mm_min"])
+        speed = re.compile(rb"^G1 F[0-9.]+$", re.MULTILINE)
+        for index, (layer, (sha, count)) in enumerate(zip(candidates, expected)):
+            values = [next(rates) for _ in range(count)]
+            if index in self.matched:
+                continue
+            if hashlib.sha256(layer).hexdigest() != sha:
+                if len(speed.findall(layer)) != count:
+                    continue
+                # Restore cooling feed rates only, never coordinates or extrusion.
+                values = iter(values)
+                layer = speed.sub(lambda _: b"G1 F" + next(values).encode("ascii"), layer)
+            if hashlib.sha256(layer).hexdigest() == sha:
+                self.matched[index] = layer
+        if len(self.matched) != len(expected):
+            print("Missing reviewed layers:", sorted(set(range(len(expected))) - self.matched.keys()))
+            return None
+        data = b";LAYER_CHANGE".join(self.matched[i] for i in range(len(expected)))
+        lines = data.split(b"\n")
+        for index, silent, percent, minutes in self.schedule["progress"]:
+            mode, remaining = ("Q", "S") if silent else ("P", "R")
+            lines.insert(index, f"M73 {mode}{percent} {remaining}{minutes}".encode("ascii"))
+        return b"\n".join(lines)
 
 
 def build(folder, slicer):
@@ -68,7 +93,8 @@ def build(folder, slicer):
                     path = folder / name
                     # Arachne may choose a different seam on a fresh run.
                     # A different extrusion or move must never pass review.
-                    for attempt in range(1, 21):
+                    layers = ReviewedLayers(project)
+                    for attempt in range(1, 33):
                         print("Slicing", name, "attempt", attempt, flush=True)
                         subprocess.run([slicer, "--dont-arrange", "--export-gcode",
                                         "-o", path, project], check=True)
@@ -77,7 +103,7 @@ def build(folder, slicer):
                             raise ValueError("Unexpected slicer version")
                         reviewed = header[0].encode("ascii") + b"\n" + body
                         if hashlib.sha256(reviewed).hexdigest() != expected[name]:
-                            reviewed = restore_timing(project, reviewed)
+                            reviewed = layers.collect(reviewed)
                         if reviewed and hashlib.sha256(reviewed).hexdigest() == expected[name]:
                             path.write_bytes(reviewed)
                             break
