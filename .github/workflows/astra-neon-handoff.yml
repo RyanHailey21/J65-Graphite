@@ -1,0 +1,183 @@
+name: Astra cloud integration of Neon audit
+
+# Deliberately use the trusted base workflow, not the proposed PR workflow.
+# Never check out the Neon head in the credentialed review or publication job.
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions: {}
+concurrency:
+  group: neon-handoff-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  astra:
+    if: >-
+      vars.NEON_CLOUD_HANDOFF_ENABLED == 'true' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.event.pull_request.head.ref, 'neon-audit/') &&
+      github.event.pull_request.user.login == github.repository_owner &&
+      github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: astra-neon-handoff
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      has_patch: ${{ steps.export.outputs.has_patch }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - name: Read the proposed diff as data (not executable code)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/neon-handoff
+          verify_pr() {
+            gh api "repos/$GH_REPO/pulls/$PR" --jq '[.head.sha,.base.sha,.changed_files] | @tsv'
+          }
+          before=$(verify_pr)
+          read -r head base count <<< "$before"
+          test "$head" = "$HEAD_SHA" && test "$base" = "$BASE_SHA"
+          gh api -H 'Accept: application/vnd.github.v3.diff' "repos/$GH_REPO/pulls/$PR" > build/neon-handoff/candidate.patch
+          test "$(verify_pr)" = "$before"
+          python3 tools/graphite_cloud_handoff.py build/neon-handoff/candidate.patch --expected-count "$count"
+      - name: Astra reviews and implements accepted changes
+        uses: openai/codex-action@v1
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          model: gpt-6.3-astra
+          effort: high
+          sandbox: workspace-write
+          safety-strategy: drop-sudo
+          allow-users: ${{ github.repository_owner }}
+          prompt-file: .github/codex/prompts/neon-integration.md
+          output-file: build/neon-handoff/astra.json
+          output-schema-file: .github/codex/prompts/neon-integration.schema.json
+        env:
+          J65_NEON_AUDIT: '1'
+      - name: Export review result (no repository write credentials)
+        id: export
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$BASE_SHA"
+          test -z "$(git branch --show-current)"
+          git diff --cached --quiet
+          # Only a positive structured decision with the required review gate
+          # produces a candidate. Reports alone do not prove tests passed.
+          decision=$(python3 -c 'import json; d=json.load(open("build/neon-handoff/astra.json")); print("accept" if d["decision"]=="accept" and d["sol_review"] in ("completed", "not_required") else "stop")')
+          if [[ "$decision" == accept ]]; then
+            git -c core.hooksPath=/dev/null add -N --all -- .
+            git diff --check HEAD
+            git diff --binary --full-index --no-ext-diff --no-textconv HEAD > build/neon-handoff/integrated.patch
+            if [[ -s build/neon-handoff/integrated.patch ]]; then
+              echo 'has_patch=true' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          echo 'has_patch=false' >> "$GITHUB_OUTPUT"
+      - name: Retain review and candidate patch
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: astra-neon-result
+          path: |
+            build/neon-handoff/astra.json
+            build/neon-handoff/integrated.patch
+          if-no-files-found: ignore
+          retention-days: 30
+
+  validate:
+    needs: astra
+    if: needs.astra.outputs.has_patch == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-neon-result
+          path: ${{ runner.temp }}/handoff
+      - name: Recheck the exact patch and apply it to a disposable checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/graphite_cloud_handoff.py "$RUNNER_TEMP/handoff/integrated.patch"
+          git apply --check --index "$RUNNER_TEMP/handoff/integrated.patch"
+          git apply --index "$RUNNER_TEMP/handoff/integrated.patch"
+          git diff --cached --check
+      - name: Verify recorded CAD and offline tests without network or secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker pull python:3.12-bookworm
+          docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges \
+            --read-only --tmpfs /tmp:rw,exec,nosuid,nodev,size=2g \
+            --user "$(id -u):$(id -g)" -e HOME=/tmp -e PYTHONDONTWRITEBYTECODE=1 \
+            -v "$GITHUB_WORKSPACE:/repo:rw" -w /repo python:3.12-bookworm \
+            bash -c 'git --version && python check.py -q'
+
+  publish_reviewed_draft:
+    needs: [astra, validate]
+    if: needs.astra.outputs.has_patch == 'true' && needs.validate.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-neon-result
+          path: ${{ runner.temp }}/handoff
+      - name: Publish only a tested draft on a new Astra branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Stale or closed source proposals never publish a reviewed result.
+          current=$(gh api "repos/$GH_REPO/pulls/$PR" --jq '[.head.sha,.base.sha,.state] | @tsv')
+          read -r head base state <<< "$current"
+          test "$head" = "$HEAD_SHA" && test "$base" = "$BASE_SHA" && test "$state" = open
+          test "$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)" = "$BASE_SHA"
+          python3 tools/graphite_cloud_handoff.py "$RUNNER_TEMP/handoff/integrated.patch"
+          git apply --check --index "$RUNNER_TEMP/handoff/integrated.patch"
+          git apply --index "$RUNNER_TEMP/handoff/integrated.patch"
+          git diff --cached --check
+          branch="astra-integrated/neon-$PR-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git switch -c "$branch"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -c core.hooksPath=/dev/null commit -m "Integrate reviewed Neon audit #$PR"
+          git -c core.hooksPath=/dev/null push origin "HEAD:refs/heads/$branch"
+          printf 'Source Neon proposal: #%s\n\nAstra integration and isolated offline check: [run %s](%s/%s/actions/runs/%s).\n\nRecorded geometry only; inspect the review artifact and approve normal CI before merging. No live CAD, equipment or release qualification.\n' \
+            "$PR" "$GITHUB_RUN_ID" "$GITHUB_SERVER_URL" "$GH_REPO" "$GITHUB_RUN_ID" > "$RUNNER_TEMP/pr-body.md"
+          gh pr create --repo "$GH_REPO" --draft --base main --head "$branch" \
+            --title "Astra integration of Neon audit #$PR" --body-file "$RUNNER_TEMP/pr-body.md"
