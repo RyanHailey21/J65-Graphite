@@ -124,7 +124,10 @@ def drawfile(g, material="PLA"):
                 )
         x, y = a, b
     assert small > 0.5 and len(part_layers) > 1 and 1 in part_layers
-    assert (support == 0) == ("Forks-Palm" in g.name), support
+    # Automatic supports are enabled on the deck, but its ribs rise from the bed.
+    assert (support == 0) == (
+        "Forks-Palm" in g.name or "Ribbed-deck" in g.name
+    ), support
     assert get("printer_model") == k and get("first_layer_height") == "0.2"
     assert (
         get("fill_density") == g.parent.name[1:] + "%"
