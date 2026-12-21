@@ -17,6 +17,34 @@ Keep Markdown instructions brief. Use fresh analysis inputs for each geometry re
 
 ## Workflow
 
+### Automatic Neon improvement audit
+
+The parent Codex agent must use the `$astra-harness-audit` skill before
+baseline or release commits and major revision handoffs, after material
+Codex or engineering-tool upgrades, after repeated workflow failures,
+during scheduled maintenance passes, and when explicitly requested. At the
+first major checkpoint use a
+comprehensive baseline if none has been completed in this checkout.
+Otherwise use a focused audit. Run once per checkpoint when changes are
+ready, before Sol review; skip routine printer/status tasks and minor edits.
+Reviewers must never invoke the audit recursively. Scheduled maintenance
+follows the skill's scheduled maintenance reference, including its no-change
+skip rule and isolation constraints. For an Antigravity-initiated handoff,
+Astra must review and integrate the supplied patch in the designated review
+worktree without invoking Neon again; the completed audit already covers
+that checkpoint. Preserve the original Sol review requirements.
+For the explicitly enabled Antigravity Remote Agents schedule, use the
+`graphite-cloud-audit` skill. Its narrow authorization covers one same-repo
+`neon-audit/` draft proposal, not direct changes to main. The cloud Astra
+handoff reviews it without recursively invoking Neon. All native engineering
+and safety gates remain in force.
+
+Neon actively makes improvements in a detached audit worktree. The parent
+inspects and integrates only verified changes, reruns affected checks and
+preserves existing geometry, safety and publication constraints. Use
+`tools/neon_audit.py` via the skill. If AGY or its permitted runtime is
+unavailable, report the gap and continue local verification.
+
 ### Automatic Sol review
 
 The parent Codex agent must spawn the project subagent `sol_reviewer` with
@@ -25,9 +53,10 @@ before handing off a major revision, even when no commit is requested.
 Major revisions include new design variants, changes to mating geometry or
 firmware behavior, and changes to build, release or Codex workflows.
 
-Run once when the proposed changes are ready. Give Sol the affected paths
-and ask it to check current OpenAI guidance, fix workflow issues and verify
-its edits. Wait for the result, inspect the diff and rerun affected checks
+Run once after the applicable Neon audit has been integrated. Give Sol the
+affected paths and relevant Neon results; ask it to independently validate
+the integrated changes against current OpenAI guidance, fix remaining
+workflow issues and verify its edits without repeating the full audit. Wait for the result, inspect the diff and rerun affected checks
 before committing or handing off. One review covers the same revision and
 its commit. Skip status-only updates, routine printer operations and minor
 edits. Subagents must never trigger this review. If Sol is unavailable,

@@ -1,0 +1,3 @@
+{
+  "install": "bash tools/setup_graphite_cloud.sh antigravity"
+}

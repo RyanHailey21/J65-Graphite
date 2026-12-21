@@ -84,12 +84,74 @@ use different hardware. Their FEA, prices and print instructions do not apply.
 
 ## Codex workflow review
 
-[AGENTS.md](AGENTS.md) directs Codex to call
-[sol_reviewer](.codex/agents/sol_reviewer.toml) before baseline or release
-commits and major revision handoffs. The parent reviews Sol's workflow edits
-and reruns affected checks. Routine print updates and Git commands outside
-Codex do not trigger Sol. For an extra review, ask Codex to “Run the Sol
-reviewer.”
+[AGENTS.md](AGENTS.md) instructs parent Codex to run the
+[Neon audit skill](.agents/skills/astra-harness-audit/SKILL.md) at major
+checkpoints, relevant tool upgrades and repeated workflow failures.
+Gemini Neon actively improves the CAD representations, codebase and Astra
+harness via the [Antigravity agent](.agents/agents/astra-harness-auditor.md).
+Astra reviews the candidate patch, integrates accepted improvements and
+validates them. The existing [Sol reviewer](.codex/agents/sol_reviewer.toml)
+then verifies major revisions; neither reviewer runs recursively.
+
+On the Windows execution host, install and sign in to the Antigravity CLI,
+then from the repository root verify discovery and test the runner:
+
+```powershell
+agy --version
+agy agents
+python -m unittest discover -s tests -p test_neon_audit.py
+```
+
+Confirm the local CLI recognizes the auditor and its sandbox/model flags
+before the first real audit. Start a fresh Codex conversation in Graphite
+and ask it to use `$astra-harness-audit` for the initial baseline, or run
+the isolation runner directly:
+
+```powershell
+python tools/neon_audit.py --mode baseline --focus "Improve CAD context, workflow latency and discoverability"
+```
+
+The direct command only stages a candidate in an isolated worktree; Codex
+must inspect, integrate and validate it. Review archives remain in ignored
+`build/neon-audits/`, including the full JSON response, conversation ID,
+review and patch. Open the archive from Antigravity's file panel; native
+headless conversations can be inspected in Agent View where supported.
+Do not commit archives. Routine print updates and Git commands outside
+Codex do not trigger the review workflow.
+
+### Scheduled maintenance
+
+For maintenance and engineering work across computers, use the
+[cloud setup and handoff](docs/cloud-maintenance.md). It runs the Antigravity
+Remote Agents producer on its native remote schedule, invokes Astra on an
+owner-authored draft PR, verifies the accepted patch in an isolated offline
+job and creates a separate reviewed draft. The opt-in is disabled until the
+owner configures credentials and activation. No automated main merge.
+
+For Windows-only local maintenance:
+
+Prefer [Antigravity-owned scheduled audits](.agents/skills/astra-harness-audit/references/antigravity-sidecar.md).
+Its native sidecar starts Neon directly, then launches Astra immediately
+when there are candidate changes. The review happens in a detached
+worktree; the accepted delta, reports and logs remain in an ignored local
+archive. Neither agent automatically publishes or merges.
+
+After a successful manual audit, use a dedicated clean launcher checkout
+with both signed-in CLIs. Test the handoff and enable the sidecar in
+Antigravity's Automations view:
+
+```powershell
+python -m unittest discover -s tests -p "test_neon*.py"
+python tools/neon_sidecar.py --ref HEAD
+python tools/neon_sidecar.py --install-sidecar
+```
+
+The last command creates the disabled scheduler config, default daily at
+9 AM local time, with a broader Monday audit. It fetches remote main
+before scheduled runs; merge this configuration to main first, or use the
+documented draft-test ref. Complete the Windows smoke test before enabling.
+The [Codex-initiated schedule](.agents/skills/astra-harness-audit/references/scheduled-maintenance.md)
+is an alternative; do not enable both.
 
 ## Controller selection
 
