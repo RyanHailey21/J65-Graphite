@@ -1,0 +1,127 @@
+"""Append only reviewed link assets to the published ARC-07 prerelease."""
+
+import argparse
+import json
+import os
+import urllib.request
+import subprocess
+from pathlib import Path
+
+from tools.arc07_release import (
+    BASE,
+    DRAFT as RELEASE_ID,
+    REPO,
+    SOURCE,
+    TAG,
+    digest,
+    manifest,
+)
+
+
+def checksums(group):
+    sums = SOURCE / group / f"{group}-SHA256SUMS.txt"
+    expected = {
+        name: sha
+        for sha, name in (line.split("  ", 1) for line in sums.read_text().splitlines())
+    }
+    expected[sums.name] = digest(sums)
+    return expected
+
+
+def inventory(folder):
+    expected = checksums("Links")
+    names = {"Links-PLA-layouts.png", "Links-PETG-layouts.png", "Links-SHA256SUMS.txt"}
+    for machine in ("COREONE", "XLIS", "MK4IS", "MK4S"):
+        nozzle = "HF04" if machine in ("COREONE", "MK4S") else "04"
+        for density in (4, 10):
+            for material in ("PLA", "PETG"):
+                names.add(f"ARC07-Links-{machine}-{material}-I{density}.zip")
+                for plate in ("Upper-Keyed-Ties-Locks", "Drive-Level-Rods-Locks"):
+                    names.add(
+                        f"ARC07-{machine}-{nozzle}-{material}-I{density}-{plate}.gcode"
+                    )
+    if set(expected) != names or {p.name for p in folder.iterdir()} != names:
+        raise ValueError("link file list differs from review")
+    for name, sha in expected.items():
+        path = folder / name
+        if path.is_symlink() or digest(path) != sha:
+            raise ValueError(f"Unverified link file: {name}")
+    return expected
+
+
+def fetch(path):
+    return json.loads(
+        subprocess.check_output(["gh", "api", f"repos/{REPO}/releases/{path}"])
+    )
+
+
+def assets():
+    page = 1
+    while True:
+        items = fetch(f"{RELEASE_ID}/assets?per_page=100&page={page}")
+        yield from items
+        if len(items) < 100:
+            break
+        page += 1
+
+
+def missing(links):
+    release = fetch(RELEASE_ID)
+    if (
+        release["id"] != RELEASE_ID
+        or release["draft"]
+        or not release["prerelease"]
+        or release["tag_name"] != TAG
+        or release["target_commitish"] != BASE
+        or fetch("latest")["tag_name"] != "rev-k-prusa-pla"
+    ):
+        raise ValueError("Unexpected ARC-07 or latest release state")
+    original = manifest() | checksums("PLA")
+    if len(original) != 84 or original.keys() & links.keys():
+        raise ValueError("Unexpected original inventory")
+    expected = original | links
+    found = set()
+    for asset in assets():
+        name = asset["name"]
+        if (
+            name in found
+            or name not in expected
+            or asset["state"] != "uploaded"
+            or asset.get("digest") != "sha256:" + expected[name]
+        ):
+            raise ValueError(f"Conflicting asset: {name}")
+        found.add(name)
+    if not found.issuperset(original):
+        raise ValueError("Incomplete original release")
+    return sorted(links.keys() - found)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", type=Path)
+    parser.add_argument("--upload", action="store_true")
+    args = parser.parse_args()
+    links = inventory(args.folder)
+    names = missing(links)
+    print(f"Verified review set. {len(names)} link files remaining.")
+    if args.upload:
+        for name in names:
+            url = f"https://uploads.github.com/repos/{REPO}/releases/{RELEASE_ID}/assets?name={name}"
+            request = urllib.request.Request(
+                url,
+                data=(args.folder / name).read_bytes(),
+                headers={
+                    "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                    "Content-Type": "application/octet-stream",
+                },
+            )
+            with urllib.request.urlopen(request, timeout=240) as response:
+                asset = json.load(response)
+            if asset["name"] != name or asset.get("digest") != "sha256:" + links[name]:
+                raise ValueError(f"Unexpected upload result for {name}")
+            print("Verified", name, flush=True)
+        if missing(links):
+            raise ValueError("Incomplete upload")
+        print(
+            "All 135 assets verified. ARC-07 remains a prerelease and Rev K is latest."
+        )

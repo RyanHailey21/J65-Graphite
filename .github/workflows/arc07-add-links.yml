@@ -1,0 +1,38 @@
+name: ARC-07 links upload
+on:
+  push:
+    branches: [automation/arc-07-prusa-links]
+    paths:
+      - Print/ARC-07/Links/Links-SHA256SUMS.txt
+      - .github/workflows/arc07-add-links.yml
+      - tools/arc07_add_links.py
+
+permissions: {}
+concurrency:
+  group: arc07-add-links
+  cancel-in-progress: false
+
+jobs:
+  append:
+    if: github.repository == 'RyanHailey21/J65-Graphite'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Download the exact reviewed artifact from run 50851701637
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17460080974/zip" > links.zip
+          echo '49ffdd153f8e7d4d97bf3aa3beb775a83c0128c325dd571dcbef78042206cf4e  links.zip' | sha256sum -c -
+          mkdir -p build/links
+          unzip -q links.zip -d build/links
+      - name: Check reviewed hashes and append only missing link files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -m tools.arc07_add_links build/links --upload
