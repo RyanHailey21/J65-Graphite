@@ -1,0 +1,89 @@
+name: Prusa release sets
+run-name: Prusa sets · ${{ inputs.revision }} · ${{ inputs.append && 'append approved' || 'review' }}
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Registered revision under Print
+        required: true
+        type: string
+        default: ARC-07
+      coreone:
+        description: CORE One high-flow 0.4 mm
+        type: boolean
+        default: true
+      mk4is:
+        description: MK4 Input Shaper standard 0.4 mm
+        type: boolean
+        default: true
+      mk4s:
+        description: MK4S high-flow 0.4 mm
+        type: boolean
+        default: true
+      xlis:
+        description: XL single-tool Input Shaper standard 0.4 mm
+        type: boolean
+        default: true
+      material:
+        description: Filament
+        type: choice
+        options: [Both, PETG, PLA]
+      infill:
+        description: Gyroid infill (%)
+        type: choice
+        options: [Both, '4', '10']
+      append:
+        description: Append approved sets to the registered draft or prerelease (main only)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  PRINT_INPUTS: ${{ toJSON(inputs) }}
+
+jobs:
+  review:
+    outputs:
+      artifact: ${{ steps.identify.outputs.artifact }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify source groups and build selected sets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -m tools.prusa_release review
+      - id: identify
+        run: echo "artifact=prusa-sets-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.identify.outputs.artifact }}
+          path: build/prusa-sets/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
+  append:
+    needs: review
+    if: inputs.append && github.ref == 'refs/heads/main' && github.repository == 'RyanHailey21/J65-Graphite'
+    concurrency: prusa-append-${{ inputs.revision }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check approvals and append only missing assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" \
+            --name "${{ needs.review.outputs.artifact }}" --dir build/prusa-sets
+          python3 -m tools.prusa_release append
