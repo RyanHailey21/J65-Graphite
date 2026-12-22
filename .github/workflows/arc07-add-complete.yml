@@ -1,0 +1,38 @@
+name: ARC-07 complete upload
+on:
+  push:
+    branches: [automation/arc-07-prusa-complete]
+    paths:
+      - Print/ARC-07/Complete/Complete-SHA256SUMS.txt
+      - .github/workflows/arc07-add-complete.yml
+
+permissions: {}
+concurrency:
+  group: arc07-add-complete
+  cancel-in-progress: false
+
+jobs:
+  append:
+    if: github.repository == 'RyanHailey21/J65-Graphite'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Download the three released groups for each variant
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download arc-07-prusa-petg --repo "$GITHUB_REPOSITORY" \
+            --pattern 'ARC07-Base-*.zip' --pattern 'ARC07-Links-*.zip' \
+            --pattern 'ARC07-COREONE-*.zip' --pattern 'ARC07-MK4IS-*.zip' \
+            --pattern 'ARC07-MK4S-*.zip' --pattern 'ARC07-XLIS-*.zip' --dir build/groups
+      - name: Check released hashes and package seven plates per variant
+        run: python3 -m tools.arc07_complete build/groups build/complete
+      - name: Check reviewed hashes and append only missing complete sets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -m tools.arc07_add_links build/complete --group Complete --upload
