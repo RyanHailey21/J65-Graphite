@@ -1,0 +1,37 @@
+{
+  "tag": "arc-07-prusa-petg",
+  "release_id": 491431631,
+  "commit": "b85e29629b09c4fc4eb58f00a37ce347d1413aa2",
+  "pieces": 42,
+  "groups": {
+    "Base": [
+      "Ribbed-deck"
+    ],
+    "Links": [
+      "Upper-Keyed-Ties-Locks",
+      "Drive-Level-Rods-Locks"
+    ],
+    "default": [
+      "Forearm-1-Sleeve",
+      "Forearm-2",
+      "Forks-Palm",
+      "Cradle-Jaws"
+    ]
+  },
+  "sources": [
+    "SHA256SUMS.txt",
+    "PLA/PLA-SHA256SUMS.txt",
+    "Links/Links-SHA256SUMS.txt",
+    "Base/Base-SHA256SUMS.txt"
+  ],
+  "notes": [
+    "All seven locking sleeves are included. Two wide sleeves are on Upper,",
+    "four narrow sleeves on Rods and one long sleeve on Forearm-1.",
+    "The ribbed deck has no sleeves. Do not also print the separate group ZIPs.",
+    "",
+    "Unpowered, unloaded prototype only. PLA is for fit checks. Use PETG for",
+    "spring tabs and the clip. Do not force catches. Physical fit and strength",
+    "are unverified. Hardware, bearings, motors and electronics are separate."
+  ],
+  "guide": "Library/README.md#arc-07--printed-arm-and-wrist"
+}
