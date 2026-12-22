@@ -1,4 +1,4 @@
-"""Append only reviewed link or base assets to the published ARC-07 prerelease."""
+"""Append only reviewed ARC-07 packages to the published ARC-07 prerelease."""
 
 import argparse
 import json
@@ -49,6 +49,14 @@ def inventory(folder, group="Links"):
                     names.add(
                         f"ARC07-{machine}-{nozzle}-{material}-I{density}-{plate}.gcode"
                     )
+    if group == "Complete":
+        from tools.arc07_complete import PRINTERS, OPTIONS
+
+        names = {"Complete-SHA256SUMS.txt"} | {
+            f"ARC07-Complete-{printer}-{mat}-I{density}.zip"
+            for printer in PRINTERS
+            for mat, density in OPTIONS
+        }
     if set(expected) != names or {p.name for p in folder.iterdir()} != names:
         raise ValueError("plate file list differs from review")
     for name, sha in expected.items():
@@ -86,10 +94,12 @@ def missing(batch, group="Links"):
     ):
         raise ValueError("Unexpected ARC-07 or latest release state")
     original = manifest() | checksums("PLA")
-    if group == "Base":
+    if group in ("Base", "Complete"):
         original |= checksums("Links")
+    if group == "Complete":
+        original |= checksums("Base")
     if (
-        len(original) != (135 if group == "Base" else 84)
+        len(original) != {"Links": 84, "Base": 135, "Complete": 170}[group]
         or original.keys() & batch.keys()
     ):
         raise ValueError("Unexpected original inventory")
@@ -114,7 +124,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("--upload", action="store_true")
-    parser.add_argument("--group", choices=["Links", "Base"], default="Links")
+    parser.add_argument(
+        "--group", choices=["Links", "Base", "Complete"], default="Links"
+    )
     args = parser.parse_args()
     batch = inventory(args.folder, args.group)
     names = missing(batch, args.group)
@@ -137,6 +149,4 @@ if __name__ == "__main__":
             print("Verified", name, flush=True)
         if missing(batch, args.group):
             raise ValueError("Incomplete upload")
-        print(
-            f"All {170 if args.group=='Base' else 135} assets verified. ARC-07 remains a prerelease and Rev K is latest."
-        )
+        print("All assets verified. ARC-07 remains a prerelease and Rev K is latest.")
