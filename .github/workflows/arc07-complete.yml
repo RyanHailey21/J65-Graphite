@@ -1,0 +1,42 @@
+name: ARC-07 complete sets
+on:
+  push:
+    branches: [automation/arc-07-prusa-complete]
+    paths:
+      - .github/workflows/arc07-complete.yml
+      - tools/arc07_complete.py
+      - tools/arc07_add_links.py
+      - tools/arc07_release.py
+      - Print/ARC-07/SHA256SUMS.txt
+      - Print/ARC-07/PLA/PLA-SHA256SUMS.txt
+      - Print/ARC-07/Links/Links-SHA256SUMS.txt
+      - Print/ARC-07/Base/Base-SHA256SUMS.txt
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Download the three released groups for each variant
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download arc-07-prusa-petg --repo "$GITHUB_REPOSITORY" \
+            --pattern 'ARC07-Base-*.zip' --pattern 'ARC07-Links-*.zip' \
+            --pattern 'ARC07-COREONE-*.zip' --pattern 'ARC07-MK4IS-*.zip' \
+            --pattern 'ARC07-MK4S-*.zip' --pattern 'ARC07-XLIS-*.zip' --dir build/groups
+      - name: Check released hashes and package seven plates per variant
+        run: python3 -m tools.arc07_complete build/groups build/complete
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: arc07-complete-review
+          path: build/complete/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0

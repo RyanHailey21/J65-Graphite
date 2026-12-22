@@ -1,0 +1,38 @@
+name: ARC-07 base upload
+on:
+  push:
+    branches: [automation/arc-07-prusa-base]
+    paths:
+      - Print/ARC-07/Base/Base-SHA256SUMS.txt
+      - .github/workflows/arc07-add-base.yml
+      - tools/arc07_add_links.py
+
+permissions: {}
+concurrency:
+  group: arc07-add-base
+  cancel-in-progress: false
+
+jobs:
+  append:
+    if: github.repository == 'RyanHailey21/J65-Graphite'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Download the exact reviewed artifact from run 50858176970
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17461119087/zip" > base.zip
+          echo 'f9dd18f01e860fc9932755321b50db8f78f1195e1c857af399eac11a7e6a5b4e  base.zip' | sha256sum -c -
+          mkdir -p build/base
+          unzip -q base.zip -d build/base
+      - name: Check reviewed hashes and append only missing base files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -m tools.arc07_add_links build/base --group Base --upload
