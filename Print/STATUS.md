@@ -64,4 +64,5 @@ Local time | File | SHA-256 | Event | Printer | Estimate | Filament | Last obser
 2026-12-25 10:20 -0600 | `ARC-07-Forks-Palm-PETG-Steve.gcode` | 2e494df0215611f08619ba2dfc8c6e6833948b72b8682d3b2fb421076de751a8 | Sliced | - | 3h 37m 52s | 43.56 g | - |
 2026-12-25 10:20 -0600 | `ARC-07-Cradle-Jaws-PETG-Steve.gcode` | b6a75ea3091657ec0feb4df8b232676d4fb22dfa58d0fcd4387b74d1e0b7e34f | Sliced | - | 4h 11m 41s | 48.02 g | - |
 2026-12-25 10:21 -0600 | `ARC-07-Forks-Palm-PETG-Steve.gcode` | 2e494df0215611f08619ba2dfc8c6e6833948b72b8682d3b2fb421076de751a8 | Sent | Steve | 3h 37m 52s | 43.56 g | Printing at 2026-12-25 10:21 -0600 |
+2026-12-25 10:24 -0600 | `ARC-07-Forearm-2-PLA-Saed.gcode` | 8fff7e29790301aac725a8e8f3f2d3040614458b7825a933f4acbc5671801b55 | Sent | Saed | 2h 31m 25s | 29.62 g | Printing at 2026-12-25 10:24 -0600 |
 <!-- end standalone fit jobs -->
