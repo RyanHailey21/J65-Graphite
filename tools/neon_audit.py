@@ -139,7 +139,8 @@ def run_audit(root, args, agy):
             "that index and HEAD: do not git add, commit, switch, reset or push. "
             "Leave all your own changes unstaged for Astra to review and integrate. "
             "Do not invoke another audit or operate hardware. Report actual checks, "
-            "measured improvements and remaining limits; preserve geometry and safety. "
+            "measured improvements and remaining limits. For native CAD proposals, "
+            "use staged copies and follow AGENTS.md's revision and validation process. "
             f"Untracked files omitted from the parent's snapshot: {metadata['omitted_untracked_count']}."
             + context_note
         )

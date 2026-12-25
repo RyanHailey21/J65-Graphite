@@ -2,10 +2,26 @@
 # Prepare a reproducible, cloud-safe Graphite checkout. No credentials here.
 set -euo pipefail
 mode="${1:-codex}"
-case "$mode" in codex|codex-native|antigravity) ;; *) echo "Use codex, codex-native or antigravity" >&2; exit 2 ;; esac
+case "$mode" in codex|codex-native|codex-cad|antigravity) ;; *) echo "Use codex, codex-native, codex-cad or antigravity" >&2; exit 2 ;; esac
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 git --version
 python3 --version
+project_python=python3
+if [[ "$mode" == codex-cad ]]; then
+    # CAD-only native subscription lane. The Python project dependencies
+    # are isolated; neither AGY nor model credentials are required.
+    if ! python3 -c 'import sys; sys.exit(sys.version_info[:2] != (3, 12))'; then
+        echo "CAD dependencies require Python 3.12" >&2
+        exit 1
+    fi
+    venv="$HOME/.local/share/graphite-python"
+    python3 -m venv "$venv"
+    project_python="$venv/bin/python"
+    "$project_python" -m pip install --require-virtualenv -r requirements.txt
+    "$project_python" tools/graphite_cloud_solidcraft.py
+    export PATH="$venv/bin:$HOME/.local/bin:$PATH"
+    solidcraft-cli --version
+fi
 if [[ "$mode" == codex ]]; then
     export PATH="$HOME/.local/bin:$PATH"
     if ! command -v agy >/dev/null; then
@@ -34,4 +50,4 @@ if [[ "$mode" == antigravity && "${GRAPHITE_CODEX_NATIVE_CLI:-0}" == 1 ]]; then
     fi
     "$prefix/node_modules/.bin/codex" --version
 fi
-python3 check.py -q
+"$project_python" check.py -q
