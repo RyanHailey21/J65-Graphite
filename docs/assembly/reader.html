@@ -16,27 +16,27 @@ footer{display:flex;justify-content:center;align-items:center;gap:16px;padding:6
 a{text-decoration:none}button:hover:enabled,a:hover{background:#97500d;color:white}progress{accent-color:#126567}
 @media(max-width:800px){nav{gap:7px}select{width:100%;order:3}body{font-size:14px}img{width:96vw}footer{gap:10px}}
 </style>
-<nav><strong id="title"></strong><select id="jump" aria-label="Jump to step"></select><button id="zoom" aria-label="Toggle zoom">Zoom</button><a href="guide.pdf">PDF</a><a href="inventory.csv">BOM</a></nav>
+<nav><strong id="title"></strong><select id="jump" aria-label="Jump to step"></select><button id="zoom" aria-label="Toggle zoom">Zoom</button><a href="guide.pdf">PDF</a><a href="inventory.csv">Parts</a><a href="hardware.csv">Hardware</a></nav>
 <main><img id="page" alt=""></main>
 <footer><button id="prev">← Back</button><span id="num" aria-live="polite"></span><button id="next">Next →</button>
 <label><input id="done" type="checkbox">Checked</label><progress id="progress"></progress><span id="total"></span></footer>
 <script>
 const book=__BOOK__;
-const $=id=>document.getElementById(id), page=$('page'), jump=$('jump'), n=book.pages.length-1;
+const $=id=>document.getElementById(id), page=$('page'), jump=$('jump'), n=book.steps, last=book.pages.length-1;
 const code='guide-'+book.edition+'-'+book.fingerprint;
 let current=0, checked=new Set();
 try {checked=new Set(JSON.parse(localStorage.getItem(code)||'[]'))} catch{}
 $('title').textContent=document.title=book.edition+'  /  '+book.title;
-book.pages.forEach((title,i)=>jump.add(new Option((i?String(i).padStart(2,'0')+'   ':'')+title,i)));
+book.pages.forEach((title,i)=>jump.add(new Option((i&&i<=n?String(i).padStart(2,'0')+'   ':'')+title,i)));
 function refresh(){
- $('done').disabled=!current;$('done').checked=checked.has(current);
+ $('done').disabled=!current||current>n;$('done').checked=checked.has(current);
  $('progress').max=n;$('progress').value=checked.size;$('total').textContent=checked.size+' of '+n+' checked';
 }
 function show(i){
- current=Math.min(n,Math.max(0,Number.isInteger(i)?i:0));jump.value=current;
+ current=Math.min(last,Math.max(0,Number.isInteger(i)?i:0));jump.value=current;
  page.src='data:image/svg+xml;base64,'+book.images[current];page.alt=book.pages[current];page.classList.remove('zoom');
- $('num').textContent=current?'Step '+current+' / '+n:'Overview';
- $('prev').disabled=!current;$('next').disabled=current===n;
+ $('num').textContent=current&&current<=n?'Step '+current+' / '+n:book.pages[current];
+ $('prev').disabled=!current;$('next').disabled=current===last;
  location.hash=String(current);refresh();
 }
 $('next').onclick=()=>show(current+1);$('prev').onclick=()=>show(current-1);

@@ -1,18 +1,110 @@
 title: ARC printed arm
 edition: ARC-07
 subtitle: Mechanical assembly • Rev M shoulder drives
-scope: Start with two Rev M drive kits and the printed parts cleaned. Keep power disconnected and support the arm throughout. This is an unloaded fit build.
+scope: Start with two Rev M drive kits. Support the arm and keep power disconnected. Printed substitutes are for unloaded fit checks only. Dimensions are in millimeters.
 modules: [GROUND/J1, GROUND/J2]
+hardware_notes: >-
+  Check the servo boxes for horns. Verify the insert supplier’s pilot profile. The tapered 94180A331 is unconfirmed for the straight pockets. Drive kit hardware is counted separately.
+# Linked definition, sourcing route for this prototype, specification.
+# Stock descriptions also key the combined hardware list. Use the same
+# description for interchangeable hardware with different CAD names.
+catalog:
+  - [J1, Kit, Rev M drive with six M3 × 40 screws]
+  - [J2, Kit, Rev M drive with six M3 × 40 screws]
+  - [Ribbed-deck, Printed, ARC-07 ribbed base]
+  - [Shoulder L, Printed, Rev M · PETG · left]
+  - [Shoulder R, Printed, Rev M · PETG · right]
+  - [ARC sleeve, Printed, Rev M · PETG · 15 long]
+  - [Upper-L-fit, Printed, Two halves + wide PETG sleeve]
+  - [Upper-R-fit, Printed, Two halves + wide PETG sleeve]
+  - [Keyed-tie, Printed, ARC-07 upper cross member]
+  - [Drive-link-fit, Printed, Two halves + narrow PETG sleeve]
+  - [Level-2-fit, Printed, Two halves + narrow PETG sleeve]
+  - [Forearm-fit, Printed, Two forks + PETG sleeve]
+  - [Roll-cradle, Printed, ARC-07 · 6704ZZ seat]
+  - [Roll-palm, Printed, ARC-07 · square drive]
+  - [Roll-stem, Printed, ARC-07 · Ø20 journal]
+  - [Stem-clip, Printed, ARC-07 · snap fit]
+  - [Servo-fork-shoe, Printed, ARC-07 · horn side]
+  - [Servo-fork, Printed, ARC-07 · driven sector]
+  - [Follower-fork, Printed, ARC-07 · mating sector]
+  - [Follower-fork-shoe, Printed, ARC-07 · spring side]
+  - [Port-idler, Printed, ARC-07 · port]
+  - [Starboard-idler, Printed, ARC-07 · starboard]
+  - [Port-idler-shoe, Printed, ARC-07 · port]
+  - [Starboard-idler-shoe, Printed, ARC-07 · starboard]
+  - [Jaw-tie, Printed, ARC-07 · lower link]
+  - [Jaw-L, Printed, ARC-07 · left]
+  - [Jaw-R, Printed, ARC-07 · right]
+  - [J1_Output_Hub, Printed, PETG · 17 and 14 across flats]
+  - [J2_Output_Hub_Journal, Printed, PETG · 17 and 10 across flats]
+  - [Crank_L, Printed, PETG · 6701ZZ seat]
+  - [Crank_R, Printed, PETG · 10 across flats]
+  - [Tube_A, Printed, PETG · Ø8 OD × 5.2 ID × 55]
+  - [Tube_B, Printed, PETG · Ø8 OD × 5.2 ID × 33]
+  - [Wrist_Servo_Cradle, Printed, Pitch mount · four insert pockets]
+  # ARC-01 PETG substitutes on tools/arm_plate.py. Preserve design materials.
+  - [Level_Rocker_CF3, Fit print, PETG for 3 mm carbon plate]
+  - [Wrist_Level_Member_CF3, Fit print, PETG for 3 mm carbon plate]
+  - [Level_Hub_Elbow, Fit print, PETG for 6061 · 19 across flats]
+  - [Sleeve_E_outer, Fit print, PETG for Al · Ø13 OD × 10.1 ID × 4]
+  - [Spacer_G1, Fit print, PETG for Al · Ø9 OD × 5.2 ID × 6]
+  - [Elbow_Shaft_D10x101, Fit print, PETG for steel · Ø10 × 101 · grooved]
+  - [Wrist_Shaft_D10x71, Fit print, PETG for steel · Ø10 × 71 · Ø6 step]
+  - [Wrist_Shaft_Coupler, Fit print, PETG for 6061 · Ø6 D-bore]
+  - [Washer_PTFE_E, Custom, PTFE · Ø10.1 ID × 13 OD × 6]
+  - [Shim_Ev1, Custom, 301 stainless · Ø5.1 ID × 8 OD × 0.5]
+  - [Washer_Ev2_head, Custom, 301 stainless · Ø5.2 ID × 7 OD × 0.5]
+  - [Washer_PTFE_Ev2, Custom, PTFE · Ø5.2 ID × 9 OD × 1]
+  - [Grip_Rubber_L, Custom, Cut 1.6 mm neoprene · Shore A 40–60]
+  - [Grip_Rubber_R, Custom, Cut 1.6 mm neoprene · Shore A 40–60]
+  - [Insert_M3_base_L0, Off-the-shelf, M3 × 0.5 brass heat-set · 3.8 long, verify straight Ø4 × 4.5 seat]
+  - [Cable_Clip_Base_0, Off-the-shelf, Adhesive tie mount · 19 × 19 + tie]
+  - [PClip_UA_0, Off-the-shelf, P-clip · Ø9 bundle · 7 wide · M3]
+  - [BHCS_M3x5_horn_0, Off-the-shelf, M3 × 5 button head · ISO 7380]
+  - [BHCS_M3x6_UA_hub_0, Off-the-shelf, M3 × 6 button head · ISO 7380]
+  - [BHCS_M3x8_UA_st_0L, Off-the-shelf, M3 × 8 button head · ISO 7380]
+  - [BHCS_M3x10_rollhub, Off-the-shelf, M3 × 10 button head · ISO 7380]
+  - [BHCS_M3x12_foot_L0, Off-the-shelf, M3 × 12 button head · ISO 7380]
+  - [BHCS_M4x8_hub_J1, Off-the-shelf, &m4button M4 × 8 button head · ISO 7380]
+  - [BHCS_M4x8_hub_J2, Off-the-shelf, *m4button]
+  - [BHCS_M5x70_B, Off-the-shelf, M5 × 70 button head · ISO 7380]
+  - [BHCS_M5x80_A, Off-the-shelf, M5 × 80 button head · ISO 7380]
+  - [SHCS_M4x8_crankL, Off-the-shelf, &m4socket M4 × 8 socket cap · ISO 4762]
+  - [SHCS_M4x8_crank, Off-the-shelf, *m4socket]
+  - [SHCS_M4x12_base_0, Off-the-shelf, M4 × 12 socket cap · ISO 4762]
+  - [CSK_M3x6_level_0, Off-the-shelf, &csk M3 × 6 countersunk · ISO 10642]
+  - [CSK_M3x6_grip_horn_0, Off-the-shelf, *csk]
+  - [SET_M3x5_rollhorn_0, Off-the-shelf, M3 × 5 flat-point set screw · ISO 4026]
+  - [PAN_M2x12_J3_0, Off-the-shelf, &pan PA2 × 12 pan head · self-tapping]
+  - [PAN_M2x12_grip_0, Off-the-shelf, *pan]
+  - [SB5x10_G1, Off-the-shelf, Ø5 × 10 shoulder · M4 × 8 thread]
+  - [SB5x4_Ev1, Off-the-shelf, Ø5 × 4 shoulder · M4 × 9 thread]
+  - [SB5x8_Ev2, Off-the-shelf, Ø5 × 8 shoulder · M4 × 7 thread]
+  - [Nyloc_M4_G1, Off-the-shelf, M4 nylon locknut · 7 AF × 5 high]
+  - [Nyloc_M5_A, Off-the-shelf, M5 nylon locknut · 8 AF × 5 high]
+  - [Washer_M4_crankL, Off-the-shelf, M4 washer · Ø4.2 ID × 12 OD × 0.8]
+  - [Brg_6700_Elbow_UA_L, Off-the-shelf, 6700ZZ bearing · 10 × 15 × 4]
+  - [Brg_6701_Shoulder_UA_R, Off-the-shelf, 6701ZZ bearing · 12 × 18 × 4]
+  - [Brg_MR105_Rod_AB_0, Off-the-shelf, MR105ZZ bearing · 5 × 10 × 4]
+  - [Brg_Roll_6704, Off-the-shelf, 6704ZZ bearing · 20 × 27 × 4]
+  - [Elbow_Clamp_Collar_L, Off-the-shelf, Steel split collar · Ø10 ID × 24 OD × 9, 1LM010 with M3 × 10]
+  - [Eclip_D10_elbow_L, Off-the-shelf, E-clip DIN 6799 · size 7 · 0.9 thick, Ø7 groove on Ø10 shaft]
+  - [J3_Wrist_Servo_STS3215, Off-the-shelf, &servo Feetech STS3215 · 12 V · 25T]
+  - [Grip_Servo_STS3215, Off-the-shelf, *servo]
+  - [Servo_Horn_25T_pitch, Off-the-shelf, &horn 25T disc Ø19.95 · 4 M3 on Ø14 PCD, &included check servo kit first]
+  - [Servo_Horn_STS_disc, Off-the-shelf, *horn, *included]
+  - [Torsion_Spring_Open, Off-the-shelf, RH torsion spring · 90° · 9271K56, Ø12.67 OD · Ø1.5 wire]
 steps:
   - id: deck
     section: Base
     title: Prepare the ribbed deck
     add:
       - [GROUND/Ribbed-deck, 1, Ribbed deck]
-      - [GROUND/Insert_M3_base_L0, 6, M3 deck insert, [0, 0, 19]]
+      - [GROUND/Insert_M3_base_L0, 6, Deck insert, [0, 0, 19]]
       - [GROUND/Cable_Clip_Base_0, 2, Cable clip, [0, 0, 32]]
-    do: Set the deck ribs up. Check the three insert seats along each side. Retain the deck inserts and seat the two clip pads on the central strip.
-    check: All six threads are clear. The clips leave both shoulder footprints free.
+    do: Set the ribs up. Verify the brass insert fits a straight Ø4 × 4.5 deep pocket before heat-setting three on each side. Place both tie mounts on the central strip.
+    check: Confirm the supplier’s hole profile first. All six inserts must sit flush with clear threads. Leave both feet clear.
   - id: outputs
     section: Base
     title: Capture the two output hubs
@@ -21,8 +113,8 @@ steps:
       - [GROUND/J2, 1, J2 drive kit]
       - [UPPER/J1_Output_Hub, 1, J1 output hub, [0, 32, 0]]
       - [CRANK/J2_Output_Hub_Journal, 1, J2 journal hub, [0, -32, 0]]
-      - [UPPER/BHCS_M4x8_hub_J1, 1, M4 × 8 button head, [0, -125, 0]]
-      - [CRANK/BHCS_M4x8_hub_J2, 1, M4 × 8 button head, [0, 125, 0]]
+      - [UPPER/BHCS_M4x8_hub_J1, 1, J1 hub retainer, [0, -125, 0]]
+      - [CRANK/BHCS_M4x8_hub_J2, 1, J2 hub retainer, [0, 125, 0]]
     do: Work on one drive at a time. With P09 loose, engage the hex and seat the journal in the Ø20.3 pilot. Start the M4 screw from the gearbox side through the Ø9 bore before closing.
     check: Both motor ends face out. Fit the output bearings before closing P04. The retainers are buried after assembly.
   - id: frames
@@ -40,8 +132,8 @@ steps:
     title: Locate both feet
     show: [deck.A, frames.A, frames.B]
     add:
-      - [GROUND/BHCS_M3x12_foot_L0, 6, M3 × 12 button head, [0, 0, 18]]
-      - [GROUND/SHCS_M4x12_base_0, 4, M4 × 12 socket head, [0, 0, -16]]
+      - [GROUND/BHCS_M3x12_foot_L0, 6, Foot screw, [0, 0, 18]]
+      - [GROUND/SHCS_M4x12_base_0, 4, Chassis screw, [0, 0, -16]]
     do: Trial-fit the two feet on the deck with the six M3 screws. Keep the four underside M4 mounting positions accessible. Leave one side removable to admit the linkage.
     check: Frame feet sit flat without bowing the deck. Confirm mounting depth on the receiving chassis before fastening.
   - id: rails
@@ -64,8 +156,8 @@ steps:
     add:
       - [UPPER/Keyed-tie, 2, Keyed cross tie, [0, 0, 38]]
       - [UPPER/PClip_UA_0, 2, Cable P-clip, [0, -25, 0]]
-      - [UPPER/BHCS_M3x8_UA_st_0L, 2, M3 × 8 button head]
-      - [UPPER/BHCS_M3x6_UA_hub_0, 5, M3 × 6 button head]
+      - [UPPER/BHCS_M3x8_UA_st_0L, 2, Clip screw]
+      - [UPPER/BHCS_M3x6_UA_hub_0, 5, Hub and tie screw]
     do: Nest both ties in their keys before bringing the rails together. Keep the clips on the left. Sort the longer clip screws from the five short screws for the hub and tie seats.
     check: Locate all holes before seating any screw. Both rails stay parallel with no twist at the ties.
   - id: bearings
@@ -76,7 +168,7 @@ steps:
       - [UPPER/Brg_6700_Elbow_UA_L, 2, 6700 elbow bearing, [0, -22, 0]]
       - [UPPER/Brg_6701_Shoulder_UA_R, 1, 6701 shoulder bearing, [0, 36, 0]]
       - [UPPER/Washer_M4_crankL, 1, M4 washer]
-      - [UPPER/SHCS_M4x8_crankL, 1, M4 × 8 socket head]
+      - [UPPER/SHCS_M4x8_crankL, 1, Rail retainer]
     do: Seat one 6700 at each elbow eye and the 6701 at the right shoulder. Align the left rail with the J1 hub. Keep the left washer and socket screw for the inboard joint.
     check: Each ring sits square and turns freely. Support the rails while fitting the crank.
   - id: crank
@@ -88,7 +180,7 @@ steps:
       - [CRANK/Crank_R, 1, Right crank, [0, 27, 0]]
       - [CRANK/Brg_6701_Shoulder_UA_R, 1, 6701 bearing]
       - [CRANK/Washer_M4_crankL, 1, M4 washer, [0, -17, 0]]
-      - [CRANK/SHCS_M4x8_crank, 1, M4 × 8 socket head, [0, -38, 0]]
+      - [CRANK/SHCS_M4x8_crank, 1, Crank retainer, [0, -38, 0]]
     do: Fit the 6701 on the left crank side. Place the cranks inside the rails with their free eyes aligned. Mate the right crank to the J2 journal and fit the washer and retainer.
     check: Both cranks turn together. Finish the shoulder feet only after the inner hardware is accessible and seated.
   - id: rods
@@ -112,7 +204,7 @@ steps:
     show: [crank.A, crank.B, rods.A]
     add:
       - [CRANK/Tube_A, 1, Pivot tube A]
-      - [CRANK/BHCS_M5x80_A, 1, M5 × 80 button head, [0, -55, 0]]
+      - [CRANK/BHCS_M5x80_A, 1, Pivot bolt A, [0, -55, 0]]
       - [CRANK/Nyloc_M5_A, 1, M5 locknut, [0, 26, 0]]
     do: Align the drive eyes with the open crank ends and place tube A between them. Slide the long bolt through the aligned stack. Start the M5 locknut on the far side.
     check: Both rods pivot without forcing the cranks inward. Reserve the shorter M5 bolt for pivot B.
@@ -135,7 +227,7 @@ steps:
     show: [forearm.A, rods.A]
     add:
       - [FOREARM/Tube_B, 1, Pivot tube B]
-      - [FOREARM/BHCS_M5x70_B, 1, M5 × 70 button head, [0, -56, 0]]
+      - [FOREARM/BHCS_M5x70_B, 1, Pivot bolt B, [0, -56, 0]]
       - [FOREARM/Nyloc_M5_A, 1, M5 locknut, [0, 28, 0]]
     do: Support the rear fork. Align its outer holes with both drive rods. Slide tube B into the stack, then pass the M5 bolt through and capture it with the locknut.
     check: The tube carries the clamp load. No extra forearm standoffs are needed. Verify free movement of both links.
@@ -157,7 +249,7 @@ steps:
     add:
       - [FOREARM/Elbow_Shaft_D10x101, 1, Ø10 × 101 shaft, [0, -70, 0]]
       - [FOREARM/Elbow_Clamp_Collar_L, 2, Ø10 split collar]
-      - [FOREARM/Eclip_D10_elbow_L, 2, Ø10 retaining clip]
+      - [FOREARM/Eclip_D10_elbow_L, 2, Ø10 shaft clip]
     do: Align the rail eyes, rocker, forearm bore and both inboard collars. Feed the shaft through with the arm supported. Locate the collars and seat a clip at each end.
     check: Both clips enter their grooves completely. The shaft stays captured while the joint moves by hand.
   - id: levelone
@@ -166,9 +258,9 @@ steps:
     show: [rods.B, rocker.A]
     add:
       - [GROUND/Spacer_G1, 1, G1 spacer, [0, 25, 0]]
-      - [GROUND/SB5x10_G1, 1, Ø5 × 10 shoulder screw, [0, 53, 0]]
+      - [GROUND/SB5x10_G1, 1, G1 shoulder screw, [0, 53, 0]]
       - [ROCKER/Shim_Ev1, 1, Ev1 shim]
-      - [ROCKER/SB5x4_Ev1, 1, Ø5 × 4 shoulder screw, [0, -24, 0]]
+      - [ROCKER/SB5x4_Ev1, 1, Ev1 shoulder screw, [0, -24, 0]]
       - [GROUND/Nyloc_M4_G1, 1, M4 locknut at G1]
       - [ROCKER/Nyloc_M4_G1, 2, M4 rocker locknuts]
     do: Place the spacer at the left frame and the shim at the lower rocker eye. Match the longer shoulder to G1. Fit the two locknuts and set aside the second rocker nut for the upper eye.
@@ -183,7 +275,7 @@ steps:
       - [LEVEL/Brg_6700_Elbow_UA_L, 1, 6700 bearing]
       - ["*/Washer_Ev2_head", 2, Ev2 head washer, [0, 13, 0]]
       - ["*/Washer_PTFE_Ev2", 2, Ev2 PTFE washer]
-      - ["*/SB5x8_Ev2", 2, Ø5 × 8 shoulder screw, [0, 24, 0]]
+      - ["*/SB5x8_Ev2", 2, Leveling shoulder screw, [0, 24, 0]]
       - [LEVEL/Nyloc_M4_G1, 1, M4 wrist locknut]
     do: Seat the wrist hub and bearing. Run the notched rod from the upper rocker eye to the wrist plate. Fit a head washer and PTFE washer at each pivot. Use the reserved rocker nut.
     check: Check that the notch clears the wrist and the link runs freely without pulling the two pivots sideways.
@@ -194,11 +286,11 @@ steps:
     show: [leveltwo.A]
     add:
       - [LEVEL/Wrist_Servo_Cradle, 1, Pitch servo mount, [0, -28, 0]]
-      - [LEVEL/Insert_M3_base_L0, 4, M3 insert]
-      - [LEVEL/CSK_M3x6_level_0, 4, M3 × 6 countersunk, [0, 15, 0]]
+      - [LEVEL/Insert_M3_base_L0, 4, Mount insert]
+      - [LEVEL/CSK_M3x6_level_0, 4, Pitch mount screw, [0, 15, 0]]
       - [LEVEL/J3_Wrist_Servo_STS3215, 1, STS3215 • pitch, [0, -69, 0]]
-      - [LEVEL/PAN_M2x12_J3_0, 4, M2 × 12 pan head, [0, -93, 0]]
-    do: Check the four insert seats before attaching the servo mount to the wrist plate. Seat the countersunk heads flush. Fit the pitch servo with its spline toward the shaft.
+      - [LEVEL/PAN_M2x12_J3_0, 4, Servo case screw, [0, -93, 0]]
+    do: Verify the same straight Ø4 × 4.5 deep pockets as step 1. Heat-set four inserts in the mount before fitting the plate. Seat the countersunk heads flush. Face the spline toward the shaft.
     check: Keep the servo unpowered. Leave a slack loop in the lead so pitch motion cannot pull on the connector.
   - id: coupler
     section: Wrist
@@ -206,7 +298,7 @@ steps:
     add:
       - [GRIPPER/Servo_Horn_25T_pitch, 1, 25T pitch horn, [0, -22, 0]]
       - [GRIPPER/Wrist_Shaft_Coupler, 1, Shaft coupler]
-      - [GRIPPER/BHCS_M3x5_horn_0, 4, M3 × 5 button head, [0, 18, 0]]
+      - [GRIPPER/BHCS_M3x5_horn_0, 4, Coupler screw, [0, 18, 0]]
     do: Match the coupler hole pattern to the horn. Start all four screws from the coupler side and bring the faces together evenly. Check the spline against the actual servo.
     check: The shaft opening stays clear. Confirm that the horn can be seated without bottoming the screws.
   - id: roll
@@ -215,7 +307,7 @@ steps:
     add:
       - [GRIPPER/Roll-cradle, 1, Roll cradle]
       - [GRIPPER/J3_Wrist_Servo_STS3215, 1, STS3215 • roll, [0, 0, 55]]
-      - [GRIPPER/PAN_M2x12_J3_0, 4, M2 × 12 pan head]
+      - [GRIPPER/PAN_M2x12_J3_0, 4, Servo case screw]
       - [GRIPPER/Brg_Roll_6704, 1, 6704 bearing, [28, 0, 0]]
     do: Clean the seat. Route the roll servo lead through the rear slot. Lower the servo from above with its spline facing the bearing. Fit the fasteners and seat the 6704 from the front.
     check: The outer ring seats against the shoulder. Keep the center open and confirm the lead is clear of the shaft path.
@@ -225,7 +317,7 @@ steps:
     show: [coupler.A, coupler.B, roll.A, forearm.B, leveltwo.B]
     add:
       - [GRIPPER/Wrist_Shaft_D10x71, 1, Ø10 × 71 wrist shaft, [0, 62, 0]]
-      - [GRIPPER/Eclip_D10_elbow_L, 1, Ø10 retaining clip, [0, 0, 23]]
+      - [GRIPPER/Eclip_D10_elbow_L, 1, Ø10 shaft clip, [0, 0, 23]]
     do: Center the roll cradle between the wrist fork ears. Align the pitch coupler. Feed the round end of the shaft through toward the flat interface. Seat the retaining clip.
     check: The clip must engage its groove. Support the wrist and check pitch movement without forcing the servo.
   - id: palm
@@ -243,8 +335,8 @@ steps:
     show: [palm.A, palm.B, roll.D]
     add:
       - [HEAD/Servo_Horn_25T_pitch, 1, 25T roll horn, [-36, 0, 0]]
-      - [HEAD/SET_M3x5_rollhorn_0, 4, M3 × 5 stud, [-22, 0, 0]]
-      - [HEAD/BHCS_M3x10_rollhub, 1, M3 × 10 button head, [52, 0, 0]]
+      - [HEAD/SET_M3x5_rollhorn_0, 4, Roll horn stud, [-22, 0, 0]]
+      - [HEAD/BHCS_M3x10_rollhub, 1, Stem retainer, [52, 0, 0]]
     do: Fit the four studs in the roll horn. Match the stem to the stud pattern through the bearing. Secure the stack through the central bore before adding the jaw linkage.
     check: Confirm contact on the narrow stem shoulder. Check axial float and make sure the bearing shield stays clear.
   - id: grip
@@ -253,18 +345,18 @@ steps:
     show: [palm.A]
     add:
       - [HEAD/Grip_Servo_STS3215, 1, STS3215 • grip, [0, 0, -47]]
-      - [HEAD/PAN_M2x12_grip_0, 4, M2 × 12 pan head, [0, 0, -74]]
+      - [HEAD/PAN_M2x12_grip_0, 4, Servo case screw, [0, 0, -74]]
       - [HEAD/Torsion_Spring_Open, 1, Return spring, [0, 0, 22]]
     do: Fit the grip servo at the powered side of the palm. Leave the output spline exposed. Place the return spring on the opposite arbor without adding preload.
-    check: The CAD spring shows the coil only. Verify the actual leg positions and travel before tensioning it.
+    check: Match the 12.67 mm coil OD and 1.5 mm wire. The model omits both legs. Verify travel and anchoring before preload.
   - id: shoe
     section: Gripper
     title: Fasten the drive shoe first
     add:
       - [LK_LD/Servo_Horn_STS_disc, 1, Grip horn]
-      - [LK_LD/BHCS_M3x6_UA_hub_0, 1, M3 × 6 button head]
+      - [LK_LD/BHCS_M3x6_UA_hub_0, 1, Horn center screw]
       - [LK_LD/Servo-fork-shoe, 1, Drive shoe, [0, 0, 13]]
-      - [LK_LD/CSK_M3x6_grip_horn_0, 2, M3 × 6 countersunk, [0, 0, 28]]
+      - [LK_LD/CSK_M3x6_grip_horn_0, 2, Drive shoe screw, [0, 0, 28]]
     do: Seat the horn on the grip servo and secure its center screw. Leave the toothed link off. Align the drive shoe on the horn and install both countersunk screws.
     check: Both heads sit below the slide surface. The upper link must be able to slide over the shoe without catching.
   - id: forks
@@ -287,8 +379,8 @@ steps:
     show: [forks, shoe.C, palm.A]
     add:
       - ["LK_*/Jaw-tie", 4, Lower jaw tie, [0, 0, -20]]
-      - ["LK_*/SHCS_M4x12_base_0", 8, M4 × 12 socket head, [0, 0, 24]]
-      - [HEAD/BHCS_M4x8_hub_J1, 4, M4 × 8 button head, [0, 0, -38]]
+      - ["LK_*/SHCS_M4x12_base_0", 8, Upper pivot screw, [0, 0, 24]]
+      - [HEAD/BHCS_M4x8_hub_J1, 4, Lower pivot screw, [0, 0, -38]]
     do: Check the 3.4 mm pilots for M4 threads and clean each 4.3 mm clearance bore. Fit two socket screws from above per fork. Pin the ties to the palm from below with the short button heads.
     check: Each tie swings past the lower screw head. To reach the horn screws again, remove the pivots and slide the gear off.
   - id: jaws
@@ -298,7 +390,7 @@ steps:
     add:
       - [JAW_L/Jaw-L, 1, Left jaw, [0, 30, 0]]
       - [JAW_R/Jaw-R, 1, Right jaw, [0, -30, 0]]
-      - ["JAW_*/SHCS_M4x12_base_0", 4, M4 × 12 socket head, [0, 0, -23]]
+      - ["JAW_*/SHCS_M4x12_base_0", 4, Jaw lug screw, [0, 0, -23]]
       - [JAW_L/Grip_Rubber_L, 1, Left contact skin]
       - [JAW_R/Grip_Rubber_R, 1, Right contact skin]
     do: Align each jaw with its fork tips and lower ties. Fit the four screws through the lower lugs. Place the contact skins on the opposing faces. Check alignment with power disconnected.

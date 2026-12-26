@@ -25,6 +25,10 @@
   pos(0, -32, box(width: width, align(right, text(size: 9pt, style: "italic", fill: gray, section))))
 }
 #let heading(s) = text(weight: "bold", fill: blue, s)
+#let cell(x, y, limit, body) = pos(x, y, context {
+  assert(measure(body).width <= limit * 1pt, message: "Table text too long: " + repr(body))
+  body
+})
 #let swatch(color) = box(baseline: 0.5pt, circle(radius: 4pt, fill: color, stroke: none))
 
 #title(book.title + " — Assembly guide")
@@ -50,7 +54,10 @@
 #pos(254, 507, heading("Reading the figures"))
 #pos(254, 532, [#swatch(orange) #h(3pt) Parts to add])
 #pos(254, 552, [#swatch(rgb("adbfce")) #h(3pt) Installed parts])
-#pos(254, 580, block(width: 214pt)[Each letter identifies one example in the figure. Quantities apply to the full step.])
+#pos(254, 576, block(width: 214pt, text(size: 10pt)[
+  Each letter marks one example. Quantities cover the full step. A *fit print* substitutes for the specified material. *Custom* parts require fabrication.
+  #if book.hardware.len() > 0 { [See p. #(count + 2) for hardware totals.] }
+]))
 #for (i, p) in book.pages.enumerate() {
   pagebreak()
   running(p.section)
@@ -66,30 +73,58 @@
 
   let rows = p.parts.len()
   let pitch = calc.min(37, 181 / rows)
-  hr(0, 390, 244, t: 0.8pt)
+  hr(0, 390, 302, t: 0.8pt)
   pos(0, 398, heading("Ref."))
-  pos(67, 398, heading("Component"))
-  pos(211, 398, box(width: 33pt, align(right, heading("Qty."))))
-  hr(0, 414, 244)
+  pos(59, 398, heading("Component / specification"))
+  pos(222, 398, heading("Source"))
+  pos(269, 398, box(width: 33pt, align(right, heading("Qty."))))
+  hr(0, 414, 302)
   for (k, part) in p.parts.enumerate() {
     let y = 415 + (k + 0.5) * pitch
     pos(2, y - 8, tag(part.letter))
     let h = calc.min(pitch - 2, 32)
     if part.image != "" {
-      pos(23, y - h/2, image(part.image, width: 38pt, height: h * 1pt, fit: "contain"))
+      pos(22, y - h/2, image(part.image, width: 33pt, height: h * 1pt, fit: "contain"))
     }
-    pos(67, y - 4, text(size: 10.5pt, part.label))
-    pos(211, y - 4, box(width: 32pt, align(right, str(part.qty))))
+    cell(59, y - 9, 159, text(size: 10pt, weight: "bold", part.label))
+    cell(59, y + 2, 159, text(size: 8.8pt, fill: gray, part.spec))
+    cell(222, y - 3, 55, text(size: 9pt, fill: if part.route == "Off-the-shelf" { navy } else { blue }, part.route))
+    pos(270, y - 4, box(width: 31pt, align(right, str(part.qty))))
   }
   let end = 416 + rows * pitch
-  hr(0, end, 244, t: 0.8pt)
+  hr(0, end, 302, t: 0.8pt)
   if p.inset != "" {
     let detail = p.detail != ""
     let mid = (390 + calc.max(end, 530)) / 2
-    pos(272, mid - 62, image(p.id + "-inset.svg", width: 196pt, height: 105pt, fit: "contain"))
-    pos(272, mid + 48, box(width: 196pt, align(center, text(size: 10pt, style: "italic")[
+    pos(316, mid - 62, image(p.id + "-inset.svg", width: 152pt, height: 105pt, fit: "contain"))
+    pos(316, mid + 39, box(width: 152pt, align(center, text(size: 9pt, style: "italic")[
       #p.inset#if detail { [ · #text(fill: blue)[→ #p.detail ←]] }
     ])))
   }
   pos(0, calc.max(end, 530) + 17, block(width: width)[#heading("Check.") #p.check])
+}
+#for (index, stock) in book.hardware.enumerate() {
+  pagebreak()
+  running("Hardware")
+  title("Off-the-shelf hardware")
+  pos(0, 43, block(width: width, text(size: 10pt)[
+    Installed quantities by specification. Dimensions are in mm. Bearings use bore × outside diameter × width.
+    AF means across flats. PCD means pitch circle diameter.
+  ]))
+  hr(0, 80, 468, t: 0.8pt)
+  pos(0, 88, heading("Specification"))
+  pos(309, 88, heading("Steps"))
+  pos(430, 88, box(width: 34pt, align(right, heading("Qty."))))
+  hr(0, 104, 468)
+  for (k, part) in stock.enumerate() {
+    let y = 112 + k * 14
+    cell(0, y, 300, text(size: 10pt, part.spec))
+    cell(309, y, 119, text(size: 10pt, fill: gray, part.steps))
+    pos(430, y, box(width: 37pt, align(right, text(size: 10pt, str(part.qty)))))
+  }
+  let end = 113 + stock.len() * 14
+  hr(0, end, 468, t: 0.8pt)
+  if book.notes != "" {
+    pos(0, end + 14, block(width: width, text(size: 10pt)[#heading("Before ordering.") #book.notes]))
+  }
 }

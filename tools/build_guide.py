@@ -14,6 +14,7 @@ import shutil
 import subprocess
 import tempfile
 import time
+import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from fnmatch import fnmatchcase
 from pathlib import Path
@@ -24,6 +25,9 @@ ASSETS = ROOT / "docs/assembly"
 CLI = "solidcraft-cli"
 NEW = "#f39a35"
 CONTEXT = "#adbfce"
+STOCK = "Off-the-shelf"
+ROUTES = {"Printed", "Fit print", "Custom", "Kit", STOCK}
+HARDWARE_ROWS = 34
 
 
 def digest(path):
@@ -118,8 +122,55 @@ def inventory(metadata, modules):
     return found
 
 
+def sourcing(recipe, placements):
+    """Match one catalog record per definition, including repeated placements."""
+    entries = {}
+    for name, route, spec, *extra in recipe.get("catalog", []):
+        if (
+            name in entries
+            or route not in ROUTES
+            or not isinstance(spec, str)
+            or not spec.strip()
+            or len(extra) > 1
+            or (extra and (route != STOCK or not isinstance(extra[0], str)))
+        ):
+            raise ValueError(f"Invalid or duplicate catalog record for {name}")
+        entries[name] = (route, spec, extra[0] if extra else "")
+    used = {}
+    for p in placements:
+        name = p["name"]
+        key = name if name in entries else name.rsplit("/", 1)[-1]
+        if key not in entries:
+            raise ValueError(f"Missing catalog record for {name}")
+        if used.setdefault(key, p["definition"]) != p["definition"]:
+            raise ValueError(f"Ambiguous catalog record for {key}. Use full paths.")
+        p["route"], p["spec"], p["note"] = entries[key]
+        if (name in recipe.get("modules", [])) != (p["route"] == "Kit"):
+            raise ValueError(f"Check kit designation for {name}")
+    if unused := entries.keys() - used.keys():
+        raise ValueError(f"Unused catalog records: {sorted(unused)}")
+
+
+def hardware(pages):
+    """Counts are installed quantities, independent of stock on hand or pack size."""
+    totals = {}
+    for step, page in enumerate(pages, 1):
+        for item in page["items"]:
+            if item["route"] == STOCK:
+                spec = " · ".join(filter(None, (item["spec"], item["note"])))
+                row = totals.setdefault(spec, {"spec": spec, "qty": 0, "steps": []})
+                row["qty"] += len(item["parts"])
+                if step not in row["steps"]:
+                    row["steps"].append(step)
+    return [
+        dict(r, steps=", ".join(map(str, r["steps"])))
+        for _, r in sorted(totals.items())
+    ]
+
+
 def plan(recipe, metadata):
     inventory_rows = inventory(metadata, recipe.get("modules", []))
+    sourcing(recipe, inventory_rows)
     pages = []
     used = {}
     prior = {}
@@ -159,6 +210,8 @@ def plan(recipe, metadata):
                 raise ValueError(
                     f"{name}: split {selector} into one row per definition"
                 )
+            if len({(p["route"], p["spec"], p["note"]) for p in selected}) > 1:
+                raise ValueError(f"{name}: split {selector} by specification")
             for p in selected:
                 ident = tuple(p["path"])
                 if ident in used:
@@ -170,6 +223,9 @@ def plan(recipe, metadata):
                 {
                     "key": chr(65 + index),
                     "label": label,
+                    "route": selected[0]["route"],
+                    "spec": selected[0]["spec"],
+                    "note": selected[0]["note"],
                     "parts": selected,
                     "shift": delta[0] if delta else None,
                 }
@@ -398,6 +454,10 @@ def publish(
 ):
     import typst
 
+    stock = hardware(pages)
+    appendix = [
+        stock[i : i + HARDWARE_ROWS] for i in range(0, len(stock), HARDWARE_ROWS)
+    ]
     bundle = {
         "title": recipe["title"],
         "subtitle": recipe["subtitle"],
@@ -405,6 +465,8 @@ def publish(
         "edition": recipe["edition"],
         "hash": model_hash[:10],
         "pages": [],
+        "hardware": appendix,
+        "notes": recipe.get("hardware_notes", ""),
     }
     with tempfile.TemporaryDirectory(dir=target) as td:
         work = Path(td)
@@ -418,6 +480,12 @@ def publish(
         for img in thumbs.values():
             art(img["file"] + ".svg", img, 32, 30)
         trace = []
+        with (work / "hardware.csv").open(
+            "w", newline="", encoding="utf-8-sig"
+        ) as dest:
+            writer = csv.writer(dest)
+            writer.writerow(["Off-the-shelf specification (mm)", "Quantity", "Steps"])
+            writer.writerows((r["spec"], r["qty"], r["steps"]) for r in stock)
         with (work / "inventory.csv").open(
             "w", newline="", encoding="utf-8-sig"
         ) as dest:
@@ -428,6 +496,9 @@ def publish(
                     "Ref",
                     "Component",
                     "Quantity",
+                    "Source",
+                    "Specification (mm)",
+                    "Hardware note",
                     "CAD selection",
                     "Part number",
                     "CAD material",
@@ -452,6 +523,8 @@ def publish(
                         {
                             "letter": ref,
                             "label": item["label"],
+                            "route": item["route"],
+                            "spec": item["spec"],
                             "qty": len(parts),
                             "image": thumbs[source]["file"] + ".svg" if source else "",
                         }
@@ -462,6 +535,9 @@ def publish(
                             ref,
                             item["label"],
                             len(parts),
+                            item["route"],
+                            item["spec"],
+                            item["note"],
                             step["add"][len(rows) - 1][0],
                             ", ".join(sorted({p["number"] for p in parts})),
                             ", ".join(sorted({p["material"] for p in parts})),
@@ -502,7 +578,7 @@ def publish(
 
         pdf = compile_book("pdf")
         sheets = compile_book("svg")
-        if len(sheets) != len(pages) + 1:
+        if len(sheets) != len(pages) + 1 + len(appendix):
             raise ValueError("Unexpected page breaks. Check copy length.")
         (work / "guide.pdf").write_bytes(pdf)
         markup = (template / "reader.html").read_text(encoding="utf-8")
@@ -510,7 +586,13 @@ def publish(
             "fingerprint": key(bundle),
             "title": bundle["title"],
             "edition": bundle["edition"],
-            "pages": ["Overview"] + [p["title"] for p in pages],
+            "steps": len(pages),
+            "pages": ["Overview"]
+            + [p["title"] for p in pages]
+            + [
+                "Hardware" if len(appendix) == 1 else f"Hardware {i + 1}"
+                for i in range(len(appendix))
+            ],
             "images": [base64.b64encode(s).decode() for s in sheets],
         }
         (work / "guide.html").write_text(
@@ -527,7 +609,23 @@ def publish(
         (work / "guide.json").write_text(
             json.dumps(log, indent=2, ensure_ascii=False), encoding="utf-8"
         )
-        for filename in ["guide.pdf", "inventory.csv", "guide.html", "guide.json"]:
+        files = [
+            "guide.pdf",
+            "inventory.csv",
+            "hardware.csv",
+            "guide.html",
+            "guide.json",
+        ]
+        # Explicit allowlist excludes the CAD cache and machine-local link paths.
+        with zipfile.ZipFile(work / "guide.zip", "w") as archive:
+            for filename in files:
+                archive.writestr(
+                    zipfile.ZipInfo(filename),
+                    (work / filename).read_bytes(),
+                    compress_type=zipfile.ZIP_DEFLATED,
+                    compresslevel=3,
+                )
+        for filename in [*files, "guide.zip"]:
             (work / filename).replace(target / filename)
     print(
         f"{len(pages)} steps. Open {target / 'guide.html'} or {target / 'guide.pdf'}",

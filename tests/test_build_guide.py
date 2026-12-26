@@ -47,6 +47,10 @@ def assembly():
 
 def recipe():
     return {
+        "catalog": [
+            ["Rail", "Printed", "PETG"],
+            ["Bolt", "Off-the-shelf", "M4 × 12 socket cap"],
+        ],
         "steps": [
             {
                 "id": "start",
@@ -61,11 +65,38 @@ def recipe():
                 "do": "Seat",
                 "check": "Free",
             },
-        ]
+        ],
     }
 
 
 class BuildGuideTests(unittest.TestCase):
+    def test_catalog_separates_prints_and_combines_stock_across_steps(self):
+        spec = recipe()
+        spec["steps"][1]["add"] = [["End/Bolt@Bolt:1", 1, "Retainer"]]
+        spec["steps"].append(
+            dict(spec["steps"][1], id="last", add=[["End/Bolt@Bolt:2", 1, "Pivot"]])
+        )
+        pages = guide.plan(spec, assembly())
+        self.assertEqual(pages[0]["items"][0]["route"], "Printed")
+        self.assertEqual(
+            guide.hardware(pages),
+            [{"spec": "M4 × 12 socket cap", "qty": 2, "steps": "2, 3"}],
+        )
+
+    def test_incomplete_or_stale_catalog_is_rejected(self):
+        for edit, reason in [
+            (lambda c: c.pop(), "Missing catalog"),
+            (lambda c: c.append(c[0]), "duplicate catalog"),
+            (lambda c: c.append(["Spare", "Printed", "PETG"]), "Unused catalog"),
+            (lambda c: c[0].__setitem__(1, "Unknown"), "Invalid"),
+            (lambda c: c[1].__setitem__(2, " "), "Invalid"),
+            (lambda c: c[0].__setitem__(1, "Kit"), "kit designation"),
+        ]:
+            r = recipe()
+            edit(r["catalog"])
+            with self.assertRaisesRegex(ValueError, reason):
+                guide.plan(r, assembly())
+
     def test_counts_reused_placements_and_preserves_context(self):
         p = guide.plan(recipe(), assembly())[1]
         self.assertEqual(

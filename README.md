@@ -11,7 +11,7 @@ the crank. Both motors face outboard.
 
 ## ARC-07 printed arm assembly guide
 
-[Illustrated PDF](https://github.com/RyanHailey21/J65-Graphite/releases/download/arc-07-guide-v1/guide.pdf) · [Offline guide (ZIP)](https://github.com/RyanHailey21/J65-Graphite/releases/download/arc-07-guide-v1/ARC-07-guide.zip) · [Parts by step (CSV)](https://github.com/RyanHailey21/J65-Graphite/releases/download/arc-07-guide-v1/inventory.csv)
+[Illustrated PDF](https://github.com/RyanHailey21/J65-Graphite/releases/download/arc-07-guide-v1/guide.pdf) · [Offline guide (ZIP)](https://github.com/RyanHailey21/J65-Graphite/releases/download/arc-07-guide-v1/ARC-07-guide.zip) · [Parts by step (CSV)](https://github.com/RyanHailey21/J65-Graphite/releases/download/arc-07-guide-v1/inventory.csv) · [Hardware totals (CSV)](https://github.com/RyanHailey21/J65-Graphite/releases/download/arc-07-guide-v1/hardware.csv)
 
 The 27 steps cover an unloaded fit build with two preassembled Rev M drives.
 Keep power disconnected. For zoom and check marks, extract the ZIP and open

@@ -2,9 +2,26 @@
 
 Download the [ARC-07 guide](https://github.com/RyanHailey21/J65-Graphite/releases/tag/arc-07-guide-v1)
 or build it locally. Open `guide.html` for keyboard navigation, zoom and local check marks.
-Keep `guide.pdf` and `inventory.csv` beside it for downloads. `guide.json` records
-the model hash, software versions and CAD label points. Local builds write to
-`build/guide/`. Keep the render cache private when sharing a build.
+Share `build/guide/guide.zip`. It contains the reader, PDF, step inventory,
+hardware totals and `guide.json` with CAD label points, versions and model hash.
+Keep the render cache private.
+
+## Parts and hardware
+
+Each step identifies printed parts, off-the-shelf hardware, prebuilt kits,
+custom-fabricated parts and PETG fit prints. The latter substitute for metal
+or carbon parts on the [ARC-01 plate](../../tools/arm_plate.py) for unloaded
+checks only. Use the final page or `hardware.csv` for installed totals.
+Exclude hardware inside Rev M drives. Check for supplied servo horns first.
+
+ARC-07 uses the saved [arm definitions](../../cad/arm.json), prototype
+placements and original ARC hardware records. Dimensions are design targets.
+The model uses 19 mm tie mounts, 6704ZZ roll support and PA2 × 12 servo
+case screws. Confirm the servo variant and fasteners against your hardware.
+Steps 1 and 17 share ten M3 heat-set inserts. The straight Ø4 mm pockets
+are 4.5 mm deep. [McMaster's 94180A331](https://www.mcmaster.com/products/threaded-inserts/specifications-met~astm-standard/)
+specifies an 8° taper and a maximum hole diameter of 0.199 in. Verify a
+compatible insert before purchase or installation.
 
 ## Build
 
@@ -23,12 +40,18 @@ script dependencies include the Typst compiler. First use needs network access.
 
 ## Reuse
 
-Copy `arm.yaml`, replace its metadata and steps, then run
+Copy `arm.yaml`, replace its metadata, catalog and steps, then run
 `uv run tools/build_guide.py --model path/to/model.sc --recipe path/to/steps.yaml --out build/example`.
 Use a separate output per design. Use `--jobs 1` on a low-memory host.
 The saved assembly needs named components. Inspect `cache/assembly.json` locally
 for the component tree, link paths and BOM. This cache can contain absolute paths.
 
+- Add one `catalog` row per CAD definition with its name, source, short
+  specification and optional off-the-shelf purchasing note. Use exact names
+  or full assembly paths for ambiguous names. Sources are `Printed`, `Fit print`,
+  `Off-the-shelf`, `Custom` and `Kit`. Identical hardware specifications and notes
+  merge across steps. Reuse YAML anchors for interchangeable items. Review
+  this mapping when dimensions change under an existing name.
 - `modules` names purchased or prebuilt assemblies counted once per placement.
   J1 and J2 include the frame screws. Follow [Rev M](../../Print/README.md)
   for drive internals. Each split printed link is a kit of two halves and one
