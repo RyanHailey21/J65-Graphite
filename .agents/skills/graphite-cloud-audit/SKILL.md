@@ -28,8 +28,9 @@ This is not the desktop sidecar or the Codex-initiated audit runner.
 3. Create a unique new `neon-audit/YYYYMMDD-short-topic` branch in this remote
    checkout. Implement improvements, measure representative before/after
    behavior, inspect the diff and run offline checks. Do not change sealed
-   geometry, native CAD, controller firmware, release evidence, CI/handoff
-   controls, authentication/config keys or safety guarantees. Keep high-risk
+   geometry, native CAD, controller firmware, release evidence, `tools/`,
+   `docs/assembly/`, CI/handoff controls, authentication/config keys or
+   safety guarantees. Keep high-risk
    recommendations in the conversation for separate human review.
 4. Before committing, generate a binary-safe patch of intended changes
    (include intended new files with `git add -N -- PATH` if needed):

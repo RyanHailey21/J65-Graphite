@@ -96,7 +96,9 @@ Stop on a blocked prerequisite and report it. Never rerun a denied tool.
 Reserve time for the final report and include the supplied completion line
 only after actually reviewing the requested sources.
 
-1. Inspect Git status/diff, project instructions and affected sources.
+1. Read the supplied Git snapshot, project instructions and affected sources.
+   The sandbox cannot follow a detached Git pointer outside the workspace.
+   Leave Git checks to the parent when a snapshot is supplied.
    Identify baseline revision, scope, runtime and pre-existing changes.
    Run documented offline baseline `python check.py -q` before edits;
    record failures or explain why a check cannot run safely.
@@ -109,8 +111,8 @@ only after actually reviewing the requested sources.
 3. Identify bottlenecks, choose the highest-impact changes and implement
    supported fixes directly in the assigned worktree. Keep changes scoped,
    modular and reversible. Test uncertain hypotheses before refactoring.
-4. Run affected tests and the offline check again; inspect
-   `git diff --check`, the final diff and status. For CAD representation
+4. After edits run affected tests and the offline check again. The parent
+   inspects the final diff, status and whitespace. For CAD representation
    changes, run the applicable staged equivalence checks; for workflow
    changes, repeat the same baseline tasks and compare observed results.
    Fix regressions before handing off. Do not claim unobserved metrics.

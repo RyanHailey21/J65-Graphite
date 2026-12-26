@@ -10,12 +10,13 @@ import urllib.request
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED, ZipInfo
 
+if __package__:
+    from .print_metrics import digest, duration, print_seconds
+else:
+    from print_metrics import digest, duration, print_seconds
+
 ROOT = Path(__file__).resolve().parents[1] / "Print"
 REPO = "RyanHailey21/J65-Graphite"
-
-
-def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def load_plan(revision, root=ROOT):
@@ -116,23 +117,23 @@ def pack(plan, src, dest, original, printer, material, infill):
                 ):
                     if f"; {setting}\n".encode() not in data:
                         raise ValueError(f"{name} missing {setting}")
-                t = re.search(
-                    rb"; estimated printing time \(normal mode\) = ([^\n]+)", data
-                )[1].decode()
-                g = float(re.search(rb"; filament used \[g\] = ([0-9.]+)", data)[1])
-                seconds += sum(
-                    int(n) * {"h": 3600, "m": 60, "s": 1}[u]
-                    for n, u in re.findall(r"(\d+)([hms])", t)
+                estimate = re.search(
+                    rb"(?m)^; estimated printing time \(normal mode\) = ([^\r\n]+)", data
                 )
+                if not estimate:
+                    raise ValueError(f"{name} missing print duration")
+                t = estimate[1].decode()
+                seconds += print_seconds(t)
+                g = float(re.search(rb"; filament used \[g\] = ([0-9.]+)", data)[1])
                 grams += g
                 checklist.append(f"[ ] {plate:<25} {t:>14}  {g:6.2f} g")
     if len(files) != 3 * plates_count:
         raise ValueError("Expected distinct plate sets")
-    duration = f"{seconds//3600}h {(seconds%3600)//60:02d}m {seconds%60:02d}s"
+    elapsed = duration(seconds)
     readme = (
         f"""{plan['revision']}   Complete print set   |   {PRINTERS[printer]} ({printer})
 0.4 mm nozzle   |   Generic {material}   |   2 walls   |   {infill}% gyroid
-{count} plates, {plan['pieces']} printed pieces   |   {duration}   |   {grams:.2f} g
+{count} plates, {plan['pieces']} printed pieces   |   {elapsed}   |   {grams:.2f} g
 
 Print each G-code file once. The matching 3MF projects are editable alternatives.
 Check the printer, nozzle flow, filament, build sheet and preview before printing.
@@ -154,9 +155,9 @@ https://github.com/{REPO}/blob/{plan['tag']}/{plan['guide']}
     with ZipFile(out, "x") as z:
         for name, data in files.items():
             z.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED, compresslevel=3)
-    print(out.name, duration, round(grams, 2), flush=True)
+    print(out.name, elapsed, round(grams, 2), flush=True)
     return (
-        f"| {PRINTERS[printer]} | {material} | {infill}% | {duration} | {grams:.2f} g |"
+        f"| {PRINTERS[printer]} | {material} | {infill}% | {elapsed} | {grams:.2f} g |"
     )
 
 

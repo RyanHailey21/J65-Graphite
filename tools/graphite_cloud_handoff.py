@@ -8,14 +8,10 @@ import tempfile
 
 MAX_PATCH = 1_000_000
 MAX_FILES = 40
-PROTECTED = {
-    "check.py", "tools/revision.py", "tools/validate.py", "tools/parts.py",
-    "tools/rebuild.py", "tools/build_storage.py", "tools/print_status.py", "tools/printed_arm.py",
-    "tools/arm_lab.py", "tools/arm_spares.py", "tools/package_print.py", "tools/arc.py",
-    ".gitignore", ".gitattributes", ".gitmodules",
-}
+# Tools include privileged release and engineering entry points. New helpers
+# need manual review before any can be admitted to this automated lane.
 PROTECTED_PREFIXES = (
-    "tools/neon_", "tools/graphite_cloud_", "tools/setup_graphite_cloud",
+    "docs/assembly/", "tests/git_fixture.py", "tests/__init__.py",
     "tests/test_neon_", "tests/test_graphite_cloud_",
     ".agents/skills/astra-harness-audit/", ".agents/skills/graphite-cloud-audit/",
     ".agents/agents/astra-harness-auditor.md",
@@ -25,7 +21,7 @@ TEXT_SUFFIXES = {".md", ".txt", ".py", ".json", ".csv", ".toml", ".yaml", ".yml"
 
 
 def allowed_path(path):
-    """Only low-risk text representations, docs, skills and offline tooling."""
+    """Only low-risk text representations, docs, skills and selected tests."""
     p = PurePosixPath(path)
     if (not path or p.is_absolute() or ".." in p.parts or "\\" in path
             or any(ord(ch) < 32 or ord(ch) == 127 for ch in path)):
@@ -35,7 +31,7 @@ def allowed_path(path):
     if (any(part.lower() in {".git", ".env", "build", "__pycache__"}
             for part in p.parts) or any(part.startswith(".") for part in p.parts[1:])):
         return False
-    if lower in {x.lower() for x in PROTECTED} or lower.startswith(PROTECTED_PREFIXES):
+    if lower.startswith(PROTECTED_PREFIXES):
         return False
     if lower in {"readme.md", "agents.md"}:
         return path in {"README.md", "AGENTS.md"}
@@ -43,7 +39,7 @@ def allowed_path(path):
         return False
     # All native CAD, firmware, release evidence, workflows and configuration
     # outside these namespaces require a separately authorized manual PR.
-    return path.startswith(("docs/", "tools/", "tests/", ".agents/skills/",
+    return path.startswith(("docs/", "tests/", ".agents/skills/",
                             ".codex/agents/"))
 
 

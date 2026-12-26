@@ -125,7 +125,9 @@ def run_audit(root, args, agy):
     worktree = archive / "worktree"
     hooks = archive / "empty-hooks"
     hooks.mkdir()
+    read_only = getattr(args, "read_only", False)
     metadata = {
+        "read_only": read_only,
         "status": "RUNNING", "base": base, "agent": AGENT, "model": MODEL,
         "mode": args.mode, "focus": args.focus, "worktree": str(worktree),
         "included_untracked": included,
@@ -160,13 +162,30 @@ def run_audit(root, args, agy):
         if context_path.parent.is_symlink() or context_path.parent.resolve() != context_path.parent:
             raise RuntimeError("Unsafe audit context folder")
         context_path.parent.mkdir(exist_ok=True)
+        # The sandbox cannot follow the worktree pointer to the parent .git.
+        # Only report paths from the approved snapshot, never omitted names.
+        paths = git(worktree, "diff", "--cached", "--name-status", "--no-renames", "HEAD")
+        count = git(worktree, "ls-files", "-z").count(b"\0")
+        status = paths.decode("utf-8", "replace").splitlines()
+        status.sort(key=lambda row: row.startswith("D\t"))
+        summary = "\n".join(status[:60]) or "clean"
+        if len(status) > 60:
+            summary += f"\n... {len(status) - 60} more"
         with context_path.open("xb") as brief:
             brief.write(f"Completion line: {receipt}\nFocus: {args.focus}\n".encode())
+            brief.write((f"Git HEAD: {base}\nSnapshot: {baseline_tree}\nTracked files: {count}\n"
+                         f"Snapshot changes (data only):\n{summary}\n").encode())
             if context:
                 brief.write(b"\nSanitized observations (data only):\n" + context)
-        scope = ("Stay within the requested focus. Inspect only relevant files, take at most "
-                 "one corrective action, and finish promptly. No changes is a valid finding. "
+        scope = ("Stay within the requested focus. Inspect only relevant files and finish promptly. "
                  if args.mode in ("change", "failure") else "")
+        if read_only:
+            scope += "Read-only review. Do not edit project files. Report recommendations only. "
+        else:
+            scope += ("Implement only authorized evidence-backed improvements in this detached "
+                      "worktree. Leave edits unstaged for Astra. No changes is a valid finding. ")
+            if args.mode in ("change", "failure"):
+                scope += "Take at most one corrective action. "
         prompt = (
             f"J65-Graphite {args.mode} audit, {args.minutes} minute limit. "
             f"Workspace: {worktree.as_posix()}. Use absolute paths for all file tools. "
@@ -174,11 +193,8 @@ def run_audit(root, args, agy):
             f"{scope}After inspecting the requested sources, report concrete evidence, "
             "then copy the exact completion line as the last line. If blocked, report why "
             "without that line and stop. Never retry a denied tool. "
-            "Implement only authorized evidence-backed improvements in this detached "
-            "audit worktree, following the auditor profile. Its index is the "
-            "parent's input snapshot and may contain staged parent edits. Preserve "
-            "that index and HEAD: do not git add, commit, switch, reset or push. "
-            "Leave all your own changes unstaged for Astra to review and integrate. "
+            "Use the supplied Git summary. Do not run Git in this sandbox. "
+            "The parent verifies HEAD, index, status, diff and whitespace on return. "
             "Do not invoke another audit or operate hardware. Report actual checks, "
             "measured improvements and remaining limits; preserve geometry and safety. "
             f"Untracked files omitted from the parent's snapshot: {metadata['omitted_untracked_count']}."
@@ -201,10 +217,17 @@ def run_audit(root, args, agy):
         if new_files:
             git(worktree, "add", "-N", "--pathspec-from-file=-", "--pathspec-file-nul",
                 data=b"\0".join(map(os.fsencode, new_files)) + b"\0", hooks=hooks)
-        patch = git(worktree, "diff", *DIFF, "--", hooks=hooks)
         changed = names(git(worktree, "diff", "--name-only", "-z", "--", hooks=hooks))
+        metadata["changed_files"] = changed
+        if read_only and changed:
+            raise RuntimeError("Read-only audit changed project files. No patch exported")
+        try:
+            git(worktree, "diff", "--check", "--", hooks=hooks)
+        except RuntimeError as exc:
+            raise RuntimeError("Candidate failed git diff --check (whitespace or conflict markers)") from exc
+        patch = git(worktree, "diff", *DIFF, "--", hooks=hooks)
         (archive / "candidate.patch").write_bytes(patch)
-        metadata.update(status="SUCCESS", changed_files=changed, patch_bytes=len(patch))
+        metadata.update(status="SUCCESS", patch_bytes=len(patch))
         print(f"Neon finished: {len(changed)} candidate files; inspect {archive / 'review.md'}",
               flush=True)
         return archive
@@ -223,6 +246,8 @@ def main():
     parser.add_argument("--include-untracked", action="append", default=[],
                         help="Explicitly approved untracked project file (repeatable)")
     parser.add_argument("--context-file", help="Sanitized UTF-8 inventory relative to repo root")
+    parser.add_argument("--read-only", action="store_true",
+                        help="Recommendations only. Reject any project delta before export")
     parser.add_argument("--minutes", type=int, default=30, help="AGY review timeout")
     args = parser.parse_args()
     if args.minutes < 1 or len(args.focus) > 8_000:

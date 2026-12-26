@@ -2,34 +2,21 @@
 from pathlib import Path
 import json
 import os
-import tempfile
 import unittest
+from tests.git_fixture import AuditFixture
 from unittest.mock import patch
 
 from tools import neon_audit, neon_sidecar
 
 
-class SidecarTests(unittest.TestCase):
+class SidecarTests(AuditFixture):
     def setUp(self):
         original_env = patch.object(os, "environ", os.environ.copy())
         original_env.start()
         self.addCleanup(original_env.stop)
         os.environ.pop("J65_NEON_AUDIT", None)
-        tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(tmp.cleanup)
-        self.repo = Path(tmp.name) / "repo"
-        self.repo.mkdir()
-        self.git("init", "--quiet")
-        self.git("config", "user.email", "test@example.invalid")
-        self.git("config", "user.name", "Test fixture")
-        self.git("config", "core.autocrlf", "false")
-        (self.repo / ".gitignore").write_text("/build/\n", encoding="utf-8", newline="\n")
-        (self.repo / "code.py").write_text("OLD = 1\n", encoding="utf-8", newline="\n")
-        profile = self.repo / ".agents" / "agents" / f"{neon_audit.AGENT}.md"
-        profile.parent.mkdir(parents=True)
-        profile.write_text("fixture\n", encoding="utf-8", newline="\n")
-        self.git("add", ".")
-        self.git("commit", "--quiet", "-m", "Base")
+        super().setUp()
+        self.repo = self.root
 
     def git(self, *args):
         return neon_audit.git(self.repo, *args)

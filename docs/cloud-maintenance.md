@@ -252,10 +252,13 @@ history live in Antigravity Remote Agents, not the desktop sidecar.
 - The trusted base workflow treats the proposal patch as data and checks
   its exact source SHA, file count, size, paths and modes using an isolated
   Git index. No Neon branch code is checked out in API-key-bearing or
-  write-token jobs. The maintenance lane accepts text docs, offline helper
-  tools, skills and tests. All native CAD, authoritative CAD inputs, firmware,
+  write-token jobs. The maintenance lane accepts selected text docs,
+  skills and tests. Changes under `tools/` or `docs/assembly/` require manual
+  review. All native CAD, authoritative CAD inputs, firmware,
   release evidence, workflow/handoff controls, binary files and suspicious
   paths require a separate human-reviewed route. This is intentional.
+- The workflow pins the Codex CLI and its API proxy to the same version
+  through `codex-version`. Verify both packages when updating the pin.
 - Astra uses a read-only repository token and the official action's API
   proxy, workspace-write sandbox and drop-sudo protection to make local
   edits on the trusted base. It must not execute candidate code. A separate

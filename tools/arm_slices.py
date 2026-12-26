@@ -11,6 +11,8 @@ import tempfile
 import zipfile
 from pathlib import Path
 
+from tools import print_metrics
+from tools.print_metrics import digest, duration, print_seconds
 from Library.Arm.Prototypes.plates import REV, WRIST, plate_name, support_mode
 
 FIT = Path(__file__).resolve().parents[1] / "Library/Arm/Prototypes/fit.ini"
@@ -23,11 +25,6 @@ PRESETS = [
     "Generic PETG @CREALITY",
 ]
 CONFIG = "Metadata/Slic3r_PE.config"
-
-
-def digest(path):
-    with path.open("rb") as src:
-        return hashlib.file_digest(src, "sha256").hexdigest()
 
 
 def settings(text):
@@ -125,28 +122,21 @@ def measure(path, expected):
     if expected["support_material"] == "0" and support_mm:
         raise ValueError(f"{path.name}: unexpected support extrusion")
     length = re.search(
-        r"(?m)^; estimated printing time \(normal mode\) = ([0-9dhms ]+)", body
+        r"(?m)^; estimated printing time \(normal mode\) = ([^\r\n]+)", body
     )
     weight = re.search(r"(?m)^; filament used \[g\] = ([0-9.]+)", body)
     if not length or not weight:
         raise ValueError(f"{path.name}: missing print estimates")
-    seconds = sum(
-        int(n) * {"d": 86400, "h": 3600, "m": 60, "s": 1}[unit]
-        for n, unit in re.findall(r"(\d+)([dhms])", length[1])
-    )
+    seconds = print_seconds(length[1])
     area = math.pi * (float(actual["filament_diameter"]) / 2) ** 2
     grams = support_mm * area * float(actual["filament_density"]) / 1000
-    if not seconds or not 0 <= grams <= float(weight[1]) or not float(weight[1]):
+    if not 0 <= grams <= float(weight[1]) or not float(weight[1]):
         raise ValueError(f"{path.name}: invalid estimate")
     return {
         "seconds": seconds,
         "filament_g": float(weight[1]),
         "support_g": round(grams, 3),
     }
-
-
-def duration(seconds):
-    return f"{seconds // 3600}h {seconds // 60 % 60:02d}m {seconds % 60:02d}s"
 
 
 def prepare(root, plates, executable=None):
@@ -181,7 +171,8 @@ def prepare(root, plates, executable=None):
         version, config = profile(slicer, work)
         fingerprint = hashlib.sha256(
             json.dumps(
-                [version, config, digest(Path(__file__))], sort_keys=True
+                [version, config, digest(Path(__file__)), digest(Path(print_metrics.__file__))],
+                sort_keys=True,
             ).encode()
         ).hexdigest()
         pending = []

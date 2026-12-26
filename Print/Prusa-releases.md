@@ -28,5 +28,7 @@ A revision such as `ARC-08` uses the filename prefix `ARC08`. These examples ill
 
 Use `COREONE` and `MK4S` with `HF04`, or `MK4IS` and `XLIS` with `04`. Keep PrusaSlicer ASCII G-code with printer and nozzle checks, two walls, gyroid, normal-mode time and filament mass. The [original ARC-07 workflows](https://github.com/RyanHailey21/J65-Graphite/tree/49382d53f885c2c674046a0a4455baafe4af7a0d/.github/workflows)
 and [slice scripts](https://github.com/RyanHailey21/J65-Graphite/tree/49382d53f885c2c674046a0a4455baafe4af7a0d/tools)
-remain in Git history for reproduction. The current workflow assembles
+remain in Git history with the [plate archive](https://github.com/RyanHailey21/J65-Graphite/tree/49382d53f885c2c674046a0a4455baafe4af7a0d/Print/ARC-07)
+and [mesh fixtures](https://github.com/RyanHailey21/J65-Graphite/tree/49382d53f885c2c674046a0a4455baafe4af7a0d/tools/fixtures/arc07)
+for reproduction. The current workflow assembles
 reviewed group archives. It does not generate new group slices.

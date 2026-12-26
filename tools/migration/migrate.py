@@ -11,6 +11,9 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT))
+from tools.solidcraft_cli import solidcraft_cli
+
 W = ROOT / "build/arm-import"
 PIN = "da6bff2faafd46b6251fc08847e6e8d6f7c43961"
 
@@ -55,7 +58,7 @@ def convert(arm):
         shutil.copyfile(HERE / (part + ".json"), W / (part + ".json"))
         subprocess.run(
             [
-                "solidcraft-cli",
+                solidcraft_cli(),
                 "run",
                 "-",
                 "--quiet",

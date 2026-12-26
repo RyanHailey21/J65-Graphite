@@ -21,11 +21,12 @@ int main() {
   for(int i=0;i<600;++i) assert(tick(11));
   assert(!joint.home(now));
   settle();
-  // Walk 16.25 rotor turns in each direction and back across the raw seam.
+  // Walk a quarter output turn in both directions across the raw seam.
+  constexpr int quarterTurnSteps = RATIO * 4096 / (4 * 64);
   for(int sign : {-1,1}) {
-    for(int i=0;i<1040;++i) assert(tick(sign*64));
+    for(int i=0;i<quarterTurnSteps;++i) assert(tick(sign*64));
     assert(fabsf(joint.jointRadians()+sign*TWOPI_F/4)<1e-6f);
-    for(int i=0;i<1040;++i) assert(tick(-sign*64));
+    for(int i=0;i<quarterTurnSteps;++i) assert(tick(-sign*64));
     assert(joint.jointRadians()==0);
   }
   now+=11000;

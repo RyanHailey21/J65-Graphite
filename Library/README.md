@@ -162,8 +162,10 @@ servo, spline, cable, mounting screws and access physically.
 
 #### ERB 335 fit plates
 
-`python tools/arm_lab.py` lists transfers by revision and filename. Sent
-means handed to the printer. Confirm the physical result separately.
+`python tools/arm_lab.py` compares each revision’s latest slice SHA-256
+with transfers under the same filename. A changed slice is flagged for
+review and excluded from automatic preparation. Sent means handed to the
+printer. Confirm the physical result separately.
 
 - `--verify` rehearses all seven plates in temporary storage without logging.
 - `--prepare next` stages the first unsent group under `build/arc-07/lab/`

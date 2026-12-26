@@ -49,6 +49,7 @@ from tools.forearm import (
 )
 from tools.forearm import WRIST as FORK
 from tools.parts import live_links
+from tools.solidcraft_cli import solidcraft_cli
 
 
 def make_structure(data, root):
@@ -73,7 +74,7 @@ def make_structure(data, root):
         )
         if result["body_count"] != 1 or not result["bodies"][0]["closed"]:
             raise ValueError(name)
-    base_plate(data, root)
+    base_plate(root)
 
 
 def configure(data):
@@ -83,7 +84,9 @@ def configure(data):
     face = abs(positions["Upper_Arm_L_CF3"][1]) + 1.5
     for p in parts:
         n = p["name"]
-        if n in ("Upper_Arm_L_CF3", "Upper_Arm_R_CF3"):
+        if n == "Base_Plate":
+            new = DECK
+        elif n in ("Upper_Arm_L_CF3", "Upper_Arm_R_CF3"):
             s = -1 if n == "Upper_Arm_L_CF3" else 1
             new = LEFT if s < 0 else RIGHT
             p["local"] = [1, 0, 0, 0, 0, 0, -s, s * face, 0, s, 0, 0]
@@ -118,7 +121,7 @@ def configure(data):
     return xs, face
 
 
-def base_plate(data, root):
+def base_plate(root):
     src = ROOT / "Library/Arm/Parts"
     dst = root / "Library/Arm/Parts"
     dst.mkdir(parents=True, exist_ok=True)
@@ -147,8 +150,6 @@ def base_plate(data, root):
         measure=True,
     )
     n, old, cmds = DECK, "Base_Plate", deck()
-    p = next(p for p in data["parts"] if p["name"] == old)
-    p.update(path=f"Parts/{n}.sc", kind="PRINT", source=f"{REV} PETG prototype")
     result = run(
         src,
         cmds,
@@ -162,8 +163,8 @@ def base_plate(data, root):
     print(n, result["bodies"][0]["volume_mm3"], flush=True)
 
 
-def assemble(root, data):
-    work = stage(ROOT / "cad/J65.sc", root).parent
+def prototype_commands(data):
+    """Resolve fit substitutions for both CAD and offline guide validation."""
     for p in data["parts"]:
         name = Path(p["path"]).stem
         if name in (LEFT, RIGHT, DRIVE, LEVEL2, PART):
@@ -172,7 +173,12 @@ def assemble(root, data):
                 path=f"../../print/{blank}-fit.sc", solids=3, source=f"{REV} snap fit"
             )
     install_grip(data)
-    commands = assembly(data)
+    return assembly(data)
+
+
+def assemble(root, data):
+    work = stage(ROOT / "cad/J65.sc", root).parent
+    commands = prototype_commands(data)
     for path in {
         i["params"]["path"]
         for i in commands
@@ -605,7 +611,6 @@ def main():
         not args.slice_only and any(root.rglob(".~*.sc.lock"))
     ):
         parser.error("Choose a closed stage under build/")
-    cli = args.inspection_cli.resolve() if args.inspection_cli else "solidcraft-cli"
     if args.slice_only:
         prepare(root, WRIST if args.wrist else PLATES, args.slicer)
         return
@@ -617,6 +622,7 @@ def main():
             prepare(root, WRIST, args.slicer)
         return
     make_structure(data, root)
+    cli = args.inspection_cli.resolve() if args.inspection_cli else solidcraft_cli()
     fabricate(root, cli)
     accessories(root)
     build_grip(data, root, run)

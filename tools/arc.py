@@ -7,11 +7,13 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from cad.arm import LAYOUT, assembly, command, multiply
 from cad.drive import ACTIVE
+from tools.solidcraft_cli import solidcraft_cli
 from tools.parts import document, live_links, MODULES
 
 MODEL = ROOT / "cad/ARC.sc"
@@ -19,7 +21,7 @@ STAGE = ROOT / "build/arm"
 
 
 def run(folder, commands, result, source=None, save=None, measure=False):
-    args = ["solidcraft-cli", "run", "-", "--quiet", "--json-out", result]
+    args = [solidcraft_cli(), "run", "-", "--quiet", "--json-out", result]
     if not measure:
         args += ["--results"]
     if source:
@@ -67,7 +69,36 @@ def check_frame(data, name, results):
                 )
 
 
+def shoulder_metrics(source, folder):
+    copy = folder / source.name
+    shutil.copyfile(source, copy)
+    result = run(folder, [], folder / "measure.json", copy, measure=True)
+    bodies = result["bodies"]
+    if len(bodies) != 1 or not bodies[0]["closed"]:
+        raise ValueError(f"{source}: expected one closed solid")
+    body = bodies[0]
+    return [*body["bbox"]["min"], *body["bbox"]["max"],
+            *body["center_of_mass"], body["volume_mm3"]]
+
+
+def check_shoulders(library):
+    """Compare independent copies without opening the sealed files in place."""
+    with tempfile.TemporaryDirectory() as tmp:
+        for side in "LR":
+            name = f"Shoulder-{side}.sc"
+            sealed = shoulder_metrics(library / "ARC" / name, Path(tmp))
+            active = shoulder_metrics(library / "Arm/Parts" / name, Path(tmp))
+            if len(active) != 10 or not all(
+                math.isclose(a, b, rel_tol=0, abs_tol=1e-5)
+                for a, b in zip(active, sealed, strict=True)
+            ):
+                raise ValueError(f"{name}: bounds, center or volume differ from Rev M")
+    print("Both shoulder frames match Rev M bounds, centers and volumes.")
+
+
 def review(model, data, names, save=None):
+    if save is None:
+        check_shoulders(ROOT / "Library")
     commands = [command("component.links")]
     for name in names:
         commands.append(

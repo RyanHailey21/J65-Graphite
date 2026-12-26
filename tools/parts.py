@@ -4,9 +4,7 @@ import argparse
 import csv
 import io
 import json
-import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -15,6 +13,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 ROOT = Path(__file__).resolve().parents[1]
 if not __package__:
     sys.path.insert(0, str(ROOT))
+from tools.solidcraft_cli import solidcraft_cli
 from cad.drive import LIBRARY, PRINTED, REVISION
 from cad.make import assembly
 
@@ -95,7 +94,7 @@ def verify(model=MODEL):
 
 def live_links(model=MODEL):
     """Ask SolidCraft to check its own content fingerprints, including nested sources."""
-    cli = shutil.which("solidcraft-cli") or Path(os.getenv("LOCALAPPDATA", "")) / "Programs/SolidCraft/solidcraft-cli.exe"
+    cli = solidcraft_cli()
     for path in [model, *(model.parent.parent/"Library"/name for name in MODULES)]:
         with tempfile.TemporaryDirectory() as tmp:
             result = Path(tmp)/"links.json"

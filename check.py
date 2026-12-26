@@ -1,5 +1,6 @@
 """J65 recorded regression checks, saved-model review or full J65 replay."""
-import argparse, os, zipfile
+import argparse, zipfile
+from tools.solidcraft_cli import solidcraft_cli
 from headroom import limits
 from cad.materials import definition_name
 from cad.drive import ACTIVE as D, PARTS, mesh_name
@@ -38,8 +39,7 @@ require(sys.flags.optimize == 0, "validation requires Python assertions")
 if args.model and not args.review:
     parser.error("--model requires --review")
 if args.live or args.review:
-    cli = shutil.which("solidcraft-cli") or pathlib.Path(os.getenv("LOCALAPPDATA", "")) / "Programs/SolidCraft/solidcraft-cli.exe"
-    require(pathlib.Path(cli).is_file(), "solidcraft-cli missing from PATH and local installation")
+    cli = solidcraft_cli()
 if args.review:
     from time import perf_counter
     from tools.motion import check_pose

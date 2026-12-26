@@ -13,6 +13,12 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
+      - name: Run host homing regression
+        run: |
+          g++ -std=c++11 -Wall -Wextra -Werror tests/homing.cpp -o "$RUNNER_TEMP/homing"
+          "$RUNNER_TEMP/homing"
+      - name: Install assembly recipe parser
+        run: "python -m pip install --only-binary=:all: PyYAML==6.0.3"
       - run: python check.py -q
       - name: Publish verified build record
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

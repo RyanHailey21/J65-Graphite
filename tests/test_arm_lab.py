@@ -15,6 +15,14 @@ BRIM = (1, 0.24, "Brim", 6, 18, 2.2, 18)
 
 
 class LabPlan(unittest.TestCase):
+    def test_reused_filename_requires_review(self):
+        def event(sha, action):
+            return f"date | plate.gcode | {sha * 64} | {action} | Steve | - | - | - |\n"
+        log = event("a", "Sliced") + event("a", "Sent") + event("b", "Sliced")
+        self.assertIn("review", lab.transfers(log)["plate.gcode"])
+        self.assertIn("review", lab.transfers(log + event("a", "Restarted"))["plate.gcode"])
+        self.assertEqual(lab.transfers(log + event("b", "Sent"))["plate.gcode"], "sent")
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)

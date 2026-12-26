@@ -3,7 +3,10 @@ J65 engineering workflow
 Run python check.py -q before and after edits with Python 3.11+ and Git.
 The check regenerates the recipe, compares saved interfaces, verifies mesh
 hashes, recorded motion, print events, physical records and firmware defaults.
-It writes build/rev-<revision>/manifest.json. GitHub Actions attaches that
+With PyYAML 6.0.3 installed it also checks the guide sequence against the
+prototype placement recipe. CI installs the parser and runs the C++ homing
+test. Native body selection and rendering still require the guide build.
+The check writes build/rev-<revision>/manifest.json. GitHub Actions attaches that
 record to the run identified by commit SHA. Text hashes use LF newlines.
 Keep G-code out of Git. Publish reviewed plates as release assets with hashes.
 
@@ -69,7 +72,9 @@ Open cad/ARC.sc. The printed arm with four-bar gripper supplies 266 retained
 solids. Two 138-solid actuators and two frames with six sleeves each bring
 the total to 556. Use Twin shoulder drives for a close-up. Run
 python tools/arc.py --review to check the 17 groups and both 60:1 drives at
-14 named poses. These comparisons use the printed ARC model at da6bff2.
+14 named poses. This review also checks each editable shoulder against
+its sealed Rev M copy for one closed body, matching bounds, center of
+mass and volume within 0.00001 mm and 0.00001 mm³. These comparisons use the printed ARC model at da6bff2.
 The original translation at STOW matched all solid centers and volumes to within
 0.00001 mm and 0.00001 mm³ of the Rev M assembly.
 

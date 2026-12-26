@@ -34,7 +34,7 @@ class PrusaSets(unittest.TestCase):
         self.dest = self.root / "complete"
         self.selection = (["MK4S"], [("PETG", 4)])
 
-    def fixture(self, flow=1):
+    def fixture(self, flow=1, estimate="36m 30s"):
         data = f"""M862.1 P0.4 A0 F{flow}
 M862.3 P "MK4S"
 ; printer_model = MK4S
@@ -43,7 +43,7 @@ M862.3 P "MK4S"
 ; perimeters = 2
 ; fill_pattern = gyroid
 ; nozzle_diameter = 0.4
-; estimated printing time (normal mode) = 36m 30s
+; estimated printing time (normal mode) = {estimate}
 ; filament used [g] = 10.50
 """.encode()
         source = self.src / "ARC08-MK4S-PETG-I4.zip"
@@ -57,6 +57,23 @@ M862.3 P "MK4S"
         lines.append(f"{release.digest(source)}  {source.name}")
         (self.folder / "hashes.txt").write_text("\n".join(lines))
         return source
+
+    def test_multiday_estimate(self):
+        self.fixture(estimate="1d 2h 3m 4s")
+        rows = release.build_sets(self.plan, self.src, self.dest, *self.selection)
+        self.assertIn("52h 06m 08s", rows[0])
+
+    def test_invalid_estimates(self):
+        for estimate in ("", "0s", "1d 3h extra", "3h2h", "15m 3"):
+            with self.subTest(estimate=estimate), self.assertRaises(ValueError):
+                release.print_seconds(estimate)
+
+    def test_registered_release_manifests(self):
+        plan = release.load_plan("ARC-07")
+        groups = release.hashes(plan, plan["sources"])
+        approved = release.hashes(plan, ["Complete/Complete-SHA256SUMS.txt"])
+        self.assertEqual(sum(name.endswith(".zip") for name in groups), 48)
+        self.assertEqual(len(approved), 16)
 
     def test_selection(self):
         inputs = dict(

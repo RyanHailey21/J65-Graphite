@@ -3,14 +3,14 @@ from argparse import Namespace
 import json
 import os
 from pathlib import Path
-import tempfile
 import unittest
+from tests.git_fixture import AuditFixture
 from unittest.mock import patch
 
 from tools import neon_audit
 
 
-class NeonAuditTests(unittest.TestCase):
+class NeonAuditTests(AuditFixture):
     def setUp(self):
         # These fixtures simulate a separate agent process. An actual nested
         # audit must still be blocked, including when the suite runs in AGY.
@@ -18,21 +18,8 @@ class NeonAuditTests(unittest.TestCase):
         original_env.start()
         self.addCleanup(original_env.stop)
         os.environ.pop("J65_NEON_AUDIT", None)
-        self.temp = tempfile.TemporaryDirectory()
-        self.addCleanup(self.temp.cleanup)
-        self.repo = Path(self.temp.name) / "repo"
-        self.repo.mkdir()
-        self.git("init", "--quiet")
-        self.git("config", "user.email", "test@example.invalid")
-        self.git("config", "user.name", "Test fixture")
-        self.git("config", "core.autocrlf", "false")
-        (self.repo / ".gitignore").write_text("/build/\n", encoding="utf-8")
-        (self.repo / "code.py").write_text("OLD = 1\n", encoding="utf-8")
-        profile = self.repo / ".agents" / "agents" / f"{neon_audit.AGENT}.md"
-        profile.parent.mkdir(parents=True)
-        profile.write_text("fixture\n", encoding="utf-8")
-        self.git("add", ".")
-        self.git("commit", "--quiet", "-m", "Base")
+        super().setUp()
+        self.repo = self.root
         self.args = Namespace(mode="change", focus="Test", minutes=1,
                               include_untracked=[], context_file=None)
 
@@ -78,9 +65,29 @@ class NeonAuditTests(unittest.TestCase):
         self.assertIn(brief.as_posix(), prompt)
         text = brief.read_text(encoding="utf-8")
         self.assertIn(self.args.focus, text)
+        self.assertIn("Git HEAD: ", text)
+        self.assertIn("Tracked files: ", text)
+        self.assertNotIn("omitted.py", text)
+        self.assertIn("Do not run Git", prompt)
         receipt = text.splitlines()[0].removeprefix("Completion line: ")
         self.assertNotIn(receipt, prompt)
         return "fixture review\n" + receipt
+
+    def test_reject_read_only_edits_and_bad_whitespace(self):
+        for readonly, content, reason in [(True, "new\n", "Read-only"),
+                                          (False, "new  \n", "whitespace or conflict")]:
+            self.args.read_only = readonly
+
+            def fake_agent(_, worktree, prompt, minutes, archive):
+                self.assertEqual("Read-only review" in prompt, readonly)
+                self.assertEqual("Implement only" in prompt, not readonly)
+                (worktree / "new.py").write_bytes(content.encode())
+                return {"response": self.receipt(worktree, prompt)}
+
+            with patch.object(neon_audit, "invoke_agent", side_effect=fake_agent), \
+                    self.assertRaisesRegex(RuntimeError, reason):
+                neon_audit.run_audit(self.repo, self.args, "fake")
+            self.assertFalse(list((self.repo / "build").rglob("candidate.patch")))
 
     def test_soft_denial_cannot_export_a_patch(self):
         refused = {"status": "SUCCESS", "response": "Error: read_file denied"}

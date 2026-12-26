@@ -28,6 +28,8 @@ to determine whether a focused audit is warranted.
    python tools/neon_audit.py --mode change --minutes 5 --focus "Relevant task, affected files, objective, and constraints"
    ```
 
+   For recommendations only, add `--read-only`. The runner rejects project
+   changes before export. Ignored build outputs remain local.
    Choose baseline/change/upgrade/failure and an appropriate time budget.
    Name the specific files and checks for a focused run. The runner supplies
    the absolute workspace and a per-run completion line in the detached brief.

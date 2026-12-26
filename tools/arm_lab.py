@@ -74,13 +74,19 @@ WAVES = {
 
 
 def transfers(markdown):
-    # A later job on the same machine must not make earlier transfers disappear.
-    sent = set()
+    """Compare the latest slice with recorded transfers, including retries."""
+    latest, sent = {}, {}
     for row in markdown.splitlines():
         cells = [s.strip() for s in row.strip("|").split("|")]
-        if len(cells) == 8 and cells[3] in {"Sent", "Restarted"}:
-            sent.add(cells[1].strip("`"))
-    return sent
+        if len(cells) != 8:
+            continue
+        name, sha, event = cells[1].strip("`"), cells[2], cells[3]
+        if event == "Sliced":
+            latest[name] = sha
+        elif event in {"Sent", "Restarted"}:
+            sent.setdefault(name, set()).add(sha)
+    return {name: "sent" if name not in latest or latest[name] in hashes
+            else "review (slice changed)" for name, hashes in sent.items()}
 
 
 def reviewed_meshes(stage):
@@ -488,13 +494,13 @@ def main():
             local=args.local,
         )
         return
-    sent = transfers(report.read_text(encoding="utf-8"))
+    states = transfers(report.read_text(encoding="utf-8"))
     pending = {}
     for wave, jobs in WAVES.items():
-        pending[wave] = [j for j in jobs if j.filename not in sent]
+        pending[wave] = [j for j in jobs if j.filename not in states]
         for j in jobs:
             print(
-                wave, "sent" if j.filename in sent else "unsent", j.pieces, j.filename
+                wave, states.get(j.filename, "unsent"), j.pieces, j.filename
             )
     if args.prepare:
         jobs = (

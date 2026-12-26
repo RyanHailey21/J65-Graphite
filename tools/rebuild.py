@@ -7,6 +7,8 @@ import subprocess
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from cad.drive import REVISION, PARTS, mesh_name
+from tools.parts import sources
+from tools.solidcraft_cli import solidcraft_cli
 from tools.build_storage import completed_preview, pack_analysis
 
 root = Path(__file__).resolve().parents[1]
@@ -17,9 +19,9 @@ mode.add_argument("--release", action="store_true", help="Run full interference,
 parser.add_argument("--inspection-cli", type=Path,
                     help="Use a compatible SolidCraft CLI for the read-only interference replay")
 args = parser.parse_args()
-cli = shutil.which("solidcraft-cli") or Path(os.getenv("LOCALAPPDATA","")) / "Programs/SolidCraft/solidcraft-cli.exe"
+cli = solidcraft_cli()
 slicer = shutil.which("prusa-slicer") or Path(os.getenv("ProgramFiles","")) / "Prusa3D/PrusaSlicer/prusa-slicer-console.exe"
-if not Path(cli).is_file() or (args.release and not Path(slicer).is_file()):
+if args.release and not Path(slicer).is_file():
     parser.error("Install SolidCraft CLI and, for a full run, PrusaSlicer")
 if args.inspection_cli is not None:
     if not args.release:
@@ -53,7 +55,7 @@ def run(*cmd, log=None):
 py = sys.executable
 model = "cad/J65.sc"
 # Mirror the published relative layout. A staged assembly never writes into a source part.
-for part in (root/"Library").rglob("*.sc"):
+for part in sources():
     dest = out / part.relative_to(root)
     dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(part, dest)

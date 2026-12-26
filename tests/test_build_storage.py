@@ -4,8 +4,8 @@ import io
 import os
 import stat
 import subprocess
-import tempfile
 import unittest
+from tests.git_fixture import GitFixture
 from contextlib import redirect_stdout
 from pathlib import Path
 from types import SimpleNamespace
@@ -15,13 +15,10 @@ from zipfile import ZipFile
 from tools import build_storage as storage
 
 
-class StorageTests(unittest.TestCase):
+class StorageTests(GitFixture):
     def setUp(self):
-        tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(tmp.cleanup)
-        self.root = Path(tmp.name).resolve()
+        super().setUp()
         self.rev = self.root / "build/rev-M"
-        subprocess.run(["git", "init", "--quiet", self.root], check=True)
         output = redirect_stdout(io.StringIO())
         output.__enter__()
         self.addCleanup(output.__exit__, None, None, None)

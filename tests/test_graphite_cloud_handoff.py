@@ -1,27 +1,20 @@
 """Patch policy fixtures; no model, network, real CAD or GitHub credentials."""
 from pathlib import Path
 import os
+import re
 import subprocess
-import tempfile
 import unittest
+from tests.git_fixture import GitFixture
 
 from tools.graphite_cloud_handoff import allowed_path, validate_patch
 
 
-class PatchPolicyTests(unittest.TestCase):
+class PatchPolicyTests(GitFixture):
+    files = {"docs/topic.md": "before\n", "check.py": "# trusted check\n"}
+
     def setUp(self):
-        temp = tempfile.TemporaryDirectory()
-        self.addCleanup(temp.cleanup)
-        self.root = Path(temp.name) / "repo"
-        self.root.mkdir()
-        self.patch = Path(temp.name) / "candidate.patch"
-        self.git("init", "-q")
-        self.git("config", "user.name", "Fixture")
-        self.git("config", "user.email", "fixture@example.invalid")
-        self.write("docs/topic.md", "before\n")
-        self.write("check.py", "# trusted check\n")
-        self.git("add", ".")
-        self.git("commit", "-qm", "base")
+        super().setUp()
+        self.patch = self.root.parent / "candidate.patch"
 
     def git(self, *args):
         return subprocess.check_output(["git", "-C", str(self.root), *args])
@@ -37,11 +30,11 @@ class PatchPolicyTests(unittest.TestCase):
 
     def test_safe_text_and_index_unchanged(self):
         self.write("docs/topic.md", "after\n")
-        self.write("tools/discovery.py", "# new helper\n")
+        self.write("tests/test_discovery.py", "# new helper\n")
         self.snapshot()
         status = self.git("status", "--porcelain=v1", "-z")
         self.assertEqual(validate_patch(self.root, self.patch, 2),
-                         ["docs/topic.md", "tools/discovery.py"])
+                         ["docs/topic.md", "tests/test_discovery.py"])
         self.assertEqual(status, self.git("status", "--porcelain=v1", "-z"))
 
     def test_protected_check_rejected(self):
@@ -53,11 +46,23 @@ class PatchPolicyTests(unittest.TestCase):
     def test_workflow_and_native_paths_rejected(self):
         for path in (".github/workflows/ci.yml", "cad/J65.sc", "cad/drive.py",
                      "Controller/src/main.cpp", "tools/neon_sidecar.py", "tools/arm_spares.py",
-                     "tools/build_storage.py",
+                     "tools/build_storage.py", "tools/motion.py", "tools/prusa_release.py",
+                     "tools/arm_slices.py", "tools/forearm.py", "tools/build_guide.py",
+                     "tools/check_seats.py", "tools/new.py", "docs/assembly/arm.yaml",
                      ".agents/environment.json", "tools/graphite_cloud_handoff.py",
                      ".agents/skills/astra-harness-audit/SKILL.md",
                      "docs/.env", "docs/../README.md", "docs/bad\nname.md"):
             self.assertFalse(allowed_path(path), path)
+
+    def test_handoff_dependencies_pinned(self):
+        workflow = Path(__file__).resolve().parents[1] / ".github/workflows/astra-neon-handoff.yml"
+        text = workflow.read_text(encoding="utf-8")
+        actions = re.findall(r"uses: (\S+)", text)
+        self.assertTrue(actions)
+        for action in actions:
+            self.assertRegex(action, r"@[0-9a-f]{40}$")
+        self.assertRegex(text, r'(?m)^\s+codex-version: "\d+\.\d+\.\d+"$')
+        self.assertRegex(text, r"image=python:\S+@sha256:[0-9a-f]{64}\s")
 
     def test_binary_rejected(self):
         (self.root / "docs" / "binary.json").write_bytes(b"\x00\x01\x02")

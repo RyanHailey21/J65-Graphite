@@ -12,6 +12,7 @@ import json
 import math
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 import zipfile
@@ -22,7 +23,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 ASSETS = ROOT / "docs/assembly"
-CLI = "solidcraft-cli"
+if not __package__:
+    sys.path.insert(0, str(ROOT))
+from tools.solidcraft_cli import solidcraft_cli
+
 NEW = "#f39a35"
 CONTEXT = "#adbfce"
 STOCK = "Off-the-shelf"
@@ -45,7 +49,7 @@ def command(op, **kw):
 
 def invoke(args, data=None):
     run = subprocess.run(
-        [CLI, *args],
+        [solidcraft_cli(), *args],
         input=data,
         capture_output=True,
         encoding="utf-8",
@@ -170,12 +174,22 @@ def hardware(pages):
 
 def plan(recipe, metadata):
     inventory_rows = inventory(metadata, recipe.get("modules", []))
+    return plan_rows(recipe, inventory_rows)
+
+
+def plan_rows(recipe, inventory_rows):
     sourcing(recipe, inventory_rows)
     pages = []
     used = {}
     prior = {}
+    sections = []
     for step in recipe["steps"]:
         name = step["id"]
+        section = step.get("section")
+        if section is not None and (not sections or section != sections[-1]):
+            if section in sections:
+                raise ValueError(f"{name}: noncontiguous section {section}")
+            sections.append(section)
         if name in prior or name.casefold() == "cover" or not name.isidentifier():
             raise ValueError(f"Invalid or duplicate step id {name}")
         context = []
@@ -735,9 +749,6 @@ def main():
     parser.add_argument("--jobs", type=int, choices=range(1, 5), default=2)
     args = parser.parse_args()
     if not args.model:
-        import sys
-
-        sys.path.insert(0, str(ROOT))
         from Library.Arm.Prototypes.plates import REV
 
         args.model = ROOT / "build" / REV.lower() / "review/cad" / f"{REV}.sc"

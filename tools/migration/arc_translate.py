@@ -1,16 +1,19 @@
 """One-time ARC source conversion. SolidCraft parts are edited directly after cutover."""
 
 from pathlib import Path
-import json, subprocess, shutil, re
+import json, subprocess, sys, re
 import cadquery as cq
 from concurrent.futures import ThreadPoolExecutor
 from threading import Lock
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from tools.solidcraft_cli import solidcraft_cli
+
 W = ROOT / "build/arm-import"
 SRC = W / "source"
 DEST = W / "Arm"
-CLI = shutil.which("solidcraft-cli")
+CLI = solidcraft_cli()
 COLORS = dict(
     pla="#556D80",
     cf="#384E61",

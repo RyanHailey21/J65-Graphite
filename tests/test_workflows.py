@@ -6,10 +6,23 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from tests.git_fixture import GitFixture
 from pathlib import Path
 from unittest.mock import patch
 
 from tools.print_status import record, save_status, update
+
+
+class WorkflowSyntax(unittest.TestCase):
+    def test_action_definitions(self):
+        try:
+            import yaml
+        except ImportError:
+            self.skipTest("PyYAML required in CI")
+        workflows = Path(__file__).resolve().parents[1] / ".github/workflows"
+        for path in workflows.glob("*.yml"):
+            with self.subTest(path=path):
+                self.assertTrue(yaml.safe_load(path.read_bytes())["jobs"])
 
 
 class PrintLog(unittest.TestCase):
@@ -98,26 +111,16 @@ class PrintLog(unittest.TestCase):
         )
 
 
-class PrintPublication(unittest.TestCase):
+class PrintPublication(GitFixture):
+    files = {"Print/STATUS.md": "initial"}
+    remote = True
+
     def git(self, *args):
         return subprocess.check_output(["git", *args], cwd=self.root, text=True).strip()
 
     def setUp(self):
-        temp = tempfile.TemporaryDirectory()
-        self.addCleanup(temp.cleanup)
-        self.root = Path(temp.name)
-        self.git("init", "-q", "-b", "main")
-        self.git("init", "-q", "--bare", "remote.git")
-        self.git("remote", "add", "origin", "remote.git")
-        self.git("config", "user.name", "Test")
-        self.git("config", "user.email", "test@users.noreply.github.com")
+        super().setUp()
         self.path = self.root / "Print/STATUS.md"
-        self.path.parent.mkdir()
-        self.path.write_text("initial")
-        self.git("add", "Print")
-        self.git("commit", "-qm", "Initial")
-        # Seed the tracking ref locally. Only the transport test needs a push.
-        self.git("update-ref", "refs/remotes/origin/main", "HEAD")
 
     def test_log_commit_and_exact_push_target(self):
         (self.root / "other").write_text("private")

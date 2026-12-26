@@ -70,6 +70,35 @@ def recipe():
 
 
 class BuildGuideTests(unittest.TestCase):
+    def test_production_recipe(self):
+        try:
+            import yaml
+        except ImportError:
+            self.skipTest("PyYAML required in CI and for guide builds")
+        from tools import printed_arm as arm
+
+        data = arm.layout()
+        arm.configure(data)
+        rows = []
+        for cmd in arm.prototype_commands(data):
+            if cmd["command"] == "component.insert_design":
+                p = cmd["params"]
+                name = p["name"]
+                rows.append(dict(name=f"{p['parent']}/{name}", occurrence=name,
+                                 path=[len(rows)], definition=name, bodies=[]))
+        recipe = yaml.safe_load((guide.ASSETS / "arm.yaml").read_text(encoding="utf-8"))
+        self.assertEqual(recipe["edition"], arm.REV)
+        pages = guide.plan_rows(recipe, rows)
+        self.assertEqual(len(pages), 27)
+        for page in pages:
+            self.assertTrue(page["title"].strip() and page["section"].strip())
+        recipe["steps"][-1]["id"] = recipe["steps"][0]["id"]
+        with self.assertRaisesRegex(ValueError, "duplicate step"):
+            guide.plan_rows(recipe, rows)
+        for path in ("book.typ", "reader.html"):
+            self.assertTrue((guide.ASSETS / path).read_text(encoding="utf-8").strip())
+
+
     def test_catalog_separates_prints_and_combines_stock_across_steps(self):
         spec = recipe()
         spec["steps"][1]["add"] = [["End/Bolt@Bolt:1", 1, "Retainer"]]

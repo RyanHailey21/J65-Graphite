@@ -2,6 +2,9 @@
 from math import cos, hypot, pi, sin, sqrt
 from struct import iter_unpack
 import unittest
+from unittest.mock import patch
+import tempfile
+from pathlib import Path
 
 import json
 from cad.drive import LIBRARY, ACTIVE
@@ -50,6 +53,25 @@ class ArcInterfaces(unittest.TestCase):
                 a = (i+.5)*pi/3
                 r = 17.2/sqrt(3)
                 self.assertIn((round(r*cos(a), 3), round(r*sin(a), 3), z), vertices)
+
+    def test_shoulder_drift(self):
+        from tools.arc import check_shoulders
+        with patch("tools.arc.shoulder_metrics", side_effect=[[1000.] * 10, [1000.00002] * 10]):
+            with self.assertRaisesRegex(ValueError, "Shoulder-L"):
+                check_shoulders(LIBRARY)
+
+    def test_cli_lookup(self):
+        from tools.solidcraft_cli import solidcraft_cli
+        with tempfile.TemporaryDirectory() as tmp, patch("os.getenv", return_value=tmp), \
+                patch("shutil.which", return_value=None) as which:
+            with self.assertRaises(FileNotFoundError):
+                solidcraft_cli()
+            local = Path(tmp) / "Programs/SolidCraft/solidcraft-cli.exe"
+            local.parent.mkdir(parents=True)
+            local.touch()
+            self.assertEqual(solidcraft_cli(), str(local.resolve()))
+            which.return_value = str(ROOT / "preferred")
+            self.assertEqual(solidcraft_cli(), which.return_value)
 
     def test_frame_seats(self):
         screws = {tuple(round(v, 4) for v in p["translate"]) for p in placements()
