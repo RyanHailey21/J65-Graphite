@@ -54,8 +54,10 @@ angle in tests/Test-log.csv. Never use the estimate as evidence of hold drift.
 ## Offline tests
 
 Refresh the ESP32 platform and SimpleFOC, then build without flashing.
-Use the registry versions together. SimpleFOC 2.4 requires Arduino ESP32
-3 or newer. Recheck the driver, current sensing and timing after updates.
+PlatformIO tracks Espressif32 8.x (Arduino-ESP32 3.x) and SimpleFOC 2.4 or
+newer. Espressif32 9 switched to Arduino-ESP32 4, where SimpleFOC 2.4.0
+fails to compile its MCPWM driver. Widen the platform range after a clean
+build with an updated driver. Recheck current sensing and timing after updates.
 
 ```sh
 pio pkg update -d Controller
