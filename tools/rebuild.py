@@ -7,6 +7,7 @@ import subprocess
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from cad.drive import REVISION, PARTS, mesh_name
+from tools.build_storage import completed_preview, pack_analysis
 
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
@@ -60,9 +61,11 @@ run(py, root/"cad/make.py")
 if not (args.release or args.cad_only):
     run(cli, "run", "cad/J65.json", "--script-relative", "--save", model, "--quiet")
     run(py, root/"check.py", "--review", "--model", model)
+    completed_preview(root, out)
     sys.exit()
 run(cli, "run", "cad/J65.json", "--script-relative", "--save", model, "--out", "cad/J65.step", "--json-out", "reports/measure.json")
 if args.cad_only:
+    completed_preview(root, out)
     sys.exit()
 run(inspection_cli, "--version", log="inspection-cli.log")
 run(inspection_cli, "run", root/"tests/J65-test.json", "--in", model, "--results", "--json-out", "reports/Motion.json", log="motion.log")
@@ -71,6 +74,7 @@ for tool in ("print","verify","coupon","curvature","quick"):
 for tool, log in [("check_seats","Seats.txt"), ("check_disc","Disc.txt"), ("check_finish","Finish.txt"), ("validate","Results.txt")]:
     run(py,root/"tools"/(tool+".py"),log=log)
 run(py,root/"tools/gauge.py",log="gauge.log")
+analysis_files = []
 for mesh in sorted((out/"Print").rglob("*.stl")):
     part = mesh.stem
     support = part in ("P01","P04","P09")
@@ -78,8 +82,10 @@ for mesh in sorted((out/"Print").rglob("*.stl")):
     if part in ("P06","P07","P08","P09","P11"):
         opts.extend(["--fill-density","100%","--fill-pattern","rectilinear"])
     run(slicer,"--load",root/"Print/profile.ini","--export-gcode",*opts,"-o","slice/"+part+".gcode",mesh,log=part+".log")
+    analysis_files.append(part + ".gcode")
 run(py,root/"tools/fastpaths.py",log="pathcheck.log")
 
 # Analysis tools use short part IDs until the release set is complete.
 for part in PARTS:
     (out/"Print"/f"{part}.stl").rename(out/"Print"/mesh_name(part))
+pack_analysis(root, out, analysis_files)

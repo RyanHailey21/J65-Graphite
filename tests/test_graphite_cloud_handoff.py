@@ -53,6 +53,7 @@ class PatchPolicyTests(unittest.TestCase):
     def test_workflow_and_native_paths_rejected(self):
         for path in (".github/workflows/ci.yml", "cad/J65.sc", "cad/drive.py",
                      "Controller/src/main.cpp", "tools/neon_sidecar.py", "tools/arm_spares.py",
+                     "tools/build_storage.py",
                      ".agents/environment.json", "tools/graphite_cloud_handoff.py",
                      ".agents/skills/astra-harness-audit/SKILL.md",
                      "docs/.env", "docs/../README.md", "docs/bad\nname.md"):

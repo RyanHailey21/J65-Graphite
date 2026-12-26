@@ -34,13 +34,25 @@ Changing the design
    with requirements.txt and PrusaSlicer. Inspect STEP, SC, the interference
    sweep, seats, curvature, contact, trials and analysis paths before replacing
    the matched cad, Print and reports outputs. Refresh the native image and
-   fit estimates separately. Never dispatch analysis G-code.
+   fit estimates separately. Inspect analysis.zip for the analysis paths.
+   Never dispatch analysis G-code.
 3. Run python tools/parts.py --refresh after promotion, then
    python -m tools.revision --seal after review. The same revision cannot
    be resealed with different geometry. Start a fresh Print/STATUS.md with
    the new revision, design SHA-256, table header and end marker. Reset
    tests/physical.csv to its header. Git retains prior evidence. Run the
    offline checks and python check.py --review before publishing.
+
+Build storage
+
+Successful rebuilds mark numbered preview and CAD-only stages under build/.
+Each mode keeps its two newest completed stages per revision. Older marked
+stages are removed only if unchanged. Add .keep inside a stage to pin it.
+Locks, edits, links, tracked files and unmarked stages prevent pruning.
+Run python tools/build_storage.py for a dry run or add --apply to prune now.
+Release stages, ARC jobs, guide outputs, tools and audit records are outside
+the preview policy. Each new release verifies its analysis.zip against the
+generated slice/*.gcode before removing the loose analysis copies.
 
 Interference CLI
 

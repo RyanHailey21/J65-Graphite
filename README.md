@@ -83,8 +83,13 @@ The K1 SE PLA left plate with P04 and P09 drops from 153.77 g to 136.15 g.
 | Verify recorded evidence and generate the revision manifest | `python check.py -q` |
 | Replay 41 saved poses (motion only) | `python check.py --review` |
 | Stage a new SolidCraft assembly and replay motion | `python tools/rebuild.py` |
+| Preview automatic CAD cleanup without changing files | `python tools/build_storage.py` |
 | Stage a full release with interference checks and analysis slices | `python tools/rebuild.py --release` |
 | Package the checked print set | `python tools/package_print.py` |
+
+Rebuilds keep the two newest completed previews per revision and mode.
+Add a `.keep` file inside a preview to pin it. See [build storage](docs/README.txt)
+for release archives and exclusions.
 
 Lab preparation saves G-code, previews and preflight results. It publishes the
 slice log on synchronized `main`. Add `--local` to log without publishing.
