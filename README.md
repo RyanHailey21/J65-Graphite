@@ -9,6 +9,14 @@ the crank. Both motors face outboard.
 
 [Actuator](cad/J65.sc) · [STEP](cad/J65.step) · [Parts and assembly](Print/README.md) · [Print log](Print/STATUS.md) · [Revision record](reports/Revision.json)
 
+## ARC-07 printed arm assembly guide
+
+[Illustrated PDF](https://github.com/RyanHailey21/J65-Graphite/releases/download/arc-07-guide-v1/guide.pdf) · [Offline guide (ZIP)](https://github.com/RyanHailey21/J65-Graphite/releases/download/arc-07-guide-v1/ARC-07-guide.zip) · [Parts by step (CSV)](https://github.com/RyanHailey21/J65-Graphite/releases/download/arc-07-guide-v1/inventory.csv)
+
+The 27 steps cover an unloaded fit build with two preassembled Rev M drives.
+Keep power disconnected. For zoom and check marks, extract the ZIP and open
+`guide.html`. See the [guide sources](docs/assembly/README.md) to regenerate it.
+
 ## Open the integrated arm
 
 Open [cad/ARC.sc](cad/ARC.sc) in SolidCraft with the repository folder layout intact.
@@ -62,6 +70,8 @@ The K1 SE PLA left plate with P04 and P09 drops from 153.77 g to 136.15 g.
 | Task | Command |
 | --- | --- |
 | Build, check and slice the [printed arm prototype](Library/README.md#arc-07--printed-arm-and-wrist) | `python tools/printed_arm.py` |
+| Regenerate the [illustrated assembly guide](docs/assembly/README.md) from the saved prototype | `uv run tools/build_guide.py` |
+| Update the guide on save during an editing session | `uv run tools/build_guide.py --watch` |
 | Rebuild only the two wrist plates | `python tools/printed_arm.py --wrist` |
 | Refresh analysis slices from existing plates | `python tools/printed_arm.py --slice-only` |
 | Check the [ERB arm print order](Library/README.md#erb-335-fit-plates) and prior transfers | `python tools/arm_lab.py` |

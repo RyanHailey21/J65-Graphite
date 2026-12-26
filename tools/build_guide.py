@@ -1,0 +1,666 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["PyYAML==6.0.3", "typst==0.15.2", "Pillow>=11,<13"]
+# ///
+"""Build offline assembly instructions from a saved SolidCraft design and a YAML recipe."""
+
+import argparse
+import base64
+import csv
+import hashlib
+import json
+import math
+import shutil
+import subprocess
+import tempfile
+import time
+from concurrent.futures import ThreadPoolExecutor
+from fnmatch import fnmatchcase
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+ASSETS = ROOT / "docs/assembly"
+CLI = "solidcraft-cli"
+NEW = "#f39a35"
+CONTEXT = "#adbfce"
+
+
+def digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def key(*objects):
+    return hashlib.sha256(json.dumps(objects, sort_keys=True).encode()).hexdigest()
+
+
+def command(op, **kw):
+    return {"command": op, "params": kw}
+
+
+def invoke(args, data=None):
+    run = subprocess.run(
+        [CLI, *args],
+        input=data,
+        capture_output=True,
+        encoding="utf-8",
+        timeout=240,
+        check=False,
+    )
+    if run.returncode:
+        raise RuntimeError((run.stderr or run.stdout)[-1600:])
+    return run.stdout
+
+
+def inspect(model, out, watch_links=None):
+    report = out / "assembly.json"
+    script = [
+        command("component.list", compact=True, bodies=True),
+        command("component.links"),
+        command("assembly.bom", group_by=["definition"]),
+    ]
+    invoke(
+        ["run", "-", "--in", model, "--quiet", "--results", "--json-out", report],
+        json.dumps({"commands": script}),
+    )
+    tree, links, bom = json.loads(report.read_bytes())
+    if watch_links is not None:
+        watch_links(Path(item["file"]) for item in links["links"] if item.get("file"))
+    if tree.get("pending_moves"):
+        raise ValueError("Save or discard pending placements before illustrating")
+    for item in links["links"]:
+        if not item["found"] or item["changed"]:
+            raise ValueError(f"Resolve stale SolidCraft link: {item['path']}")
+    return tree, links, bom
+
+
+def inventory(metadata, modules):
+    """Expand the occurrence tree, stopping at the named prebuilt modules."""
+    tree, links, bom = metadata
+    files = {r["component"]: r["file"] for r in links["links"]}
+    rows = {cid: r for r in bom["rows"] for cid in r["components"]}
+    parts = {part["id"]: part for part in tree["components"]}
+    placements = {
+        o["id"]: (part, o) for part in parts.values() for o in part["occurrences"]
+    }
+    found = []
+
+    def walk(parent, ids, prefix):
+        for child in parent["children"]:
+            part, occ = placements[child]
+            path = ids + [child]
+            name = "/".join([*prefix, part["name"]])
+            if name in modules or part["bodies"]:
+                if part["children"] and name not in modules:
+                    raise ValueError(f"Declare mixed assembly {name} as a module")
+                row = rows.get(part["id"], {})
+                if name not in modules and not row:
+                    raise ValueError(f"Missing native BOM entry for {name}")
+                found.append(
+                    {
+                        "path": path,
+                        "name": name,
+                        "occurrence": occ["name"],
+                        "bodies": part["bodies"],
+                        "definition": part["id"],
+                        "source": files.get(part["id"]),
+                        "material": row.get("material", ""),
+                        "number": row.get("part_number", ""),
+                    }
+                )
+            else:
+                walk(part, path, [*prefix, part["name"]])
+
+    walk(parts[0], [], [])
+    if not found or set(modules) - {p["name"] for p in found}:
+        raise ValueError("Empty assembly or missing module")
+    return found
+
+
+def plan(recipe, metadata):
+    inventory_rows = inventory(metadata, recipe.get("modules", []))
+    pages = []
+    used = {}
+    prior = {}
+    for step in recipe["steps"]:
+        name = step["id"]
+        if name in prior or name.casefold() == "cover" or not name.isidentifier():
+            raise ValueError(f"Invalid or duplicate step id {name}")
+        context = []
+        for ref in step.get("show", []):
+            group, _, letter = ref.partition(".")
+            if group not in prior:
+                raise ValueError(f"{name}: unknown or forward reference {ref}")
+            items = prior[group]
+            subset = [item for item in items if not letter or item["key"] == letter]
+            if not subset:
+                raise ValueError(f"{name}: unknown row {ref}")
+            context.extend(p for row in subset for p in row["parts"])
+        items = []
+        for index, (selector, qty, label, *delta) in enumerate(step["add"]):
+            if len(delta) > 1 or (
+                delta
+                and (len(delta[0]) != 3 or not all(math.isfinite(x) for x in delta[0]))
+            ):
+                raise ValueError(f"{name}: invalid displacement")
+            pattern, _, occurrence = selector.partition("@")
+            selected = [
+                p
+                for p in inventory_rows
+                if fnmatchcase(p["name"], pattern)
+                and (not occurrence or fnmatchcase(p["occurrence"], occurrence))
+            ]
+            if not selected or len(selected) != qty:
+                raise ValueError(
+                    f"{name}: {selector} expected {qty}, found {len(selected)}"
+                )
+            if len({p["definition"] for p in selected}) > 1:
+                raise ValueError(
+                    f"{name}: split {selector} into one row per definition"
+                )
+            for p in selected:
+                ident = tuple(p["path"])
+                if ident in used:
+                    raise ValueError(
+                        f"{name}: {selector} already used by {used[ident]}"
+                    )
+                used[ident] = name
+            items.append(
+                {
+                    "key": chr(65 + index),
+                    "label": label,
+                    "parts": selected,
+                    "shift": delta[0] if delta else None,
+                }
+            )
+        if not 1 <= len(items) <= 7 or not step["do"] or not step["check"]:
+            raise ValueError(f"{name}: need 1–7 rows, operations and a fit check")
+        old = {b for p in context for b in p["bodies"]}
+        new = {b for item in items for p in item["parts"] for b in p["bodies"]}
+        if old & new:
+            raise ValueError(
+                f"{name}: remove repeated bodies from show to avoid false highlights: {sorted(old & new)}"
+            )
+        prior[name] = items
+        pages.append(dict(step, items=items, context=context))
+    missing = {p["name"] for p in inventory_rows if tuple(p["path"]) not in used}
+    if missing:
+        raise ValueError(f"Unassigned parts: {sorted(missing)}")
+    return pages
+
+
+def scene(step, model, exploded):
+    moves = []
+    cmds = []
+    colors = {}
+    parts = step["context"] + [p for i in step["items"] for p in i["parts"]]
+    cmds.append(
+        command(
+            "browser.visibility",
+            visible=True,
+            isolate=True,
+            paths=[p["path"] for p in parts],
+        )
+    )
+    for p in step["context"]:
+        colors.update(dict.fromkeys(p["bodies"], CONTEXT))
+    for item in step["items"]:
+        for p in item["parts"]:
+            colors.update(dict.fromkeys(p["bodies"], NEW))
+            if exploded and item["shift"]:
+                moves.append({"occurrence": p["path"][-1], "translate": item["shift"]})
+    if moves:
+        cmds.extend(
+            [
+                command("explode.create", name="Guide", moves=moves),
+                command("explode.show", view="Guide"),
+            ]
+        )
+    return model, cmds, colors, step.get("view", "iso")
+
+
+def detail(step):
+    """A local cut-in on an actual linked multipart design, without saving edits."""
+    item = step["items"][0]["parts"][0]
+    spec = step["detail"]
+    return (
+        Path(item["source"]),
+        [
+            command("solid.move", bodies=[name], translate=xyz)
+            for name, xyz in spec["move"].items()
+        ],
+        {name: CONTEXT for name in spec["move"]} | {spec["focus"]: NEW},
+        spec["camera"],
+    )
+
+
+def snapshot(folder, name, setup, stamp, labels=False):
+    from PIL import Image
+
+    model, cmds, colors, view = setup
+    path = folder / (name + ".png")
+    info = path.with_suffix(".json")
+    fingerprint = key(stamp, model.name, cmds, colors, view, labels)
+    if (labels or path.is_file()) and info.is_file():
+        cached = json.loads(info.read_bytes())
+        if cached["id"] == fingerprint and (labels or cached["sha"] == digest(path)):
+            return cached
+    with tempfile.TemporaryDirectory(dir=folder) as td:
+        shot = Path(td) / "image.png"
+        script = Path(td) / "scene.json"
+        script.write_text(json.dumps({"commands": cmds}))
+        w, h = (300, 220) if name.startswith("item-") else (2100, 1540)
+        args = [
+            "snapshot",
+            script,
+            "--in",
+            model,
+            "--out",
+            shot,
+            "--width",
+            str(w),
+            "--height",
+            str(h),
+            "--no-grid",
+            "--no-axes",
+            "--transparent",
+        ]
+        args.extend(
+            ["--view", view]
+            if isinstance(view, str)
+            else ["--camera", json.dumps(view)]
+        )
+        for body, color in sorted(colors.items()):
+            args.extend(["--body", f"{body}:color={color}"])
+        if labels:
+            args.extend(["--labels", "bodies"])
+        result = json.loads(invoke(args))
+        if result.get("failed_features") or result.get("errors"):
+            raise ValueError(
+                f"{name}: incomplete geometry {result.get('failed_features')}"
+            )
+        with Image.open(shot) as im:
+            box = im.getchannel("A").getbbox()
+            if not box:
+                raise ValueError(f"{name}: empty illustration")
+            if (
+                not labels
+                and isinstance(view, str)
+                and (min(box[:2]) == 0 or box[2] == im.width or box[3] == im.height)
+            ):
+                raise ValueError(f"{name}: clipped illustration {box}")
+        record = {
+            "id": fingerprint,
+            "sha": digest(shot),
+            "box": box,
+            "file": path.name,
+            "labels": result.get("labelled", []) + result.get("unlabelled", []),
+        }
+        if not labels:
+            shot.replace(path)
+        info.write_text(json.dumps(record))
+        return record
+
+
+def thumbnail(source, cache, version):
+    file = Path(source)
+    stamp = key(version, digest(file))
+    return snapshot(cache, "item-" + stamp[:18], (file, [], {}, "iso"), stamp)
+
+
+def render(page, model, cache, stamp):
+    name = page["id"]
+    print("View", name, flush=True)
+    try:
+        setup = scene(page, model, True)
+        hero = snapshot(cache, name, setup, stamp)
+        anchors = snapshot(cache, name + "-points", setup, stamp, True)["labels"]
+        if "detail" in page:
+            inset = snapshot(cache, name + "-detail", detail(page), stamp)
+        elif any(i["shift"] for i in page["items"]):
+            inset = snapshot(cache, name + "-seat", scene(page, model, False), stamp)
+        else:
+            inset = None
+        return hero, anchors, inset
+    except Exception as exc:
+        raise RuntimeError(f"Cannot render {name}: {exc}") from exc
+
+
+def drawing(cache, shot, width, height, items=(), anchors=()):
+    """Preserve native pixels. Attach one letter to a visible placement per row."""
+    x0, y0, x1, y1 = shot["box"]
+    margin = 46 if items else 1
+    scale = min((width - 2 * margin) / (x1 - x0), (height - 8) / (y1 - y0))
+    dx, dy = (width - (x0 + x1) * scale) / 2, (height - (y0 + y1) * scale) / 2
+    raw = base64.b64encode((cache / shot["file"]).read_bytes()).decode()
+    w, h = (300, 220) if shot["file"].startswith("item-") else (2100, 1540)
+    content = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {width} {height}" width="{width}" height="{height}">',
+        f'<image x="{dx}" y="{dy}" width="{w * scale}" height="{h * scale}" xlink:href="data:image/png;base64,{raw}"/>',
+    ]
+    points = []
+    for item in items:
+        options = []
+        for record in anchors:
+            if not record.get("pixel"):
+                continue
+            if not any(
+                record["occurrence"][: len(p["path"])] == p["path"]
+                for p in item["parts"]
+            ):
+                continue
+            x, y = record["pixel"]
+            u, v = dx + x * scale, dy + y * scale
+            if not 0 <= u < width or not 0 <= v < height:
+                raise ValueError("Label outside of CAD image")
+            options.append((u, v))
+        if options:
+            u, v = max(
+                options,
+                key=lambda t: (
+                    abs(t[0] - width / 2)
+                    + min((min(60, math.dist(t, p[:2])) for p in points), default=0)
+                ),
+            )
+            points.append((u, v, item["key"]))
+        else:
+            raise ValueError(
+                f"No visible label for {item['label']}. Change the view or displacement."
+            )
+    chips = []
+    for left in [True, False]:
+        line = sorted(
+            [p for p in points if (p[0] < width / 2) == left], key=lambda p: p[1]
+        )
+        side = 14 if left else width - 14
+        prev = -22
+        for i, (u, v, letter) in enumerate(line):
+            y = min(height - 16 - 36 * (len(line) - i - 1), max(prev + 36, v))
+            prev = y
+            bend = side + (22 if left else -22)
+            pts = f"{side},{y} {bend},{y} {u},{v}"
+            angle = math.degrees(math.atan2(v - y, u - bend))
+            for color, stroke in [("#ffffff", 3.8), ("#102f43", 1.2)]:
+                content.append(
+                    f'<polyline points="{pts}" fill="none" stroke="{color}" stroke-width="{stroke}"/>'
+                )
+            content.append(
+                f'<path transform="translate({u} {v}) rotate({angle})" d="M0 0 L-10 -3.6 L-8 0 L-10 3.6 Z" fill="#102f43" stroke="#fff" stroke-width="0.7"/>'
+            )
+            chips.append({"x": side, "y": y, "letter": letter})
+    content.append("</svg>")
+    return "".join(content), chips
+
+
+def publish(
+    recipe, pages, views, cover, cache, target, version, model_hash, template, thumbs
+):
+    import typst
+
+    bundle = {
+        "title": recipe["title"],
+        "subtitle": recipe["subtitle"],
+        "scope": recipe["scope"],
+        "edition": recipe["edition"],
+        "hash": model_hash[:10],
+        "pages": [],
+    }
+    with tempfile.TemporaryDirectory(dir=target) as td:
+        work = Path(td)
+
+        def art(name, shot, w, h, *extra):
+            svg, chips = drawing(cache, shot, w, h, *extra)
+            (work / name).write_text(svg, encoding="utf-8")
+            return chips
+
+        art("cover.svg", cover, 476, 424)
+        for img in thumbs.values():
+            art(img["file"] + ".svg", img, 32, 30)
+        trace = []
+        with (work / "inventory.csv").open(
+            "w", newline="", encoding="utf-8-sig"
+        ) as dest:
+            writer = csv.writer(dest)
+            writer.writerow(
+                [
+                    "Step",
+                    "Ref",
+                    "Component",
+                    "Quantity",
+                    "CAD selection",
+                    "Part number",
+                    "CAD material",
+                    "Occurrence paths",
+                ]
+            )
+            for num, (step, (hero, anchors, inset)) in enumerate(
+                zip(pages, views, strict=True), 1
+            ):
+                name = step["id"]
+                chips = art(name + ".svg", hero, 532, 315, step["items"], anchors)
+                if inset:
+                    art(
+                        name + "-inset.svg", inset, 196, 105 if "detail" in step else 90
+                    )
+                rows = []
+                for item in step["items"]:
+                    parts = item["parts"]
+                    ref = item["key"]
+                    source = parts[0]["source"]
+                    rows.append(
+                        {
+                            "letter": ref,
+                            "label": item["label"],
+                            "qty": len(parts),
+                            "image": thumbs[source]["file"] + ".svg" if source else "",
+                        }
+                    )
+                    writer.writerow(
+                        [
+                            num,
+                            ref,
+                            item["label"],
+                            len(parts),
+                            step["add"][len(rows) - 1][0],
+                            ", ".join(sorted({p["number"] for p in parts})),
+                            ", ".join(sorted({p["material"] for p in parts})),
+                            "; ".join("/".join(map(str, p["path"])) for p in parts),
+                        ]
+                    )
+                bundle["pages"].append(
+                    {
+                        "id": name,
+                        "title": step["title"],
+                        "section": step["section"],
+                        "body": step["do"],
+                        "check": step["check"],
+                        "parts": rows,
+                        "chips": chips,
+                        "detail": step.get("detail", {}).get("caption", ""),
+                        "inset": "Sleeve detail"
+                        if "detail" in step
+                        else "Seated view"
+                        if inset
+                        else "",
+                    }
+                )
+                trace.append({"step": name, "render": hero["id"], "labels": anchors})
+        (work / "book.json").write_text(
+            json.dumps(bundle, ensure_ascii=False), encoding="utf-8"
+        )
+        shutil.copyfile(template / "book.typ", work / "book.typ")
+
+        def compile_book(fmt):
+            return typst.compile(
+                str(work / "book.typ"),
+                root=str(work),
+                format=fmt,
+                ignore_system_fonts=True,
+                timestamp=0,
+            )
+
+        pdf = compile_book("pdf")
+        sheets = compile_book("svg")
+        if len(sheets) != len(pages) + 1:
+            raise ValueError("Unexpected page breaks. Check copy length.")
+        (work / "guide.pdf").write_bytes(pdf)
+        markup = (template / "reader.html").read_text(encoding="utf-8")
+        data = {
+            "fingerprint": key(bundle),
+            "title": bundle["title"],
+            "edition": bundle["edition"],
+            "pages": ["Overview"] + [p["title"] for p in pages],
+            "images": [base64.b64encode(s).decode() for s in sheets],
+        }
+        (work / "guide.html").write_text(
+            markup.replace("__BOOK__", json.dumps(data).replace("<", r"\u003c")),
+            encoding="utf-8",
+        )
+        log = {
+            "model_sha256": model_hash,
+            "solidcraft": version,
+            "typst": typst.__version__,
+            "book": bundle,
+            "sources": trace,
+        }
+        (work / "guide.json").write_text(
+            json.dumps(log, indent=2, ensure_ascii=False), encoding="utf-8"
+        )
+        for filename in ["guide.pdf", "inventory.csv", "guide.html", "guide.json"]:
+            (work / filename).replace(target / filename)
+    print(
+        f"{len(pages)} steps. Open {target / 'guide.html'} or {target / 'guide.pdf'}",
+        flush=True,
+    )
+
+
+def build(
+    model,
+    recipe_path,
+    target,
+    workers,
+    edition=None,
+    template=ASSETS,
+    *,
+    watch_links=None,
+):
+    import yaml
+
+    recipe = yaml.safe_load(recipe_path.read_text(encoding="utf-8"))
+    if edition and recipe["edition"] != edition:
+        raise ValueError(
+            f"Review the assembly sequence for {edition} before publishing"
+        )
+    cache = target / "cache"
+    cache.mkdir(parents=True, exist_ok=True)
+    version = invoke(["--version"]).strip()
+    model_hash = digest(model)
+    metadata = inspect(model, cache, watch_links)
+    pages = plan(recipe, metadata)
+    stamp = key(model_hash, version, 2)
+    cover = snapshot(cache, "cover", (model, [], {}, recipe.get("view", "iso")), stamp)
+    with ThreadPoolExecutor(workers) as pool:
+        views = list(pool.map(lambda page: render(page, model, cache, stamp), pages))
+        sources = {
+            item["parts"][0]["source"] for page in pages for item in page["items"]
+        } - {None}
+        thumbs = dict(
+            zip(
+                sources,
+                pool.map(lambda f: thumbnail(f, cache, version), sources),
+                strict=True,
+            )
+        )
+    if digest(model) != model_hash:
+        raise ValueError("Model changed during build. Retry.")
+    publish(
+        recipe,
+        pages,
+        views,
+        cover,
+        cache,
+        target,
+        version,
+        model_hash,
+        template,
+        thumbs,
+    )
+
+
+def file_stamp(path):
+    try:
+        stat = path.stat()
+    except FileNotFoundError:
+        return None
+    return stat.st_mtime_ns, stat.st_size
+
+
+def watch_build(run_build, files):
+    """Capture input stamps before use. An edit during a build triggers a second pass."""
+    links = ()
+    before = {}
+
+    def watch_links(paths):
+        nonlocal links
+        links = tuple(paths)
+        for path in links:
+            if path not in before:
+                before[path] = file_stamp(path)
+
+    try:
+        while True:
+            before.clear()
+            before.update((path, file_stamp(path)) for path in (*files, *links))
+            try:
+                run_build(watch_links=watch_links)
+            except Exception as exc:  # noqa: BLE001 - keep watching after a failed build
+                print(f"Build failed. Previous outputs are stale. {exc}", flush=True)
+            while all(file_stamp(path) == stamp for path, stamp in before.items()):
+                time.sleep(1)
+            time.sleep(1)
+    except KeyboardInterrupt:
+        return
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", type=Path)
+    parser.add_argument("--recipe", type=Path, default=ASSETS / "arm.yaml")
+    parser.add_argument("--edition", help="Require an exact recipe revision")
+    parser.add_argument("--out", type=Path, default=ROOT / "build/guide")
+    parser.add_argument(
+        "--watch",
+        action="store_true",
+        help="Regenerate on saved model, link, recipe or template changes",
+    )
+    parser.add_argument("--jobs", type=int, choices=range(1, 5), default=2)
+    args = parser.parse_args()
+    if not args.model:
+        import sys
+
+        sys.path.insert(0, str(ROOT))
+        from Library.Arm.Prototypes.plates import REV
+
+        args.model = ROOT / "build" / REV.lower() / "review/cad" / f"{REV}.sc"
+        args.edition = args.edition or REV
+    model = args.model.resolve()
+    if not model.is_file():
+        parser.error(
+            f"Missing {model}. Stage the arm with python tools/printed_arm.py --cad-only or pass --model."
+        )
+    files = [model, args.recipe, ASSETS / "book.typ", ASSETS / "reader.html"]
+
+    def run_build(**options):
+        build(
+            model, args.recipe, args.out.resolve(), args.jobs, args.edition, **options
+        )
+
+    if args.watch:
+        watch_build(run_build, files)
+    else:
+        run_build()
+
+
+if __name__ == "__main__":
+    main()

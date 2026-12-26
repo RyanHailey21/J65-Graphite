@@ -591,6 +591,9 @@ def main():
     )
     parser.add_argument("--slicer", type=Path, help="PrusaSlicer CLI executable")
     parser.add_argument(
+        "--skip-guide", action="store_true", help="Skip the guide after a full build"
+    )
+    parser.add_argument(
         "--inspection-cli",
         type=Path,
         help="optional compatible read-only SolidCraft CLI",
@@ -629,6 +632,25 @@ def main():
     sweep(model, root, data, cli, check)
     if not args.cad_only:
         prepare(root, PLATES, args.slicer)
+        if not args.skip_guide:
+            target = (
+                ROOT / "build/guide" if root == default.resolve() else root / "guide"
+            )
+            subprocess.run(
+                [
+                    "uv",
+                    "run",
+                    ROOT / "tools/build_guide.py",
+                    "--model",
+                    model,
+                    "--out",
+                    target,
+                    "--edition",
+                    REV,
+                ],
+                check=True,
+                cwd=ROOT,
+            )
 
 
 if __name__ == "__main__":

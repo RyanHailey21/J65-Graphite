@@ -84,7 +84,9 @@ in `Arm/Prototypes/splice.py`. The deck derives from the native base.
 Only the staged clip's display loop is trimmed flush with its pad.
 
 The build produces `ARC-07-arm.zip` with seven PrusaSlicer projects, STLs
-and a JSON report. Open each **3MF as a project** to retain placement and
+and a JSON report. A full build also runs the [assembly guide](../docs/assembly/README.md)
+through uv. Use `--skip-guide` for a geometry and slice iteration.
+Open each **3MF as a project** to retain placement and
 support settings. STLs carry geometry only. The local G-code is for
 comparison on an Ender-3 S1 Pro with a 0.4 mm nozzle and PETG. Review the
 actual printer profile and preview before printing. Use PETG for spring tabs.

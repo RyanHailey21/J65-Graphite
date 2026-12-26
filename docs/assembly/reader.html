@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assembly guide</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f6f6;color:#102f43;font:16px "Latin Modern Roman",Georgia,serif;margin:0}
+nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 3vw;background:white;border-bottom:1px solid #496476}
+strong{font-size:18px;margin-right:auto}
+select,button,a{font:inherit;color:inherit;background:white;padding:6px 10px;border:1px solid #496476;cursor:pointer}
+select{max-width:100%}button:disabled{opacity:.4;cursor:default}
+main{overflow:auto;padding:12px 2vw}img{width:min(96vw,calc((100dvh - 132px)*8.5/11));display:block;margin:auto;background:white;box-shadow:0 1px 8px #102f431c;cursor:zoom-in}
+img.zoom{width:clamp(900px,96vw,1250px);cursor:zoom-out}
+footer{display:flex;justify-content:center;align-items:center;gap:16px;padding:6px;flex-wrap:wrap}
+#next{background:#126567;color:white}label{display:flex;gap:7px;align-items:center}input{accent-color:#126567;width:17px;height:17px}
+a{text-decoration:none}button:hover:enabled,a:hover{background:#97500d;color:white}progress{accent-color:#126567}
+@media(max-width:800px){nav{gap:7px}select{width:100%;order:3}body{font-size:14px}img{width:96vw}footer{gap:10px}}
+</style>
+<nav><strong id="title"></strong><select id="jump" aria-label="Jump to step"></select><button id="zoom" aria-label="Toggle zoom">Zoom</button><a href="guide.pdf">PDF</a><a href="inventory.csv">BOM</a></nav>
+<main><img id="page" alt=""></main>
+<footer><button id="prev">← Back</button><span id="num" aria-live="polite"></span><button id="next">Next →</button>
+<label><input id="done" type="checkbox">Checked</label><progress id="progress"></progress><span id="total"></span></footer>
+<script>
+const book=__BOOK__;
+const $=id=>document.getElementById(id), page=$('page'), jump=$('jump'), n=book.pages.length-1;
+const code='guide-'+book.edition+'-'+book.fingerprint;
+let current=0, checked=new Set();
+try {checked=new Set(JSON.parse(localStorage.getItem(code)||'[]'))} catch{}
+$('title').textContent=document.title=book.edition+'  /  '+book.title;
+book.pages.forEach((title,i)=>jump.add(new Option((i?String(i).padStart(2,'0')+'   ':'')+title,i)));
+function refresh(){
+ $('done').disabled=!current;$('done').checked=checked.has(current);
+ $('progress').max=n;$('progress').value=checked.size;$('total').textContent=checked.size+' of '+n+' checked';
+}
+function show(i){
+ current=Math.min(n,Math.max(0,Number.isInteger(i)?i:0));jump.value=current;
+ page.src='data:image/svg+xml;base64,'+book.images[current];page.alt=book.pages[current];page.classList.remove('zoom');
+ $('num').textContent=current?'Step '+current+' / '+n:'Overview';
+ $('prev').disabled=!current;$('next').disabled=current===n;
+ location.hash=String(current);refresh();
+}
+$('next').onclick=()=>show(current+1);$('prev').onclick=()=>show(current-1);
+jump.onchange=()=>show(+jump.value);page.onclick=$('zoom').onclick=()=>page.classList.toggle('zoom');
+$('done').onchange=()=>{if($('done').checked)checked.add(current);else checked.delete(current);
+ try{localStorage.setItem(code,JSON.stringify([...checked]))}catch{}refresh()};
+document.onkeydown=e=>{if(e.target===jump||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='ArrowRight')show(current+1);if(e.key==='ArrowLeft')show(current-1)};
+window.onhashchange=()=>{if(+location.hash.slice(1)!==current)show(+location.hash.slice(1))};
+show(+location.hash.slice(1));
+</script>
+</html>

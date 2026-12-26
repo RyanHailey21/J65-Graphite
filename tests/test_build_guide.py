@@ -1,0 +1,177 @@
+"""Recipe and illustration checks run without a desktop, Typst or a CAD engine."""
+
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from tools import build_guide as guide
+
+
+def assembly():
+    tree = {
+        "components": [
+            {"id": 0, "children": [1, 2], "bodies": [], "occurrences": []},
+            {
+                "id": 10,
+                "name": "Rail",
+                "children": [],
+                "bodies": ["Plate"],
+                "occurrences": [{"id": 1, "name": "Rail:1"}],
+            },
+            {
+                "id": 20,
+                "name": "End",
+                "children": [3, 4],
+                "bodies": [],
+                "occurrences": [{"id": 2, "name": "End:1"}],
+            },
+            {
+                "id": 30,
+                "name": "Bolt",
+                "children": [],
+                "bodies": ["Screw"],
+                "occurrences": [
+                    {"id": 3, "name": "Bolt:1"},
+                    {"id": 4, "name": "Bolt:2"},
+                ],
+            },
+        ]
+    }
+    return (
+        tree,
+        {"links": []},
+        {"rows": [{"components": [10], "count": 1}, {"components": [30], "count": 2}]},
+    )
+
+
+def recipe():
+    return {
+        "steps": [
+            {
+                "id": "start",
+                "add": [["Rail", 1, "Rail"]],
+                "do": "Fit",
+                "check": "Flush",
+            },
+            {
+                "id": "fasten",
+                "show": ["start.A"],
+                "add": [["End/Bolt", 2, "Bolt", [0, 0, 10]]],
+                "do": "Seat",
+                "check": "Free",
+            },
+        ]
+    }
+
+
+class BuildGuideTests(unittest.TestCase):
+    def test_counts_reused_placements_and_preserves_context(self):
+        p = guide.plan(recipe(), assembly())[1]
+        self.assertEqual(
+            [part["path"] for part in p["items"][0]["parts"]], [[2, 3], [2, 4]]
+        )
+        _, commands, colors, _ = guide.scene(p, None, True)
+        self.assertEqual(colors, {"Plate": guide.CONTEXT, "Screw": guide.NEW})
+        self.assertEqual(commands[0]["params"]["paths"], [[1], [2, 3], [2, 4]])
+        self.assertEqual(
+            [m["occurrence"] for m in commands[1]["params"]["moves"]], [3, 4]
+        )
+        self.assertEqual(len(guide.scene(p, None, False)[1]), 1)
+
+    def test_fold_prebuilt_assembly(self):
+        self.assertEqual(
+            [p["name"] for p in guide.inventory(assembly(), ["End"])], ["Rail", "End"]
+        )
+
+    def test_split_reused_component_and_reject_ambiguous_highlights(self):
+        spec = recipe()
+        spec["steps"][1]["add"] = [["End/Bolt@Bolt:1", 1, "First bolt"]]
+        spec["steps"].append(
+            dict(
+                spec["steps"][1], id="other", add=[["End/Bolt@Bolt:2", 1, "Other bolt"]]
+            )
+        )
+        pages = guide.plan(spec, assembly())
+        self.assertEqual(pages[-1]["items"][0]["parts"][0]["path"], [2, 4])
+        spec["steps"][-1]["show"] = ["fasten"]
+        with self.assertRaisesRegex(ValueError, "false highlights"):
+            guide.plan(spec, assembly())
+
+    def test_missing_duplicate_wrong_count_and_forward_ref(self):
+        for edit, reason in [
+            (lambda r: r["steps"].pop(), "Unassigned"),
+            (
+                lambda r: r["steps"][1]["add"].append(["Rail", 1, "Again"]),
+                "already used",
+            ),
+            (
+                lambda r: r["steps"][1].update(add=[["End/Bolt", 1, "Bolt"]]),
+                "expected 1",
+            ),
+            (lambda r: r["steps"][0].update(show=["fasten"]), "forward"),
+            (lambda r: r["steps"][1].update(show=["start.Z"]), "unknown row"),
+        ]:
+            r = recipe()
+            edit(r)
+            with self.assertRaisesRegex(ValueError, reason):
+                guide.plan(r, assembly())
+
+    def test_leader_uses_full_visible_path_and_rejects_hidden_parts(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "test.png").write_bytes(b"test")
+            shot = {"box": [100, 100, 1100, 600], "file": "test.png"}
+            items = guide.plan(recipe(), assembly())[1]["items"]
+            bad = {"occurrence": [1, 3], "pixel": [110, 160]}
+            good = {"occurrence": [2, 3], "pixel": [1080, 410]}
+            with self.assertRaisesRegex(ValueError, "visible label"):
+                guide.drawing(root, shot, 532, 315, items, [bad])
+            svg, labels = guide.drawing(root, shot, 532, 315, items, [bad, good])
+            self.assertIn("polyline", svg)
+            self.assertEqual(labels[0]["x"], 518)
+
+    def test_changed_link_rejected(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "assembly.json").write_text(
+                '[{},{"links":[{"path":"bolt.sc","found":true,"changed":true}]},{}]'
+            )
+            with (
+                patch.object(guide, "invoke"),
+                self.assertRaisesRegex(ValueError, "bolt.sc"),
+            ):
+                guide.inspect("test.sc", root)
+
+    def test_cache_key_changes_with_displacement(self):
+        page = guide.plan(recipe(), assembly())[1]
+        first = guide.key(guide.scene(page, "arm", True))
+        page["items"][0]["shift"][2] += 10
+        self.assertNotEqual(first, guide.key(guide.scene(page, "arm", True)))
+
+    def test_watch_rebuilds_when_an_input_changes_during_first_build(self):
+        for edit_link in (False, True):
+            with (
+                self.subTest(edit_link=edit_link),
+                tempfile.TemporaryDirectory() as folder,
+            ):
+                model = Path(folder) / "arm.sc"
+                model.write_bytes(b"initial")
+                linked = model.with_name("plate.sc")
+                linked.write_bytes(b"initial")
+                edited = linked if edit_link else model
+                runs = []
+
+                def run_build(watch_links, linked=linked, edited=edited, runs=runs):
+                    watch_links([linked])
+                    runs.append(edited.read_bytes())
+                    if len(runs) == 1:
+                        edited.write_bytes(b"saved during build")
+                    else:
+                        raise KeyboardInterrupt
+
+                with patch.object(
+                    guide.time, "sleep", side_effect=[None, KeyboardInterrupt]
+                ):
+                    guide.watch_build(run_build, [model])
+                self.assertEqual(runs, [b"initial", b"saved during build"])
