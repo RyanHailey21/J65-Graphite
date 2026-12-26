@@ -181,3 +181,71 @@ means handed to the printer. Confirm the physical result separately.
 - Review the JSON preflight, first layer and isometric image. Confirm the
   material, machine and on-site checks before starting each job separately.
   Use the reviewed digest and log the receipt with `sent --from-ender --fit`.
+
+### Optional spares
+
+Use `python tools/arm_lab.py --prepare spares` for the ARC-07 accessory
+plate on Steve. This explicitly repeats the 81-piece PETG plate even after
+a transfer. It never joins the normal queue. Use `--verify spares` for a
+private rehearsal without logging. Check the sorting SVG, both previews
+and preflight. The 3MF contains separate objects in the reviewed positions.
+Keep fit substitutes E–L separate from metal and PTFE hardware.
+
+This plate uses 0.25 mm layers after the 0.24 mm first layer for 0.49 and
+0.99 mm fit samples. A 2 mm outer brim clears the purge strip. The reviewed
+bed faces bridge without trees, which conflicted with the stem clip.
+The original slice used 54.90 g in 5 h 20 min. Recheck every regeneration.
+
+## SolidCraft operations
+
+At the first SolidCraft task in a session and after an update, run
+`solidcraft-cli --version` and `solidcraft-cli skill`. Read the relevant
+bundled guides with `solidcraft-cli skill NAME [FILE]` or MCP
+`skill_reference`. Before scripting, read solidcraft-modeling and its
+reference.md. Use live `find_commands` with detail or
+`solidcraft-cli commands --id ID` for exact parameters. Avoid copying
+guides into the repo. Reuse discoveries within the same build.
+
+After an update, reconnect stale MCP sessions, verify `document.list`
+against the intended desktop and check the official release notes for
+affected features. For plugin work, inspect `plugin.list` and
+`plugin.tools` in the live app and compare the relevant Workshop or
+upstream release. For approved installs, register the GitHub source for
+update checks via URL or, for multi-archive releases, the verified plugin
+ZIP and `plugin.install`'s `repository` parameter. Verify `manifest.updates`.
+Test changed operations on a copy before a full run.
+For interference sweeps, time one representative pose first and check
+for skipped or unchecked pairs before committing to the sweep.
+
+Before building custom tools, always check installed capabilities, current
+official documentation, the SolidCraft Workshop and maintained upstream
+projects. Verify release compatibility and test the relevant operation on
+a copy. Reuse a maintained tool where it meets the need. Document any gap
+and check with the user before writing a replacement solver or plugin.
+
+For live SolidCraft work, use native MCP in the existing session and check
+the active document before editing. CLI rebuilds run in a separate process.
+When the first staged CAD preview is usable, open it in the existing live
+session and frame the changed area before waiting for release checks.
+Confirm the active path with `document.list`. If the configured MCP server
+misses the desktop session or cannot open an authorized staged folder,
+connect to the enabled local listener with
+`solidcraft-cli mcp --connect 127.0.0.1:PORT --allow-path STAGE`.
+Open the stage directly. Avoid copying designs into another preview folder.
+Activate each superseded clean preview and close it with `document.close`,
+the expected ID and `discard=false`. Keep dirty and unrelated tabs. Recheck
+the active path with `document.list`. Reuse the current staging folder when
+closed. For approved cleanup, retire superseded generated folders after
+their tabs are closed. Keep physical build records and release evidence.
+Report if the live preview is unavailable.
+Save inspection views in a staged copy under `build/`. Saving visibility
+changes in `cad/J65.sc` changes the sealed assembly hash.
+Use SolidCraft's native MCP or CLI for CAD, assemblies, exploded views, sections,
+animations and renders. Use FieldCraft for structural FEA and SolidCraft's
+TopOpt plugin for topology studies.
+Check geometry and load mapping for every revision. Never reuse a fixed
+mesh on a changed design or promote an optimization without validation.
+Use Blender or another external renderer only when the user explicitly requests
+an external renderer or a higher-end, more computationally expensive render.
+A request for better visuals alone stays in SolidCraft. Avoid unnecessary
+rendering dependencies and duplicate assets in the repository.

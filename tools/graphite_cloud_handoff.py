@@ -11,7 +11,7 @@ MAX_FILES = 40
 PROTECTED = {
     "check.py", "tools/revision.py", "tools/validate.py", "tools/parts.py",
     "tools/rebuild.py", "tools/print_status.py", "tools/printed_arm.py",
-    "tools/arm_lab.py", "tools/package_print.py", "tools/arc.py",
+    "tools/arm_lab.py", "tools/arm_spares.py", "tools/package_print.py", "tools/arc.py",
     ".gitignore", ".gitattributes", ".gitmodules",
 }
 PROTECTED_PREFIXES = (

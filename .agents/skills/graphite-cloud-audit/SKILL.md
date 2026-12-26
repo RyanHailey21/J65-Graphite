@@ -1,6 +1,6 @@
 ---
 name: graphite-cloud-audit
-description: Run an Antigravity Remote Agents maintenance audit of J65-Graphite and submit a bounded draft proposal for automatic Astra cloud integration.
+description: Use only in the explicitly enabled J65-Graphite Antigravity Remote Agents schedule to submit one bounded draft proposal. Skip interactive work, local reviews and other schedules.
 ---
 
 # Scheduled Neon producer

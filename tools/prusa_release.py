@@ -168,7 +168,7 @@ def build_sets(plan, src, dest, printers, options):
         for material, infill in options:
             rows.append(pack(plan, src, dest, original, printer, material, infill))
     sums = "".join(f"{digest(p)}  {p.name}\n" for p in sorted(dest.glob("*.zip")))
-    (dest / "Complete-SHA256SUMS.txt").write_text(sums)
+    (dest / "Complete-SHA256SUMS.txt").write_bytes(sums.encode("utf-8"))
     return rows
 
 

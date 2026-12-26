@@ -190,7 +190,7 @@ M862.3 P "MK4S"
             dict(GITHUB_REPOSITORY="other/repo"),
             dict(PRINT_INPUTS=json.dumps(dict(inputs, append=False))),
         ):
-            with patch.dict(release.os.environ, env | change), patch(
+            with patch.object(release.os, "environ", env | change), patch(
                 "sys.argv", ["prusa_release", "append"]
             ), patch.object(release, "append") as write:
                 with self.assertRaisesRegex(ValueError, "explicit dispatch"):

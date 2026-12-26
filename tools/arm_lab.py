@@ -26,7 +26,7 @@ from Library.Arm.Prototypes.plates import (
     plate_name,
     support_mode,
 )
-from tools import forearm
+from tools import arm_spares, forearm
 from tools.arc import run
 from tools.arm_slices import digest, settings
 from tools.print_status import report
@@ -43,12 +43,19 @@ class Job:
     printer: str
     material: str
     pieces: int
+    layer: float = 0.28
+
+    @property
+    def trees(self):
+        return self.plate != "spares" and support_mode(self.plate) != "off"
 
     @property
     def filename(self):
         return f"{REV}-{self.name}-{self.material}-{self.printer}.gcode"
 
 
+# An explicit repeat only. Never include spares in "next" or production counts.
+SPARES = Job("spares", "Accessories-81", "Steve", "PETG", len(arm_spares.LAYOUT), 0.25)
 WAVES = {
     "base": (
         Job(DECK, "Base-Locks", "Steve", "PETG", 8),
@@ -104,8 +111,7 @@ def volume(path):
     )
 
 
-def rebatch(stage, work, source):
-    """Keep the native bed faces. Move all seven spring sleeves onto PETG."""
+def forearm_sleeve(stage, work):
     folder = stage / "print"
     model = folder / "Forearm-fit.sc"
     split = run(folder, [], work / "split.json", model, measure=True)
@@ -127,7 +133,14 @@ def rebatch(stage, work, source):
         model,
         sleeve,
     )
-    forearm.plates(work, model, sleeve_base=None)
+    return sleeve
+
+
+def rebatch(stage, work, source):
+    """Keep the native bed faces. Move all seven spring sleeves onto PETG."""
+    folder = stage / "print"
+    sleeve = forearm_sleeve(stage, work)
+    forearm.plates(work, folder / "Forearm-fit.sc", sleeve_base=None)
     meshes = source.copy()
     for plate in FOREARM:
         meshes[plate] = work / source[plate].name
@@ -196,13 +209,13 @@ def rebatch(stage, work, source):
 
 def options(job):
     first, nozzle, bed_first, bed = TEMPS[job.material]
-    trees = support_mode(job.plate) != "off"
+    trees = job.trees
     return {
         "printer": "Creality Ender-3 S1 Pro 0.4 nozzle",
         "process": "0.20mm Standard @Creality Ender3S1Pro",
         "filament": f"Generic {job.material} @Creality",
         "bed_type": "Textured PEI Plate",
-        "layer_height": 0.28,
+        "layer_height": job.layer,
         "infill_density": 4,
         "infill_pattern": "gyroid",
         "auto_orient": False,
@@ -227,6 +240,7 @@ def options(job):
             "skirt_loops": 0,
         },
         "extra_options": {
+            **({"arrange": 0} if job == SPARES else {}),
             "support-on-build-plate-only": 1,
             "wall-loops": 2,
             "top-shell-layers": 2,
@@ -296,7 +310,7 @@ def preflight(job, path, brim):
         raise ValueError(f"Preflight mismatch for {path.name}: {info}")
     text = path.read_text(encoding="utf-8")
     config = settings(text)
-    trees = support_mode(job.plate) != "off"
+    trees = job.trees
     required = {
         "printer_model": "Creality Ender-3 S1 Pro",
         "nozzle_diameter": "0.4",
@@ -304,7 +318,7 @@ def preflight(job, path, brim):
         "layer_change_gcode": "G92 E0",
         "z_hop": "0.4",
         "retract_lift_below": "0.3",
-        "layer_height": "0.28",
+        "layer_height": str(job.layer),
         "sparse_infill_pattern": "gyroid",
         "top_shell_layers": "2",
         "bottom_shell_layers": "2",
@@ -335,7 +349,9 @@ def preflight(job, path, brim):
 
 
 def slice_job(core, parse, job, mesh, folder):
-    for brim in (None, 2):
+    # Auto brim on the accessory plate reaches the purge strip. Tree branches
+    # collide with the adjacent stem clip. Use the physically dispatched layout.
+    for brim in (2,) if job == SPARES else (None, 2):
         # Do not mix a rejected slice's images with the subsequent attempt.
         attempt = folder / ("auto" if brim is None else "bounded")
         attempt.mkdir(exist_ok=True)
@@ -376,20 +392,34 @@ def prepare(jobs, core, parse, destination=None, *, local=False):
     source = reviewed_meshes(stage)
     with tempfile.TemporaryDirectory(dir=BUILD) as tmp:
         work = Path(tmp)
-        meshes = (
-            rebatch(stage, work, source)
-            if any(j.plate not in (FORKS, CRADLE) for j in jobs)
-            else source
-        )
+        if jobs == [SPARES]:
+            if REV != "ARC-07":
+                raise ValueError("Review the accessory layout for the new revision")
+            mesh, dims = arm_spares.build(stage, work, forearm_sleeve(stage, work))
+            meshes = {SPARES.plate: mesh}
+        elif any(j.plate not in (FORKS, CRADLE) for j in jobs):
+            meshes = rebatch(stage, work, source)
+        else:
+            meshes = source
         for job in jobs:
             path, info = slice_job(core, parse, job, meshes[job.plate], work)
+            if job == SPARES:
+                arm_spares.verify_paths(path.read_text(encoding="utf-8"), dims)
+                sheet = arm_spares.sorting_sheet(path, dims)
+                info.update(sorting_sheet=sheet.name, mesh_sha256=digest(mesh))
+            else:
+                info["stl_sha256"] = digest(meshes[job.plate])
             print(
-                f"{path.name}: {info['walls']} walls, {info['infill']} gyroid, {info['supports']}, "
+                f"{path.name}: {job.layer} mm, {info['walls']} walls, {info['infill']} gyroid, {info['supports']}, "
                 f"brim {info['brim']}, {info['estimate']}, {info['filament_g']} g",
                 flush=True,
             )
             if destination:
                 destination.mkdir(parents=True, exist_ok=True)
+                if job == SPARES:
+                    shutil.copyfile(mesh, destination / path.with_suffix(".3mf").name)
+                    shutil.copyfile(sheet, destination / sheet.name)
+                    print(destination / sheet.name)
                 for image in info["previews"]:
                     (destination / image).parent.mkdir(exist_ok=True)
                     shutil.copyfile(path.parent / image, destination / image)
@@ -397,7 +427,6 @@ def prepare(jobs, core, parse, destination=None, *, local=False):
                     file=path.name,
                     printer=job.printer,
                     pieces=job.pieces,
-                    stl_sha256=digest(meshes[job.plate]),
                 )
                 (destination / path.with_suffix(".json").name).write_text(
                     json.dumps(info, indent=2) + "\n"
@@ -424,11 +453,15 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument(
         "--prepare",
-        choices=["next", *WAVES],
-        help="Stage unsent files and record fit slices (auto-publishes status on synchronized main)",
+        choices=["next", *WAVES, "spares"],
+        help="Stage unsent jobs or repeat spares and log slices (auto-publishes on synchronized main)",
     )
     mode.add_argument(
-        "--verify", action="store_true", help="Rehearse all waves in temporary storage"
+        "--verify",
+        nargs="?",
+        const="all",
+        choices=["all", *WAVES, "spares"],
+        help="Rehearse regular plates or one named group without logging or printing",
     )
     parser.add_argument(
         "--local",
@@ -440,6 +473,21 @@ def main():
     )
     parser.add_argument("--orca", type=Path)
     args = parser.parse_args()
+    if args.verify or args.prepare == "spares":
+        group = args.verify or args.prepare
+        if group == "spares":
+            jobs = [SPARES]
+        elif group == "all":
+            jobs = [job for wave in WAVES.values() for job in wave]
+        else:
+            jobs = WAVES[group]
+        prepare(
+            jobs,
+            *engine(args.slicer_root, args.orca),
+            destination=None if args.verify else BUILD / "lab",
+            local=args.local,
+        )
+        return
     sent = transfers(report.read_text(encoding="utf-8"))
     pending = {}
     for wave, jobs in WAVES.items():
@@ -448,12 +496,7 @@ def main():
             print(
                 wave, "sent" if j.filename in sent else "unsent", j.pieces, j.filename
             )
-    if args.verify:
-        prepare(
-            [j for jobs in WAVES.values() for j in jobs],
-            *engine(args.slicer_root, args.orca),
-        )
-    elif args.prepare:
+    if args.prepare:
         jobs = (
             next((group for group in pending.values() if group), [])
             if args.prepare == "next"

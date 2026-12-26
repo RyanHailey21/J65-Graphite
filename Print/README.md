@@ -90,3 +90,50 @@ The actuator uses four 6005ZZ, six 625ZZ and 29 M3 screws.
 Under-head lengths and quantities are 6 mm × 8, 8 mm × 4, 16 mm × 2,
 20 mm × 6 and 40 mm × 9. Check all fits and fastener engagement.
 See [manual home](../Controller/README.md) before commissioning.
+
+## Dispatch and tracking
+
+Use the ERB 335 printer skill for lab jobs and the Creality slicer MCP at
+home. Confirm the target, filament, physical checks and both previews.
+Start only on request. Verify the live filename after each start.
+For ARC, use the [lab planner](../Library/README.md#erb-335-fit-plates).
+It runs the slice hook for prepared jobs. Never log them twice.
+
+During rapid prototyping, prioritize short prints and low filament use for
+unloaded fit and hand-motion checks, including one-off adapters and spacers.
+Accept a possible reprint. Start with two walls, 4% gyroid, two top and two
+bottom layers, and 0.28 mm layers where the machine and geometry allow.
+Keep printer-specific first-layer settings. Use lighter existing profiles
+where suitable. Check the actual paths since thin rings can be all walls.
+Add material locally only for a specific fit problem or observed failure.
+Compare any heavier choice with the light slice and explain the tradeoff.
+Report walls, infill, time and material with the preview. Keep loaded tests
+and fixed comparison profiles separate.
+
+For print jobs with registered P or A part IDs, after a successful slice run
+`python tools/print_status.py sliced "<output file>"`. After a confirmed
+upload run `python tools/print_status.py sent "<output file>" --printer "<name>"`.
+Separate part IDs in filenames with hyphens, as in `J65-F-P01-P10.gcode`.
+Append `-xN` to a part ID when the plate has multiple copies, as in
+`J65-J-P12-x12.gcode`.
+Use the same file for both hooks, including when using MCP tools. Skip analysis
+slices and failed or uncertain transfers. These hooks and manual refreshes
+automatically commit and push only Print/STATUS.md on synchronized main.
+For a read-only printer check, query the native status tool directly. Use
+`--local` before a subcommand for a private update. If publication fails,
+check Git and publish only the pending status change. Never resend a job to
+fix a tracking error.
+For standalone fit jobs without registered IDs, add `--fit` to both hooks.
+This keeps them separate from Rev M production and supports normal refresh.
+For lab Enders, inspect `erb335-printers preflight FILE --material PETG`
+with the actual material and both previews. After authorization and on-site
+checks, pipe the confirmed start receipt directly into the sent hook, e.g.
+
+```powershell
+erb335-printers upload steve FILE --print --material PETG --sha256 DIGEST |
+    python tools/print_status.py sent FILE --printer Steve --from-ender --fit
+```
+
+Use the reviewed digest. Omit `--fit` for numbered production jobs. If
+either command fails, check live status and the log before taking action.
+Never repeat an upload to repair a missing receipt or failed push.

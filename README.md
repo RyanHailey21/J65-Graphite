@@ -75,12 +75,19 @@ The K1 SE PLA left plate with P04 and P09 drops from 153.77 g to 136.15 g.
 | Rebuild only the two wrist plates | `python tools/printed_arm.py --wrist` |
 | Refresh analysis slices from existing plates | `python tools/printed_arm.py --slice-only` |
 | Check the [ERB arm print order](Library/README.md#erb-335-fit-plates) and prior transfers | `python tools/arm_lab.py` |
+| Prepare and log the next unsent lab group | `python tools/arm_lab.py --prepare next` |
+| Prepare and log an explicit repeat of the 81-piece PETG spare set with sorting key | `python tools/arm_lab.py --prepare spares` |
+| Rehearse one plate group privately, without dispatch or logging | `python tools/arm_lab.py --verify spares` |
+| Package approved [Prusa sets](Print/Prusa-releases.md) | GitHub Actions → Prusa release sets |
 | Verify the [parts library](Library/README.md) and [inventory](reports/Parts.csv) | `python tools/parts.py` |
 | Verify recorded evidence and generate the revision manifest | `python check.py -q` |
 | Replay 41 saved poses (motion only) | `python check.py --review` |
 | Stage a new SolidCraft assembly and replay motion | `python tools/rebuild.py` |
 | Stage a full release with interference checks and analysis slices | `python tools/rebuild.py --release` |
 | Package the checked print set | `python tools/package_print.py` |
+
+Lab preparation saves G-code, previews and preflight results. It publishes the
+slice log on synchronized `main`. Add `--local` to log without publishing.
 
 [drive.py](cad/drive.py) owns the revision, shared dimensions and part names.
 [make.py](cad/make.py) places linked parts and defines motion. In SolidCraft select **Joint**
@@ -93,6 +100,18 @@ a manifest to each successful run. Git history preserves superseded geometry.
 use different hardware. Their FEA, prices and print instructions do not apply.
 
 ## Codex workflow review
+
+Keep [project instructions](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+short. Link specialized procedures from the task table above. Keep
+[skills](https://learn.chatgpt.com/docs/build-skills) in `.agents/skills/`
+and [Codex reviewers](https://learn.chatgpt.com/docs/agent-configuration/subagents)
+in `.codex/agents/`. The separate `.agents/agents/` profile belongs to Antigravity.
+
+Check [MCP configuration](https://learn.chatgpt.com/docs/extend/mcp) with
+`codex mcp list` after setup changes. Confirm the needed tool is available
+in the current session. Use SolidCraft live for desktop edits and its CLI for
+isolated builds. Keep machine paths, credentials and printer connections
+outside Git. Review service access on the host before adding another server.
 
 [AGENTS.md](AGENTS.md) instructs parent Codex to run the
 [Neon audit skill](.agents/skills/astra-harness-audit/SKILL.md) at major

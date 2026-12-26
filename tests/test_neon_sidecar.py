@@ -11,7 +11,7 @@ from tools import neon_audit, neon_sidecar
 
 class SidecarTests(unittest.TestCase):
     def setUp(self):
-        original_env = patch.dict(os.environ)
+        original_env = patch.object(os, "environ", os.environ.copy())
         original_env.start()
         self.addCleanup(original_env.stop)
         os.environ.pop("J65_NEON_AUDIT", None)
@@ -23,11 +23,11 @@ class SidecarTests(unittest.TestCase):
         self.git("config", "user.email", "test@example.invalid")
         self.git("config", "user.name", "Test fixture")
         self.git("config", "core.autocrlf", "false")
-        (self.repo / ".gitignore").write_text("/build/\n", encoding="utf-8")
-        (self.repo / "code.py").write_text("OLD = 1\n", encoding="utf-8")
+        (self.repo / ".gitignore").write_text("/build/\n", encoding="utf-8", newline="\n")
+        (self.repo / "code.py").write_text("OLD = 1\n", encoding="utf-8", newline="\n")
         profile = self.repo / ".agents" / "agents" / f"{neon_audit.AGENT}.md"
         profile.parent.mkdir(parents=True)
-        profile.write_text("fixture\n", encoding="utf-8")
+        profile.write_text("fixture\n", encoding="utf-8", newline="\n")
         self.git("add", ".")
         self.git("commit", "--quiet", "-m", "Base")
 
@@ -35,7 +35,7 @@ class SidecarTests(unittest.TestCase):
         return neon_audit.git(self.repo, *args)
 
     def neon(self, _, worktree, prompt, minutes, archive):
-        (worktree / "code.py").write_text("NEON = 2\n", encoding="utf-8")
+        (worktree / "code.py").write_text("NEON = 2\n", encoding="utf-8", newline="\n")
         return {"status": "SUCCESS", "response": "fixture review"}
 
     def test_automatic_handoff_is_isolated(self):
@@ -43,9 +43,9 @@ class SidecarTests(unittest.TestCase):
             self.assertEqual((worktree / "code.py").read_text(), "OLD = 1\n")
             neon_audit.git(worktree, "apply", "--check", archive / "candidate.patch")
             neon_audit.git(worktree, "apply", archive / "candidate.patch")
-            (worktree / "code.py").write_text("ACCEPTED = 3\n", encoding="utf-8")
-            (worktree / "new.py").write_text("NEW = 4\n", encoding="utf-8")
-            (output / "astra-review.md").write_text("fixture verification", encoding="utf-8")
+            (worktree / "code.py").write_text("ACCEPTED = 3\n", encoding="utf-8", newline="\n")
+            (worktree / "new.py").write_text("NEW = 4\n", encoding="utf-8", newline="\n")
+            (output / "astra-review.md").write_text("fixture verification", encoding="utf-8", newline="\n")
 
         with patch.object(neon_audit, "invoke_agent", side_effect=self.neon), \
                 patch.object(neon_sidecar, "invoke_astra", side_effect=astra) as review:
@@ -88,7 +88,7 @@ class SidecarTests(unittest.TestCase):
         self.assertTrue(lock.is_dir())
 
     def test_recursive_handoff_is_blocked(self):
-        with patch.dict(os.environ, {"J65_NEON_AUDIT": "1"}), \
+        with patch.object(os, "environ", {"J65_NEON_AUDIT": "1"}), \
                 self.assertRaisesRegex(RuntimeError, "Recursive audit prohibited"):
             neon_sidecar.run(self.repo, "HEAD", "fake-agy", "fake-codex")
 

@@ -64,8 +64,9 @@ def invoke_agent(agy, worktree, prompt, minutes, archive):
     if result.returncode:
         raise RuntimeError(f"Antigravity exited {result.returncode}; see archive")
     answer = json.loads((archive / "agy.json").read_text(encoding="utf-8-sig"))
-    if answer.get("status") != "SUCCESS" or not isinstance(answer.get("response"), str):
-        raise RuntimeError("Antigravity did not return a successful review")
+    response = answer.get("response")
+    if answer.get("status") != "SUCCESS" or not isinstance(response, str) or not response.strip():
+        raise RuntimeError("Antigravity did not return a successful nonempty review")
     return answer
 
 

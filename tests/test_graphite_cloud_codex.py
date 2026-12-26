@@ -58,7 +58,7 @@ class DirectCloudTests(unittest.TestCase):
 
     def test_cloud_environment_id_rejects_flag_like_values(self):
         for value in ("", "--dangerous", "with spaces"):
-            with patch.dict(os.environ, {"GRAPHITE_CODEX_CLOUD_ENV": value}, clear=True):
+            with patch.object(os, "environ", {"GRAPHITE_CODEX_CLOUD_ENV": value}):
                 with self.assertRaises(cli.Blocked):
                     cli.cloud_env()
 
@@ -71,13 +71,13 @@ class DirectCloudTests(unittest.TestCase):
 
     def test_api_credential_override_blocks_before_process(self):
         for key in cli.CREDENTIAL_OVERRIDES:
-            with patch.dict(os.environ, {key: "example"}, clear=True), patch.object(cli.subprocess, "run") as run:
+            with patch.object(os, "environ", {key: "example"}), patch.object(cli.subprocess, "run") as run:
                 with self.assertRaisesRegex(cli.Blocked, "override"):
                     cli.preflight()
                 run.assert_not_called()
 
     def check_status(self, help_text, status, code=0):
-        with patch.dict(os.environ, {}, clear=True), patch.object(cli, "codex_bin", return_value="codex"), \
+        with patch.object(os, "environ", {}), patch.object(cli, "codex_bin", return_value="codex"), \
              patch.object(cli.subprocess, "run", side_effect=[
                  subprocess.CompletedProcess([], 0, help_text, ""),
                  subprocess.CompletedProcess([], code, "", status)]):
@@ -117,7 +117,7 @@ class DirectCloudTests(unittest.TestCase):
         run.assert_called_once()
 
     def test_dispatch_defaults_off(self):
-        with patch.dict(os.environ, {"GRAPHITE_CODEX_CLOUD_ENV": "test_env"}, clear=True), \
+        with patch.object(os, "environ", {"GRAPHITE_CODEX_CLOUD_ENV": "test_env"}), \
              patch.object(cli, "preflight", return_value=("codex", "--env")), \
              patch.object(cli, "api") as api, patch.object(cli, "submit") as submit, \
              patch("sys.argv", ["script", "dispatch", "--pr", "42", "--head", HEAD]), redirect_stdout(StringIO()):

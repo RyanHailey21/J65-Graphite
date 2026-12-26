@@ -84,7 +84,7 @@ The parts are for unloaded assembly checks. No new hardware is required.
 
 Recording a build
 
-Use the sliced and sent commands in AGENTS.md for actual jobs. Include each
+Use the sliced and sent commands under Dispatch and tracking in Print/README.md for actual jobs. Include each
 P number in the filename separated by hyphens. For repeated parts use
 a quantity suffix as in J65-J-P12-x12.gcode. Add operator findings to
 Print/STATUS.md. Preserve retries. Only mark Finished after confirmation.

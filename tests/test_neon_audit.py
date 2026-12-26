@@ -14,7 +14,7 @@ class NeonAuditTests(unittest.TestCase):
     def setUp(self):
         # These fixtures simulate a separate agent process. An actual nested
         # audit must still be blocked, including when the suite runs in AGY.
-        original_env = patch.dict(os.environ)
+        original_env = patch.object(os, "environ", os.environ.copy())
         original_env.start()
         self.addCleanup(original_env.stop)
         os.environ.pop("J65_NEON_AUDIT", None)
@@ -38,6 +38,15 @@ class NeonAuditTests(unittest.TestCase):
 
     def git(self, *args):
         return neon_audit.git(self.repo, *args)
+
+    def test_blank_review_is_not_a_success(self):
+        def empty_answer(command, **kwargs):
+            kwargs["stdout"].write(b'{"status":"SUCCESS","response":"  "}')
+            return Namespace(returncode=0)
+
+        with patch.object(neon_audit.subprocess, "run", side_effect=empty_answer):
+            with self.assertRaisesRegex(RuntimeError, "nonempty review"):
+                neon_audit.invoke_agent("fake", self.repo, "review", 1, self.repo)
 
     def test_only_neon_delta_is_exported(self):
         (self.repo / "code.py").write_text("PARENT = 2\n", encoding="utf-8")
@@ -96,7 +105,7 @@ class NeonAuditTests(unittest.TestCase):
         self.assertFalse((archive / "candidate.patch").exists())
 
     def test_recursion_guard_blocks_real_nested_invocation(self):
-        with patch.dict(os.environ, {"J65_NEON_AUDIT": "1"}), \
+        with patch.object(os, "environ", {"J65_NEON_AUDIT": "1"}), \
                 self.assertRaisesRegex(RuntimeError, "Do not invoke an audit"):
             neon_audit.run_audit(self.repo, self.args, "fake")
 

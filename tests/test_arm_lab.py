@@ -36,6 +36,55 @@ class LabPlan(unittest.TestCase):
             self.assertEqual(opts["extra_options"]["wall-loops"], 2)
             self.assertEqual(opts["infill_density"], 4)
 
+    def test_spares_are_explicit_and_rehearsal_is_private(self):
+        self.assertNotIn(lab.SPARES, [j for jobs in lab.WAVES.values() for j in jobs])
+        self.assertEqual(lab.SPARES.pieces, 81)
+        opts = lab.options(lab.SPARES)
+        self.assertEqual(opts["layer_height"], 0.25)
+        self.assertEqual(opts["extra_options"]["wall-loops"], 2)
+        self.assertEqual(opts["infill_density"], 4)
+        self.assertEqual(opts["extra_options"]["arrange"], 0)
+        self.assertFalse(opts["enable_support"] or opts["auto_orient"])
+        for mode, dest in [("--verify", None), ("--prepare", lab.BUILD / "lab")]:
+            with (
+                patch.object(lab, "engine", return_value=(None, None)),
+                patch.object(lab, "prepare") as prep,
+                patch("sys.argv", ["arm_lab", mode, "spares"]),
+            ):
+                lab.main()
+                prep.assert_called_once_with(
+                    [lab.SPARES], None, None, destination=dest, local=False
+                )
+
+    def test_rehearse_single_regular_wave(self):
+        with (
+            patch.object(lab, "engine", return_value=(None, None)),
+            patch.object(lab, "prepare") as prep,
+            patch("sys.argv", ["arm_lab", "--verify", "wrist"]),
+        ):
+            lab.main()
+            prep.assert_called_once_with(
+                lab.WAVES["wrist"], None, None, destination=None, local=False
+            )
+
+    def test_sorting_key_requires_deposition_at_expected_location_and_height(self):
+        sample = (
+            ";Z:0.24\n; printing object Tube id:0 copy 0\n"
+            "G1 X10 Y20 E.1\n;Z:54.99\nG1 X10 Y20 E.1"
+        )
+        dims = {"Tube_A": (8, 8, 55)}
+        with patch.object(lab.arm_spares, "LAYOUT", [("Tube_A", 10, 20)]):
+            lab.arm_spares.verify_paths(sample, dims)
+            for invalid in (
+                "",
+                sample.replace("X10", "X21"),
+                sample.replace("id:0", "id:1"),
+                sample.replace("E.1", "E0"),
+                sample.replace("54.99", "50"),
+            ):
+                with self.assertRaises(ValueError):
+                    lab.arm_spares.verify_paths(invalid, dims)
+
     def test_next_excludes_all_transfers_but_keeps_sliced_jobs(self):
         report = self.root / "status.md"
         report.write_text(

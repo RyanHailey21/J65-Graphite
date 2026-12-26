@@ -25,10 +25,11 @@ to determine whether a focused audit is warranted.
 2. From the project root, run:
 
    ```shell
-   python tools/neon_audit.py --mode change --focus "Relevant task, affected files, objective, and constraints"
+   python tools/neon_audit.py --mode change --minutes 5 --focus "Relevant task, affected files, objective, and constraints"
    ```
 
-   Choose baseline/change/upgrade/failure as appropriate. Let the review
+   Choose baseline/change/upgrade/failure and an appropriate time budget.
+   A blank review is a failed check even if the process exits normally. Let the review
    finish; do not spawn it again while pending. The runner uses the current
    tracked working snapshot (including staged/unstaged edits), a detached
    worktree, the dedicated AGY agent, Gemini 4 Neon Extra High, and sandboxed
