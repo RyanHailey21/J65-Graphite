@@ -40,6 +40,7 @@ second detached worktree inside the audit runner for Neon's candidate edits.
    opportunities or regressions. On other days with no material findings,
    do not invoke Neon merely to generate churn.
 4. Have Neon implement candidate improvements in its isolated worktree.
+   This unattended task needs the result in the same job, so pass `--foreground`.
    Follow SKILL.md to inspect and integrate accepted changes into the
    scheduled Codex worktree. Run the normal checks and Sol review as
    applicable. Prefer measured improvements (file reads, tokens, wall-clock

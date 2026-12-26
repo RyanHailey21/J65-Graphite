@@ -145,8 +145,13 @@ the isolation runner directly:
 python tools/neon_audit.py --mode baseline --focus "Improve CAD context, workflow latency and discoverability"
 ```
 
-For a focused review use `--mode change --minutes 5` and name the files
-and checks in `--focus`. The runner supplies absolute paths and verifies
+Interactive runs take a snapshot and return a run ID. Continue working.
+Use `python tools/neon_audit.py --status` for the latest result or append a run ID.
+A worker stops after 45 minutes without an AGY event. `--minutes N` sets an
+optional total deadline. `--foreground` waits in scripts that require the result.
+
+For a focused review use `--mode change` and name the files and checks in
+`--focus`. The runner supplies absolute paths and verifies
 the agent, model, permission mode and a completion line from the detached
 workspace. Check the actual findings and test results before integration.
 On failure inspect `agy.json`, `agy.stderr.txt` and any partial review.

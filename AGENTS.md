@@ -54,7 +54,14 @@ baseline, then focused audits. Use tools/neon_audit.py via the skill, inspect
 the isolated diff and integrate verified changes only. Report an unavailable
 runtime or failed review and continue local verification.
 
-After integrating Neon, the parent must spawn the project `sol_reviewer`
+Launch interactive Neon audits in the background by default. Continue
+independent work immediately. Check status at the next checkpoint without
+polling or duplicating a pending review. If still running, report it as
+pending and proceed with Sol on the current changes. Review late proposals
+against the current checkout before any integration. Never publish or
+apply a proposal automatically.
+
+After integrating any available Neon findings, the parent must spawn the project `sol_reviewer`
 with current thread context before a baseline or release commit or major
 handoff, including design variants, mating geometry, firmware behavior,
 build, release or Codex workflow changes. Provide paths and Neon findings.

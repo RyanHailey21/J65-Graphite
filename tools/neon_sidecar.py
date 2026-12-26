@@ -112,7 +112,7 @@ def run(root, ref, agy, codex):
                      "Only edit when there is actionable evidence; no global installs, hardware, "
                      "live CAD edits, sealed geometry changes or publishing. Report unavailable "
                      "version checks and test limits; do not invent changes to justify a run.")
-            args = argparse.Namespace(mode="upgrade", focus=focus, minutes=45,
+            args = argparse.Namespace(mode="upgrade", focus=focus, minutes=0,
                                       include_untracked=[], context_file=None)
             archive = audit.run_audit(worktree, args, agy)
             state["neon_archive"] = str(archive)

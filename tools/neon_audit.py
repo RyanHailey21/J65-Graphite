@@ -7,13 +7,16 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
-import tempfile
+import re
+import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import uuid
 
 
 MODEL = "gemini-4-neon-xhigh"
 AGENT = "astra-harness-auditor"
+STALL_SECONDS = 45 * 60
 DIFF = ("--binary", "--full-index", "--no-ext-diff", "--no-textconv")
 
 
@@ -45,39 +48,74 @@ def safe_file(root, relative):
 
 
 def save_json(path, value):
-    path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n",
-                    encoding="utf-8")
+    # Readers should see a complete record even during a status transition.
+    pending = path.with_suffix(".tmp")
+    pending.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    # Windows can deny replacement while a status command reads the old file.
+    for attempt in range(6):
+        try:
+            pending.replace(path)
+            return
+        except PermissionError:
+            if attempt == 5:
+                raise
+            time.sleep(0.05)
+
+
+def collect_events(stream, progress):
+    init, answer = {}, {}
+    for line in stream:
+        if not line.strip():
+            continue
+        progress["last_event"] = time.time()
+        event = json.loads(line)
+        if event.get("event") == "init":
+            init = event["init"]
+        elif event.get("event") == "step_update":
+            step = event["step_update"]
+            if step.get("step_type") == "tool" and step.get("state") == "DONE":
+                name = step.get("tool_name", "unknown")
+                counts = progress["tools"]
+                counts[name] = counts.get(name, 0) + 1
+        elif event.get("event") == "result":
+            answer = event["result"]
+    return init, answer
 
 
 def invoke_agent(agy, worktree, prompt, minutes, archive):
     command = [
         agy, "--agent", AGENT, "--model", MODEL, "--sandbox",
         "--disable-slash-commands", "--output-format", "stream-json",
-        "--print-timeout", f"{minutes}m", "-p", prompt,
+        "--print-timeout", f"{minutes}m" if minutes else "0", "-p", prompt,
     ]
     env = dict(os.environ, J65_NEON_AUDIT="1")
-    # Preserve the final result and tool counts, never the full tool inputs/outputs.
-    with tempfile.TemporaryFile() as stdout, \
-            (archive / "agy.stderr.txt").open("wb") as stderr:
-        result = subprocess.run(command, cwd=worktree, env=env,
-                                stdin=subprocess.DEVNULL, stdout=stdout,
-                                stderr=stderr, timeout=minutes * 60 + 60,
-                                check=False)
-        stdout.seek(0)
-        init, answer, counts = {}, {}, {}
-        for line in stdout:
-            if not line.strip():
-                continue
-            event = json.loads(line)
-            if event.get("event") == "init":
-                init = event["init"]
-            elif event.get("event") == "step_update":
-                step = event["step_update"]
-                if step.get("step_type") == "tool" and step.get("state") == "DONE":
-                    name = step.get("tool_name", "unknown")
-                    counts[name] = counts.get(name, 0) + 1
-            elif event.get("event") == "result":
-                answer = event["result"]
+    # Read the stream continuously. Keep counts and timing, never tool payloads.
+    progress = {"tools": {}, "last_event": time.time()}
+    started = time.monotonic()
+    with (archive / "agy.stderr.txt").open("wb") as stderr, \
+            ThreadPoolExecutor(max_workers=1) as reader, \
+            subprocess.Popen(command, cwd=worktree, env=env, stdin=subprocess.DEVNULL,
+                             stdout=subprocess.PIPE, stderr=stderr) as result:
+        events = reader.submit(collect_events, result.stdout, progress)
+        try:
+            while True:
+                try:
+                    result.wait(timeout=15)
+                    break
+                except subprocess.TimeoutExpired:
+                    if events.done():
+                        events.result()  # Surface malformed output without waiting for a timeout.
+                    save_json(archive / "progress.json", dict(progress, tools=progress["tools"].copy()))
+                    if time.time() - progress["last_event"] >= STALL_SECONDS:
+                        raise RuntimeError("No AGY stream events for 45 minutes")
+                    if minutes and time.monotonic() - started > minutes * 60 + 60:
+                        raise RuntimeError("AGY did not exit after the requested time limit")
+            init, answer = events.result()
+        finally:
+            if result.poll() is None:
+                result.kill()
+            save_json(archive / "progress.json", dict(progress, tools=progress["tools"].copy()))
+    counts = progress["tools"]
     save_json(archive / "agy.json", answer)
     observed = {k: init.get(k) for k in ("agent", "model", "permission_mode")}
     print(f"AGY exit {result.returncode}, completed tools {counts}", flush=True)
@@ -97,7 +135,7 @@ def invoke_agent(agy, worktree, prompt, minutes, archive):
     return answer
 
 
-def run_audit(root, args, agy):
+def run_audit(root, args, agy, *, background=False):
     """Never apply the candidate patch to the caller's checkout."""
     if os.environ.get("J65_NEON_AUDIT") == "1":
         raise RuntimeError("Do not invoke an audit from an audit")
@@ -127,7 +165,7 @@ def run_audit(root, args, agy):
     hooks.mkdir()
     read_only = getattr(args, "read_only", False)
     metadata = {
-        "read_only": read_only,
+        "read_only": read_only, "minutes": args.minutes, "started": time.time(),
         "status": "RUNNING", "base": base, "agent": AGENT, "model": MODEL,
         "mode": args.mode, "focus": args.focus, "worktree": str(worktree),
         "included_untracked": included,
@@ -186,8 +224,9 @@ def run_audit(root, args, agy):
                       "worktree. Leave edits unstaged for Astra. No changes is a valid finding. ")
             if args.mode in ("change", "failure"):
                 scope += "Take at most one corrective action. "
+        limit = f" {args.minutes} minute limit." if args.minutes else ""
         prompt = (
-            f"J65-Graphite {args.mode} audit, {args.minutes} minute limit. "
+            f"J65-Graphite {args.mode} audit.{limit} "
             f"Workspace: {worktree.as_posix()}. Use absolute paths for all file tools. "
             f"First read_file {context_path.as_posix()} for the assignment and completion line. "
             f"{scope}After inspecting the requested sources, report concrete evidence, "
@@ -201,7 +240,33 @@ def run_audit(root, args, agy):
         )
         (archive / "prompt.txt").write_text(prompt, encoding="utf-8")
         save_json(archive / "audit.json", metadata)
-        answer = invoke_agent(agy, worktree, prompt, args.minutes, archive)
+        if background:
+            # Hand off the already-frozen snapshot. Never reread a moving parent
+            # checkout or use agent-writable files for the trusted receipt.
+            with (archive / "worker.log").open("wb") as log:
+                worker = subprocess.Popen(
+                    [sys.executable, "-I", str(Path(__file__).resolve()), "--worker"],
+                    cwd=archive, stdin=subprocess.PIPE, stdout=log, stderr=log,
+                    start_new_session=os.name != "nt",
+                    creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
+                )
+                with worker.stdin:
+                    worker.stdin.write(json.dumps([metadata, agy, prompt, receipt]).encode())
+            print(f"Neon started in background. Check: python tools/neon_audit.py --status {run_id}")
+            return archive
+    except Exception as exc:
+        save_json(archive / "audit.json", dict(metadata, status="ERROR", error=str(exc)))
+        raise
+    return finish_audit(archive, metadata, agy, prompt, receipt)
+
+
+def finish_audit(archive, metadata, agy, prompt, receipt):
+    worktree, hooks = archive / "worktree", archive / "empty-hooks"
+    base, baseline_tree = metadata["base"], metadata["baseline_tree"]
+    metadata.update(pid=os.getpid(), status="RUNNING")
+    save_json(archive / "audit.json", metadata)
+    try:
+        answer = invoke_agent(agy, worktree, prompt, metadata["minutes"], archive)
         (archive / "review.md").write_text(answer["response"], encoding="utf-8")
         metadata.update(conversation_id=answer.get("conversation_id"),
                         usage=answer.get("usage"), duration_seconds=answer.get("duration_seconds"),
@@ -219,7 +284,7 @@ def run_audit(root, args, agy):
                 data=b"\0".join(map(os.fsencode, new_files)) + b"\0", hooks=hooks)
         changed = names(git(worktree, "diff", "--name-only", "-z", "--", hooks=hooks))
         metadata["changed_files"] = changed
-        if read_only and changed:
+        if metadata["read_only"] and changed:
             raise RuntimeError("Read-only audit changed project files. No patch exported")
         try:
             git(worktree, "diff", "--check", "--", hooks=hooks)
@@ -235,24 +300,69 @@ def run_audit(root, args, agy):
         metadata.update(status="ERROR", error=str(exc))
         raise
     finally:
+        metadata["finished"] = time.time()
         save_json(archive / "audit.json", metadata)
+
+
+def status(root, run_id):
+    folder = root / "build/neon-audits"
+    if run_id == "latest":
+        runs = sorted(folder.glob("*/audit.json"), key=lambda p: p.parent.name)
+        if not runs:
+            print("No local Neon audits")
+            return 0
+        run_id = runs[-1].parent.name
+    if not re.fullmatch(r"\d{8}T\d{6}Z-[0-9a-f]{8}", run_id):
+        raise ValueError("Expected an audit run ID")
+    archive = folder / run_id
+    record = archive / "audit.json"
+    data = json.loads(record.read_bytes())
+    state = data["status"]
+    progress = archive / "progress.json"
+    now = time.time()
+    if state == "RUNNING" and now - max(
+        record.stat().st_mtime, progress.stat().st_mtime if progress.exists() else 0
+    ) > 120:
+        state = "STALE"
+    elapsed = ""
+    if "started" in data:
+        seconds = max(0, int(data.get("finished", now) - data["started"]))
+        elapsed = f" in {seconds // 60}m {seconds % 60:02d}s"
+    print(f"{run_id} {state} {data['mode']} on {data['base'][:10]}{elapsed}")
+    if progress.exists():
+        activity = json.loads(progress.read_bytes())
+        if state in ("RUNNING", "STALE"):
+            idle = max(0, int(now - activity["last_event"]))
+            print(f"Last stream event {idle}s ago")
+        print(f"Completed tools: {activity['tools']}")
+    if state == "SUCCESS":
+        print(f"{len(data['changed_files'])} candidate files. Review {archive / 'review.md'}")
+    elif state != "RUNNING":
+        print(data.get("error", "Worker heartbeat stopped. Inspect the archive before retrying."))
+    return 0 if state in ("SUCCESS", "RUNNING") else 1
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=("baseline", "change", "upgrade", "failure"),
                         default="change")
-    parser.add_argument("--focus", required=True, help="Sanitized task summary and goals")
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--status", nargs="?", const="latest", metavar="RUN", help="Show the latest or specified audit")
+    action.add_argument("--focus", help="Sanitized task summary and goals")
     parser.add_argument("--include-untracked", action="append", default=[],
                         help="Explicitly approved untracked project file (repeatable)")
     parser.add_argument("--context-file", help="Sanitized UTF-8 inventory relative to repo root")
     parser.add_argument("--read-only", action="store_true",
                         help="Recommendations only. Reject any project delta before export")
-    parser.add_argument("--minutes", type=int, default=30, help="AGY review timeout")
+    parser.add_argument("--foreground", action="store_true", help="Wait for results in scripts and scheduled jobs")
+    parser.add_argument("--minutes", type=int, default=0, help="Optional AGY deadline (default: no wall-time limit)")
     args = parser.parse_args()
-    if args.minutes < 1 or len(args.focus) > 8_000:
-        parser.error("Use a positive timeout and a concise focus")
+    if args.minutes < 0 or (args.focus is not None and (not args.focus.strip() or len(args.focus) > 8_000)):
+        parser.error("Use a nonnegative timeout and a concise focus")
     try:
+        root = Path(os.fsdecode(git(Path.cwd(), "rev-parse", "--show-toplevel")).strip())
+        if args.status:
+            return status(root, args.status)
         agy = shutil.which("agy") or shutil.which("agy.exe")
         if not agy:
             # The official Linux installer uses this location; cloud setup
@@ -262,8 +372,7 @@ def main():
                 agy = str(installed)
         if not agy:
             raise RuntimeError("Install/sign in to Antigravity CLI on the execution host first")
-        root = Path(os.fsdecode(git(Path.cwd(), "rev-parse", "--show-toplevel")).strip())
-        run_audit(root, args, agy)
+        run_audit(root, args, agy, background=not args.foreground)
     except (RuntimeError, OSError, ValueError, subprocess.TimeoutExpired) as exc:
         print(f"Neon audit failed: {exc}", file=sys.stderr)
         return 1
@@ -271,4 +380,9 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    if sys.argv[1:] == ["--worker"]:
+        if os.environ.get("J65_NEON_AUDIT") == "1":
+            sys.exit("Do not invoke an audit from an audit")
+        finish_audit(Path.cwd(), *json.load(sys.stdin))
+    else:
+        sys.exit(main())
