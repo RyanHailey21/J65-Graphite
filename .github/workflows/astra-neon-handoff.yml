@@ -29,7 +29,7 @@ jobs:
     outputs:
       has_patch: ${{ steps.export.outputs.has_patch }}
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           persist-credentials: false
@@ -54,9 +54,8 @@ jobs:
           test "$(verify_pr)" = "$before"
           python3 tools/graphite_cloud_handoff.py build/neon-handoff/candidate.patch --expected-count "$count"
       - name: Astra reviews and implements accepted changes
-        uses: openai/codex-action@72a8252ca7bc8723ad872daa57b92783c378dc11 # v1
+        uses: openai/codex-action@v1
         with:
-          codex-version: "0.175.0"
           openai-api-key: ${{ secrets.OPENAI_API_KEY }}
           model: gpt-6.3-astra
           effort: high
@@ -93,7 +92,7 @@ jobs:
           echo 'has_patch=false' >> "$GITHUB_OUTPUT"
       - name: Retain review and candidate patch
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@v7
         with:
           name: astra-neon-result
           path: |
@@ -110,11 +109,11 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           persist-credentials: false
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+      - uses: actions/download-artifact@v8
         with:
           name: astra-neon-result
           path: ${{ runner.temp }}/handoff
@@ -130,7 +129,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          image=python:3.12-bookworm@sha256:1881c05f01b230414fa4b1fc23f0ac4890a34d1ebdfddbf8e06324dc0bf02ff3
+          image=python:3
           docker pull "$image"
           docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges \
             --read-only --tmpfs /tmp:rw,exec,nosuid,nodev,size=2g \
@@ -147,10 +146,10 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.base.sha }}
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+      - uses: actions/download-artifact@v8
         with:
           name: astra-neon-result
           path: ${{ runner.temp }}/handoff

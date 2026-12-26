@@ -3,7 +3,7 @@ J65 engineering workflow
 Run python check.py -q before and after edits with Python 3.11+ and Git.
 The check regenerates the recipe, compares saved interfaces, verifies mesh
 hashes, recorded motion, print events, physical records and firmware defaults.
-With PyYAML 6.0.3 installed it also checks the guide sequence against the
+With PyYAML installed it also checks the guide sequence against the
 prototype placement recipe. CI installs the parser and runs the C++ homing
 test. Native body selection and rendering still require the guide build.
 The check writes build/rev-<revision>/manifest.json. GitHub Actions attaches that
@@ -33,9 +33,10 @@ Changing the design
    intended material changes. Keep cad/make.py limited to layout and motion.
    Refresh affected linked modules in SolidCraft. Never patch a generated file. Use python tools/rebuild.py
    to stage a numbered preview in build/. Inspect its timeline and motion.
-2. Run python tools/rebuild.py --release with SolidCraft CLI, Python 3.12
-   with requirements.txt and PrusaSlicer. Inspect STEP, SC, the interference
-   sweep, seats, curvature, contact, trials and analysis paths before replacing
+2. Use the full release command in README.md with SolidCraft CLI and
+   PrusaSlicer. uv resolves current dependencies in an isolated environment.
+   Inspect STEP, SC, the interference sweep, seats, curvature, contact,
+   trials and analysis paths before replacing
    the matched cad, Print and reports outputs. Refresh the native image and
    fit estimates separately. Inspect analysis.zip for the analysis paths.
    Never dispatch analysis G-code.
@@ -117,7 +118,7 @@ tests/physical.csv together. A print pass alone never qualifies the joint.
 
 Commissioning
 
-Follow Controller/README.md. Use PlatformIO in Controller (pio run).
+Follow Controller/README.md to refresh dependencies and build with PlatformIO.
 Keep power disabled. Verify current sensing, protection and actual wiring.
 Use independent angle measurement. tests/Test-log.csv is a blank template.
 Run python tools/test-duty.py FILE.csv for each single-direction hold.

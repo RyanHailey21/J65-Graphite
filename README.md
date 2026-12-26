@@ -70,8 +70,8 @@ The K1 SE PLA left plate with P04 and P09 drops from 153.77 g to 136.15 g.
 | Task | Command |
 | --- | --- |
 | Build, check and slice the [printed arm prototype](Library/README.md#arc-07--printed-arm-and-wrist) | `python tools/printed_arm.py` |
-| Regenerate the [illustrated assembly guide](docs/assembly/README.md) from the saved prototype | `uv run tools/build_guide.py` |
-| Update the guide on save during an editing session | `uv run tools/build_guide.py --watch` |
+| Regenerate the [illustrated assembly guide](docs/assembly/README.md) from the saved prototype | `uv run --upgrade tools/build_guide.py` |
+| Update the guide on save during an editing session | `uv run --upgrade tools/build_guide.py --watch` |
 | Rebuild only the two wrist plates | `python tools/printed_arm.py --wrist` |
 | Refresh analysis slices from existing plates | `python tools/printed_arm.py --slice-only` |
 | Check the [ERB arm print order](Library/README.md#erb-335-fit-plates) and prior transfers | `python tools/arm_lab.py` |
@@ -84,7 +84,7 @@ The K1 SE PLA left plate with P04 and P09 drops from 153.77 g to 136.15 g.
 | Replay 41 saved poses (motion only) | `python check.py --review` |
 | Stage a new SolidCraft assembly and replay motion | `python tools/rebuild.py` |
 | Preview automatic CAD cleanup without changing files | `python tools/build_storage.py` |
-| Stage a full release with interference checks and analysis slices | `python tools/rebuild.py --release` |
+| Stage a full release with interference checks and analysis slices | `uv run --isolated --upgrade --with-requirements requirements.txt tools/rebuild.py --release` |
 | Package the checked print set | `python tools/package_print.py` |
 
 Rebuilds keep the two newest completed previews per revision and mode.

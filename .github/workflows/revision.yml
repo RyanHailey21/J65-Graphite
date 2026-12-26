@@ -7,21 +7,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
+          python-version: "3.x"
+          check-latest: true
       - name: Run host homing regression
         run: |
           g++ -std=c++11 -Wall -Wextra -Werror tests/homing.cpp -o "$RUNNER_TEMP/homing"
           "$RUNNER_TEMP/homing"
       - name: Install assembly recipe parser
-        run: "python -m pip install --only-binary=:all: PyYAML==6.0.3"
+        run: "python -m pip install --upgrade --only-binary=:all: PyYAML"
       - run: python check.py -q
       - name: Publish verified build record
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7
         with:
           name: J65-${{ github.sha }}
           path: build/rev-*/manifest.json

@@ -28,12 +28,10 @@ below succeed. Leave the API workflow repository variable
    `GRAPHITE_CODEX_CLOUD_ENV` to the actual private published Codex Cloud
    environment ID (not the display name; use the environment settings/CLI
    selector, never guess it). Leave `GRAPHITE_CODEX_DIRECT_ENABLED` unset.
-   The committed environment setup conditionally installs the official
-   `@openai/codex@0.175.0` CLI under the remote user's home. This version
-   introduced `codex exec --cloud`; review new versions before upgrading.
-   The script requires Node/npm and access to the official registry. If an
-   already installed newer compatible CLI is used, the wrapper checks its
-   actual `exec --help` options (including --env or --cloud-env).
+   With native setup enabled, each environment setup refreshes the official
+   Codex CLI from the stable npm channel under the remote user's home.
+   This requires Node/npm and registry access. The wrapper checks the actual
+   `exec --help` options (including --env or --cloud-env).
 3. Keep internet permissions narrow. Codex Cloud must be able to fetch the
    public PR metadata/diff from `api.github.com` at the exact pinned SHAs;
    this deliberately uses read-only unauthenticated access for the public repo.
@@ -257,8 +255,10 @@ history live in Antigravity Remote Agents, not the desktop sidecar.
   review. All native CAD, authoritative CAD inputs, firmware,
   release evidence, workflow/handoff controls, binary files and suspicious
   paths require a separate human-reviewed route. This is intentional.
-- The workflow pins the Codex CLI and its API proxy to the same version
-  through `codex-version`. Verify both packages when updating the pin.
+- Actions follow major release tags. Dependabot checks for newer majors
+  weekly. The Codex action resolves its current CLI and proxy on each run.
+  The offline test container follows the Python 3 image. These moving
+  references trust upstream updates and can change between runs.
 - Astra uses a read-only repository token and the official action's API
   proxy, workspace-write sandbox and drop-sudo protection to make local
   edits on the trusted base. It must not execute candidate code. A separate

@@ -1,0 +1,21 @@
+name: Controller build
+on:
+  push:
+    paths: ["Controller/**", ".github/workflows/controller.yml"]
+  pull_request:
+    paths: ["Controller/**", ".github/workflows/controller.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Compile with current PlatformIO dependencies
+        run: pipx run --spec platformio pio run -d Controller

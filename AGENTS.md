@@ -15,6 +15,12 @@ Use the arXiv-style LaTeX layout in docs/j65.sty for new and revised reports.
 Lead with the result. Include only necessary evidence, assumptions and limits.
 Keep Markdown instructions brief. Use fresh analysis inputs for each geometry revision.
 
+## Dependency updates
+
+Follow stable upstream releases for project dependencies and engineering
+tools. Prefer automatic updates and compatibility minimums. Record actual
+versions when validating a build. Keep evidence, hashes and approval gates.
+
 ## Start here
 
 - Read README.md and docs/README.txt. Run `python check.py -q` before and
@@ -92,7 +98,7 @@ For physical changes to the actuator or its mounts, use the next sequential
 revision and a specific change in cad/drive.py. Edit actuator parts in
 Library/ and actuator placements in cad/make.py. Stage the actuator with
 `python tools/rebuild.py` and check its saved kinematics with `python check.py --review`.
-Before promoting an actuator release, run `python tools/rebuild.py --release`
+Before promoting an actuator release, run the full release command in README.md
 and inspect its outputs.
 Follow docs/README.txt for sealing and evidence. Never transfer physical results
 to changed geometry. Record only observed results with their build and source.

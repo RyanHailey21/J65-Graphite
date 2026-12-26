@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["PyYAML==6.0.3", "typst==0.15.2", "Pillow>=11,<13"]
+# dependencies = ["PyYAML", "typst", "Pillow"]
 # ///
 """Build offline assembly instructions from a saved SolidCraft design and a YAML recipe."""
 

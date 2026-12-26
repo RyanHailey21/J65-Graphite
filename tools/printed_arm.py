@@ -646,6 +646,7 @@ def main():
                 [
                     "uv",
                     "run",
+                    "--upgrade",
                     ROOT / "tools/build_guide.py",
                     "--model",
                     model,

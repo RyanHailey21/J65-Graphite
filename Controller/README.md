@@ -53,6 +53,15 @@ angle in tests/Test-log.csv. Never use the estimate as evidence of hold drift.
 
 ## Offline tests
 
-Run `pio run -d Controller` to compile without flashing. With a host compiler
-run `g++ -std=c++11 tests/homing.cpp -o build/homing` and execute the result.
+Refresh the ESP32 platform and SimpleFOC, then build without flashing.
+Use the registry versions together. SimpleFOC 2.4 requires Arduino ESP32
+3 or newer. Recheck the driver, current sensing and timing after updates.
+
+```sh
+pio pkg update -d Controller
+pio run -d Controller
+```
+
+GitHub compiles controller changes in a clean environment. With a host
+compiler run `g++ -std=c++11 tests/homing.cpp -o build/homing` and execute the result.
 The test simulates zeroing, motion, wraparound and lost readings.

@@ -54,15 +54,15 @@ class PatchPolicyTests(GitFixture):
                      "docs/.env", "docs/../README.md", "docs/bad\nname.md"):
             self.assertFalse(allowed_path(path), path)
 
-    def test_handoff_dependencies_pinned(self):
+    def test_handoff_tracks_stable_channels(self):
         workflow = Path(__file__).resolve().parents[1] / ".github/workflows/astra-neon-handoff.yml"
         text = workflow.read_text(encoding="utf-8")
         actions = re.findall(r"uses: (\S+)", text)
         self.assertTrue(actions)
         for action in actions:
-            self.assertRegex(action, r"@[0-9a-f]{40}$")
-        self.assertRegex(text, r'(?m)^\s+codex-version: "\d+\.\d+\.\d+"$')
-        self.assertRegex(text, r"image=python:\S+@sha256:[0-9a-f]{64}\s")
+            self.assertRegex(action, r"@v\d+$")
+        self.assertNotIn("codex-version:", text)
+        self.assertIn("image=python:3\n", text)
 
     def test_binary_rejected(self):
         (self.root / "docs" / "binary.json").write_bytes(b"\x00\x01\x02")

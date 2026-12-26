@@ -25,15 +25,16 @@ compatible insert before purchase or installation.
 
 ## Build
 
-Use SolidCraft CLI (tested with 0.68.0), Python 3.11+ and uv. The pinned
-script dependencies include the Typst compiler. First use needs network access.
+Use SolidCraft CLI (tested with 0.68.0), Python 3.11+ and uv. The guide refreshes
+its dependencies, including Typst, at launch. Use uv’s offline mode to reuse
+a local cache when disconnected.
 
 - `python tools/printed_arm.py` generates the guide after the full ARC checks
   and analysis slices. A custom stage writes its own `guide/` folder.
   Wrist-only, CAD-only, slice-only and `--skip-guide` builds skip this step.
-- `uv run tools/build_guide.py` uses the saved ARC prototype without rebuilding
+- `uv run --upgrade tools/build_guide.py` uses the saved ARC prototype without rebuilding
   or reslicing. From a clean checkout stage it via `python tools/printed_arm.py --cad-only`.
-- `uv run tools/build_guide.py --watch` listens for local saves until Ctrl+C.
+- `uv run --upgrade tools/build_guide.py --watch` listens for local saves until Ctrl+C.
   Refresh the reader after a successful build. Refresh stale links in CAD and
   save the assembly first. Reading source code edits requires restaging CAD.
   Avoid running a watcher and a full build into the same output at once.
@@ -41,7 +42,7 @@ script dependencies include the Typst compiler. First use needs network access.
 ## Reuse
 
 Copy `arm.yaml`, replace its metadata, catalog and steps, then run
-`uv run tools/build_guide.py --model path/to/model.sc --recipe path/to/steps.yaml --out build/example`.
+`uv run --upgrade tools/build_guide.py --model path/to/model.sc --recipe path/to/steps.yaml --out build/example`.
 Use a separate output per design. Use `--jobs 1` on a low-memory host.
 The saved assembly needs named components. Inspect `cache/assembly.json` locally
 for the component tree, link paths and BOM. This cache can contain absolute paths.
