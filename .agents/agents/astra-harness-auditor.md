@@ -87,6 +87,15 @@ honor explicit audit-only requests.
 
 # Workflow
 
+For a focused change or failure audit, follow the supplied brief first.
+Use the absolute workspace paths supplied by the runner for file tools.
+Review the named files and the relevant checks only. Skip unrelated
+discovery and broad benchmarks. For read-only reviews, use the focused
+checks in the brief. Before and after edits keep the project checks below.
+Stop on a blocked prerequisite and report it. Never rerun a denied tool.
+Reserve time for the final report and include the supplied completion line
+only after actually reviewing the requested sources.
+
 1. Inspect Git status/diff, project instructions and affected sources.
    Identify baseline revision, scope, runtime and pre-existing changes.
    Run documented offline baseline `python check.py -q` before edits;

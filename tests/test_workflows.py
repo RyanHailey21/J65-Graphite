@@ -116,9 +116,42 @@ class PrintPublication(unittest.TestCase):
         self.path.write_text("initial")
         self.git("add", "Print")
         self.git("commit", "-qm", "Initial")
-        self.git("push", "-q", "origin", "main")
+        # Seed the tracking ref locally. Only the transport test needs a push.
+        self.git("update-ref", "refs/remotes/origin/main", "HEAD")
+
+    def test_log_commit_and_exact_push_target(self):
+        (self.root / "other").write_text("private")
+        self.git("add", "other")
+        real = subprocess.check_output
+        pushes = []
+
+        def capture(command, **kwargs):
+            if command[:2] == ["git", "push"]:
+                pushes.append(command)
+                return ""
+            return real(command, **kwargs)
+
+        with patch("tools.print_status.subprocess.check_output", side_effect=capture):
+            commit = save_status(self.path, "new")
+        self.assertEqual(commit, self.git("rev-parse", "HEAD"))
+        self.assertEqual(pushes, [["git", "push", "--quiet", "origin", f"{commit}:refs/heads/main"]])
+        self.assertEqual(self.git("show", "HEAD:Print/STATUS.md"), "new")
+        self.assertEqual(self.git("ls-tree", "-r", "--name-only", "HEAD"), "Print/STATUS.md")
+        self.assertEqual(self.git("diff", "--cached", "--name-only"), "other")
 
     def test_only_log_is_pushed(self):
+        # The Windows AppContainer can deny Git for Windows' MSYS transport.
+        # Skip only that fixture setup error. Every actual save_status failure
+        # and other transport failure still fails the test.
+        setup = subprocess.run(
+            ["git", "push", "-q", "origin", "main"], cwd=self.root,
+            capture_output=True, check=False,
+        )
+        if (sys.platform == "win32" and setup.returncode == 128
+                and b"NtCreateDirectoryObject" in setup.stderr
+                and b"0xc0000022" in setup.stderr.lower()):
+            self.skipTest("Windows sandbox denied MSYS local Git transport")
+        setup.check_returncode()
         (self.root / "other").write_text("private")
         self.git("add", "other")
         save_status(self.path, "new")

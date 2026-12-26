@@ -145,7 +145,13 @@ the isolation runner directly:
 python tools/neon_audit.py --mode baseline --focus "Improve CAD context, workflow latency and discoverability"
 ```
 
-The direct command only stages a candidate in an isolated worktree; Codex
+For a focused review use `--mode change --minutes 5` and name the files
+and checks in `--focus`. The runner supplies absolute paths and verifies
+the agent, model, permission mode and a completion line from the detached
+workspace. Check the actual findings and test results before integration.
+On failure inspect `agy.json`, `agy.stderr.txt` and any partial review.
+
+The direct command only stages a candidate in an isolated worktree. Codex
 must inspect, integrate and validate it. Review archives remain in ignored
 `build/neon-audits/`, including the full JSON response, conversation ID,
 review and patch. Open the archive from Antigravity's file panel; native

@@ -29,11 +29,13 @@ to determine whether a focused audit is warranted.
    ```
 
    Choose baseline/change/upgrade/failure and an appropriate time budget.
-   A blank review is a failed check even if the process exits normally. Let the review
-   finish; do not spawn it again while pending. The runner uses the current
+   Name the specific files and checks for a focused run. The runner supplies
+   the absolute workspace and a per-run completion line in the detached brief.
+   A missing receipt, blank response or runtime mismatch fails the check.
+   Let the review finish. Do not spawn it again while pending. The runner uses the current
    tracked working snapshot (including staged/unstaged edits), a detached
    worktree, the dedicated AGY agent, Gemini 4 Neon Extra High, and sandboxed
-   headless mode with JSON output. It never applies changes in the parent.
+   headless mode with streamed JSON. It never applies changes in the parent.
    If AGY is unavailable/unauthed, the runtime restrictions are not verified,
    or the run fails, report the gap and continue with safe local verification.
    Do not bypass permissions, install tools or silently substitute a model.

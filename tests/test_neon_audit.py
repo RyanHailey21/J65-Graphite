@@ -39,14 +39,57 @@ class NeonAuditTests(unittest.TestCase):
     def git(self, *args):
         return neon_audit.git(self.repo, *args)
 
-    def test_blank_review_is_not_a_success(self):
-        def empty_answer(command, **kwargs):
-            kwargs["stdout"].write(b'{"status":"SUCCESS","response":"  "}')
-            return Namespace(returncode=0)
+    def simulate(self, response, *, model=neon_audit.MODEL, code=0, cwd=None):
+        def run(command, **kwargs):
+            self.assertIn("--sandbox", command)
+            self.assertNotIn("--dangerously-skip-permissions", command)
+            self.assertIn("stream-json", command)
+            events = [
+                {"event": "init", "init": dict(agent=neon_audit.AGENT, model=model,
+                                                cwd=cwd or self.repo.as_posix(),
+                                                permission_mode="request-review")},
+                {"event": "step_update", "step_update": dict(step_type="tool", state="DONE",
+                                                             tool_name="read_file", tool_info="private")},
+                {"event": "result", "result": dict(status="ERROR" if code else "SUCCESS",
+                                                   error="timeout" if code else "", response=response)},
+            ]
+            for event in events:
+                kwargs["stdout"].write((json.dumps(event) + "\n").encode())
+            return Namespace(returncode=code)
 
-        with patch.object(neon_audit.subprocess, "run", side_effect=empty_answer):
-            with self.assertRaisesRegex(RuntimeError, "nonempty review"):
-                neon_audit.invoke_agent("fake", self.repo, "review", 1, self.repo)
+        with patch.object(neon_audit.subprocess, "run", side_effect=run):
+            return neon_audit.invoke_agent("fake", self.repo, "review", 1, self.repo)
+
+    def test_cli_result_and_runtime(self):
+        result = self.simulate("review")
+        self.assertEqual(result["runtime"]["tools"], {"read_file": 1})
+        self.assertNotIn("private", (self.repo / "agy.json").read_text())
+        with self.assertRaisesRegex(RuntimeError, "nonempty review"):
+            self.simulate("  ")
+        with self.assertRaisesRegex(RuntimeError, "Unverified"):
+            self.simulate("review", model="wrong")
+        with self.assertRaisesRegex(RuntimeError, "detached working directory"):
+            self.simulate("review", cwd=self.repo.parent.as_posix())
+        with self.assertRaisesRegex(RuntimeError, "timeout"):
+            self.simulate("", code=3)
+
+    def receipt(self, worktree, prompt):
+        brief = worktree / "build/neon-context.md"
+        self.assertIn(brief.as_posix(), prompt)
+        text = brief.read_text(encoding="utf-8")
+        self.assertIn(self.args.focus, text)
+        receipt = text.splitlines()[0].removeprefix("Completion line: ")
+        self.assertNotIn(receipt, prompt)
+        return "fixture review\n" + receipt
+
+    def test_soft_denial_cannot_export_a_patch(self):
+        refused = {"status": "SUCCESS", "response": "Error: read_file denied"}
+        with patch.object(neon_audit, "invoke_agent", return_value=refused), \
+                self.assertRaisesRegex(RuntimeError, "workspace receipt"):
+            neon_audit.run_audit(self.repo, self.args, "fake")
+        archive = next((self.repo / "build/neon-audits").iterdir())
+        self.assertFalse((archive / "candidate.patch").exists())
+        self.assertEqual((archive / "review.md").read_text(), refused["response"])
 
     def test_only_neon_delta_is_exported(self):
         (self.repo / "code.py").write_text("PARENT = 2\n", encoding="utf-8")
@@ -63,7 +106,7 @@ class NeonAuditTests(unittest.TestCase):
             self.assertFalse((worktree / "omitted.py").exists())
             (worktree / "code.py").write_text("PARENT = 3\nNEON = 5\n", encoding="utf-8")
             (worktree / "new.py").write_text("NEON_NEW = 6\n", encoding="utf-8")
-            return {"status": "SUCCESS", "response": "fixture review", "conversation_id": "test"}
+            return {"status": "SUCCESS", "response": self.receipt(worktree, prompt), "conversation_id": "test"}
 
         with patch.object(neon_audit, "invoke_agent", side_effect=fake_agent):
             archive = neon_audit.run_audit(self.repo, self.args, "fake")
@@ -87,7 +130,7 @@ class NeonAuditTests(unittest.TestCase):
         def fake_agent(_, worktree, prompt, minutes, archive):
             (worktree / "code.py").write_text("unexpected\n", encoding="utf-8")
             neon_audit.git(worktree, "add", "code.py")
-            return {"status": "SUCCESS", "response": "fixture review"}
+            return {"status": "SUCCESS", "response": self.receipt(worktree, prompt)}
 
         with patch.object(neon_audit, "invoke_agent", side_effect=fake_agent), \
                 self.assertRaisesRegex(RuntimeError, "snapshot index"):

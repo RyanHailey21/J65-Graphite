@@ -2,11 +2,13 @@
 
 import io
 import os
+import stat
 import subprocess
 import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 from zipfile import ZipFile
 
@@ -70,18 +72,27 @@ class StorageTests(unittest.TestCase):
         self.rev.mkdir(parents=True)
         link = self.rev / "preview-001"
         if os.name == "nt":
-            # A directory junction requires no developer-mode privileges.
-            subprocess.run(
-                [
-                    "powershell.exe",
-                    "-NoProfile",
-                    "-NonInteractive",
-                    "-Command",
-                    "New-Item -ItemType Junction -Path $env:LINK_DST -Target $env:LINK_SRC | Out-Null",
-                ],
-                env=dict(os.environ, LINK_DST=str(link), LINK_SRC=str(outside)),
-                check=True,
-            )
+            # CPython's native fixture exposes actual Windows permission errors.
+            from _winapi import CreateJunction
+
+            try:
+                CreateJunction(str(outside), str(link))
+            except PermissionError:
+                # Windows AppContainer prohibits creating a real junction.
+                # Exercise the same reparse-point guard on a disposable directory.
+                link.mkdir(exist_ok=True)
+                original = Path.lstat
+
+                def attribute(path):
+                    info = original(path)
+                    if path != link:
+                        return info
+                    return SimpleNamespace(
+                        st_mode=info.st_mode,
+                        st_file_attributes=stat.FILE_ATTRIBUTE_REPARSE_POINT,
+                    )
+
+                self.enterContext(patch.object(Path, "lstat", attribute))
         else:
             link.symlink_to(outside, target_is_directory=True)
         with self.assertRaises(ValueError):

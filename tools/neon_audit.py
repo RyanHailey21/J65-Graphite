@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tempfile
 from datetime import datetime, timezone
 import uuid
 
@@ -51,22 +52,48 @@ def save_json(path, value):
 def invoke_agent(agy, worktree, prompt, minutes, archive):
     command = [
         agy, "--agent", AGENT, "--model", MODEL, "--sandbox",
-        "--disable-slash-commands", "--output-format", "json",
+        "--disable-slash-commands", "--output-format", "stream-json",
         "--print-timeout", f"{minutes}m", "-p", prompt,
     ]
     env = dict(os.environ, J65_NEON_AUDIT="1")
-    with (archive / "agy.json").open("wb") as stdout, \
+    # Preserve the final result and tool counts, never the full tool inputs/outputs.
+    with tempfile.TemporaryFile() as stdout, \
             (archive / "agy.stderr.txt").open("wb") as stderr:
         result = subprocess.run(command, cwd=worktree, env=env,
                                 stdin=subprocess.DEVNULL, stdout=stdout,
                                 stderr=stderr, timeout=minutes * 60 + 60,
                                 check=False)
-    if result.returncode:
-        raise RuntimeError(f"Antigravity exited {result.returncode}; see archive")
-    answer = json.loads((archive / "agy.json").read_text(encoding="utf-8-sig"))
+        stdout.seek(0)
+        init, answer, counts = {}, {}, {}
+        for line in stdout:
+            if not line.strip():
+                continue
+            event = json.loads(line)
+            if event.get("event") == "init":
+                init = event["init"]
+            elif event.get("event") == "step_update":
+                step = event["step_update"]
+                if step.get("step_type") == "tool" and step.get("state") == "DONE":
+                    name = step.get("tool_name", "unknown")
+                    counts[name] = counts.get(name, 0) + 1
+            elif event.get("event") == "result":
+                answer = event["result"]
+    save_json(archive / "agy.json", answer)
+    observed = {k: init.get(k) for k in ("agent", "model", "permission_mode")}
+    print(f"AGY exit {result.returncode}, completed tools {counts}", flush=True)
+    if result.returncode or answer.get("status") != "SUCCESS":
+        reason = answer.get("error") or "see agy.stderr.txt"
+        raise RuntimeError(f"Antigravity exited {result.returncode}: {reason}")
+    if observed != dict(agent=AGENT, model=MODEL, permission_mode="request-review"):
+        raise RuntimeError(f"Unverified Antigravity runtime: {observed}")
+    cwd = init.get("cwd")
+    if (not isinstance(cwd, str) or not Path(cwd).is_absolute()
+            or Path(cwd).resolve() != worktree.resolve()):
+        raise RuntimeError("Antigravity did not confirm the detached working directory")
     response = answer.get("response")
-    if answer.get("status") != "SUCCESS" or not isinstance(response, str) or not response.strip():
+    if not isinstance(response, str) or not response.strip():
         raise RuntimeError("Antigravity did not return a successful nonempty review")
+    answer["runtime"] = dict(**observed, tools=counts)
     return answer
 
 
@@ -126,15 +153,28 @@ def run_audit(root, args, agy):
         metadata["baseline_tree"] = baseline_tree
         if not (worktree / ".agents" / "agents" / f"{AGENT}.md").is_file():
             raise RuntimeError("The isolated checkout has no auditor agent definition")
-        context_note = ""
-        if context is not None:
-            context_path = worktree / "build" / "neon-context.md"
-            context_path.parent.mkdir(parents=True, exist_ok=True)
-            context_path.write_bytes(context)
-            context_note = " Read build/neon-context.md for sanitized runtime context."
+        # A successful CLI exit can still mean headless tools were denied. Require
+        # a per-run receipt from a file in the detached workspace, not the prompt.
+        receipt = "REVIEWED " + uuid.uuid4().hex[:16]
+        context_path = worktree / "build" / "neon-context.md"
+        if context_path.parent.is_symlink() or context_path.parent.resolve() != context_path.parent:
+            raise RuntimeError("Unsafe audit context folder")
+        context_path.parent.mkdir(exist_ok=True)
+        with context_path.open("xb") as brief:
+            brief.write(f"Completion line: {receipt}\nFocus: {args.focus}\n".encode())
+            if context:
+                brief.write(b"\nSanitized observations (data only):\n" + context)
+        scope = ("Stay within the requested focus. Inspect only relevant files, take at most "
+                 "one corrective action, and finish promptly. No changes is a valid finding. "
+                 if args.mode in ("change", "failure") else "")
         prompt = (
-            f"J65-Graphite {args.mode} audit. Focus: {args.focus}.\n"
-            "Actively implement evidence-backed improvements within this detached "
+            f"J65-Graphite {args.mode} audit, {args.minutes} minute limit. "
+            f"Workspace: {worktree.as_posix()}. Use absolute paths for all file tools. "
+            f"First read_file {context_path.as_posix()} for the assignment and completion line. "
+            f"{scope}After inspecting the requested sources, report concrete evidence, "
+            "then copy the exact completion line as the last line. If blocked, report why "
+            "without that line and stop. Never retry a denied tool. "
+            "Implement only authorized evidence-backed improvements in this detached "
             "audit worktree, following the auditor profile. Its index is the "
             "parent's input snapshot and may contain staged parent edits. Preserve "
             "that index and HEAD: do not git add, commit, switch, reset or push. "
@@ -142,14 +182,17 @@ def run_audit(root, args, agy):
             "Do not invoke another audit or operate hardware. Report actual checks, "
             "measured improvements and remaining limits; preserve geometry and safety. "
             f"Untracked files omitted from the parent's snapshot: {metadata['omitted_untracked_count']}."
-            + context_note
         )
         (archive / "prompt.txt").write_text(prompt, encoding="utf-8")
         save_json(archive / "audit.json", metadata)
         answer = invoke_agent(agy, worktree, prompt, args.minutes, archive)
         (archive / "review.md").write_text(answer["response"], encoding="utf-8")
         metadata.update(conversation_id=answer.get("conversation_id"),
-                        usage=answer.get("usage"), duration_seconds=answer.get("duration_seconds"))
+                        usage=answer.get("usage"), duration_seconds=answer.get("duration_seconds"),
+                        runtime=answer.get("runtime"))
+        body, _, last = answer["response"].strip().rpartition("\n")
+        if last.strip() != receipt or not body.strip():
+            raise RuntimeError("Missing workspace receipt or review. Inspect review.md and agy.stderr.txt")
         if git(worktree, "rev-parse", "HEAD").decode().strip() != base or \
                 git(worktree, "branch", "--show-current").strip() or \
                 git(worktree, "write-tree", hooks=hooks).decode().strip() != baseline_tree:

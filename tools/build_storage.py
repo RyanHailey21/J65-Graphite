@@ -178,8 +178,12 @@ def pack_analysis(root, stage, names):
                 hashes[path] = digest(z.open(path.relative_to(stage).as_posix()))
                 if digest(path.open("rb")) != hashes[path]:
                     raise ValueError(f"Changed analysis path: {path}")
-        # Publish atomically without replacing an existing archive.
-        os.link(candidate, archive)
+        # Windows rename refuses an existing target and works without permission
+        # to create hard links. POSIX rename could overwrite the previous ZIP.
+        if os.name == "nt":
+            candidate.rename(archive)
+        else:
+            os.link(candidate, archive)
         for path in paths:
             check_stage(root, stage)
             regular(folder)

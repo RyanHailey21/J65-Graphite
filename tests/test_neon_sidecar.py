@@ -34,9 +34,14 @@ class SidecarTests(unittest.TestCase):
     def git(self, *args):
         return neon_audit.git(self.repo, *args)
 
-    def neon(self, _, worktree, prompt, minutes, archive):
+    def no_changes(self, _, worktree, prompt, minutes, archive):
+        brief = (worktree / "build/neon-context.md").read_text(encoding="utf-8")
+        receipt = brief.splitlines()[0].removeprefix("Completion line: ")
+        return {"status": "SUCCESS", "response": "fixture review\n" + receipt}
+
+    def neon(self, agy, worktree, prompt, minutes, archive):
         (worktree / "code.py").write_text("NEON = 2\n", encoding="utf-8", newline="\n")
-        return {"status": "SUCCESS", "response": "fixture review"}
+        return self.no_changes(agy, worktree, prompt, minutes, archive)
 
     def test_automatic_handoff_is_isolated(self):
         def astra(_, worktree, archive, output):
@@ -63,8 +68,7 @@ class SidecarTests(unittest.TestCase):
         self.git("apply", "--check", output / "integrated.patch")
 
     def test_no_patch_skips_astra(self):
-        result = {"status": "SUCCESS", "response": "no changes"}
-        with patch.object(neon_audit, "invoke_agent", return_value=result), \
+        with patch.object(neon_audit, "invoke_agent", side_effect=self.no_changes), \
                 patch.object(neon_sidecar, "invoke_astra") as review:
             output = neon_sidecar.run(self.repo, "HEAD", "fake-agy", "fake-codex")
         review.assert_not_called()
