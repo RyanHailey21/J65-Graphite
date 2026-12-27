@@ -1,5 +1,48 @@
 # J65 · Motor encoder and manual home
 
+## Stage 1 · USB encoder check
+
+The default PlatformIO target `stage1` builds only `src/stage1.cpp` for a
+classic ESP32 with the LOLIN32 Lite profile. Confirm the actual ESP32 board
+and flash size before uploading. No motor code or SimpleFOC is linked.
+Keep the ESP32 off the MKS shield. Disconnect the motor leads, battery
+and motor supply. Wire with USB unplugged, then power from USB alone.
+
+| V371 AS5600 | ESP32 header |
+| --- | --- |
+| VCC | 3V (3.3 V) |
+| GND | G |
+| SDA | 19 |
+| SCL | 18 |
+| DIR | G for increasing clockwise counts viewed from the chip face |
+| OUT, GPO | Leave open |
+
+Use the printed labels. Check that DIR is not strapped high before grounding
+it. The I²C pull-ups must go to 3.3 V. See the [AS5600 datasheet](https://www.mouser.com/pdfdocs/AMS_AS5600_Datasheet_EN.PDF).
+
+1. Build without uploading with `pio run -d Controller -e stage1`. After
+   a separately authorized flash, open serial at 115200 baud with newline.
+   The banner identifies Stage 1 and address `0x36`. Send `?` for the CSV header.
+2. With the drive secured and unloaded, look for `OK`. Turn the motor bell
+   slowly by hand if accessible. Never force the output. Verify a smooth
+   0–4095 count sweep with one wrap per turn. Watch the gain (AGC) and
+   magnitude through the turn for abrupt changes. They are diagnostic
+   readings, not calibrated field strength.
+3. Mark the output against the housing. Hold still with `OK` for at least
+   0.5 s and send `HOME`. Expect `HOMED MANUAL ZERO`. One motor turn in
+   the increasing-count direction gives about −6° estimated joint travel.
+   Compare against the mark, then reverse to zero. Send `S` to clear it.
+
+`I2C_ERROR` means a failed bus read. Check power, ground and SDA/SCL.
+For `NO_MAGNET`, `WEAK`, `STRONG` or `INVALID_FIELD`, check magnet
+alignment, polarity type and gap with power disconnected. Bad samples
+blank the angle fields and clear home. `bad_samples` counts invalid reads
+or fields. `lost_home` counts times an established zero was lost, including
+timing gaps and implausible jumps. After a fault or reset, establish the
+physical reference again. No zero is written to the sensor.
+
+## J65 controller target
+
 Follow the [P03 mounting checks](../Print/README.md#assembly-checks-with-power-isolated).
 Use this 60:1 firmware only with the 61-pin Rev I through M drive.
 Fit one AS5600 facing the motor magnet in P06. The firmware reads
@@ -66,8 +109,9 @@ newer. Espressif32 9 switched to Arduino-ESP32 4, where SimpleFOC 2.4.0
 fails to compile its MCPWM driver. Widen the platform range after a clean
 build with an updated driver. Recheck current sensing and timing after updates.
 
-Use `pio pkg update -d Controller` to refresh installed dependencies
-and `pio run -d Controller` only when retaining local firmware artifacts.
+Use `pio pkg update -d Controller` to refresh installed dependencies.
+The project compile check builds both targets. Use `pio run -d Controller -e j65`
+only when retaining local artifacts for the separate controller target.
 
 GitHub compiles controller changes in a clean environment. With a host
 compiler run `g++ -std=c++11 tests/homing.cpp -o build/homing` and execute the result.

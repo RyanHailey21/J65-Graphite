@@ -33,7 +33,8 @@ class StorageTests(GitFixture):
         spawn = subprocess.Popen
 
         def compile_fixture(cmd, *, env, **kwargs):
-            self.assertEqual(cmd, ["pio", "run", "-d", str(self.root / "Controller"), "-e", "j65"])
+            self.assertEqual(cmd, ["pio", "run", "-d", str(self.root / "Controller"),
+                                   "-e", "stage1", "-e", "j65"])
             work = Path(env["PLATFORMIO_WORKSPACE_DIR"])
             self.assertEqual(work.parent.parent, build)
             self.assertNotIn("PLATFORMIO_BUILD_DIR", env)
