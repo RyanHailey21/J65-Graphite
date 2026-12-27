@@ -2,10 +2,9 @@
   "type": "object",
   "properties": {
     "decision": {"type": "string", "enum": ["accept", "reject", "needs_manual"]},
-    "sol_review": {"type": "string", "enum": ["completed", "not_required", "required_unavailable"]},
     "summary": {"type": "string"},
     "limitations": {"type": "string"}
   },
-  "required": ["decision", "sol_review", "summary", "limitations"],
+  "required": ["decision", "summary", "limitations"],
   "additionalProperties": false
 }

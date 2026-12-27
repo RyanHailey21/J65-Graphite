@@ -77,9 +77,9 @@ jobs:
           test "$(git rev-parse HEAD)" = "$BASE_SHA"
           test -z "$(git branch --show-current)"
           git diff --cached --quiet
-          # Only a positive structured decision with the required review gate
-          # produces a candidate. Reports alone do not prove tests passed.
-          decision=$(python3 -c 'import json; d=json.load(open("build/neon-handoff/astra.json")); print("accept" if d["decision"]=="accept" and d["sol_review"] in ("completed", "not_required") else "stop")')
+          # Only a positive structured decision matching the schema produces a
+          # candidate. Reports alone do not prove tests passed.
+          decision=$(python3 -c 'import json; d=json.load(open("build/neon-handoff/astra.json")); print("accept" if isinstance(d, dict) and set(d)=={"decision","summary","limitations"} and d["decision"]=="accept" and all(isinstance(v, str) for v in d.values()) else "stop")')
           if [[ "$decision" == accept ]]; then
             git -c core.hooksPath=/dev/null add -N --all -- .
             git diff --check HEAD

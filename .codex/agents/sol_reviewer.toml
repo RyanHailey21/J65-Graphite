@@ -21,6 +21,7 @@ report findings without editing.
 Follow project checks. Use fixtures or disposable copies for side effects.
 Do not operate hardware, change design files or firmware, modify personal settings,
 install tools, expand permissions, publish changes or invoke automatic push hooks.
+Do not launch additional reviewers or invoke Neon audits.
 Leave changes for the parent to review. Report what changed, checks run, relevant
 official links and remaining issues, with file locations. Keep it concise.
 """

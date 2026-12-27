@@ -1,5 +1,6 @@
 """Patch policy fixtures; no model, network, real CAD or GitHub credentials."""
 from pathlib import Path
+import json
 import os
 import re
 import subprocess
@@ -11,6 +12,16 @@ from tools.graphite_cloud_handoff import allowed_path, validate_patch
 
 class PatchPolicyTests(GitFixture):
     files = {"docs/topic.md": "before\n", "check.py": "# trusted check\n"}
+
+    def test_cloud_handoff_does_not_require_a_second_reviewer(self):
+        github = Path(__file__).resolve().parents[1] / ".github"
+        schema = json.loads((github / "codex/prompts/neon-integration.schema.json").read_bytes())
+        self.assertEqual(set(schema["required"]), {"decision", "summary", "limitations"})
+        self.assertEqual(set(schema["properties"]), set(schema["required"]))
+        self.assertFalse(schema["additionalProperties"])
+        workflow = (github / "workflows/astra-neon-handoff.yml").read_text(encoding="utf-8")
+        self.assertNotIn("sol_review", workflow)
+        self.assertIn('d["decision"]=="accept"', workflow)
 
     def setUp(self):
         super().setUp()
