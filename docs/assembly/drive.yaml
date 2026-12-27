@@ -42,8 +42,8 @@ steps:
     add:
       - ["*/J65-*-P06-*", 1, P06 · magnet boss, [0, 0, -12]]
       - ["*/Magnet-6x2.5", 1, Encoder magnet, [0, 0, -25]]
-    do: Fit P06 on the rear shaft. Center the magnet in its pocket with the flat face toward the encoder. The magnet and boss turn with the shaft.
-    check: Turn the bell by hand. Stop if the boss rubs or the magnet shifts, wobbles or comes loose.
+    do: Check for a bare Ø5 mm rear shaft. If a screw covers it, stop and leave it installed. P06 fits over the bare shaft only.
+    check: Center the magnet on the flat face of P06. Verify retention before turning the bell by hand. Stop if either part rubs, slips or wobbles.
   - id: encoder
     section: Cycloidal drives
     title: Fit the motor encoder
