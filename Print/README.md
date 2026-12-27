@@ -39,8 +39,9 @@ Check the screw seats and bearing register for sag and remove any supports.
 ![P04 sockets and larger key recess around one screw](../docs/figures/Cover-key.png)
 
 - Confirm the 23 mm PCB has four holes on a centered 17 mm square.
-  Leave the AS5600 headers off. The PCB back seats flush against P03.
-  See the [wiring card](../docs/wiring/stage1.pdf) before soldering.
+  Use the same AS5600 and attached leads as the USB check. Leave its headers
+  off so the PCB seats flush against P03. Dry-fit the chip-side leads as
+  shown on the [wiring card](../docs/wiring/stage1.pdf) before soldering.
   The provisional model assumes 3.2 mm clearance holes and 5.5 mm screw heads.
   Check copper, component and solder clearance on both faces. Do not enlarge the PCB.
   With the chip facing the magnet, fit four M3 × 6 screws through the PCB into

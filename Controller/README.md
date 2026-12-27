@@ -4,7 +4,10 @@
 
 [Print the one-page wiring card](../docs/wiring/stage1.pdf)
 
-![ESP32 and AS5600 header orientation, flush P03 mount, pin locations, four jumpers and conditional DIR ground link](../docs/wiring/stage1.png)
+Test with the same wired AS5600 used on P03. Fit headers only to the ESP32.
+Leave the encoder leads attached and disconnect at the controller end.
+
+![ESP32 headers, permanent AS5600 leads, flush P03 mount, pin locations and conditional DIR ground link](../docs/wiring/stage1.png)
 
 The default PlatformIO target `stage1` builds only `src/stage1.cpp` for a
 classic ESP32 with the LOLIN32 Lite profile. Confirm the actual ESP32 board

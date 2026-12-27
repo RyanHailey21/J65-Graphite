@@ -2,14 +2,22 @@
 
 [Print the card](stage1.pdf) · [Run the USB test](../../Controller/README.md)
 
-**Using the printed P03 mount?** Leave both AS5600 header strips off.
-The PCB back rests directly on P03. Dry-fit the leads on the chip side and
-check screw and magnet clearance before soldering. Lead routing is unverified.
+**Use the same wired encoder for the USB check and P03.** Fit straight male
+headers to the ESP32 only. Use four flexible leads with individual female
+sockets at the controller end. If using jumper wires, check reach before
+cutting off the encoder ends.
 
-![Header orientation for the ESP32 and bench AS5600, flush P03 mount, jumper wiring and DIR check](stage1.png)
+![ESP32 headers, permanent AS5600 leads, flush P03 mount, wiring and DIR check](stage1.png)
 
-For the ESP32 and a loose bench encoder, follow the
-[straight male header soldering guide](https://learn.adafruit.com/how-to-solder-headers/male-headers).
+P03 and the PCB share a mounting face in CAD. The model omits the leads and
+solder. Dry-fit first, with the two pad rows facing the open sides between
+the posts. Check screw access and clearance to the rotating magnet. Keep
+solder off the back and inspect for bridges. If DIR needs a ground link,
+join it to the ground lead with an insulated branch away from the magnet.
+
+With power disconnected, secure the wires to the stationary frame so a
+tug cannot pull on the pads. Leave the encoder on P03 during the USB test
+if already mounted. The MKS shield connection is outside Stage 1.
 
 ## Rebuild the card
 
