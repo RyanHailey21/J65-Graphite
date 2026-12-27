@@ -60,17 +60,21 @@ Local execution requires an explicit user request. If cloud access or
 inputs are missing, report the gap and continue independent checks.
 
 Major handoffs include design variants, mating geometry, firmware behavior,
-build, release and Codex workflows. One audit covers a revision and its
-commit. Skip routine printer operations, status and minor edits.
+build, release and Codex workflows. One audit covers a revision, its
+commit and fixes to its findings. Verify those fixes locally. They do
+not trigger another audit. Skip routine printer operations, status and
+minor edits.
 Neon may inspect the entire tracked codebase and propose all related
 fixes in the review worktree. Named files are starting points.
 
-Send the review to the cloud thread and continue independent work.
-Check the [Remote Agent View thread](docs/cloud-maintenance.md#persistent-project-review) at the next
-checkpoint. Never poll or duplicate a pending turn. If still running, report it as
-pending and proceed with local checks. The parent reviews proposals
-against the current checkout, integrates verified edits and reruns affected
-checks. Never publish or apply a proposal automatically.
+Continue the engineering task while Neon runs. At the next relevant
+checkpoint, collect the [cloud result](docs/cloud-maintenance.md#persistent-project-review)
+without waiting for a user reminder. If pending, report it briefly and
+continue. Never poll or duplicate a turn. Resolve relevant findings against
+the current checkout and rerun affected checks. Leave unrelated improvements
+in the cloud thread for maintenance. Interrupt work only for a blocker,
+an engineering risk or a decision that needs the user. Never publish or
+apply a proposal automatically.
 
 Use `sol_reviewer` only when the user explicitly requests Sol. Give it
 thread context and a specific question. Reviewers never recurse.
