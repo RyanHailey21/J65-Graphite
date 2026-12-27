@@ -1,8 +1,7 @@
 # Scheduled Neon maintenance
 
-This is the optional Codex-initiated alternative. Prefer the
-[Antigravity-owned sidecar](antigravity-sidecar.md) for directly scheduled
-Neon audits followed immediately by Astra. Do not enable both schedules.
+Use only for an explicitly requested Windows schedule. Never run alongside
+the Remote Agents schedule or [local sidecar](antigravity-sidecar.md).
 
 Use from a project-scoped Codex scheduled task on the Windows host, after a
 successful manual audit and permission check. Recommended: daily at 9 AM
@@ -74,7 +73,8 @@ Windows machine and desktop app must be running for local executions.
 
 Suggested saved prompt:
 
-> Use $astra-harness-audit and follow its references/scheduled-maintenance.md
+> Use the explicitly authorized local runner in $astra-harness-audit
+> and follow its references/scheduled-maintenance.md
 > for the recurring J65-Graphite maintenance pass. Check for material Codex,
 > MCP, CAD tooling and repository changes; actively implement evidence-backed
 > improvements through Neon and verify them in this scheduled worktree.
@@ -83,6 +83,5 @@ Suggested saved prompt:
 > Do not modify the active checkout, publish, install global updates or
 > operate hardware.
 
-Use a recurring local task rather than a cloud-only scheduled task: the
-local Windows AGY executable, CAD tooling and local MCP servers are not
-automatically available in cloud tasks.
+This schedule requires Windows and its local tools. Never use it as a
+fallback when a cloud review is unavailable.

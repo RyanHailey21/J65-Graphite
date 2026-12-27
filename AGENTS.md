@@ -51,22 +51,23 @@ versions when validating a build. Keep evidence, hashes and approval gates.
 Neon is the sole automatic reviewer. The parent runs
 `$astra-harness-audit` once when changes are ready before
 baseline or release commits and major handoffs, after material Codex or
-engineering-tool upgrades, repeated workflow failures, scheduled maintenance
-or explicit requests. First major checkpoint in a checkout uses a comprehensive
-baseline, then focused audits. Resume the J65-Graphite Antigravity Remote
-Agents conversation for project reviews. Keep history and Neon tool execution
-in the cloud. Never substitute local Neon or start a duplicate conversation.
-Report unavailable access or missing remote changes and continue local verification.
+engineering-tool upgrades, repeated workflow failures or explicit requests.
+Use a comprehensive baseline once, then focused audits. Resume the existing
+J65-Graphite Antigravity Remote Agents conversation for interactive reviews.
+Use a fresh detached cloud worktree at the requested GitHub commit each
+time. Preserve the attached checkout and any outstanding proposals.
+Local execution requires an explicit user request. If cloud access or
+inputs are missing, report the gap and continue independent checks.
 
 Major handoffs include design variants, mating geometry, firmware behavior,
 build, release and Codex workflows. One audit covers a revision and its
 commit. Skip routine printer operations, status and minor edits.
 Neon may inspect the entire tracked codebase and propose all related
-fixes in the remote checkout. Named files are starting points.
+fixes in the review worktree. Named files are starting points.
 
-Launch interactive Neon audits in the background by default. Continue
-independent work immediately. Check status at the next checkpoint without
-polling or duplicating a pending review. If still running, report it as
+Send the review to the cloud thread and continue independent work.
+Check Remote Agent View (`agy agentview --remote-agent`) at the next
+checkpoint. Never poll or duplicate a pending turn. If still running, report it as
 pending and proceed with local checks. The parent reviews proposals
 against the current checkout, integrates verified edits and reruns affected
 checks. Never publish or apply a proposal automatically.
@@ -74,11 +75,11 @@ checks. Never publish or apply a proposal automatically.
 Use `sol_reviewer` only when the user explicitly requests Sol. Give it
 thread context and a specific question. Reviewers never recurse.
 
-Scheduled maintenance follows the audit skill's isolation and no-change
-rules. For Antigravity-initiated handoffs review the supplied patch in the
-designated worktree without another Neon invocation.
-Only the explicitly enabled Remote Agents schedule uses `graphite-cloud-audit`
-for one same-repo `neon-audit/` draft proposal, never direct changes to main.
+The separately enabled Remote Agents schedule uses `graphite-cloud-audit`
+in a fresh conversation per run. Skip duplicate or empty proposals. It may
+open one same-repo `neon-audit/` draft PR, never change main directly.
+For handoffs review the supplied patch without another Neon invocation.
+Explicit local schedules follow the audit skill's local references.
 All engineering, safety and publication gates remain in force.
 
 ## Reusable parts

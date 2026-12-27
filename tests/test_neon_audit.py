@@ -5,12 +5,52 @@ import json
 import subprocess
 import os
 from pathlib import Path
+import shutil
 import threading
 import unittest
 from tests.git_fixture import AuditFixture, CONVERSATION
 from unittest.mock import MagicMock, patch
 
 from tools import neon_audit
+
+
+class RemoteWorkspaceTests(AuditFixture):
+    def test_isolate_pinned_revision_from_stale_checkout_and_previous_proposal(self):
+        bash = (Path(shutil.which("git")).parents[1] / "bin/bash.exe"
+                if os.name == "nt" else Path("/bin/bash"))
+        if not bash.is_file():
+            self.skipTest("Remote worktree helper needs Bash")
+        script = Path(__file__).resolve().parents[1] / ".agents/skills/astra-harness-audit/scripts/worktree.sh"
+        attachment = self.root.parent / "persistent checkout"
+        subprocess.run(["git", "clone", "-q", str(self.root), str(attachment)], check=True)
+        git = neon_audit.git
+        old = git(attachment, "rev-parse", "HEAD")
+        (attachment / "code.py").write_text("user edits\n")
+        (self.root / "code.py").write_text("published\n")
+        git(self.root, "commit", "-qam", "new remote revision")
+        sha = git(self.root, "rev-parse", "HEAD").decode().strip()
+
+        def prepare(revision):
+            return subprocess.run([bash, "-s", "--", revision], cwd=attachment,
+                                  input=script.read_bytes(), capture_output=True)
+
+        for invalid in ("main", "0" * 40):
+            self.assertNotEqual(prepare(invalid).returncode, 0)
+        for i in range(2):
+            result = prepare(sha)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            # Git Bash reports a POSIX path even when Python runs on Windows.
+            review = attachment / "build/neon-reviews" / Path(result.stdout.decode().strip()).name
+            self.assertEqual(git(review, "rev-parse", "HEAD").decode().strip(), sha)
+            self.assertFalse(git(review, "branch", "--show-current").strip())
+            self.assertFalse(git(review, "status", "--porcelain"))
+            if i == 0:
+                first = review
+                (first / "code.py").write_text("proposal\n")
+        self.assertNotEqual(first, review)
+        self.assertEqual((first / "code.py").read_text(), "proposal\n")
+        self.assertEqual((attachment / "code.py").read_text(), "user edits\n")
+        self.assertEqual(git(attachment, "rev-parse", "HEAD"), old)
 
 
 class NeonAuditTests(AuditFixture):

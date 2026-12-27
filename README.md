@@ -134,91 +134,23 @@ explicitly for a second opinion with conversation context.
 Open [Antigravity](https://antigravity.google.com/) and select **J65-Graphite**
 → **J65-Graphite - Neon reviews**, or run `agy agentview --remote-agent`.
 The conversation, compaction and Neon tool execution live in Remote Agents.
-The attached GitHub checkout cannot see unpublished local changes. Verify
-the target commit on every review. See [cloud setup](docs/cloud-maintenance.md).
+For each review, the [audit skill](.agents/skills/astra-harness-audit/SKILL.md)
+creates a clean detached Git worktree in the cloud at the requested GitHub
+commit. The original checkout and previous proposals stay intact. Supply
+an authorized diff for unpublished work. Check progress and results in the
+same cloud thread. See [cloud setup](docs/cloud-maintenance.md).
 
-### Optional local runner
+### Optional schedules and local tools
 
-Use only when explicitly requested. Local conversations have separate history.
+The [Remote Agents schedule](docs/cloud-maintenance.md#3-antigravity-remote-agents-producer-both-lanes)
+uses a fresh conversation per run and can submit one bounded draft PR.
+Never enable competing schedules or merge proposals automatically.
 
-On the Windows execution host, install and sign in to the Antigravity CLI,
-then from the repository root verify discovery and test the runner:
-
-```powershell
-agy --version
-agy agents
-python -m unittest discover -s tests -p test_neon_audit.py
-```
-
-Confirm the local CLI recognizes the auditor and its sandbox/model flags
-before the first real audit. Start a fresh Codex conversation in Graphite
-and ask it to use `$astra-harness-audit` for the initial baseline, or run
-the isolation runner directly:
-
-```powershell
-python tools/neon_audit.py --mode baseline --focus "Improve CAD context, workflow latency and discoverability"
-```
-
-Interactive runs take a snapshot and return a run ID. Continue working.
-Use `python tools/neon_audit.py --status` for the latest result or append a run ID.
-Local audits share one Antigravity conversation per Git clone across linked
-worktrees. Antigravity handles compaction. Git supplies changed paths since
-the last verified audit. Only the conversation ID and snapshot tree are
-saved in the common Git directory's `j65-neon.json`. An overlapping audit
-cannot use that conversation. Add `--fresh` to replace missing or unwanted
-history after a successful audit. Separate clones and remote jobs have
-independent histories.
-A worker stops after 45 minutes without an AGY event. `--minutes N` sets an
-optional total deadline. `--foreground` waits in scripts that require the result.
-
-For a focused review use `--mode change` and name the files and checks in
-`--focus`. The runner supplies absolute paths and verifies
-the agent, model, permission mode and a completion line from the detached
-workspace. Check the actual findings and test results before integration.
-On failure inspect `agy.json`, `agy.stderr.txt` and any partial review.
-
-The direct command only stages a candidate in an isolated worktree. Codex
-must inspect, integrate and validate it. Review archives remain in ignored
-`build/neon-audits/`, including the full JSON response, conversation ID,
-review and patch. Open the archive from Antigravity's file panel; native
-headless conversations can be inspected in Agent View where supported.
-Do not commit archives. Routine print updates and Git commands outside
-Codex do not trigger the review workflow.
-
-### Scheduled maintenance
-
-For maintenance and engineering work across computers, use the
-[cloud setup and handoff](docs/cloud-maintenance.md). The native subscription
-lane uses Antigravity Remote Agents to propose improvements and Codex Cloud
-to review and prepare accepted edits. Direct CLI dispatch is opt-in only after
-a two-conversation login and model smoke test. The separate API-billed GitHub
-Action is optional and stays disabled when using the native lane. Never merge
-main automatically; review the integration and its CI checks.
-
-For Windows-only local maintenance:
-
-Prefer [Antigravity-owned scheduled audits](.agents/skills/astra-harness-audit/references/antigravity-sidecar.md).
-Its native sidecar starts Neon directly, then launches Astra immediately
-when there are candidate changes. The review happens in a detached
-worktree; the accepted delta, reports and logs remain in an ignored local
-archive. Neither agent automatically publishes or merges.
-
-After a successful manual audit, use a dedicated clean launcher checkout
-with both signed-in CLIs. Test the handoff and enable the sidecar in
-Antigravity's Automations view:
-
-```powershell
-python -m unittest discover -s tests -p "test_neon*.py"
-python tools/neon_sidecar.py --ref HEAD
-python tools/neon_sidecar.py --install-sidecar
-```
-
-The last command creates the disabled scheduler config, default daily at
-9 AM local time, with a broader Monday audit. It fetches remote main
-before scheduled runs; merge this configuration to main first, or use the
-documented draft-test ref. Complete the Windows smoke test before enabling.
-The [Codex-initiated schedule](.agents/skills/astra-harness-audit/references/scheduled-maintenance.md)
-is an alternative; do not enable both.
+Local execution requires an explicit request. The [local runner instructions](.agents/skills/astra-harness-audit/SKILL.md#local-runner-only-by-explicit-request)
+cover its separate history, status command and archives. Windows-only options
+are the [Antigravity sidecar](.agents/skills/astra-harness-audit/references/antigravity-sidecar.md)
+and [Codex schedule](.agents/skills/astra-harness-audit/references/scheduled-maintenance.md).
+Neither monitors the cloud conversation.
 
 ## Controller selection
 

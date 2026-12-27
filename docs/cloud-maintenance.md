@@ -13,9 +13,13 @@ on the web or in `agy agentview --remote-agent`. Use Gemini Neon XHigh.
 On a new machine, find this thread with `/resume` and use its remote ID
 from the CLI exit message to run `git config --local j65.neonRemoteConversation ID`.
 The ID is a local shortcut. Never publish it. Resume by ID to keep the
-same cloud history across machines. Verify the current GitHub SHA and
-review scope before relying on previous findings. A missing remote resource
-or stale checkout must be reported.
+same cloud history across machines. Check progress and read the result
+in that thread. No local worker or status file tracks a remote turn.
+
+Follow the [review skill](../.agents/skills/astra-harness-audit/SKILL.md#interactive-project-review)
+to fetch the exact trusted commit into a new detached remote worktree.
+Use the printed path throughout the review. A stale attachment is safe
+to leave untouched. Stop if the requested commit cannot be verified.
 
 Ordinary cloud reviews need no second provider login or scheduled dispatch.
 The following setup is for the separate scheduled handoff.
@@ -138,51 +142,12 @@ repository alone. See [Codex authentication](https://learn.chatgpt.com/docs/auth
 
 ---
 
-## 1. Optional API-based Codex Cloud (interactive Astra)
+## 1. Interactive reviews and scheduled handoffs
 
-Connect `RyanHailey21/J65-Graphite` to Codex. In ChatGPT/Codex, choose
-Work in > Cloud > Create environment, select the repository, name the
-private environment `J65-Graphite Cloud`, and use this installation command
-from the repository root:
-
-```bash
-bash tools/setup_graphite_cloud.sh codex
-```
-
-The script checks Python/Git and recorded CAD, installs the official Linux
-AGY CLI when needed, and selects the Gemini API provider without storing a
-key. Review the installer and its actual download destinations. Keep internet
-access restricted: allow the official installer/downloader hosts during
-setup; allow the Gemini API HTTPS host `generativelanguage.googleapis.com`
-and `developers.openai.com` for the docs MCP as needed. Grant additional
-exact tool domains only after verifying their purpose. Configure the
-current Codex Cloud environment's HTTP/network secret `GEMINI_API_KEY`
-for the Gemini API host (prefer the personal vault for private values).
-Create the key in Google AI Studio with appropriate model access and usage
-limits. Do not paste it into chat, source, shell history, the setup script,
-or a legacy setup-only secret. A direct environment variable exposes its
-value to task processes; do not use that as a silent fallback if the proxy
-substitution fails. Gemini API billing is separate from plan quotas.
-
-Publish the environment after preparing it and test a new task on the
-integration branch before merging to main:
-
-```bash
-export PATH="$HOME/.local/bin:$PATH"
-agy --version
-agy --model gemini-4-neon-xhigh --sandbox --output-format json --print-timeout 2m -p "Reply CLOUD_OK; do not use tools or edit files."
-python3 check.py -q
-python3 -m unittest discover -s tests -p 'test_neon*.py' -v
-python3 -m unittest discover -s tests -p 'test_graphite_cloud*.py' -v
-```
-
-If the exact model, API authentication, network proxy, sandbox, or agent
-profile fails, report the blocker instead of bypassing it. Use
-`$astra-harness-audit` in a regular cloud Astra chat and ask it to integrate
-the candidate and rerun checks. Do not launch the desktop sidecar or nested
-Codex process in the cloud task. Cloud workspaces are per-task; open a
-reviewable PR to transfer accepted work and preserve useful reports rather
-than relying on an ignored local build folder across providers.
+Interactive reviews stay in the persistent Remote Agents conversation.
+A per-task Codex Cloud VM running the local CLI has separate history and
+cannot monitor that thread. The following options apply only to separately
+authorized scheduled proposals.
 
 ## 2. Optional API-billed GitHub handoff (alternative only)
 
@@ -225,13 +190,12 @@ GitHub Actions artifact, and accepted changes are accessible on GitHub.
 
 ## 3. Antigravity Remote Agents producer (both lanes)
 
-At https://antigravity.google.com/ create a **remote** project named
-`J65-Graphite`, attach the GitHub repo, connect the GitHub plugin as the owner,
-and confirm the repository setup in `.agents/environment.json` runs the
-offline check. Configure remote permissions to request review/sandbox, not
-Turbo. Create a fresh remote conversation on main and run the
-`graphite-cloud-audit` skill manually. Choose Gemini 4 Neon Extra if the
-model picker supports it; verify the model in the actual run. A generic
+Only for an explicitly authorized schedule, use the **J65-Graphite**
+remote project with the GitHub repository attached. Connect the GitHub
+plugin as the owner and verify the offline setup in `.agents/environment.json`.
+Use request review/sandbox permissions. Test the `graphite-cloud-audit`
+skill in a fresh remote conversation on main before enabling the schedule.
+Choose Gemini Neon XHigh if available. Verify the model in the actual run. A generic
 Pro automation tier may not guarantee exact Neon/effort; if the automation
 UI cannot select or demonstrate the requested model, do not claim it does.
 

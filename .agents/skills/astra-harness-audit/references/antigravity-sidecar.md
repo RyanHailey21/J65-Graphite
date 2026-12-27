@@ -4,7 +4,7 @@ For unattended operation without the Windows host, use the separate
 [cloud handoff](../../../../docs/cloud-maintenance.md) instead. Do not run
 both recurring schedules for the same repository.
 
-Preferred when Neon should initiate regular maintenance rather than Codex.
+Use only for an explicitly requested local schedule.
 The Antigravity desktop app's native sidecar scheduler starts the trusted
 repository runner. The runner uses the existing isolation code to invoke
 Gemini 4 Neon Extra High directly through AGY and launches GPT-6.3 Astra via

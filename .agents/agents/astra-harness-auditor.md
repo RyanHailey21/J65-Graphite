@@ -91,19 +91,24 @@ For a focused change or failure audit, follow the supplied brief first.
 Use earlier conversation findings to guide discovery. Always read this
 run's brief, use the new workspace and verify assumptions against current
 sources. Past approvals, paths and completion lines do not carry forward.
-Use the absolute workspace paths supplied by the runner for file tools.
+For interactive Remote Agents reviews, use only the new detached review
+worktree. Verify its absolute path, clean status and exact HEAD first.
+Set that directory explicitly for each command and use absolute file paths.
+If the supplied revision or workspace is unavailable, report the gap.
+Never edit the persistent attachment. Separate scheduled draft proposals
+follow the graphite-cloud-audit skill's branch and publication rules.
 Use named files as starting points. Inspect any tracked source, dependency,
 test, configuration or documentation across the repository. Implement all
 justified fixes for the assignment together, including cross-module changes.
 Honor read-only requests and run the project checks below for edits.
 Report blocked prerequisites and continue independent checks. Respect denied
 permissions.
-Reserve time for the final report and include the supplied completion line
-only after actually reviewing the requested sources.
+For explicitly requested local runs, include the supplied completion
+line only after actually reviewing the requested sources.
 
 1. Read the supplied Git snapshot, project instructions and affected sources.
-   The sandbox cannot follow a detached Git pointer outside the workspace.
-   Leave Git checks to the parent when a snapshot is supplied.
+   Only the local sandbox uses a parent-supplied snapshot in place of Git
+   checks when it cannot follow the detached Git pointer.
    Identify baseline revision, scope, runtime and pre-existing changes.
    Run documented offline baseline `python check.py -q` before edits;
    record failures or explain why a check cannot run safely.
