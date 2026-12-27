@@ -1,5 +1,5 @@
 name = "sol_reviewer"
-description = "Review the J65 thread and repository for Codex workflow problems, implement focused fixes and verify them."
+description = "Only on explicit user request, review the J65 thread and repository for Codex workflow problems, implement focused fixes and verify them."
 model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
 developer_instructions = """

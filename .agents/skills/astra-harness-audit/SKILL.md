@@ -34,7 +34,9 @@ to determine whether a focused audit is warranted.
    wall deadline off unless the user specifically requests a limit. The
    worker stops after 45 minutes without a stream event. Use `--foreground`
    for an unattended script that must consume the result before exiting.
-   Name the specific files and checks for a focused run. The runner supplies
+   Give Neon the objective, relevant thread decisions and starting points.
+   It may inspect the full tracked repository and propose multiple related
+   fixes in one pass. The runner supplies
    the absolute workspace and a per-run completion line in the detached brief.
    A missing receipt, blank response or runtime mismatch fails the check.
    Continue independent work immediately. Check `python tools/neon_audit.py --status`
@@ -66,9 +68,8 @@ to determine whether a focused audit is warranted.
 5. Inspect the integrated diff, run `git diff --check`, `python check.py -q`
    and affected focused tests. Validate CAD representation changes against
    staged native geometry and the documented revision/equivalence checks;
-   never promote changed sealed geometry without authorization. Use the
-   existing Sol review at required major handoffs to validate and finalize
-   the integrated workflow, not repeat Neon's full audit. Report actual
+   never promote changed sealed geometry without authorization. The parent
+   validates the integrated workflow directly. Report actual
    benefits, accepted/rejected findings, verification and remaining gaps.
 
 Archives are local under ignored build/. Preserve the original JSON response,

@@ -105,8 +105,8 @@ using the official CLI. The Cloud task rechecks the pinned base/head and
 validates the downloaded patch on the trusted main checkout without executing
 candidate code, with an additional native-lane restriction on agent routing
 files (including AGENTS.md and .codex/agents/). Proposed skill contents are data
-until a human approves them. It reviews or prepares justified unstaged changes. Existing
-Sol review and patch policy still apply. The CLI is not an authorization
+until a human approves them. Astra validates Neon's proposal and prepares
+justified unstaged changes under the patch policy. The CLI is not an authorization
 bypass: if it starts read-only, cannot establish the model, or needs input,
 inspect the task in Codex and finish manually. Do not retry an uncertain
 dispatch; look for the original task. Only publish a separately reviewed draft
@@ -267,7 +267,7 @@ history live in Antigravity Remote Agents, not the desktop sidecar.
   The publish job checks the same patch and stale head/base, applies it as
   data, then commits/pushes only to a new `astra-integrated/` branch and opens
   a separate **draft** PR. No merge, release or automatic approval.
-- `reject`, `needs_manual`, failed checks, unavailable required Sol review,
+- `reject`, `needs_manual`, failed checks, missing required evidence,
   stale base/head, blocked paths and empty patches stop publication. Review
   artifacts are retained for 30 days by Actions when available. If the source
   PR changes, a new event supersedes an older run. Output PRs do not retrigger

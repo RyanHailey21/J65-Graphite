@@ -62,6 +62,17 @@ class SidecarTests(AuditFixture):
         self.assertEqual(json.loads((output / "handoff.json").read_text())["status"],
                          "NO_CANDIDATE_CHANGES")
 
+    def test_integration_does_not_request_a_second_reviewer(self):
+        output = self.repo / "audit"
+        output.mkdir()
+        (output / "astra-review.md").write_text("verified")
+        with patch.object(neon_sidecar.subprocess, "run") as run:
+            run.return_value.returncode = 0
+            neon_sidecar.invoke_astra("fake", self.repo, output, output)
+        prompt = run.call_args.kwargs["input"].decode()
+        self.assertIn("Do not launch additional reviewers", prompt)
+        self.assertNotRegex(prompt, r"\bSol\b|sol_reviewer")
+
     def test_failed_astra_never_exports_patch(self):
         with patch.object(neon_audit, "invoke_agent", side_effect=self.neon), \
                 patch.object(neon_sidecar, "invoke_astra", side_effect=RuntimeError("failed")), \

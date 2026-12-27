@@ -49,8 +49,8 @@ and astra-harness-audit SKILL.md steps 3-5; do not invoke Neon again.
 Review the complete patch, implement only justified accepted changes in this
 detached review worktree, reject unrelated or unsafe changes. Run git apply
 --check before applying a whole patch; use individual edits if necessary.
-Run git diff --check, python check.py -q, and relevant focused tests. Use
-the existing Sol reviewer as required for major revisions. Verify native CAD
+Run git diff --check, python check.py -q, and relevant focused tests.
+Do not launch additional reviewers. Verify native CAD
 equivalence without operating hardware or promoting changed sealed geometry.
 Do not install global tools, change permissions, stage, commit, push, switch
 branches, reset, or modify other checkouts. Leave accepted edits unstaged.

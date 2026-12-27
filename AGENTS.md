@@ -46,9 +46,10 @@ versions when validating a build. Keep evidence, hashes and approval gates.
 - For guide work see docs/assembly/README.md. For Prusa release sets see
   Print/Prusa-releases.md. Keep the review and approval gates intact.
 
-## Required reviews
+## Reviews
 
-The parent runs `$astra-harness-audit` once when changes are ready before
+Neon is the sole automatic reviewer. The parent runs
+`$astra-harness-audit` once when changes are ready before
 baseline or release commits and major handoffs, after material Codex or
 engineering-tool upgrades, repeated workflow failures, scheduled maintenance
 or explicit requests. First major checkpoint in a checkout uses a comprehensive
@@ -56,26 +57,25 @@ baseline, then focused audits. Use tools/neon_audit.py via the skill, inspect
 the isolated diff and integrate verified changes only. Report an unavailable
 runtime or failed review and continue local verification.
 
+Major handoffs include design variants, mating geometry, firmware behavior,
+build, release and Codex workflows. One audit covers a revision and its
+commit. Skip routine printer operations, status and minor edits.
+Neon may inspect the entire tracked codebase and propose all related
+fixes in the isolated worktree. Named files are starting points.
+
 Launch interactive Neon audits in the background by default. Continue
 independent work immediately. Check status at the next checkpoint without
 polling or duplicating a pending review. If still running, report it as
-pending and proceed with Sol on the current changes. Review late proposals
-against the current checkout before any integration. Never publish or
-apply a proposal automatically.
+pending and proceed with local checks. The parent reviews proposals
+against the current checkout, integrates verified edits and reruns affected
+checks. Never publish or apply a proposal automatically.
 
-After integrating any available Neon findings, the parent must spawn the project `sol_reviewer`
-with current thread context before a baseline or release commit or major
-handoff, including design variants, mating geometry, firmware behavior,
-build, release or Codex workflow changes. Provide paths and Neon findings.
-Ask Sol to independently check current OpenAI guidance, fix workflow issues
-and verify edits without repeating the audit. Wait, inspect its diff and
-rerun affected checks. If unavailable, report the gap and review locally.
-One review covers the revision and its commit. Skip both reviews for routine
-printer operations, status and minor edits. Reviewers never recurse.
+Use `sol_reviewer` only when the user explicitly requests Sol. Give it
+thread context and a specific question. Reviewers never recurse.
 
 Scheduled maintenance follows the audit skill's isolation and no-change
 rules. For Antigravity-initiated handoffs review the supplied patch in the
-designated worktree without another Neon invocation. Preserve Sol review.
+designated worktree without another Neon invocation.
 Only the explicitly enabled Remote Agents schedule uses `graphite-cloud-audit`
 for one same-repo `neon-audit/` draft proposal, never direct changes to main.
 All engineering, safety and publication gates remain in force.

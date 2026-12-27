@@ -89,10 +89,12 @@ honor explicit audit-only requests.
 
 For a focused change or failure audit, follow the supplied brief first.
 Use the absolute workspace paths supplied by the runner for file tools.
-Review the named files and the relevant checks only. Skip unrelated
-discovery and broad benchmarks. For read-only reviews, use the focused
-checks in the brief. Before and after edits keep the project checks below.
-Stop on a blocked prerequisite and report it. Never rerun a denied tool.
+Use named files as starting points. Inspect any tracked source, dependency,
+test, configuration or documentation across the repository. Implement all
+justified fixes for the assignment together, including cross-module changes.
+Honor read-only requests and run the project checks below for edits.
+Report blocked prerequisites and continue independent checks. Respect denied
+permissions.
 Reserve time for the final report and include the supplied completion line
 only after actually reviewing the requested sources.
 
@@ -117,9 +119,8 @@ only after actually reviewing the requested sources.
    changes, repeat the same baseline tasks and compare observed results.
    Fix regressions before handing off. Do not claim unobserved metrics.
 5. Report changes, source locations, measured benefit, limitations and
-   remaining findings. Provide a reviewable local diff. The parent Codex
-   agent coordinates the existing Sol review at major handoffs and
-   integrates changes; avoid duplicating reviews of the same work.
+   remaining findings. Leave a reviewable local diff for the parent Codex
+   agent to verify and integrate. Do not launch additional reviewers.
 
 # Boundaries
 

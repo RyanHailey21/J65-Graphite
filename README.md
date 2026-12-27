@@ -125,8 +125,9 @@ checkpoints, relevant tool upgrades and repeated workflow failures.
 Gemini Neon actively improves the CAD representations, codebase and Astra
 harness via the [Antigravity agent](.agents/agents/astra-harness-auditor.md).
 Astra reviews the candidate patch, integrates accepted improvements and
-validates them. The existing [Sol reviewer](.codex/agents/sol_reviewer.toml)
-then verifies major revisions; neither reviewer runs recursively.
+validates them. Neon can follow dependencies throughout the tracked repository
+and propose multiple fixes in one audit. Request [Sol](.codex/agents/sol_reviewer.toml)
+explicitly for a second opinion with conversation context.
 
 On the Windows execution host, install and sign in to the Antigravity CLI,
 then from the repository root verify discovery and test the runner:

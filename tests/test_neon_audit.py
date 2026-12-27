@@ -177,7 +177,7 @@ class NeonAuditTests(AuditFixture):
 
             def fake_agent(_, worktree, prompt, minutes, archive):
                 self.assertEqual("Read-only review" in prompt, readonly)
-                self.assertEqual("Implement only" in prompt, not readonly)
+                self.assertEqual("Leave edits unstaged" in prompt, not readonly)
                 (worktree / "new.py").write_bytes(content.encode())
                 return {"response": self.receipt(worktree, prompt)}
 
@@ -229,6 +229,33 @@ class NeonAuditTests(AuditFixture):
         self.git("apply", archive / "candidate.patch")
         self.assertEqual((self.repo / "code.py").read_text(), "PARENT = 3\nNEON = 5\n")
         self.assertTrue((self.repo / "new.py").is_file())
+
+    def test_focused_audit_can_follow_dependencies_across_the_snapshot(self):
+        self.args.focus = "Check code.py"
+        dependency = "library/helper.py"
+        (self.repo / "library").mkdir()
+        (self.repo / dependency).write_text("original\n")
+        self.git("add", dependency)
+        self.git("commit", "-qm", "Shared dependency")
+        for i in range(65):
+            (self.repo / f"source-{i:02}.py").write_text("new\n")
+        self.git("add", ".")
+
+        def review(_, worktree, prompt, minutes, archive):
+            self.assertIn("full tracked repository", prompt)
+            self.assertNotIn("at most one", prompt)
+            brief = (worktree / "build/neon-context.md").read_text(encoding="utf-8")
+            self.assertIn("source-64.py", brief)
+            self.assertEqual((worktree / dependency).read_text(), "original\n")
+            for path in ("code.py", dependency):
+                (worktree / path).write_text("fixed\n")
+            return {"response": self.receipt(worktree, prompt)}
+
+        with patch.object(neon_audit, "invoke_agent", side_effect=review):
+            archive = neon_audit.run_audit(self.repo, self.args, "fake")
+        record = json.loads((archive / "audit.json").read_bytes())
+        self.assertEqual(record["changed_files"], ["code.py", dependency])
+        self.assertEqual((self.repo / dependency).read_text(), "original\n")
 
     def test_staged_neon_edit_blocks_candidate_patch(self):
         def fake_agent(_, worktree, prompt, minutes, archive):

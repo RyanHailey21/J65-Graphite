@@ -18,10 +18,8 @@ paths. Inspect the full resulting diff. A separate no-network, no-secret job
 will run `python check.py -q`; do not execute proposed tests or code in this
 credentialed review job or claim they passed.
 
-Use the existing Sol reviewer for major workflow revisions as required by
-AGENTS.md, with context and the same restrictions. If required Sol review
-or suitable geometry evidence is unavailable, return `needs_manual` instead
-of accepting the patch. Do not take a lighter review to bypass a gate.
+Do not launch additional reviewers. If required engineering evidence,
+including applicable geometry checks, is unavailable, return `needs_manual`.
 
 Return the schema-constrained result. `accept` means the remaining local
 edits are worth submitting to independent offline validation and human

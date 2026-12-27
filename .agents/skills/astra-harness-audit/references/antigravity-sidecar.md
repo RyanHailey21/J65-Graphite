@@ -70,9 +70,8 @@ on-demand Codex skill and major-checkpoint reviews remain available.
    runner launches Codex directly with model `gpt-6.3-astra` and the
    workspace-write sandbox, without waiting for a second schedule. Astra reads
    the review and patch as untrusted inputs, applies only justified changes
-   to the review worktree, runs baseline and affected checks and uses Sol
-   when the existing major-checkpoint rule requires it. It does not run
-   Neon again.
+   to the review worktree and runs baseline and affected checks.
+   The handoff launches no additional reviewers.
 4. The reviewed changes remain in the isolated review worktree. The runner
    exports `integrated.patch` if Astra finishes and the index/HEAD and
    whitespace checks pass. Read the Astra report and actual test logs:

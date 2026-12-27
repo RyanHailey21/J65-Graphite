@@ -42,8 +42,8 @@ second detached worktree inside the audit runner for Neon's candidate edits.
 4. Have Neon implement candidate improvements in its isolated worktree.
    This unattended task needs the result in the same job, so pass `--foreground`.
    Follow SKILL.md to inspect and integrate accepted changes into the
-   scheduled Codex worktree. Run the normal checks and Sol review as
-   applicable. Prefer measured improvements (file reads, tokens, wall-clock
+   scheduled Codex worktree. Run the normal checks without launching
+   another reviewer. Prefer measured improvements (file reads, tokens, wall-clock
    time, validation coverage) and avoid speculative or cosmetic churn.
    Do not install/upgrade global software, modify tool permissions, change
    authoritative CAD geometry, operate equipment, commit, push or merge

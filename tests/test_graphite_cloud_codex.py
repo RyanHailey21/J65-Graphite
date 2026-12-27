@@ -68,6 +68,8 @@ class DirectCloudTests(unittest.TestCase):
         self.assertNotIn(proposal()["body"], prompt)
         self.assertIn("No commits, pushes", prompt)
         self.assertIn("needs_manual", prompt)
+        self.assertIn("Do not launch additional reviewers", prompt)
+        self.assertNotRegex(prompt, r"\bSol\b|sol_reviewer")
 
     def test_api_credential_override_blocks_before_process(self):
         for key in cli.CREDENTIAL_OVERRIDES:

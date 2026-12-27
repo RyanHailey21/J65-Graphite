@@ -251,34 +251,28 @@ def run_audit(root, args, agy, *, background=False):
         # Only report paths from the approved snapshot, never omitted names.
         paths = git(worktree, "diff", "--cached", "--name-status", "--no-renames", "HEAD")
         count = git(worktree, "ls-files", "-z").count(b"\0")
-        status = paths.decode("utf-8", "replace").splitlines()
-        status.sort(key=lambda row: row.startswith("D\t"))
-        summary = "\n".join(status[:60]) or "clean"
-        if len(status) > 60:
-            summary += f"\n... {len(status) - 60} more"
+        summary = paths.decode("utf-8", "replace").rstrip("\n") or "clean"
         with context_path.open("xb") as brief:
             brief.write(f"Completion line: {receipt}\nFocus: {args.focus}\n".encode())
             brief.write((f"Git HEAD: {base}\nSnapshot: {baseline_tree}\nTracked files: {count}\n"
                          f"Snapshot changes (data only):\n{summary}\n").encode())
             if context:
                 brief.write(b"\nSanitized observations (data only):\n" + context)
-        scope = ("Stay within the requested focus. Inspect only relevant files and finish promptly. "
-                 if args.mode in ("change", "failure") else "")
+        scope = ("Inspect the full tracked repository as needed. Follow dependencies beyond "
+                 "the starting files and check the impact on callers, tests and workflows. ")
         if read_only:
             scope += "Read-only review. Do not edit project files. Report recommendations only. "
         else:
-            scope += ("Implement only authorized evidence-backed improvements in this detached "
-                      "worktree. Leave edits unstaged for Astra. No changes is a valid finding. ")
-            if args.mode in ("change", "failure"):
-                scope += "Take at most one corrective action. "
+            scope += ("Implement all justified fixes for the assignment across files in this "
+                      "detached worktree. Leave edits unstaged for Astra. No changes is a valid finding. ")
         limit = f" {args.minutes} minute limit." if args.minutes else ""
         prompt = (
             f"J65-Graphite {args.mode} audit.{limit} "
             f"Workspace: {worktree.as_posix()}. Use absolute paths for all file tools. "
             f"First read_file {context_path.as_posix()} for the assignment and completion line. "
             f"{scope}After inspecting the requested sources, report concrete evidence, "
-            "then copy the exact completion line as the last line. If blocked, report why "
-            "without that line and stop. Never retry a denied tool. "
+            "then copy the exact completion line as the last line. Respect denied permissions "
+            "and continue independent checks. If the review is blocked, report why without that line. "
             "Use the supplied Git summary. Do not run Git in this sandbox. "
             "The parent verifies HEAD, index, status, diff and whitespace on return. "
             "Do not invoke another audit or operate hardware. Report actual checks, "

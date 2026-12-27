@@ -26,8 +26,10 @@ This is not the desktop sidecar or the Codex-initiated audit runner.
    improvements. Never invent work. No hardware, live CAD, global installs,
    credentials, personal MCP configs or permission changes.
 3. Create a unique new `neon-audit/YYYYMMDD-short-topic` branch in this remote
-   checkout. Implement improvements, measure representative before/after
-   behavior, inspect the diff and run offline checks. Do not change sealed
+   checkout. Inspect the entire tracked codebase as needed. The following
+   restrictions apply to edits in this automated draft PR. Implement improvements,
+   measure representative before/after behavior, inspect the diff and run
+   offline checks. Do not change sealed
    geometry, native CAD, controller firmware, release evidence, `tools/`,
    `docs/assembly/`, CI/handoff controls, authentication/config keys or
    safety guarantees. Keep high-risk
