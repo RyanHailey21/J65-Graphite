@@ -1,5 +1,6 @@
-\documentclass[11pt]{article}
+\documentclass[10pt]{article}
 \usepackage{j65,tikz}
+\geometry{top=.67in,bottom=.67in}
 \pdfminorversion=7
 \pagestyle{empty}
 \definecolor{pcb}{HTML}{213241}
@@ -9,14 +10,57 @@
 \definecolor{clock}{HTML}{FFD049}
 \definecolor{copper}{HTML}{D5AF70}
 \definecolor{paper}{HTML}{F0F4F6}
+\newcommand{\stephead}[1]{\par\smallskip{\large\bfseries #1\par}}
 \begin{document}
 \paperheading{J65 \enspace$\cdot$\enspace Stage 1 encoder wiring}
-\textbf{Unplug USB before wiring.} Keep the ESP32 off the MKS Dual FOC shield.
-Leave the battery, motor leads and motor supply disconnected.
+\textbf{Unplug USB and the battery.} Leave the MKS shield, motor and motor supply disconnected.
 
-\subsection*{1\quad Find the pins}
-Place both boards chip side up, with the ESP32 USB port on the right and the V371
-marking at the bottom. Check the printed labels on your boards.
+\stephead{1\quad Fit the headers \normalfont\small\quad Side views, chip side up}
+\textbf{Using P03? Leave the AS5600 headers off.} The encoder PCB sits flush against the printed
+mount. Face the chip toward the magnet. Check lead routing and clearance before soldering.
+
+{\centering
+\begin{tikzpicture}[font=\sffamily\footnotesize,line join=round,>=stealth,
+  note/.style={font=\sffamily\bfseries\footnotesize,text=pcb},
+  pin/.style={fill=copper,draw=pcb,thin}]
+  \foreach \x/\titletext/\board/\chip in {
+    0/ESP32/pcb/ESP32,5.5/AS5600 on bench/paper/AS5600,11/AS5600 on P03/paper/AS5600}{
+    \begin{scope}[xshift=\x cm]
+      \node[note] at (2.5,1.64) {\titletext};
+      \draw[draw=pcb,fill=\board] (.24,0) rectangle (4.76,.24);
+      \fill[pcb,rounded corners=.6pt] (1.65,.24) rectangle (3.35,.73);
+      \node[text=white] at (2.5,.49) {\chip};
+    \end{scope}}
+  \foreach \x/\strip/\counttext in {0/pcb/2 strips of 13,5.5/clock/3 and 4 pins}{
+    \begin{scope}[xshift=\x cm]
+      \foreach \p in {.72,4.28}{
+        \begin{scope}[xshift=\p cm]
+          \draw[pin] (-.07,0) rectangle (.07,-1.24);
+          \draw[pin] (-.07,.69) rectangle (.07,.24);
+          \draw[fill=edge,draw=pcb,thin] (-.24,.24) -- (-.07,.53) -- (.07,.53) -- (.24,.24) -- cycle;
+          \draw[draw=pcb,fill=\strip] (-.25,0) rectangle (.25,-.39);
+          \draw[->,data,thick] (.38,-.48) -- (.38,-1.24);
+        \end{scope}}
+      \node at (2.5,1.06) {Solder short ends};
+      \draw[->] (1.29,1.06) -- (.8,.63);
+      \draw[->] (3.71,1.06) -- (4.2,.63);
+      \node at (2.5,-.34) {\counttext};
+      \node[note,text=data] at (2.5,-.95) {Long pins down};
+    \end{scope}}
+  \begin{scope}[xshift=11cm]
+    \draw[draw=pcb,fill=edge!45] (.03,0) rectangle (4.97,-.55);
+    \node[note] at (2.5,-.28) {P03 mount};
+    \draw[fill=copper!45,draw=pcb,rounded corners=1pt] (1.53,.91) rectangle (3.47,1.33);
+    \node at (2.5,1.12) {Magnet};
+    \node[note,text=power] at (2.5,-.97) {No rear headers};
+  \end{scope}
+  \foreach \x in {5.25,10.75} \draw[edge] (\x,-1.23) -- (\x,1.8);
+\end{tikzpicture}\par}
+For the ESP32 and a bench-only encoder, insert the short ends from below. Seat the plastic strips
+against the underside and solder on the chip side. The long pins plug into jumper sockets.
+
+\stephead{2\quad Find the pins \normalfont\small\quad Top views, chip side up}
+Put USB on the right and the V371 marking at the bottom. Check the labels on both boards.
 
 {\centering
 \begin{tikzpicture}[font=\sffamily\footnotesize, line join=round,
@@ -72,13 +116,12 @@ marking at the bottom. Check the printed labels on your boards.
 \end{tikzpicture}
 \par}
 
-\subsection*{2\quad Connect four leads}
-Match the labels at both ends. Use any jumper colors you have.
-Use \textbf{3.3\,V only} for VCC and both I$^2$C pull-ups. Leave OUT and GPO open.
+\stephead{3\quad Connect four leads}
+Match the labels. Use \textbf{3.3\,V only} for VCC and both I$^2$C pull-ups. Leave OUT and GPO open.
 
-\centerline{\includegraphics[width=.97\linewidth,trim=30bp 33bp 30bp 33bp,clip]{../build/wiring/leads.pdf}}
+\centerline{\includegraphics[width=.92\linewidth,trim=30bp 33bp 30bp 33bp,clip]{../build/wiring/leads.pdf}}
 
-\subsection*{3\quad Check DIR before connecting USB}
+\stephead{4\quad Check DIR before connecting USB}
 \begin{minipage}[c]{.32\linewidth}
 \centering
 \begin{tikzpicture}[font=\sffamily\bfseries\small]

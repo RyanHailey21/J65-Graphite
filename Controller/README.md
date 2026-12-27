@@ -4,7 +4,7 @@
 
 [Print the one-page wiring card](../docs/wiring/stage1.pdf)
 
-![ESP32 and AS5600 V371 pin locations, four jumpers and conditional DIR ground link](../docs/wiring/stage1.png)
+![ESP32 and AS5600 header orientation, flush P03 mount, pin locations, four jumpers and conditional DIR ground link](../docs/wiring/stage1.png)
 
 The default PlatformIO target `stage1` builds only `src/stage1.cpp` for a
 classic ESP32 with the LOLIN32 Lite profile. Confirm the actual ESP32 board

@@ -2,7 +2,14 @@
 
 [Print the card](stage1.pdf) · [Run the USB test](../../Controller/README.md)
 
-![Board orientation, jumper wiring and DIR check](stage1.png)
+**Using the printed P03 mount?** Leave both AS5600 header strips off.
+The PCB back rests directly on P03. Dry-fit the leads on the chip side and
+check screw and magnet clearance before soldering. Lead routing is unverified.
+
+![Header orientation for the ESP32 and bench AS5600, flush P03 mount, jumper wiring and DIR check](stage1.png)
+
+For the ESP32 and a loose bench encoder, follow the
+[straight male header soldering guide](https://learn.adafruit.com/how-to-solder-headers/male-headers).
 
 ## Rebuild the card
 
@@ -22,4 +29,4 @@ pdftoppm -scale-to 1650 -png -singlefile ../build/wiring/stage1.pdf ../build/wir
 Compare the pin labels to the physical boards and `Wire.begin` in
 [the firmware](../../Controller/src/stage1.cpp). Check the single-page layout,
 then replace the PDF and PNG in this directory. The board views are manual.
-The middle diagram comes from WireViz.
+WireViz supplies the four-lead diagram in step 3.
