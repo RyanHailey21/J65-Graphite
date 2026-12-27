@@ -3,12 +3,39 @@ import csv
 import json
 import unittest
 from collections import Counter
-from cad.drive import PRINTED
+from cad.drive import LIBRARY, PRINTED, SLOTTED_P03
 from cad.make import assembly
 from tools.parts import INDEX, MODEL, document, inventory, placements, sources, verify
 
 
 class Parts(unittest.TestCase):
+    def test_encoder_preview(self):
+        from tools.encoder import harness, layout, COLORS
+        sealed = assembly()
+        preview = assembly(slotted=True)
+        changed = [(a, b) for a, b in zip(sealed, preview, strict=True) if a != b]
+        (old, new), = changed
+        self.assertEqual(old["params"]["name"], PRINTED["P03"])
+        self.assertEqual(new["params"]["name"], SLOTTED_P03)
+        self.assertEqual(new["params"]["parent"], "Sensor - Frame")
+        # Axial extents of the two opposed Rev M encoder stacks, in world mm.
+        bodies = [
+            dict(name=name, center_of_mass=[0, sign*lo, 0],
+                 bbox={"min": [0, min(sign*lo, sign*hi), 0], "max": [0, max(sign*lo, sign*hi), 0]})
+            for sign in (-1, 1)
+            for name, lo, hi in [("Motor PCB", 168, 169.6), ("Motor AS5600", 166.5, 168),
+                                 ("Motor magnet", 162.5, 165)]
+        ]
+        commands, _ = harness(layout(), LIBRARY/(SLOTTED_P03+".sc"), bodies)
+        routes = [c["params"] for c in commands if c["command"] == "route.create"]
+        self.assertEqual(len(routes), 8)
+        self.assertEqual({c["name"] for c in routes}, {f"J{i} {s}" for i in (1, 2) for s in COLORS})
+        for route in routes:
+            anchors = route["anchors"]
+            self.assertTrue(all(a["occurrence"] == "GROUND:1" for a in anchors))
+            self.assertAlmostEqual(abs(anchors[0]["point"][1]), 186.14)
+            self.assertEqual(abs(anchors[-1]["point"][1]), 16)
+
     def test_unit_inventory(self):
         self.assertEqual(inventory(), INDEX.read_text(encoding="utf8"))
         with INDEX.open(encoding="utf8", newline="") as f:

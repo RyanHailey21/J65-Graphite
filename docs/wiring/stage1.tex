@@ -12,19 +12,19 @@
 \definecolor{paper}{HTML}{F0F4F6}
 \newcommand{\stephead}[1]{\par\smallskip{\large\bfseries #1\par}}
 \begin{document}
-\paperheading{J65 \enspace$\cdot$\enspace Stage 1 encoder wiring}
+\paperheading{J65 \enspace$\cdot$\enspace Rev N encoder wiring}
 \textbf{Unplug USB and the battery.} Leave the MKS shield, motor and motor supply disconnected.
 
-\stephead{1\quad Wire the encoder once \normalfont\small\quad Side views, chip side up}
-\textbf{Fit headers only to the ESP32.} Dry-fit four flexible leads with female sockets at the ESP32 end.
-Aim the AS5600 pad rows toward P03's open sides. Check wire reach before cutting.
+\stephead{1\quad Fit the supplied headers \normalfont\small\quad Side views, chip side up}
+\textbf{Use the slotted P03.} Dry-fit the encoder, both plastic strips and a female jumper through each
+slot before soldering. Keep the PCB flat. The earlier solid P03 cannot accept these headers.
 
 {\centering
 \begin{tikzpicture}[font=\sffamily\footnotesize,line join=round,>=stealth,
   note/.style={font=\sffamily\bfseries\footnotesize,text=pcb},
   pin/.style={fill=copper,draw=pcb,thin}]
   \foreach \x/\titletext/\board/\chip in {
-    0/ESP32 headers/pcb/ESP32,5.5/AS5600 leads/paper/AS5600,11/Same AS5600 on P03/paper/AS5600}{
+    0/ESP32 headers/pcb/ESP32,5.5/V371 headers/paper/AS5600,11/Slotted P03/paper/AS5600}{
     \begin{scope}[xshift=\x cm]
       \node[note] at (2.5,1.64) {\titletext};
       \draw[draw=pcb,fill=\board] (.24,0) rectangle (4.76,.24);
@@ -44,34 +44,35 @@ Aim the AS5600 pad rows toward P03's open sides. Check wire reach before cutting
   \draw[->] (3.71,1.06) -- (4.2,.63);
   \node at (2.5,-.34) {2 strips of 13};
   \node[note,text=data] at (2.5,-.95) {Long pins down};
-  % The two pairs overlap in side view. Show the same routing before and after mounting.
   \foreach \x in {5.5,11}{
-    \foreach \side/\upper/\lower in {1/power/black,-1/clock/data}{
-      \begin{scope}[shift={(\x+2.5,0)},xscale=\side]
-        \draw[line width=2.6pt,copper] (-2.1,.34) -- (-1.16,.34);
-        \draw[line width=3.6pt,\lower] (-2.49,.34) -- (-1.61,.34);
-        \draw[line width=3.6pt,\upper] (-2.49,.53) -- (-1.77,.53) -- (-1.61,.39);
-        \draw[fill=edge,draw=pcb,thin] (-1.47,.24) .. controls (-1.44,.56) and
-          (-1.03,.56) .. (-1,.24) -- cycle;
+    \foreach \p in {1.16,3.84}{
+      \begin{scope}[shift={(\x+\p,0)}]
+        \draw[pin] (-.055,.63) rectangle (.055,.24);
+        \draw[fill=edge,draw=pcb,thin] (-.18,.24) -- (-.055,.46) -- (.055,.46) -- (.18,.24) -- cycle;
+        \draw[pin] (-.06,0) rectangle (.06,-1.15);
+        \draw[fill=clock,draw=pcb] (-.20,0) rectangle (.20,-.34);
       \end{scope}}}
   \begin{scope}[xshift=5.5cm]
-    \node at (2.5,1.1) {Solder flat};
-    \draw[->] (1.73,1.02) -- (1.24,.54);
-    \draw[->] (3.27,1.02) -- (3.76,.54);
-    \node at (2.5,-.35) {Two leads per side};
-    \node[note,text=data] at (2.5,-.95) {No encoder headers};
+    \node at (2.5,1.1) {Solder short ends};
+    \draw[->] (1.46,1.02) -- (1.16,.68);
+    \draw[->] (3.54,1.02) -- (3.84,.68);
+    \node at (2.5,-.32) {3 + 4 pins};
+    \node[note,text=data] at (2.5,-.93) {Pins down};
   \end{scope}
   \begin{scope}[xshift=11cm]
-    \draw[draw=pcb,fill=edge!45] (.03,0) rectangle (4.97,-.55);
-    \node[note] at (2.5,-.28) {P03 mount};
+    \foreach \a/\b in {.03/.79,1.53/3.47,4.21/4.97}
+      \draw[draw=pcb,fill=edge!45] (\a,0) rectangle (\b,-.61);
+    \node[note] at (2.5,-.31) {P03};
+    \foreach \p in {1.16,3.84}
+      \fill[pcb,rounded corners=.4pt] (\p-.18,-.35) rectangle (\p+.18,-1.22);
     \draw[fill=copper!45,draw=pcb,rounded corners=1pt] (1.53,.91) rectangle (3.47,1.33);
     \node at (2.5,1.12) {Magnet};
-    \node[note,text=data] at (2.5,-.97) {Keep leads attached};
+    \node[note,text=data] at (2.5,-.98) {Sockets};
   \end{scope}
   \foreach \x in {5.25,10.75} \draw[edge] (\x,-1.23) -- (\x,1.8);
 \end{tikzpicture}\par}
-Solder the bare ends flat on the chip side. Check that the PCB sits flush on P03. Secure the leads
-to the fixed frame, clear of screws and the rotating magnet. Unplug only at the ESP32.
+Solder on the chip side. Point the long pins away from the magnet and through P03. Seat the
+female sockets fully from the rear. Use the same encoder for USB testing and installation.
 
 \stephead{2\quad Find the pins \normalfont\small\quad Top views, chip side up}
 Put USB on the right and the V371 marking at the bottom. Check the labels on both boards.
@@ -130,7 +131,7 @@ Put USB on the right and the V371 marking at the bottom. Check the labels on bot
 \end{tikzpicture}
 \par}
 
-\stephead{3\quad Plug the four sockets onto the ESP32}
+\stephead{3\quad Connect four female-to-female jumpers}
 Use \textbf{3.3\,V only} for VCC and both I$^2$C pull-ups. Leave OUT and GPO open.
 
 \centerline{\includegraphics[width=.92\linewidth,trim=30bp 33bp 30bp 33bp,clip]{../build/wiring/leads.pdf}}

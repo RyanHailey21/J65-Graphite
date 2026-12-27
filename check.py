@@ -36,7 +36,10 @@ mode.add_argument("--review", action="store_true", help="Quick SolidCraft motion
 mode.add_argument("--controller", action="store_true", help="Compile firmware and discard build files")
 mode.add_argument("--controller-isolated", action="store_true", help="Also discard the temporary PlatformIO toolchain")
 parser.add_argument("--model", type=pathlib.Path, help="Staged .sc file for --review")
+parser.add_argument("--encoder", action="store_true", help="Expect the slotted P03 in a staged motion review")
 args = parser.parse_args()
+if args.encoder and not (args.model and args.review):
+    parser.error("--encoder requires --review --model")
 require(sys.flags.optimize == 0, "validation requires Python assertions")
 if args.model and not args.review:
     parser.error("--model requires --review")
@@ -47,12 +50,12 @@ if args.live or args.review:
     cli = solidcraft_cli()
 if args.review:
     from time import perf_counter
-    from tools.motion import check_pose
+    from tools.motion import check_pose, linked_placements
     start = perf_counter()
     drive = D
     model = args.model or assembly
     require(model.is_file(), f"missing {model}")
-    verify(model.resolve())
+    verify(model.resolve(), slotted=args.encoder)
     live_links(model.resolve())
     commands = json.loads((root/"tests/J65-test.json").read_text())["commands"]
     poses = [c for c in commands if c["command"] == "motion.play"]
@@ -68,8 +71,9 @@ if args.review:
     require(not issues, str(issues))
     require(len(doc["bodies"]) == drive.body_count, "unexpected body count")
     require(len(frames) == len(poses), "incomplete replay")
+    expected = list(linked_placements(slotted=args.encoder))
     for i, frame in enumerate(frames):
-        check_pose(frame, i, drive)
+        check_pose(frame, i, drive, placements=expected)
     print(f"PASS  {model.name}  {len(doc['bodies'])} bodies, 41 poses, {drive.ratio}:1, {drive.eccentricity:.2f} mm orbit in {perf_counter()-start:.2f}s")
     print("Motion only. No interference, print or release checks.")
     sys.exit()

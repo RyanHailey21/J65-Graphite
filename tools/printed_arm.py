@@ -176,8 +176,9 @@ def prototype_commands(data):
     return assembly(data)
 
 
-def assemble(root, data):
-    work = stage(ROOT / "cad/J65.sc", root).parent
+def assemble(root, data, *, reuse_arm=None):
+    # A drive preview already contains its own J65 and linked actuator parts.
+    work = root / "cad" if reuse_arm else stage(ROOT / "cad/J65.sc", root).parent
     commands = prototype_commands(data)
     for path in {
         i["params"]["path"]
@@ -186,6 +187,8 @@ def assemble(root, data):
     }:
         dest = work / path
         dest.parent.mkdir(parents=True, exist_ok=True)
+        if reuse_arm and dest == work / "J65.sc":
+            continue
         if dest.stem.endswith("-fit") or dest.stem in (
             LEFT,
             RIGHT,
@@ -196,6 +199,8 @@ def assemble(root, data):
             "Cable_Clip_Base_0",
             *CUSTOM,
         ):
+            if reuse_arm:
+                shutil.copyfile(reuse_arm / "cad" / path, dest)
             continue
         shutil.copyfile(ROOT / "cad" / path, dest)
     model = work / f"{REV}.sc"

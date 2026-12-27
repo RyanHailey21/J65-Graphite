@@ -4,10 +4,11 @@
 
 [Print the one-page wiring card](../docs/wiring/stage1.pdf)
 
-Test with the same wired AS5600 used on P03. Fit headers only to the ESP32.
-Leave the encoder leads attached and disconnect at the controller end.
+For the [Rev N preview](../docs/wiring/README.md), dry-fit the supplied headers
+through the slotted P03 and reuse the same four female-to-female leads.
+Test one AS5600 at a time. The original Rev M P03 has no header slots.
 
-![ESP32 headers, permanent AS5600 leads, flush P03 mount, pin locations and conditional DIR ground link](../docs/wiring/stage1.png)
+![ESP32 and V371 headers, slotted P03, pin locations and DIR check](../docs/wiring/stage1.png)
 
 The default PlatformIO target `stage1` builds only `src/stage1.cpp` for a
 classic ESP32 with the LOLIN32 Lite profile. Confirm the actual ESP32 board

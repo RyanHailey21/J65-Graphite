@@ -11,9 +11,9 @@ from collections import Counter
 from math import dist
 
 
-def linked_placements():
+def linked_placements(*, slotted=False):
     counts = Counter()
-    for command in assembly():
+    for command in assembly(slotted=slotted):
         if command["command"] == "component.insert_design":
             p = command["params"]
             name = p["name"]
@@ -24,10 +24,10 @@ def linked_placements():
 PLACEMENTS = list(linked_placements())
 
 
-def check_instances(frame):
+def check_instances(frame, placements=PLACEMENTS):
     """Verify every linked occurrence follows its rigid parent in world space."""
     poses = {p["occurrence"]: p["pose"] for p in frame["positions"]}
-    for name, part in PLACEMENTS:
+    for name, part in placements:
         group = part["parent"].split(" - ")[1]
         parent = poses[group + ":1"]
         position = poses[name]
@@ -41,8 +41,8 @@ def check_instances(frame):
 
 
 
-def check_pose(frame, index, drive=D):
-    check_instances(frame)
+def check_pose(frame, index, drive=D, *, placements=PLACEMENTS):
+    check_instances(frame, placements)
     poses = {p["occurrence"].split(":")[0]: p["pose"] for p in frame["positions"]}
     def rotation(name):
         return complex(*poses[name]["x"][:2])

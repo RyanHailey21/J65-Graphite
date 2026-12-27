@@ -4,9 +4,9 @@ from pathlib import Path
 import json
 
 if __package__:
-    from .drive import ACTIVE as D, PRINTED, parameters
+    from .drive import ACTIVE as D, PRINTED, SLOTTED_P03, parameters
 else:
-    from drive import ACTIVE as D, PRINTED, parameters
+    from drive import ACTIVE as D, PRINTED, SLOTTED_P03, parameters
 
 LAYERS = dict(Sensor=-335, Motor=-265, Cam=-196, Case=-90, Bridge=22,
               Cycloid=122, Carrier=216, Cover=307)
@@ -18,7 +18,7 @@ def circle(diameter, count, offset=0):
         yield diameter/2*cos(t), diameter/2*sin(t)
 
 
-def assembly():
+def assembly(*, slotted=False):
     commands = []
     groups = {}
     def add(command, **params):
@@ -46,9 +46,10 @@ def assembly():
             place(layer, parent, f"M3x{length}-socket-head", (x,y,seat), **options)
 
     # The printed parts, motor and encoder retain their interface datums.
-    place("Sensor", "Frame", "P03")
+    mount = SLOTTED_P03 if slotted else "P03"
+    place("Sensor", "Frame", mount)
     place("Sensor", "Frame", "Encoder-AS5600")
-    half = float(next(p["expr"] for p in parameters("P03") if p["name"] == "mountPitch").removesuffix(" mm")) / 2
+    half = float(next(p["expr"] for p in parameters(mount) if p["name"] == "mountPitch").removesuffix(" mm")) / 2
     screws("Sensor", "Frame", [(x,y) for x in (-half,half) for y in (-half,half)], 6, -37, tapped=True)
     place("Sensor", "Crank", "P06")
     place("Sensor", "Crank", "Magnet-6x2.5")

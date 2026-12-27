@@ -6,7 +6,7 @@ import shutil
 import subprocess
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from cad.drive import REVISION, PARTS, mesh_name
+from cad.drive import REVISION, NEXT_REVISION, PARTS, mesh_name
 from tools.parts import sources
 from tools.solidcraft_cli import solidcraft_cli
 from tools.build_storage import completed_preview, pack_analysis
@@ -14,6 +14,7 @@ from tools.build_storage import completed_preview, pack_analysis
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
 mode = parser.add_mutually_exclusive_group()
+mode.add_argument("--encoder", action="store_true", help="Stage slotted P03 and the ARC-07 encoder routes")
 mode.add_argument("--cad-only", action="store_true", help="Export SC, STEP and measurements only")
 mode.add_argument("--release", action="store_true", help="Run full interference, engineering, mesh and slice checks")
 parser.add_argument("--inspection-cli", type=Path,
@@ -31,7 +32,8 @@ if args.inspection_cli is not None:
 inspection_cli = args.inspection_cli.resolve() if args.inspection_cli is not None else cli
 mode_name = "release" if args.release else "cad" if args.cad_only else "preview"
 for run_id in range(1, 10000):
-    out = root / "build" / f"rev-{REVISION}" / f"{mode_name}-{run_id:03}"
+    revision = NEXT_REVISION if args.encoder else REVISION
+    out = root / "build" / f"rev-{revision}" / f"{mode_name}-{run_id:03}"
     try:
         out.mkdir(parents=True)
         break
@@ -55,14 +57,22 @@ def run(*cmd, log=None):
 py = sys.executable
 model = "cad/J65.sc"
 # Mirror the published relative layout. A staged assembly never writes into a source part.
-for part in sources():
+for part in sources(slotted=args.encoder):
     dest = out / part.relative_to(root)
     dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(part, dest)
-run(py, root/"cad/make.py")
+if args.encoder:
+    import json
+    from cad.make import assembly
+    (out/"cad/J65.json").write_text(json.dumps(dict(commands=assembly(slotted=True))), encoding="utf8")
+else:
+    run(py, root/"cad/make.py")
 if not (args.release or args.cad_only):
     run(cli, "run", "cad/J65.json", "--script-relative", "--save", model, "--quiet")
-    run(py, root/"check.py", "--review", "--model", model)
+    run(py, root/"check.py", "--review", "--model", model, *(["--encoder"] if args.encoder else []))
+    if args.encoder:
+        from tools.encoder import build
+        build(out)
     completed_preview(root, out)
     sys.exit()
 run(cli, "run", "cad/J65.json", "--script-relative", "--save", model, "--out", "cad/J65.step", "--json-out", "reports/measure.json")
