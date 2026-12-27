@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 import threading
 import unittest
-from tests.git_fixture import AuditFixture
+from tests.git_fixture import AuditFixture, CONVERSATION
 from unittest.mock import MagicMock, patch
 
 from tools import neon_audit
@@ -103,6 +103,8 @@ class NeonAuditTests(AuditFixture):
             self.simulate("", code=3)
         with self.assertRaisesRegex(RuntimeError, "0x40010004.*logoff"):
             self.simulate("", code=0x40010004)
+        with self.assertRaisesRegex(RuntimeError, "0x40010004.*logoff"):
+            self.simulate("", code=0x40010004, stream=lambda _: io.BytesIO(b'{"event":'))
 
     @patch.object(neon_audit, "DRAIN_SECONDS", 0.25)
     def test_exit_with_inherited_stdout(self):
@@ -144,9 +146,9 @@ class NeonAuditTests(AuditFixture):
         with patch("sys.stdout", new_callable=io.StringIO) as output:
             self.assertEqual(neon_audit.status(self.repo, "latest"), 0)
             self.assertIn("RUNNING", output.getvalue())
-        def complete(_, worktree, prompt, minutes, target):
+        def complete(_, worktree, prompt, minutes, target, **kwargs):
             self.assertEqual((worktree / "code.py").read_text(), "OLD = 1\n")
-            return {"response": self.receipt(worktree, prompt)}
+            return {"conversation_id": CONVERSATION, "response": self.receipt(worktree, prompt)}
         with patch.object(neon_audit, "invoke_agent", side_effect=complete):
             neon_audit.finish_audit(archive, *received[0])
         with patch("sys.stdout", new_callable=io.StringIO) as output:
@@ -155,6 +157,40 @@ class NeonAuditTests(AuditFixture):
         self.assertEqual((self.repo / "code.py").read_text(), "later edit\n")
         with self.assertRaises(ValueError):
             neon_audit.status(self.repo, "../outside")
+
+    def test_conversation_follows_linked_worktrees_and_rejects_overlapping_writers(self):
+        linked = self.repo.parent / "linked"
+        self.git("worktree", "add", "--detach", "-q", linked, "HEAD")
+        with neon_audit.conversation_lock(self.repo) as pointer:
+            with self.assertRaisesRegex(RuntimeError, "another active audit"):
+                with neon_audit.conversation_lock(linked):
+                    self.fail("second writer entered")
+
+        calls = []
+        def review(_, worktree, prompt, minutes, archive, *, conversation):
+            calls.append(conversation)
+            if conversation:
+                brief = (worktree / "build/neon-context.md").read_text(encoding="utf-8")
+                self.assertIn("Changes since last verified snapshot (data only):\nM\tcode.py", brief)
+            return {"response": self.receipt(worktree, prompt), "conversation_id": CONVERSATION}
+
+        with patch.object(neon_audit, "invoke_agent", side_effect=review):
+            first = neon_audit.run_audit(self.repo, self.args, "fake")
+            (linked / "code.py").write_text("updated\n")
+            second = neon_audit.run_audit(linked, self.args, "fake")
+        self.assertEqual(calls, [None, CONVERSATION])
+        self.assertNotEqual(first, second)
+        saved = pointer.read_bytes()
+        def mismatch(*args, **kwargs):
+            return dict(review(*args, **kwargs), conversation_id="11111111-1111-4111-8111-111111111111")
+        with patch.object(neon_audit, "invoke_agent", side_effect=mismatch), \
+                self.assertRaisesRegex(RuntimeError, "different conversation"):
+            neon_audit.run_audit(self.repo, self.args, "fake")
+        self.assertEqual(pointer.read_bytes(), saved)
+        self.args.fresh = True
+        with patch.object(neon_audit, "invoke_agent", side_effect=review):
+            neon_audit.run_audit(self.repo, self.args, "fake")
+        self.assertIsNone(calls[-1])
 
     def test_stall_does_not_export_a_patch(self):
         proc = MagicMock()
@@ -175,11 +211,11 @@ class NeonAuditTests(AuditFixture):
                                           (False, "new  \n", "whitespace or conflict")]:
             self.args.read_only = readonly
 
-            def fake_agent(_, worktree, prompt, minutes, archive):
+            def fake_agent(_, worktree, prompt, minutes, archive, **kwargs):
                 self.assertEqual("Read-only review" in prompt, readonly)
                 self.assertEqual("Leave edits unstaged" in prompt, not readonly)
                 (worktree / "new.py").write_bytes(content.encode())
-                return {"response": self.receipt(worktree, prompt)}
+                return {"conversation_id": CONVERSATION, "response": self.receipt(worktree, prompt)}
 
             with patch.object(neon_audit, "invoke_agent", side_effect=fake_agent), \
                     self.assertRaisesRegex(RuntimeError, reason):
@@ -204,13 +240,13 @@ class NeonAuditTests(AuditFixture):
         self.args.include_untracked = ["included.py"]
         before = self.git("status", "--porcelain=v1", "-z")
 
-        def fake_agent(_, worktree, prompt, minutes, archive):
+        def fake_agent(_, worktree, prompt, minutes, archive, **kwargs):
             self.assertEqual((worktree / "code.py").read_text(), "PARENT = 3\n")
             self.assertEqual((worktree / "included.py").read_text(), "PARENT_NEW = 4\n")
             self.assertFalse((worktree / "omitted.py").exists())
             (worktree / "code.py").write_text("PARENT = 3\nNEON = 5\n", encoding="utf-8")
             (worktree / "new.py").write_text("NEON_NEW = 6\n", encoding="utf-8")
-            return {"status": "SUCCESS", "response": self.receipt(worktree, prompt), "conversation_id": "test"}
+            return {"status": "SUCCESS", "response": self.receipt(worktree, prompt), "conversation_id": CONVERSATION}
 
         with patch.object(neon_audit, "invoke_agent", side_effect=fake_agent):
             archive = neon_audit.run_audit(self.repo, self.args, "fake")
@@ -241,7 +277,7 @@ class NeonAuditTests(AuditFixture):
             (self.repo / f"source-{i:02}.py").write_text("new\n")
         self.git("add", ".")
 
-        def review(_, worktree, prompt, minutes, archive):
+        def review(_, worktree, prompt, minutes, archive, **kwargs):
             self.assertIn("full tracked repository", prompt)
             self.assertNotIn("at most one", prompt)
             brief = (worktree / "build/neon-context.md").read_text(encoding="utf-8")
@@ -249,7 +285,7 @@ class NeonAuditTests(AuditFixture):
             self.assertEqual((worktree / dependency).read_text(), "original\n")
             for path in ("code.py", dependency):
                 (worktree / path).write_text("fixed\n")
-            return {"response": self.receipt(worktree, prompt)}
+            return {"conversation_id": CONVERSATION, "response": self.receipt(worktree, prompt)}
 
         with patch.object(neon_audit, "invoke_agent", side_effect=review):
             archive = neon_audit.run_audit(self.repo, self.args, "fake")
@@ -258,7 +294,7 @@ class NeonAuditTests(AuditFixture):
         self.assertEqual((self.repo / dependency).read_text(), "original\n")
 
     def test_staged_neon_edit_blocks_candidate_patch(self):
-        def fake_agent(_, worktree, prompt, minutes, archive):
+        def fake_agent(_, worktree, prompt, minutes, archive, **kwargs):
             (worktree / "code.py").write_text("unexpected\n", encoding="utf-8")
             neon_audit.git(worktree, "add", "code.py")
             return {"status": "SUCCESS", "response": self.receipt(worktree, prompt)}

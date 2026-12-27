@@ -44,6 +44,9 @@ class GitFixture(unittest.TestCase):
         shutil.copytree(self.template, self.root)
 
 
+CONVERSATION = "a8bba3d3-35c0-4228-be99-5d45c6d90391"
+
+
 class AuditFixture(GitFixture):
     files = {".gitignore": "/build/\n", "code.py": "OLD = 1\n",
              ".agents/agents/astra-harness-auditor.md": "fixture\n"}

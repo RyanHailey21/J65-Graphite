@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 import os
 import unittest
-from tests.git_fixture import AuditFixture
+from tests.git_fixture import AuditFixture, CONVERSATION
 from unittest.mock import patch
 
 from tools import neon_audit, neon_sidecar
@@ -21,12 +21,12 @@ class SidecarTests(AuditFixture):
     def git(self, *args):
         return neon_audit.git(self.repo, *args)
 
-    def no_changes(self, _, worktree, prompt, minutes, archive):
+    def no_changes(self, _, worktree, prompt, minutes, archive, **kwargs):
         brief = (worktree / "build/neon-context.md").read_text(encoding="utf-8")
         receipt = brief.splitlines()[0].removeprefix("Completion line: ")
-        return {"status": "SUCCESS", "response": "fixture review\n" + receipt}
+        return {"status": "SUCCESS", "conversation_id": CONVERSATION, "response": "fixture review\n" + receipt}
 
-    def neon(self, agy, worktree, prompt, minutes, archive):
+    def neon(self, agy, worktree, prompt, minutes, archive, **kwargs):
         (worktree / "code.py").write_text("NEON = 2\n", encoding="utf-8", newline="\n")
         return self.no_changes(agy, worktree, prompt, minutes, archive)
 

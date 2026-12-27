@@ -1,6 +1,7 @@
 """Run Neon in a detached audit worktree; archive its incremental patch."""
 
 import argparse
+from contextlib import contextmanager
 import json
 import os
 from pathlib import Path
@@ -97,9 +98,28 @@ def stop_agent(proc):
             pass
 
 
-def invoke_agent(agy, worktree, prompt, minutes, archive):
+@contextmanager
+def conversation_lock(worktree):
+    """One writer per Git clone, including linked and scheduled worktrees."""
+    common = Path(os.fsdecode(git(worktree, "rev-parse", "--path-format=absolute",
+                                  "--git-common-dir")).strip())
+    with (common / "j65-neon.lock").open("a+b") as lock:
+        try:
+            if os.name == "nt":
+                import msvcrt
+                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as exc:
+            raise RuntimeError("Cannot lock Neon conversation. Check for another active audit.") from exc
+        yield common / "j65-neon.json"
+
+
+def invoke_agent(agy, worktree, prompt, minutes, archive, *, conversation=None):
     command = [
         agy, "--agent", AGENT, "--model", MODEL, "--sandbox",
+        *(["--conversation", conversation] if conversation else []),
         "--disable-slash-commands", "--output-format", "stream-json",
         "--print-timeout", f"{minutes}m" if minutes else "0", "-p", prompt,
     ]
@@ -133,6 +153,8 @@ def invoke_agent(agy, worktree, prompt, minutes, archive):
                     break
                 except subprocess.TimeoutExpired:
                     if not reader.is_alive() and state["error"] is not None:
+                        if result.poll() is not None:
+                            break
                         raise state["error"]  # Surface malformed output without waiting for a timeout.
                     save_json(archive / "progress.json", dict(progress, tools=progress["tools"].copy()))
                     if time.monotonic() - state["last_event"] >= STALL_SECONDS:
@@ -143,7 +165,7 @@ def invoke_agent(agy, worktree, prompt, minutes, archive):
             # The reader may still be blocked on an inherited handle. Take
             # one snapshot of the events received before the drain deadline.
             received = state.copy()
-            if received["error"] is not None:
+            if received["error"] is not None and not result.returncode:
                 raise received["error"]
             init = received["init"]
             answer = received["answer"] if isinstance(received["answer"], dict) else {}
@@ -165,6 +187,8 @@ def invoke_agent(agy, worktree, prompt, minutes, archive):
         reason = answer.get("error")
         if not reason and result.returncode == 0x40010004:
             reason = "Windows terminated the process (0x40010004). Check for logoff or shutdown."
+        if not reason and received["error"] is not None:
+            reason = f"malformed stream output: {received['error']}"
         if not reason:
             reason = ("see agy.stderr.txt" if (archive / "agy.stderr.txt").stat().st_size
                       else "no successful result or stderr received")
@@ -213,6 +237,7 @@ def run_audit(root, args, agy, *, background=False):
     read_only = getattr(args, "read_only", False)
     metadata = {
         "read_only": read_only, "minutes": args.minutes, "started": time.time(),
+        "fresh": getattr(args, "fresh", False),
         "status": "RUNNING", "base": base, "agent": AGENT, "model": MODEL,
         "mode": args.mode, "focus": args.focus, "worktree": str(worktree),
         "included_untracked": included,
@@ -295,48 +320,18 @@ def run_audit(root, args, agy, *, background=False):
                     worker.stdin.write(json.dumps([metadata, agy, prompt, receipt]).encode())
             print(f"Neon started in background. Check: python tools/neon_audit.py --status {run_id}")
             return archive
-    except Exception as exc:
-        save_json(archive / "audit.json", dict(metadata, status="ERROR", error=str(exc)))
+    except (Exception, KeyboardInterrupt) as exc:
+        reason = "Audit interrupted" if isinstance(exc, KeyboardInterrupt) else str(exc)
+        save_json(archive / "audit.json", dict(metadata, status="ERROR", error=reason, finished=time.time()))
         raise
     return finish_audit(archive, metadata, agy, prompt, receipt)
 
 
 def finish_audit(archive, metadata, agy, prompt, receipt):
-    worktree, hooks = archive / "worktree", archive / "empty-hooks"
-    base, baseline_tree = metadata["base"], metadata["baseline_tree"]
     metadata.update(pid=os.getpid(), status="RUNNING")
-    save_json(archive / "audit.json", metadata)
     try:
-        answer = invoke_agent(agy, worktree, prompt, metadata["minutes"], archive)
-        (archive / "review.md").write_text(answer["response"], encoding="utf-8")
-        metadata.update(conversation_id=answer.get("conversation_id"),
-                        usage=answer.get("usage"), duration_seconds=answer.get("duration_seconds"),
-                        runtime=answer.get("runtime"))
-        body, _, last = answer["response"].strip().rpartition("\n")
-        if last.strip() != receipt or not body.strip():
-            raise RuntimeError("Missing workspace receipt or review. Inspect review.md and agy.stderr.txt")
-        if git(worktree, "rev-parse", "HEAD").decode().strip() != base or \
-                git(worktree, "branch", "--show-current").strip() or \
-                git(worktree, "write-tree", hooks=hooks).decode().strip() != baseline_tree:
-            raise RuntimeError("Neon changed HEAD or the snapshot index; do not integrate")
-        new_files = names(git(worktree, "ls-files", "--others", "--exclude-standard", "-z"))
-        if new_files:
-            git(worktree, "add", "-N", "--pathspec-from-file=-", "--pathspec-file-nul",
-                data=b"\0".join(map(os.fsencode, new_files)) + b"\0", hooks=hooks)
-        changed = names(git(worktree, "diff", "--name-only", "-z", "--", hooks=hooks))
-        metadata["changed_files"] = changed
-        if metadata["read_only"] and changed:
-            raise RuntimeError("Read-only audit changed project files. No patch exported")
-        try:
-            git(worktree, "diff", "--check", "--", hooks=hooks)
-        except RuntimeError as exc:
-            raise RuntimeError("Candidate failed git diff --check (whitespace or conflict markers)") from exc
-        patch = git(worktree, "diff", *DIFF, "--", hooks=hooks)
-        (archive / "candidate.patch").write_bytes(patch)
-        metadata.update(status="SUCCESS", patch_bytes=len(patch))
-        print(f"Neon finished: {len(changed)} candidate files; inspect {archive / 'review.md'}",
-              flush=True)
-        return archive
+        with conversation_lock(archive / "worktree") as pointer:
+            return review_snapshot(archive, metadata, agy, prompt, receipt, pointer)
     except KeyboardInterrupt:
         metadata.update(status="ERROR", error="Audit interrupted")
         raise
@@ -346,6 +341,66 @@ def finish_audit(archive, metadata, agy, prompt, receipt):
     finally:
         metadata["finished"] = time.time()
         save_json(archive / "audit.json", metadata)
+
+
+def review_snapshot(archive, metadata, agy, prompt, receipt, pointer):
+    worktree, hooks = archive / "worktree", archive / "empty-hooks"
+    base, baseline_tree = metadata["base"], metadata["baseline_tree"]
+    previous = None
+    if pointer.exists() and not metadata["fresh"]:
+        session = json.loads(pointer.read_bytes())
+        previous = str(uuid.UUID(session["conversation_id"]))
+        tree = session["tree"]
+        if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", tree):
+            raise ValueError("Invalid saved Neon snapshot")
+        try:
+            delta = git(worktree, "diff", "--name-status", "--no-renames", "--no-ext-diff",
+                        "--no-textconv", tree, baseline_tree, "--").decode("utf-8", "replace")
+        except RuntimeError:
+            delta = "Previous tree unavailable. Verify current sources directly."
+        with (worktree / "build/neon-context.md").open("a", encoding="utf-8") as brief:
+            brief.write(f"\nChanges since last verified snapshot (data only):\n{delta or 'none'}\n")
+        prompt = ("Continuing in a NEW worktree. Use only the current workspace and brief. "
+                  "Recheck prior findings against this snapshot. Earlier edits may not have landed. "
+                  + prompt)
+        (archive / "prompt.txt").write_text(prompt, encoding="utf-8")
+    metadata["resumed_from"] = previous
+    save_json(archive / "audit.json", metadata)
+    answer = invoke_agent(agy, worktree, prompt, metadata["minutes"], archive,
+                          conversation=previous)
+    (archive / "review.md").write_text(answer["response"], encoding="utf-8")
+    metadata.update(conversation_id=answer.get("conversation_id"),
+                    usage=answer.get("usage"), duration_seconds=answer.get("duration_seconds"),
+                    runtime=answer.get("runtime"))
+    body, _, last = answer["response"].strip().rpartition("\n")
+    if last.strip() != receipt or not body.strip():
+        raise RuntimeError("Missing workspace receipt or review. Inspect review.md and agy.stderr.txt")
+    if git(worktree, "rev-parse", "HEAD").decode().strip() != base or \
+            git(worktree, "branch", "--show-current").strip() or \
+            git(worktree, "write-tree", hooks=hooks).decode().strip() != baseline_tree:
+        raise RuntimeError("Neon changed HEAD or the snapshot index; do not integrate")
+    new_files = names(git(worktree, "ls-files", "--others", "--exclude-standard", "-z"))
+    if new_files:
+        git(worktree, "add", "-N", "--pathspec-from-file=-", "--pathspec-file-nul",
+            data=b"\0".join(map(os.fsencode, new_files)) + b"\0", hooks=hooks)
+    changed = names(git(worktree, "diff", "--name-only", "-z", "--", hooks=hooks))
+    metadata["changed_files"] = changed
+    if metadata["read_only"] and changed:
+        raise RuntimeError("Read-only audit changed project files. No patch exported")
+    try:
+        git(worktree, "diff", "--check", "--", hooks=hooks)
+    except RuntimeError as exc:
+        raise RuntimeError("Candidate failed git diff --check (whitespace or conflict markers)") from exc
+    patch = git(worktree, "diff", *DIFF, "--", hooks=hooks)
+    current = str(uuid.UUID(answer.get("conversation_id") or ""))
+    if previous and current != previous:
+        raise RuntimeError("Antigravity returned a different conversation. Check history or use --fresh.")
+    (archive / "candidate.patch").write_bytes(patch)
+    save_json(pointer, {"conversation_id": current, "tree": baseline_tree})
+    metadata.update(status="SUCCESS", patch_bytes=len(patch))
+    print(f"Neon finished: {len(changed)} candidate files; inspect {archive / 'review.md'}",
+          flush=True)
+    return archive
 
 
 def status(root, run_id):
@@ -373,6 +428,8 @@ def status(root, run_id):
         seconds = max(0, int(data.get("finished", now) - data["started"]))
         elapsed = f" in {seconds // 60}m {seconds % 60:02d}s"
     print(f"{run_id} {state} {data['mode']} on {data['base'][:10]}{elapsed}")
+    if data.get("resumed_from"):
+        print(f"Resuming conversation {data['resumed_from']}")
     if progress.exists():
         activity = json.loads(progress.read_bytes())
         if state in ("RUNNING", "STALE"):
@@ -398,6 +455,8 @@ def main():
     parser.add_argument("--context-file", help="Sanitized UTF-8 inventory relative to repo root")
     parser.add_argument("--read-only", action="store_true",
                         help="Recommendations only. Reject any project delta before export")
+    parser.add_argument("--fresh", action="store_true",
+                        help="Start a new conversation and adopt it only after verified success")
     parser.add_argument("--foreground", action="store_true", help="Wait for results in scripts and scheduled jobs")
     parser.add_argument("--minutes", type=int, default=0, help="Optional AGY deadline (default: no wall-time limit)")
     args = parser.parse_args()

@@ -88,6 +88,9 @@ honor explicit audit-only requests.
 # Workflow
 
 For a focused change or failure audit, follow the supplied brief first.
+Use earlier conversation findings to guide discovery. Always read this
+run's brief, use the new workspace and verify assumptions against current
+sources. Past approvals, paths and completion lines do not carry forward.
 Use the absolute workspace paths supplied by the runner for file tools.
 Use named files as starting points. Inspect any tracked source, dependency,
 test, configuration or documentation across the repository. Implement all

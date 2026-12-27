@@ -149,6 +149,13 @@ python tools/neon_audit.py --mode baseline --focus "Improve CAD context, workflo
 
 Interactive runs take a snapshot and return a run ID. Continue working.
 Use `python tools/neon_audit.py --status` for the latest result or append a run ID.
+Local audits share one Antigravity conversation per Git clone across linked
+worktrees. Antigravity handles compaction. Git supplies changed paths since
+the last verified audit. Only the conversation ID and snapshot tree are
+saved in the common Git directory's `j65-neon.json`. An overlapping audit
+cannot use that conversation. Add `--fresh` to replace missing or unwanted
+history after a successful audit. Separate clones and remote jobs have
+independent histories.
 A worker stops after 45 minutes without an AGY event. `--minutes N` sets an
 optional total deadline. `--foreground` waits in scripts that require the result.
 

@@ -34,6 +34,10 @@ to determine whether a focused audit is warranted.
    wall deadline off unless the user specifically requests a limit. The
    worker stops after 45 minutes without a stream event. Use `--foreground`
    for an unattended script that must consume the result before exiting.
+   The runner resumes the clone's verified Antigravity conversation in a
+   new worktree. Antigravity manages compaction. Check the current snapshot
+   even when earlier findings are available. An active writer blocks another
+   run. Use `--fresh` for a deliberate reset or confirmed missing history.
    Give Neon the objective, relevant thread decisions and starting points.
    It may inspect the full tracked repository and propose multiple related
    fixes in one pass. The runner supplies
