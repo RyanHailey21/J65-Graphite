@@ -75,4 +75,5 @@ Local time | File | SHA-256 | Event | Printer | Estimate | Filament | Last obser
 2026-12-27 16:03 -0600 | `J65-RevP-P06-Carrier-Retry-Brim4-PLA-Kate.gcode` | a4c68963933fe0fbe2933206edcfea965c60d9dc4a7f8b613eb9ff4b29644cd1 | Sliced | - | 8m 2s | 0.31 g | - |
 2026-12-27 16:03 -0600 | `J65-RevP-P06-Carrier-Retry-Brim4-PLA-Kate.gcode` | a4c68963933fe0fbe2933206edcfea965c60d9dc4a7f8b613eb9ff4b29644cd1 | Sent | Kate | 8m 2s | 0.31 g | Printing at 2026-12-27 16:03 -0600 |
 2026-12-27 17:31 -0600 | `J65-RevQ-P06-Carrier-PLA-Kate.gcode` | de9e66a96129297680cd9b46b1d3c6f53864f8225841ad6ec9f9716b996aeb60 | Sliced | - | 6m 40s | 0.27 g | - |
+2026-12-27 17:31 -0600 | `J65-RevQ-P06-Carrier-PLA-Kate.gcode` | de9e66a96129297680cd9b46b1d3c6f53864f8225841ad6ec9f9716b996aeb60 | Sent | Kate | 6m 40s | 0.27 g | Printing at 2026-12-27 17:31 -0600 |
 <!-- end standalone fit jobs -->
