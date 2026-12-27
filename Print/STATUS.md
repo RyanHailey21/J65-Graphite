@@ -68,4 +68,5 @@ Local time | File | SHA-256 | Event | Printer | Estimate | Filament | Last obser
 2026-12-26 09:30 -0600 | `ARC-07-Forearm-1-no-sleeve-PLA-Kate.gcode` | 95d108f8c49f1c5d5c800e037235aeebfc2cd3c98b435ebdac933092be8deb5f | Sent | Kate | 2h 36m 1s | 28.14 g | Printing at 2026-12-26 09:30 -0600 |
 2026-12-26 13:34 -0600 | `ARC-07-Accessories-81-PETG-Steve.gcode` | c460d8c1682b12459d0534be384f8f1c05d7f6ae8534f02eba047ce0e4063cad | Sliced | - | 5h 20m 9s | 54.90 g | - |
 2026-12-26 13:35 -0600 | `ARC-07-Accessories-81-PETG-Steve.gcode` | c460d8c1682b12459d0534be384f8f1c05d7f6ae8534f02eba047ce0e4063cad | Sent | Steve | 5h 20m 9s | 54.90 g | Printing at 2026-12-26 13:35 -0600 |
+2026-12-27 12:33 -0600 | `J65-RevO-P03-RevP-P06-Sleeve-PLA-Kate.gcode` | 7cac0354f56c58b8817cffa3c8b6a1f250c1832c3a4b46d43d48f20e67bc6f35 | Sliced | - | 27m 40s | 3.38 g | - |
 <!-- end standalone fit jobs -->
