@@ -30,6 +30,9 @@ if args.inspection_cli is not None:
     if not args.inspection_cli.is_file():
         parser.error(f"Inspection CLI does not exist: {args.inspection_cli}")
 inspection_cli = args.inspection_cli.resolve() if args.inspection_cli is not None else cli
+if args.encoder:
+    from tools.encoder import preflight, build
+    version = preflight(cli)
 mode_name = "release" if args.release else "cad" if args.cad_only else "preview"
 for run_id in range(1, 10000):
     revision = NEXT_REVISION if args.encoder else REVISION
@@ -64,6 +67,7 @@ for part in sources(slotted=args.encoder):
 if args.encoder:
     import json
     from cad.make import assembly
+    (out/"solidcraft-cli.log").write_text(version+"\n", encoding="utf8")
     (out/"cad/J65.json").write_text(json.dumps(dict(commands=assembly(slotted=True))), encoding="utf8")
 else:
     run(py, root/"cad/make.py")
@@ -71,7 +75,6 @@ if not (args.release or args.cad_only):
     run(cli, "run", "cad/J65.json", "--script-relative", "--save", model, "--quiet")
     run(py, root/"check.py", "--review", "--model", model, *(["--encoder"] if args.encoder else []))
     if args.encoder:
-        from tools.encoder import build
         build(out)
     completed_preview(root, out)
     sys.exit()

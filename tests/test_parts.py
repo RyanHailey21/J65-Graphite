@@ -10,7 +10,7 @@ from tools.parts import INDEX, MODEL, document, inventory, placements, sources, 
 
 class Parts(unittest.TestCase):
     def test_encoder_preview(self):
-        from tools.encoder import harness, layout, COLORS
+        from tools.encoder import harness, layout, COLORS, station, ROWS, PITCH
         sealed = assembly()
         preview = assembly(slotted=True)
         changed = [(a, b) for a, b in zip(sealed, preview, strict=True) if a != b]
@@ -28,13 +28,60 @@ class Parts(unittest.TestCase):
         ]
         commands, _ = harness(layout(), LIBRARY/(SLOTTED_P03+".sc"), bodies)
         routes = [c["params"] for c in commands if c["command"] == "route.create"]
-        self.assertEqual(len(routes), 8)
+        self.assertEqual(len(routes), 10)
+        inserts = [c["params"]["name"] for c in commands if c["command"] == "component.insert_design"]
+        self.assertEqual(Counter(inserts), {"Controller rail": 2, "Harness eye": 2, "MKS-V32-PLUS": 1})
+        sockets = [c["params"] for c in commands if c["command"] == "solid.box"
+                   and c["params"]["body_name"].endswith(" socket")]
+        self.assertEqual(len(sockets), 10)
+        self.assertTrue(all(c["length"] == c["height"] == PITCH for c in sockets))
         self.assertEqual({c["name"] for c in routes}, {f"J{i} {s}" for i in (1, 2) for s in COLORS})
         for route in routes:
             anchors = route["anchors"]
             self.assertTrue(all(a["occurrence"] == "GROUND:1" for a in anchors))
             self.assertAlmostEqual(abs(anchors[0]["point"][1]), 186.14)
-            self.assertEqual(abs(anchors[-1]["point"][1]), 16)
+            joint, signal = route["name"].split()
+            end = anchors[-1]["point"]
+            if signal == "DIR":
+                self.assertAlmostEqual(abs(end[1]), 199.14)
+                continue
+            xyz = station(int(joint[-1]), ROWS[signal])
+            for v, local, origin in zip(end, xyz, (-160, 0, 150), strict=True):
+                self.assertAlmostEqual(v, origin+local)
+            self.assertTrue(all(a["radius"] == 10 for a in anchors[1:-1]))
+        self.assertIn(LIBRARY/(SLOTTED_P03+".sc"), sources(slotted=True))
+        self.assertNotIn(LIBRARY/(PRINTED["P03"]+".sc"), sources(slotted=True))
+
+    def test_encoder_guards(self):
+        from tools.encoder import check_fit, check_cli, wire_table, verify_interference
+        params = dict(headerPitch=13.2, slotAcross=4.2, slotAlong=11.4, mountDia=2.55, mountPitch=17)
+        self.assertEqual(check_fit(params), 13.2)
+        for key, value in [("headerPitch", 21), ("slotAlong", 12.3), ("slotAlong", 10),
+                           ("slotAcross", 3), ("mountDia", 3.2), ("mountPitch", 16)]:
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                check_fit({**params, key: value})
+        ids = [dict(id=k) for k in ("route.create", "route.body", "route.check", "inspect.interference")]
+        check_cli("solidcraft-cli 0.75.0", ids)
+        for version, commands in [("0.75.0", ids[:-1]), ("0.66.0", ids)]:
+            with self.assertRaises(SystemExit):
+                check_cli(version, commands)
+        with self.assertRaises(ValueError):
+            verify_interference([{}]*41, 138)
+        sample = dict(rounded=dict(samples=[dict(result="fits")], length=dict(max_mm=449.53, swing_mm=0)))
+        row, = wire_table(["J1 GND"], [sample], 1)
+        self.assertEqual(row[3:], [30, 28, 478, 22.47])
+        with self.assertRaises(ValueError):
+            wire_table(["J1 GND"], [sample], 14)
+
+    def test_encoder_argument_guards(self):
+        from tools.arc import ROOT
+        import subprocess
+        import sys
+        for args in [[], ["--review"], ["--model", "cad/J65.sc"]]:
+            proc = subprocess.run([sys.executable, ROOT/"check.py", "--encoder", *args],
+                                  capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 2)
+            self.assertIn("--encoder requires --review --model", proc.stderr)
 
     def test_unit_inventory(self):
         self.assertEqual(inventory(), INDEX.read_text(encoding="utf8"))
@@ -75,7 +122,7 @@ class Parts(unittest.TestCase):
 
     def test_encoder_mount(self):
         from cad.drive import LIBRARY
-        for name, diameter in [(PRINTED["P03"], "2.55 mm"), ("Encoder-AS5600", "3.2 mm")]:
+        for name, diameter in [(PRINTED["P03"], "2.55 mm"), (SLOTTED_P03, "2.55 mm"), ("Encoder-AS5600", "3.2 mm")]:
             model = document(LIBRARY / (name + ".sc"))
             params = {p["name"]: p["expr"] for p in model["params"]}
             self.assertEqual(params["mountPitch"], "17 mm")

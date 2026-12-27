@@ -4,7 +4,7 @@
 
 [Print the one-page wiring card](../docs/wiring/stage1.pdf)
 
-For the [Rev N preview](../docs/wiring/README.md), dry-fit the supplied headers
+For the [Rev O preview](../docs/wiring/README.md), dry-fit the supplied headers
 through the slotted P03 and reuse the same four female-to-female leads.
 Test one AS5600 at a time. The original Rev M P03 has no header slots.
 

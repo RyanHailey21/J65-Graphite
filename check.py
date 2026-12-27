@@ -64,18 +64,24 @@ if args.review:
     with tempfile.TemporaryDirectory() as tmp:
         result = pathlib.Path(tmp)/"review.json"
         subprocess.run([cli, "run", "-", "--in", model.resolve(), "--results", "--json-out", result],
-                       input=json.dumps(dict(commands=[inspect, *poses])), cwd=tmp,
+                       input=json.dumps(dict(commands=[inspect, *(commands if args.encoder else poses)])), cwd=tmp,
                        text=True, stdout=subprocess.DEVNULL, check=True)
         doc, *frames = json.loads(result.read_text(encoding="utf-8"))
     issues = [f for f in doc["timeline"] if f.get("error") or f.get("warning")]
     require(not issues, str(issues))
     require(len(doc["bodies"]) == drive.body_count, "unexpected body count")
+    if args.encoder:
+        from tools.encoder import verify_interference
+        frames = verify_interference(frames, drive.body_count)
     require(len(frames) == len(poses), "incomplete replay")
     expected = list(linked_placements(slotted=args.encoder))
     for i, frame in enumerate(frames):
         check_pose(frame, i, drive, placements=expected)
     print(f"PASS  {model.name}  {len(doc['bodies'])} bodies, 41 poses, {drive.ratio}:1, {drive.eccentricity:.2f} mm orbit in {perf_counter()-start:.2f}s")
-    print("Motion only. No interference, print or release checks.")
+    if args.encoder:
+        print("Actuator motion and interference only. No print or release checks.")
+    else:
+        print("Motion only. No interference, print or release checks.")
     sys.exit()
 with tempfile.TemporaryDirectory() as tmp:
     d = pathlib.Path(tmp)

@@ -1,31 +1,46 @@
-"""Stage the Rev N P03 and fixed shoulder jumper routes. No changes to the sealed arm."""
+"""Stage reinforced P03, the controller fit model and fixed shoulder jumper routes."""
 import csv
 import json
 import math
+import re
+import subprocess
 
 from cad.arm import command
 from cad.drive import NEXT_REVISION, NEXT_CHANGE, SLOTTED_P03, mesh_name
+from Library.Arm.Prototypes.electronics import (
+    PITCH, SOCKET, EYE, RAIL, ROWS, supports, controller, station,
+)
 from tools.arc import ROOT, run, review
 from tools.parts import document
-from tools.printed_arm import REV, configure, layout, assemble, require_clear, sweep
+from tools.printed_arm import (
+    REV, DECK, layout, assemble, require_clear, sweep, make_structure, fabricate,
+    build_grip, candidate_names, inspect_cli, compare_saved,
+)
 from tools.solidcraft_cli import solidcraft_cli
 
-# Assumed fit envelopes, mm. Controller is a reservation, not a PCB footprint.
-PITCH = 2.54
 OD = 1.6
-SOCKET = 14
 SERVICE = 30
-COLORS = {"VCC": "#cf3f31", "GND": "#333842", "SDA": "#227cd2", "SCL": "#ffbc29"}
+COLORS = {"VCC": "#cf3f31", "GND": "#333842", "SDA": "#227cd2", "SCL": "#ffbc29",
+          "DIR": "#a670cf"}
+
+
+def check_fit(params):
+    pitch = params["headerPitch"]
+    width, length = params["slotAcross"], params["slotAlong"]
+    wall = (params["mountPitch"] - length - max(3, params["mountDia"]))/2
+    if (width < 2.65 + 1 or length < 3*PITCH + 2.65 + 1 or wall < 1.3-1e-6
+            or pitch-width < 1.3 or (pitch+width)/2 > 14.5-1.3
+            or (pitch+2.65)/2 > 23/2 or params["mountDia"] <= 0):
+        raise ValueError("Check jumper clearance, board width or P03 wall")
+    return pitch
 
 
 def harness(data, mount, bodies):
     """All anchors are fixed. No motor, servo or moving-joint harness is represented."""
-    params = {p["name"]: float(p["expr"].removesuffix(" mm")) for p in document(mount)["params"]
-              if p["name"] in ("headerPitch", "slotAcross", "slotAlong", "mountPitch", "mountDia")}
-    pitch = params["headerPitch"]
-    if (params["slotAcross"] < 3.5 or params["slotAlong"] < 4*PITCH + 1
-            or (params["mountPitch"]-params["slotAlong"]-params["mountDia"])/2 < 1):
-        raise ValueError("Check jumper clearance or P03 pilot wall")
+    pitch = check_fit({p["name"]: float(p["expr"].removesuffix(" mm"))
+                       for p in document(mount)["params"]
+                       if p["name"] in ("headerPitch", "slotAcross", "slotAlong",
+                                        "mountPitch", "mountDia")})
     sx, _, sz = data["poses"]["STOW"]["frames"]["UPPER"][3::4]
     deck = data["axes"]["DECK_Z"]
     commands, parts = [], []
@@ -36,8 +51,19 @@ def harness(data, mount, bodies):
                                  length=sizes[0], width=sizes[1], height=sizes[2], operation="new_body"),
                          command("appearance.assign", bodies=[name], color=color)])
 
-    block("Controller reservation", [sx, 0, deck+25], [50, 40, 18], "#247779")
+    def insert(name, position, **options):
+        commands.append(command("component.insert_design", name=name, parent="GROUND",
+                                path=f"../Library/{name}.sc", translate=position, reuse=True, **options))
+
+    insert("MKS-V32-PLUS", [sx, 0, deck+30])
     for i, sign in enumerate((-1, 1), 1):
+        insert(RAIL, [sx, sign*14.5, deck+5.5], axis=[0, 0, 1], angle=f"{90*(1-sign)} deg")
+        insert(EYE, [sx+66, sign*52-3, deck+5.5])
+        block(f"Rail {i} seat", [sx, sign*17, deck+29.75], [54, 5, .5], "#aa9667")
+        for offset in (-23, 23):
+            block(f"Rail {i} pad {offset}", [sx+offset, sign*32, deck+5.25], [8, 4, .5], "#aa9667")
+        block(f"Eye {i} pad", [sx+70.5, sign*52, deck+5.25], [9, 6, .5], "#aa9667")
+
         def bounds(name):
             box, = [b["bbox"] for b in bodies if b["name"].split(" (")[0] == name
                     and sign*b["center_of_mass"][1] > 0]
@@ -58,16 +84,30 @@ def harness(data, mount, bodies):
                     continue
                 name = f"J{i} {signal}"
                 exit_y = back+PITCH+SOCKET
-                block(name+" socket", [x, sign*(exit_y-SOCKET/2), z], [2.5, SOCKET, 2.5], "#282e37")
-                # Four separate heights under the housing, then around the forward shoulder edge.
-                lane = {2: 0, 1: 1, -1: 2, -2: 3}[round(2*dz/PITCH)]
-                height = deck+19+2.54*lane
-                turn = exit_y + 17 + dz*1.5
-                points = [(x, exit_y, z), (x, turn, z), (x, turn, height),
-                          (x, 110, height), (sx+78, 110, height),
-                          (sx+78, 16, height), (sx+25, 16, height)]
+                block(name+" socket", [x, sign*(exit_y-SOCKET/2), z], [PITCH, SOCKET, PITCH], "#282e37")
+                start = (x, exit_y, z)
+                if signal == "DIR":
+                    # Conditional short pigtail to the surface of the ground lead.
+                    points = [start, (x, exit_y+13, z),
+                              (sx-pitch/2+5, exit_y+13, sz-sign*PITCH),
+                              (sx-pitch/2+OD/2, exit_y+13, sz-sign*PITCH)]
+                else:
+                    # Bow out for service length, pass through the eye at |y|=52,
+                    # then fan into opposite banks of the provisional header.
+                    lane = {2: 0, 1: 1, -1: 2, -2: 3}[round(2*dz/PITCH)]
+                    height = deck+19+PITCH*lane
+                    turn = exit_y+17+dz*1.5+SERVICE/2
+                    row_index = ROWS[signal]
+                    tx, ty, tz = station(i, row_index)
+                    order = sorted(ROWS.values(), reverse=sign > 0).index(row_index)
+                    bend = sx+73+order*3
+                    points = [start, (x, turn, z), (x, turn, height), (x, 110, height),
+                              (bend, 110, height), (bend, 46, height),
+                              (bend, 24, deck+30+tz), (bend, sign*ty, deck+30+tz),
+                              (sx+tx, sign*ty, deck+30+tz)]
                 anchors = [dict(occurrence="GROUND:1", point=[a, sign*b, c],
-                                **(dict(round=True, radius=10) if 0 < k < len(points)-1 else {}))
+                                **(dict(round=True, radius=5 if signal == "DIR" else 10)
+                                   if 0 < k < len(points)-1 else {}))
                            for k, (a,b,c) in enumerate(points)]
                 parts.append(name)
                 commands.extend([command("route.create", name=name, anchors=anchors, od=OD),
@@ -77,51 +117,152 @@ def harness(data, mount, bodies):
 
 
 def lengths(model, folder, poses):
-    """Use SolidCraft's filleted path lengths, not distances between anchors."""
     names = [f"J{i} {signal}" for i in (1, 2) for signal in COLORS]
     checks = [command("route.check", route=n, study="Inspection") for n in names]
     results = run(model.parent, checks, folder/"native-lengths.json", model)
-    rows = []
-    for name, result in zip(names, results, strict=True):
-        path = result["rounded"]
-        if (len(path["samples"]) != len(poses) or path["length"]["swing_mm"] > .001
-                or any(s["result"] != "fits" for s in path["samples"])):
-            raise ValueError(f"Review route {name}")
-        length = path["length"]["max_mm"]
-        rows.append([*name.split(), round(length, 2), SERVICE, math.ceil(length+SERVICE)])
+    rows = wire_table(names, results, len(poses))
     with (folder/"jumpers.csv").open("w", newline="") as stream:
         writer = csv.writer(stream)
-        writer.writerow(["Drive", "Lead", "Route_mm", "Allowance_mm", "Free_wire_mm"])
+        writer.writerow(["Drive", "Lead", "Free_path_mm", "Included_service_mm", "Socket_mm",
+                         "Min_end_to_end_mm", "Unused_on_500_mm"])
         writer.writerows(rows)
     print(rows, flush=True)
 
 
+def wire_table(names, results, poses):
+    """Service bows are already part of the measured curves. DIR ends at a splice."""
+    rows = []
+    for name, result in zip(names, results, strict=True):
+        path = result["rounded"]
+        length = path["length"]["max_mm"]
+        if (len(path["samples"]) != poses or not 0 <= path["length"]["swing_mm"] <= .001
+                or not math.isfinite(length) or length <= 0
+                or any(s["result"] != "fits" for s in path["samples"])):
+            raise ValueError(f"Review route {name}")
+        local = name.endswith(" DIR")
+        sockets = SOCKET if local else 2*SOCKET
+        total = length+sockets
+        rows.append([*name.split(), round(length, 2), 0 if local else SERVICE, sockets,
+                     math.ceil(total), "" if local else round(500-total, 2)])
+    return rows
+
+
+def verify_interference(results, count):
+    if len(results) != 2*41:
+        raise ValueError("Incomplete J65 motion and interference sweep")
+    for inspection in results[1::2]:
+        if inspection["checked"] != count:
+            raise ValueError("Incomplete actuator selection")
+        require_clear(inspection)
+    return results[::2]
+
+
+def check_cli(version, commands):
+    match = re.search(r"(\d+)\.(\d+)\.(\d+)", version)
+    required = {"route.create", "route.body", "route.check", "inspect.interference"}
+    if (not match or tuple(map(int, match.groups())) < (0, 75, 0)
+            or required - {c["id"] for c in commands}):
+        raise SystemExit("Encoder preview needs SolidCraft 0.75.0+ with routes and interference")
+
+
+MESH_CHECK = ["uv", "run", "--script", ROOT/"tools/check_stl.py"]
+
+
+def preflight(cli):
+    """Check installed tools and inputs before allocating the numbered stage."""
+    version = subprocess.check_output([cli, "--version"], text=True).strip()
+    check_cli(version, json.loads(subprocess.check_output([cli, "commands"])))
+    subprocess.run(MESH_CHECK, check=True)
+    from tools.parts import sources
+    for source in sources(slotted=True):
+        if not source.is_file():
+            raise FileNotFoundError(source)
+    print(version, flush=True)
+    return version
+
+
+def export_mesh(folder, source, name, filename, *, flat=False):
+    move = dict(axis=[1, 0, 0], angle="90 deg") if flat else dict(translate=[0, 0, 42.6])
+    target = folder/filename
+    report = run(folder, [command("solid.move", bodies=[name], **move),
+                          command("file.export", path=str(target), overwrite=True)],
+                 target.with_suffix(".json"), source, measure=True)
+    body, = report["bodies"]
+    if (report["body_count"] != 1 or not body["closed"] or body["name"] != name
+            or abs(body["bbox"]["min"][2]) > 1e-5):
+        raise ValueError(f"Check print orientation of {name}")
+    return target
+
+
+def stage_hardware(folder, mount):
+    meshes = [export_mesh(folder, mount, "P03 Rear sensor", mesh_name("P03"))]
+    board, names = controller()
+    for name, commands in {**supports(), "MKS-V32-PLUS": board}.items():
+        path = folder/"Library"/(name+".sc")
+        report = run(folder/"cad", commands, folder/(name+".json"), save=path, measure=True)
+        if not all(b["closed"] for b in report["bodies"]):
+            raise ValueError(name)
+        if name in (RAIL, EYE):
+            meshes.append(export_mesh(folder, path, name, name.replace(" ", "-")+".stl", flat=True))
+    subprocess.run([*MESH_CHECK, *meshes], check=True)
+    return len(names)+4  # two rails and two eyes
+
+
+def inspection(original, report, parts, linked_count):
+    old = {b["name"] for b in original["bodies"]}
+    current = [b["name"] for b in report["bodies"]]
+    new = [n for n in current if n not in old]
+    mounts = [n for n in current if n.startswith("P03 ")]
+    if (len(mounts) != 2 or len(new) != linked_count+len(parts)
+            or not set(parts).issubset(new) or not old.issubset(current)):
+        raise ValueError("Incomplete routed assembly")
+    return command("inspect.interference", bodies=candidate_names(original)+new+mounts,
+                   against="*", budget_s=240)
+
+
 def build(folder):
-    """Use the generated ARC-07 arm modules with a fresh linked Rev N actuator."""
+    """Regenerate every arm module here. Never consume an unkeyed or open arm stage."""
     print(NEXT_CHANGE, flush=True)
-    cache = ROOT / "build" / REV.lower() / "review"
-    if not (cache / "cad" / f"{REV}.sc").is_file():
-        raise SystemExit("Stage the arm first with python tools/printed_arm.py --cad-only")
     mount = folder/"Library"/(SLOTTED_P03+".sc")
-    run(folder, [command("solid.move", bodies=["P03 Rear sensor"], translate=[0, 0, 42.6]),
-                 command("file.export", path=str(folder/mesh_name("P03")), overwrite=True)],
-        folder/"export.json", mount)
+    linked_count = stage_hardware(folder, mount)
     data = layout()
-    configure(data)
-    base = assemble(folder, data, reuse_arm=cache)
-    commands, parts = harness(data, mount, json.loads((folder/"solids.json").read_bytes())["bodies"])
-    camera = dict(target=[-160, 0, 183], yaw=-1.05, pitch=.38, distance=910, fov=.53)
+    cli = solidcraft_cli()
+    make_structure(data, folder)
+    fabricate(folder, cli)
+    build_grip(data, folder, run)
+    base = assemble(folder, data, staged_drive=True)
+    route_arm(folder, base, data, mount, linked_count, cli)
+
+
+def check_pads(model, folder, parts):
+    # Probe a disposable copy in memory. The saved assembly has zero penetration.
+    pads = [name for name in parts if " pad" in name]
+    commands = [command("solid.move", bodies=pads, translate=[0, 0, -.1]),
+                command("inspect.interference", bodies=pads, against=[DECK])]
+    result = run(model.parent, commands, folder/"pad-contact.json", model)[-1]
+    area = {pair["a"] if pair["b"] == DECK else pair["b"]: pair["volume_mm3"]/.1
+            for pair in result["interferences"]}
+    if (len(pads) != 6 or result["count"] != len(pads)
+            or any(area.get(n, 0) < .9*(54 if n.startswith("Eye") else 32) for n in pads)):
+        raise ValueError(f"Check deck contact area (mm²): {area}")
+
+
+def route_arm(folder, base, data, mount, linked_count, cli):
+    original = json.loads((folder/"solids.json").read_bytes())
+    commands, parts = harness(data, mount, original["bodies"])
+    camera = dict(target=[-160, 0, 183], yaw=-1.05, pitch=.38, distance=959, fov=.53)
     commands += [command("view.save", name="Encoder jumpers", camera=camera),
+                 command("view.save", name="Controller", camera=dict(
+                     target=[-148, 0, 147], yaw=-1.3, pitch=.58, distance=320, fov=.53)),
                  command("view.set_home", camera=camera)]
     model = base.with_name(f"{REV}-Rev{NEXT_REVISION}.sc")
     report = run(base.parent, commands, folder/"harness.json", base, model, measure=True)
-    mounts = [b["name"] for b in report["bodies"] if b["name"].startswith("P03 ")]
-    if (len(mounts) != 2 or report["body_count"] != 536 + len(parts)
-            or not all(b["closed"] for b in report["bodies"])):
-        raise ValueError("Incomplete routed assembly")
-    check = command("inspect.interference", bodies=parts+mounts, against="*", budget_s=90)
-    require_clear(run(model.parent, [check], folder/"pilot.json", model)[0])
+    sample = inspect_cli(cli, model, [], folder/"reopened.json", True)
+    compare_saved(report, sample, original["body_count"]+len(parts)+linked_count)
+    check = inspection(original, report, parts, linked_count)
+    require_clear(inspect_cli(cli, model, [check], folder/"pilot.json")[0])
+    check_pads(model, folder, parts)
+    sweep(model, folder, data, cli, check)
     review(model, data, list(data["poses"]))
-    sweep(model, folder, data, solidcraft_cli(), check)
     lengths(model, folder, data["poses"])
     print(model, flush=True)

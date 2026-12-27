@@ -60,8 +60,8 @@ class Drive:
 REVISION = "M"
 CHANGE = "Split each ARC frame into self-supporting screw seats and six removable 15 mm sleeves."
 # Unsealed prototype. The released links, inventory and physical records stay on M.
-NEXT_REVISION = "N"
-NEXT_CHANGE = "Open two rear header slots in P03 for the V371 and route both shoulder encoders."
+NEXT_REVISION = "O"
+NEXT_CHANGE = "Reinforce P03 and retain both encoder harnesses at the central MKS controller."
 SLOTTED_P03 = f"J65-Rev{NEXT_REVISION}-P03-encoder-mount"
 ARC_PARTS = {"A01": "Shoulder-L", "A02": "Shoulder-R", "A03": "Sleeve"}
 ARC_SLEEVE_LENGTH = 15

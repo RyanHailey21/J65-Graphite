@@ -176,9 +176,9 @@ def prototype_commands(data):
     return assembly(data)
 
 
-def assemble(root, data, *, reuse_arm=None):
+def assemble(root, data, *, staged_drive=False):
     # A drive preview already contains its own J65 and linked actuator parts.
-    work = root / "cad" if reuse_arm else stage(ROOT / "cad/J65.sc", root).parent
+    work = root / "cad" if staged_drive else stage(ROOT / "cad/J65.sc", root).parent
     commands = prototype_commands(data)
     for path in {
         i["params"]["path"]
@@ -187,7 +187,7 @@ def assemble(root, data, *, reuse_arm=None):
     }:
         dest = work / path
         dest.parent.mkdir(parents=True, exist_ok=True)
-        if reuse_arm and dest == work / "J65.sc":
+        if staged_drive and dest == work / "J65.sc":
             continue
         if dest.stem.endswith("-fit") or dest.stem in (
             LEFT,
@@ -199,8 +199,6 @@ def assemble(root, data, *, reuse_arm=None):
             "Cable_Clip_Base_0",
             *CUSTOM,
         ):
-            if reuse_arm:
-                shutil.copyfile(reuse_arm / "cad" / path, dest)
             continue
         shutil.copyfile(ROOT / "cad" / path, dest)
     model = work / f"{REV}.sc"
@@ -299,21 +297,31 @@ def inspect_cli(cli, model, cmds, path, measure=False):
     return json.loads(path.read_bytes())
 
 
+def compare_saved(report, sample, count):
+    """Reject dropped links, shifted bodies or changes in the saved solid geometry."""
+    def values(result):
+        bodies = result["bodies"]
+        if (len(bodies) != count or result["body_count"] != count
+                or not all(b["closed"] for b in bodies)):
+            raise ValueError("Incomplete assembly")
+        return {
+            b["name"]: [*b["center_of_mass"], b["volume_mm3"],
+                        *b["bbox"]["min"], *b["bbox"]["max"]]
+            for b in bodies
+        }
+
+    a, b = values(report), values(sample)
+    if (len(a) != count or a.keys() != b.keys()
+            or any(not abs(x - y) <= 1e-5 for k in a for x, y in zip(a[k], b[k], strict=True))):
+        raise ValueError("Reopened assembly does not match")
+
+
 def check_setup(root, cli):
     model = root / f"cad/{REV}.sc"
     report = json.loads((root / "solids.json").read_bytes())
     sample = inspect_cli(cli, model, [], root / "reopened.json", True)
 
-    def vals(r):
-        return {b["name"]: [*b["center_of_mass"], b["volume_mm3"]] for b in r["bodies"]}
-
-    a, b = vals(report), vals(sample)
-    if (
-        len(a) != 536
-        or a.keys() != b.keys()
-        or max(abs(x - y) for k in a for x, y in zip(a[k], b[k])) > 1e-5
-    ):
-        raise ValueError("Reopened assembly does not match")
+    compare_saved(report, sample, 536)
     return command(
         "inspect.interference", bodies=candidate_names(report), against="*", budget_s=90
     )
@@ -332,7 +340,13 @@ def sweep(model, root, data, cli, check):
     results = inspect_cli(cli, model, cmds, root / "sweep.json")
     reports = [json.loads((root / "pilot.json").read_bytes())[0]]
     for i, n in enumerate(list(data["poses"])[1:]):
-        frame, solve, item = results[3 * i : 3 * i + 3]
+        group = slice(3 * i, 3 * i + 3)
+        frame, solve, item = results[group]
+        if item["budget_exceeded"] and not item["count"]:
+            # Repeat only the incomplete pose. Preserve both inspection receipts.
+            frame, solve, item = inspect_cli(
+                cli, model, cmds[group], root / f"repeat-{i+1}.json"
+            )
         if (
             frame["conflicts"]
             or frame["stopped_by_loop"]
@@ -352,6 +366,8 @@ def sweep(model, root, data, cli, check):
                 ],
             )
     for r in reports:
+        if r["checked"] != len(check["params"]["bodies"]):
+            raise ValueError("Incomplete arm selection")
         require_clear(r)
     print(
         f"{len(reports)} poses, {sum(r['pairs_candidate'] for r in reports)} candidate pairs clear"

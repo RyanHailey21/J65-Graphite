@@ -157,7 +157,7 @@ Neither monitors the cloud conversation.
 
 ## Controller selection
 
-See the [Rev N slotted P03 preview and wire lengths](docs/wiring/README.md).
+See the [Rev O slotted P03 preview and wire lengths](docs/wiring/README.md).
 Start with the [Stage 1 wiring card](docs/wiring/stage1.pdf) and
 [USB encoder check](Controller/README.md).
 

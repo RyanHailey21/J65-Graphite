@@ -1,64 +1,88 @@
-# Rev N · Slotted encoder mount
+# Rev O · Encoder mount and harness
 
-[Stage 1 wiring card](stage1.pdf) · [USB test](../../Controller/README.md) · [Native P03](../../Library/J65-RevN-P03-encoder-mount.sc)
+[Stage 1 wiring card](stage1.pdf) · [USB test](../../Controller/README.md) · [Native P03](../../Library/J65-RevO-P03-encoder-mount.sc)
 
-Use one V371 with the supplied 3- and 4-pin strips for both testing and
-installation. The collars sit against the PCB back inside the slots. Solder
-the short tails on the chip side and plug in individual female jumpers from
-the rear. The solid Rev M mount has no header clearance.
+**Stage 1 uses one ESP32 and one V371 on USB.** Leave the MKS, motor,
+battery and motor supply disconnected. Keep the same headers for installation.
+Rev M remains the sealed baseline. Its solid P03 cannot accept these headers.
 
 ![Header installation, rear jumper access and USB wiring](stage1.png)
 
-## Fit checks before soldering
+## Dry-fit before soldering
 
-- Dry-fit both strips, the board and sockets together. Confirm the board
-  seats flat, each socket engages fully and all four screws clear the pads.
-  Verify the chip faces the magnet and the nominal 1.5 mm gap through a
-  full hand turn. The 17 mm square is the screw pattern.
-- The photo estimate uses 13.2 mm between rows. Each 4.6 × 12.3 mm slot
-  clears a nominal 2.54 mm strip, with about 1 mm per side for offset.
-  The closest wall to a Ø2.55 pilot is 1.075 mm. Check it for splitting.
-  Adjust `headerPitch` in P03 if the actual spacing differs.
-- Wire one sensor for Stage 1. Check DIR separately as shown on the card.
-  A required local DIR ground link is additional to the four long leads.
+1. Put the plastic collars of the supplied 3- and 4-pin strips against the
+   PCB back. Seat both strips through P03. Fit every adjacent socket together.
+   Check the PCB lies flat and all four M3 × 6 heads clear pads and solder.
+2. Check the 17 mm mounting square and measure the header row spacing.
+   The photo estimate is 13.2 mm. Adjust `headerPitch` and rebuild if needed.
+   The 4.2 × 11.4 mm slots have 0.85 mm corner radii. The minimum nominal
+   ligament at an M3 thread increased from 0.85 to 1.30 mm. Check the tapped
+   PETG for splitting. Verify the chip faces the magnet and the nominal
+   1.5 mm gap through one hand turn.
+3. Use 2.54 mm pitch sockets. The slot allows a single 2.65 mm housing,
+   but two adjacent bodies wider than pitch may prevent seating. The model
+   includes 1.46 mm of socket entry into the plate.
+4. Follow the card for DIR. The purple pigtail models the optional return
+   to a local insulated GND splice. Leave it out if DIR is already grounded.
+   Verify any high or uncertain strap before linking.
 
-## Both shoulder drives
+## Fixed-base fit study
 
-![Native SolidCraft view of both encoder routes and the teal controller reservation](routes.png)
+![Both shoulder encoder routes in SolidCraft](routes.png)
 
-Use **four 500 mm female-to-female jumpers per drive**. Allow 30 mm of
-free wire beyond each modeled path for service. Check usable wire between
-the plastic sockets. Secure slack to the stationary frame away from moving
-parts. The routes assume fixed support and 10 mm bends.
+**The controller picture is for fit only.** The
+[published V3.2 outline](https://manuals.plus/m/ba1046b387fefa396c4a5dca8aa6f9754089695d0eadaed8ab048f37a4a23849)
+is 56.3 × 39.7 × 1.6 mm with four Ø3 holes. The PLUS hole centres, ESP32,
+component heights and 2 × 9 bank positions are estimates from the photos.
+Check the real board, solder tails, connector access and pin assignments
+before fitting. Never wire from the 3D colours. Both sensors use `0x36`.
+Simultaneous use requires separate I²C buses or a multiplexer.
 
-| Rounded path in mm | VCC | GND | SDA | SCL |
-| --- | ---: | ---: | ---: | ---: |
-| J1 | 378.5 | 406.4 | 385.6 | 372.9 |
-| J2 | 406.4 | 378.5 | 372.9 | 385.6 |
+![Controller fit, jumper exits, raised rails and cable eyes](controller.png)
 
-The eight routes run from the backs of assumed 14 mm socket housings to
-a provisional 50 × 40 × 18 mm controller envelope centered at
-(−160, 0, 145) mm on the fixed base. Final pin locations, support clips,
-solder joints and signal quality remain unverified. Both sensors use
-address `0x36`. Keep them on separate buses or a multiplexer for simultaneous
-use. Stage 1 tests one sensor only. Motor leads are outside this estimate.
+Print two identical PETG rails and two eyes. Mirror the rail positions by
+turning one 180° about Z. The feet face out across the deck opening.
+The preview uses 0.5 mm insulating mounting tape on the four 8 × 4 mm feet,
+two 54 × 5 mm seats and two 9 × 6 mm eye bases. Check for flat landings free
+of leads and solder joints. Adhesion and retention under load are untested.
 
-## Reproduce the preview
+Thread the jumpers individually through the eyes before connecting them.
+The eight paths below run **between socket backs**. Each includes a 30 mm
+service bow and 10 mm bend radii. The optional DIR leg uses a 5 mm radius.
 
-Run `python tools/printed_arm.py --cad-only` if the ARC-07 stage is missing
-or its source geometry changed. Run `python tools/rebuild.py --encoder`.
-Open `cad/ARC-07-RevN.sc` under the printed preview path. Keep its linked
-folders together. Check `jumpers.csv` and `P03-encoder-mount.stl` there.
-Rev M remains the sealed baseline. The STL under Print is the solid mount.
+| Free path (mm) | VCC | GND | SDA | SCL | Optional DIR |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| J1 | 410.2 | 449.5 | 399.4 | 394.3 | 25.3 |
+| J2 | 431.2 | 391.3 | 414.9 | 420.2 | 25.3 |
 
-SolidCraft 0.75.0 checked the 41 actuator poses and the two mounts,
-connector envelopes and routes against the arm at 14 poses. No overlaps
-were found in that selection. The separate full-arm STOW check timed out
-with overlap reports inside imported servo models. This is a fit prototype.
+A 500 mm end-to-end jumper with two 14 mm sockets has 472 mm free.
+Measure the flexible span. The longest path leaves just 22.5 mm spare.
+Shorter runs leave up to 80.7 mm. Secure excess on the fixed side and check
+the sweep by hand. Loose stock tails, splice insulation, sag, motor wiring
+and signal quality are outside the check. Allow extra length to terminate a
+DIR splice.
 
-At the Rev M P03 settings (PrusaSlicer 2.9.7, fit-shell, 0.28 mm, 4 walls,
-5% PETG), the extra slot perimeters raised the estimate from 4.89 to 4.94 g
-per mount. Time fell from 31:57 to 31:15. No new fastener sizes.
+## Rebuild and checks
+
+Run `python tools/rebuild.py --encoder` with SolidCraft ≥0.75.0 and uv.
+The command rebuilds ARC-07 from source and records the CLI version.
+Keep `cad/ARC-07-RevO.sc` beside the staged library in the reported folder.
+Use the **Encoder jumpers** and **Controller** views. The stage includes
+`jumpers.csv`, `P03-encoder-mount.stl`, `Controller-rail.stl` and
+`Harness-eye.stl`. These are prototype exports.
+
+SolidCraft 0.75.0 checked the standalone drive at 41 poses. The arm check
+compares all 616 solids after reopening and tests 58 arm bodies, both P03s
+and the 80 additions against the assembly at 14 poses. It checks deck
+contact separately. Imported servo internals remain outside that selection.
+Trimesh 5.2.6 checked the three exports for closure, bounds and volume.
+
+At the same PrusaSlicer 2.9.7 fit-shell settings (0.28 mm, four walls,
+5% PETG), the extra wall material takes P03 from 4.94 g and 31m15s in Rev N
+to 4.96 g and 32m18s. The shared rails and eyes add 9.76 g per arm.
+The drive fasteners are unchanged. Allow eight long jumpers, up to two
+local pigtails and eight pads cut from one tape specification. No new
+fastener sizes or verified pack prices.
 
 ## Rebuild the card
 
