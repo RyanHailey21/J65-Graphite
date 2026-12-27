@@ -17,8 +17,9 @@ Check supplied motors, sensors, magnets and servo horns before ordering.
 Steps 1–15 build the Rev M drives. Use the quantities marked **per drive**
 once for each shoulder. Step 13 shows both hubs together. Fit their M4
 retainers before closing the carriers. Reserve six M3 × 40 screws per
-drive for the frames in step 16. The `Quantity` column in `inventory.csv`
-already includes both builds. Rows marked **Built** reuse earlier parts.
+drive for the frames in step 16. **Built** rows in the PDF and offline reader
+reuse earlier parts. The inventory CSV omits those rows and its `Quantity`
+column already includes both builds.
 
 ARC-07 uses the saved [arm definitions](../../cad/arm.json), prototype
 placements and original ARC hardware records. Dimensions are design targets.

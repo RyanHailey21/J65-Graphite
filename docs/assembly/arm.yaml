@@ -8,12 +8,17 @@ drive:
   handoff: outputs
   resume: secure
   carrier: "Load/Carrier - Load/*-P09-*"
+  mount: Frame/Cover - Frame/M3x40-socket-head
+  output_races: [Load/Carrier - Load/Bearing-6005-inner, Frame/Cover - Frame/Bearing-6005-outer]
+  frame_faces: ["Frame/Case - Frame/*-P01-*", "Frame/Cover - Frame/*-P04-*"]
 hardware_notes: >-
   Check the servo boxes for horns. Verify the insert supplier’s pilot profile. The tapered 94180A331 is unconfirmed for the straight pockets. Totals include both drives. Check supplied parts before ordering.
 # Linked definition, sourcing route for this prototype, specification.
 # Stock descriptions also key the combined hardware list. Use the same
 # description for interchangeable hardware with different CAD names.
 catalog:
+  - [&left_screws GROUND/J1/Frame/Cover - Frame/M3x40-socket-head, Off-the-shelf, &frame_spec M3 × 40 socket head]
+  - [&right_screws GROUND/J2/Frame/Cover - Frame/M3x40-socket-head, Off-the-shelf, *frame_spec]
   - [Ribbed-deck, Printed, ARC-07 ribbed base]
   - [Shoulder L, Printed, Rev M · PETG · left]
   - [Shoulder R, Printed, Rev M · PETG · right]
@@ -105,19 +110,22 @@ steps:
     add:
       - [UPPER/J1_Output_Hub, 1, J1 output hub, [0, 18, 0]]
       - [CRANK/J2_Output_Hub_Journal, 1, J2 journal hub, [0, -18, 0]]
-      - [UPPER/BHCS_M4x8_hub_J1, 1, J1 hub retainer, [0, -125, 0]]
-      - [CRANK/BHCS_M4x8_hub_J2, 1, J2 hub retainer, [0, 125, 0]]
+      - [UPPER/BHCS_M4x8_hub_J1, 1, J1 hub retainer, [0, -72, 0]]
+      - [CRANK/BHCS_M4x8_hub_J2, 1, J2 hub retainer, [0, 72, 0]]
     do: Work on one drive at a time. With P09 loose, engage the hex and seat the journal in the Ø20.3 pilot. Start the M4 screw from the gearbox side through the Ø9 bore before closing.
     check: Seat both retainers now. Check that each hub clears its cover opening. The screws cannot be reached after assembly.
   - id: frames
     section: Base
     title: Register the shoulder frames
     show: [drives]
+    view: {target: [-160, 0, 215], yaw: 1.28, pitch: 0.29, distance: 650, fov: 0.62}
     add:
-      - [GROUND/Shoulder L, 1, A01 • left frame, [0, 34, 0]]
-      - [GROUND/Shoulder R, 1, A02 • right frame, [0, -34, 0]]
+      - [GROUND/Shoulder L, 1, A01 • left frame]
+      - [GROUND/Shoulder R, 1, A02 • right frame]
       - [GROUND/ARC sleeve, 12, A03 • 15 mm sleeve]
-    do: Face motors out. Use A01 on J1. Pass six reserved M3 × 40 screws per frame. Add one A03 per shank. Seat the frame on the Ø56 cover register. Start into P01 by hand.
+      - [*left_screws, 6, J1 frame screw, [0, 48, 0]]
+      - [*right_screws, 6, J2 frame screw, [0, -48, 0]]
+    do: Face motors out. Use A01 on J1 and A02 on J2. Pass six M3 × 40 screws through each frame. Add one A03 per shank. Seat the frame on the Ø56 cover register. Start into P01 by hand.
     check: Seat every sleeve between its boss and P04. Keep the 5 mm roller spacers out of this stack. Leave linkage access open.
   - id: deck
     section: Base
@@ -291,7 +299,7 @@ steps:
       - [LEVEL/CSK_M3x6_level_0, 4, Pitch mount screw, [0, 15, 0]]
       - [LEVEL/J3_Wrist_Servo_STS3215, 1, STS3215 • pitch, [0, -69, 0]]
       - [LEVEL/PAN_M2x12_J3_0, 4, Servo case screw, [0, -93, 0]]
-    do: Verify the same straight Ø4 × 4.5 deep pockets as step 1. Heat-set four inserts in the mount before fitting the plate. Seat the countersunk heads flush. Face the spline toward the shaft.
+    do: Verify straight Ø4 pockets, 4.5 mm deep, as on the ribbed deck. Heat-set four inserts in the mount before fitting the plate. Seat the countersunk heads flush. Face the spline toward the shaft.
     check: Keep the servo unpowered. Leave a slack loop in the lead so pitch motion cannot pull on the connector.
   - id: coupler
     section: Wrist

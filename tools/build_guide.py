@@ -132,17 +132,21 @@ def drive_inventory(rows):
     from collections import Counter
     from tools.parts import MODULES, INDEX, document
 
+    def origin(part):
+        # Moving parents can introduce roundoff at the same nominal seat.
+        return tuple(round(v, 5) for v in part["origin"])
+
     for file in MODULES:
         module = ROOT / "Library" / file
         a, b = [Path(link["path"]).name for link in document(module)["links"].values()]
         halves = [r for r in rows if Path(r["source"]).name in (a, b)]
         rows = [r for r in rows if Path(r["source"]).name not in (a, b)]
         left = [r for r in halves if Path(r["source"]).name == a]
-        right = {r["origin"]: r for r in halves if Path(r["source"]).name == b}
+        right = {origin(r): r for r in halves if Path(r["source"]).name == b}
         if len(left) != len(right) or len(halves) != 2 * len(right):
             raise ValueError(f"Unmatched halves of {file}")
         for first in left:
-            other = right.pop(first["origin"], None)
+            other = right.pop(origin(first), None)
             if not other:
                 raise ValueError(f"Unmatched halves of {file} at {first['origin']}")
             rows.append(dict(first, name=module.stem, source=str(module),
@@ -202,7 +206,20 @@ def hardware(pages):
 
 def plan(recipe, metadata):
     inventory_rows = inventory(metadata, recipe.get("modules", []))
+    if "drive" in recipe:
+        mounts = {name + "/" + recipe["drive"]["mount"] for name in recipe["modules"]}
+        inventory_rows.extend(p for p in inventory(metadata, []) if p["name"] in mounts)
     return plan_rows(recipe, inventory_rows)
+
+
+def validate_sections(steps):
+    sections = []
+    for step in steps:
+        section = step.get("section")
+        if section is not None and (not sections or section != sections[-1]):
+            if section in sections:
+                raise ValueError(f"{step['id']}: noncontiguous section {section}")
+            sections.append(section)
 
 
 def plan_rows(recipe, inventory_rows):
@@ -217,14 +234,9 @@ def plan_rows(recipe, inventory_rows):
     sourcing(recipe, inventory_rows)
     pages = []
     used = {}
-    sections = []
+    validate_sections(recipe["steps"])
     for step in recipe["steps"]:
         name = step["id"]
-        section = step.get("section")
-        if section is not None and (not sections or section != sections[-1]):
-            if section in sections:
-                raise ValueError(f"{name}: noncontiguous section {section}")
-            sections.append(section)
         if name in prior or name.casefold() == "cover" or not name.isidentifier():
             raise ValueError(f"Invalid or duplicate step id {name}")
         context = []
@@ -316,6 +328,8 @@ def scene(step, model, exploded):
     )
     for p in step["context"]:
         colors.update(dict.fromkeys(p["bodies"], CONTEXT))
+        if exploded and p.get("shift"):
+            moves.append({"occurrence": p["path"][-1], "translate": p["shift"]})
     for item in step["items"]:
         for p in item["parts"]:
             colors.update(dict.fromkeys(p["bodies"], NEW))
@@ -704,6 +718,20 @@ def publish(
     )
 
 
+def plan_drive(recipe, drive, units, pages):
+    """The installed frame screws are drive stock, illustrated on the arm."""
+    mount = recipe["drive"]["mount"]
+    fasteners = [r for r in units if r["name"] == mount]
+    for module in recipe["modules"]:
+        installed = [p for page in pages for item in page["items"] for p in item["parts"]
+                     if p["name"] == module + "/" + mount]
+        if not fasteners or len(installed) != len(fasteners):
+            raise ValueError(f"Check frame fastener count for {module}")
+        for screw in installed:
+            screw["source"] = fasteners[0]["source"]
+    return plan_rows(drive, [r for r in units if r["name"] != mount])
+
+
 def insert_drive(pages, recipe, metadata, drive_pages):
     """Pause the repeated drive sequence while the two different hubs are accessible."""
     config = recipe["drive"]
@@ -714,11 +742,25 @@ def insert_drive(pages, recipe, metadata, drive_pages):
     for name in recipe["modules"]:
         carrier, = [p for p in full if fnmatchcase(p["name"], name + "/" + config["carrier"])]
         hubs["context"].append(carrier)
+        for pattern in config["output_races"]:
+            pair = [p for p in full if p["name"] == name + "/" + pattern]
+            if len(pair) != 2:
+                raise ValueError(f"Expected two output races for {name}/{pattern}")
+            hubs["context"].extend(pair)
+    # Separate the mating faces without highlighting the identical rear screws.
+    frames, = [p for p in pages if p["id"] == "frames"]
+    faces = []
+    for module in frames["context"]:
+        for pattern in config["frame_faces"]:
+            face, = [p for p in full if fnmatchcase(p["name"], module["name"] + "/" + pattern)]
+            faces.append(dict(face, shift=[0, math.copysign(46, module["origin"][1]), 0]))
+    frames["context"] = faces
     for page in drive_pages:
         page["repeat"] = len(recipe["modules"])
     combined = pages[:index] + drive_pages[:split] + [hubs] + drive_pages[split:] + pages[index + 1:]
     if len({p["id"] for p in combined}) != len(combined):
         raise ValueError("Conflicting arm and drive step IDs")
+    validate_sections(combined)
     return combined
 
 
@@ -755,11 +797,12 @@ def build(
             raise ValueError("Restage the arm with the current J65 drive")
         guide = recipe_path.with_name(recipe["drive"]["recipe"])
         if watch_links:
-            watch_links([guide, ROOT / "cad/J65.sc", ROOT / "reports/Parts.csv"])
+            from tools.parts import LIBRARY, MODULES, INDEX
+            watch_links([guide, ROOT / "cad/J65.sc", INDEX, *(LIBRARY / m for m in MODULES)])
         folder = cache / "drive"
         folder.mkdir(exist_ok=True)
         rows = drive_inventory(inventory(inspect(drive, folder, watch_links), []))
-        drive_pages = plan_rows(yaml.safe_load(guide.read_text(encoding="utf-8")), rows)
+        drive_pages = plan_drive(recipe, yaml.safe_load(guide.read_bytes()), rows, pages)
         for page in drive_pages:
             page.update(model=drive, stamp=key(drive_hash, version, 2))
         pages = insert_drive(pages, recipe, metadata, drive_pages)

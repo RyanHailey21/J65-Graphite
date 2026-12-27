@@ -85,22 +85,19 @@ class BuildGuideTests(unittest.TestCase):
                 p = cmd["params"]
                 name = p["name"]
                 rows.append(dict(name=f"{p['parent']}/{name}", occurrence=name,
-                                 path=[len(rows)], definition=name, bodies=[]))
+                                 path=[len(rows)], definition=name, bodies=[],
+                                 origin=tuple(p.get("translate", (0, 0, 0)))))
         recipe = yaml.safe_load((guide.ASSETS / "arm.yaml").read_text(encoding="utf-8"))
         self.assertEqual(recipe["edition"], arm.REV)
-        pages = guide.plan_rows(recipe, rows)
+        pages = self.check_drive(recipe, rows, yaml)
         self.assertEqual(len(pages), 27)
-        self.check_drive(recipe, pages, yaml)
         for page in pages:
             self.assertTrue(page["title"].strip() and page["section"].strip())
-        recipe["steps"][-1]["id"] = recipe["steps"][0]["id"]
-        with self.assertRaisesRegex(ValueError, "duplicate step"):
-            guide.plan_rows(recipe, rows)
         for path in ("book.typ", "reader.html"):
             self.assertTrue((guide.ASSETS / path).read_text(encoding="utf-8").strip())
 
 
-    def check_drive(self, recipe, pages, yaml):
+    def check_drive(self, recipe, arm_rows, yaml):
         from collections import Counter
         from tools.parts import placements
 
@@ -115,19 +112,29 @@ class BuildGuideTests(unittest.TestCase):
         drive = yaml.safe_load((guide.ASSETS / recipe["drive"]["recipe"]).read_bytes())
         units = guide.drive_inventory(rows)
         self.assertEqual(len(units), 109 + 21)
-        steps = guide.plan_rows(drive, units)
-        carriers = [dict(name=name + "/Load/Carrier - Load/J65-RevL-P09-output-carrier")
-                    for name in recipe["modules"]]
-        with patch.object(guide, "inventory", return_value=carriers):
+        nested = [dict(p, name=module + "/" + p["name"], path=[i, *p["path"]])
+                  for i, module in enumerate(recipe["modules"]) for p in rows]
+        carriers = [p for p in nested if "-P09-" in p["name"]]
+        with patch.object(guide, "inventory", side_effect=[arm_rows.copy(), nested, nested]):
+            pages = guide.plan(recipe, None)
+            steps = guide.plan_drive(recipe, drive, units, pages)
             book = guide.insert_drive(pages, recipe, None, steps)
         ids = [p["id"] for p in book]
         self.assertEqual(len(book), 41)
         order = ["lower", "eccentric", "track", "carrier", "outputs", "secure", "close", "frames"]
         self.assertEqual([i for i in ids if i in order], order)
-        self.assertEqual(book[ids.index("outputs")]["context"], carriers)
-        stock = guide.hardware(steps)
-        self.assertEqual(sum(row["qty"] for row in stock), 218)
-        self.assertEqual(len(stock), 12)
+        loose = book[ids.index("outputs")]["context"]
+        self.assertEqual([p for p in loose if "-P09-" in p["name"]], carriers)
+        self.assertEqual(sum("Bearing-6005-" in p["name"] for p in loose), 8)
+        stock = guide.hardware(book)
+        self.assertEqual(sum(row["qty"] for row in stock), 340)
+        self.assertEqual(len(stock), 43)
+        self.assertEqual(next(r["steps"] for r in stock if r["spec"] == "M3 × 40 socket head"), "6, 16")
+        self.assertEqual(next(r["steps"] for r in stock if r["spec"].startswith("6005ZZ")), "5, 8, 12")
+        self.assertEqual(len(book[ids.index("close")]["items"]), 1)
+        self.assertEqual(len(book[ids.index("frames")]["items"]), 5)
+        self.assertEqual(len(book[ids.index("frames")]["context"]), 4)
+        self.assertNotIn("as step 1", book[ids.index("pitch")]["do"])
         totals = {row["spec"].split(" · ")[0]: row["qty"] for row in stock}
         self.assertEqual(totals["6005ZZ"], 8)
         self.assertEqual(totals["Ø3 × 25 steel dowel"], 122)
@@ -137,6 +144,18 @@ class BuildGuideTests(unittest.TestCase):
         self.assertEqual(len(commands[1]["params"]["moves"]), 4)
         with self.assertRaisesRegex(ValueError, "Unmatched halves"):
             guide.drive_inventory(rows[:-1])
+        rows[-1]["origin"] = (1e-15, 0, 62)
+        self.assertEqual(len(guide.drive_inventory(rows)), 130)
+        rows[-1]["origin"] = (0.01, 0, 62)
+        with self.assertRaisesRegex(ValueError, "Unmatched halves"):
+            guide.drive_inventory(rows)
+        with self.assertRaisesRegex(ValueError, "noncontiguous section"):
+            guide.validate_sections([book[0], book[-1], book[1]])
+        recipe["steps"][-1]["id"] = recipe["steps"][0]["id"]
+        with patch.object(guide, "inventory", side_effect=[arm_rows.copy(), nested]):
+            with self.assertRaisesRegex(ValueError, "duplicate step"):
+                guide.plan(recipe, None)
+        return pages
 
     def test_catalog_separates_prints_and_combines_stock_across_steps(self):
         spec = recipe()

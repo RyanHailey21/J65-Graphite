@@ -124,7 +124,7 @@
   }
   let end = 113 + stock.len() * 14
   hr(0, end, 468, t: 0.8pt)
-  if book.notes != "" {
+  if index == book.hardware.len() - 1 and book.notes != "" {
     pos(0, end + 14, block(width: width, text(size: 10pt)[#heading("Before ordering.") #book.notes]))
   }
 }

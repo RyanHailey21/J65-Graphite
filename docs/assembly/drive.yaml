@@ -132,12 +132,12 @@ steps:
     add:
       - ["*/J65-*-P09-*", 1, P09 · output carrier]
       - ["Bearing-6005ZZ@*:[34]", 2, Output bearing, [0, 0, 24]]
-    do: Check both bearings on the output journal. Keep P09 loose and the rear access bore clear. Match one carrier to the J1 upper arm and the other to the J2 crank.
+    do: Seat both 6005ZZ bearings on the output journal. Keep P09 loose and the rear access bore clear. Match one carrier to the J1 upper arm and the other to the J2 crank.
     check: Use two full-size 6005ZZ bearings per output. Leave both covers off until the hub screws have been fitted.
   - id: secure
     section: Cycloidal drives
     title: Secure the output carrier
-    show: [rollers.A, rollers.B, disc.A, carrier.A]
+    show: [rollers.A, rollers.B, disc.A, carrier]
     add:
       - ["*/M3x20-socket-head", 6, Carrier screw, [0, 0, 27]]
     do: With the hub retained, seat P09 over all six axle ends. Check that all six columns touch. Test the printed pilots on scrap first, then start the six screws in opposing pairs.
@@ -148,6 +148,5 @@ steps:
     show: [case.A, track, carrier]
     add:
       - ["*/J65-*-P04-*", 1, P04 · front cover, [0, 0, 46]]
-      - [Frame/Cover - Frame/M3x40-socket-head, 6, Reserve for frame, [0, 0, 84]]
-    do: Fit both output bearings. Match the raised boss to the larger cover recess. Lower P04 straight over the pins and bearings. Keep the six screws aside until the frame is in place.
+    do: Confirm both output bearings are seated. Match the raised boss to the larger cover recess. Lower P04 straight over the pins and bearings. Leave the frame screws out.
     check: The faces must meet by hand. Never pull the cover down with screws. Keep it supported until the frame secures it.
