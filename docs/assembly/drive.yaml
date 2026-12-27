@@ -1,0 +1,153 @@
+# Rev M. Quantities and axial displacements describe one upright drive.
+catalog:
+  - [J65-RevK-P01-pin-housing, Printed, Rev K · 61 blind sockets]
+  - [J65-RevG-P02-motor-cradle, Printed, Rev G · three outer bosses]
+  - [J65-RevH-P03-encoder-mount, Printed, Rev H · Ø2.55 pilots]
+  - [J65-RevK-P04-front-cover, Printed, Rev K · keyed recess]
+  - [J65-RevG-P06-magnet-boss, Printed, Rev G · motor shaft]
+  - [J65-RevI-P07-eccentric, Printed, Rev I · 0.6 offset]
+  - [J65-RevI-P08-cycloidal-disc, Printed, Rev I · 60 lobes]
+  - [J65-RevL-P09-output-carrier, Printed, Rev L · 17.2 hex socket]
+  - [J65-RevG-P11-axle-bridge, Printed, Rev G · six axle seats]
+  - [J65-RevJ-P12-roller-spacer, Printed, Rev J · Ø5.25 ID × 7 OD × 5]
+  - [Motor-5010-360KV, Off-the-shelf, 5010 · 360 KV · three-phase BLDC, check stock]
+  - [Encoder-AS5600, Off-the-shelf, AS5600 · 23 square · 17 hole pitch, check stock]
+  - [Magnet-6x2.5, Off-the-shelf, Ø6 × 2.5 · diametric]
+  - [Bearing-6005ZZ, Off-the-shelf, 6005ZZ · 25 × 47 × 12]
+  - [Bearing-625ZZ, Off-the-shelf, 625ZZ · 5 × 16 × 5]
+  - [Dowel-3x25, Off-the-shelf, Ø3 × 25 steel dowel]
+  - [Dowel-5x25, Off-the-shelf, Ø5 × 25 steel dowel]
+  - [Frame/Sensor - Frame/M3x6-socket-head, Off-the-shelf, &six M3 × 6 socket head]
+  - [Frame/Motor - Frame/M3x6-socket-head, Off-the-shelf, *six]
+  - [M3x8-socket-head, Off-the-shelf, M3 × 8 socket head]
+  - [M3x16-socket-head, Off-the-shelf, M3 × 16 socket head]
+  - [M3x20-socket-head, Off-the-shelf, M3 × 20 socket head]
+  - [M3x40-socket-head, Off-the-shelf, M3 × 40 socket head]
+steps:
+  - id: motor
+    section: Cycloidal drives
+    title: Mount the motor in its cradle
+    view: {target: [0, 0, -12], yaw: -0.5, pitch: -0.37, distance: 230, fov: 0.60}
+    add:
+      - ["*/J65-*-P02-*", 1, P02 · motor cradle]
+      - [Motor-5010-360KV, 1, Outrunner, [0, 0, 32]]
+      - [Frame/Motor - Frame/M3x6-socket-head, 4, Motor screw, [0, 0, -32]]
+    do: Keep power disconnected. Build one stack for J1 and one for J2. Seat the fixed end of the motor in P02. Start all four short screws from the rear and tighten evenly.
+    check: The bell must turn freely. Check screw clearance to the windings. Leave the three outer bosses open.
+  - id: magnet
+    section: Cycloidal drives
+    title: Center the rear magnet
+    view: {target: [0, 0, -34], yaw: -0.5, pitch: -0.48, distance: 160, fov: 0.60}
+    show: [motor.B]
+    add:
+      - ["*/J65-*-P06-*", 1, P06 · magnet boss, [0, 0, -12]]
+      - ["*/Magnet-6x2.5", 1, Encoder magnet, [0, 0, -25]]
+    do: Fit P06 on the rear shaft. Center the magnet in its pocket with the flat face toward the encoder. The magnet and boss turn with the shaft.
+    check: Turn the bell by hand. Stop if the boss rubs or the magnet shifts, wobbles or comes loose.
+  - id: encoder
+    section: Cycloidal drives
+    title: Fit the motor encoder
+    add:
+      - ["*/J65-*-P03-*", 1, P03 · sensor mount]
+      - ["*/Encoder-AS5600", 1, Motor encoder, [0, 0, 14]]
+      - [Frame/Sensor - Frame/M3x6-socket-head, 4, Board screw, [0, 0, 28]]
+    do: Verify four Ø3.2 holes on a 17 mm square and clearance for Ø5.5 heads. Tap the plastic pilots M3 × 0.5. Face the chip toward the magnet and seat the screws lightly. No inserts.
+    check: Board fit is provisional. Do not drill the PCB. Check copper and solder clearance on both sides and screw projection behind P03.
+  - id: sensor
+    section: Cycloidal drives
+    title: Set the sensor gap
+    view: {target: [0, 0, -30], yaw: -0.45, pitch: -0.72, distance: 190, fov: 0.60}
+    show: [motor.A, magnet, encoder.A, encoder.B]
+    add:
+      - ["*/M3x16-socket-head", 2, Mount screw, [0, 0, -18]]
+    do: Bring the sensor mount to the back of P02. Center the chip on the magnet and secure the two outer ears. Keep the wires clear of the bell.
+    check: Check the nominal 1.5 mm chip gap through a full hand turn. There is one AS5600 per drive.
+  - id: case
+    section: Cycloidal drives
+    title: Seat the crank bearing
+    add:
+      - ["*/J65-*-P01-*", 1, P01 · pin housing]
+      - ["Bearing-6005ZZ@*:1", 1, Crank bearing, [0, 0, 58]]
+    do: Remove support debris. Test each blind socket with a loose Ø3 pin, then remove it. Dry-fit the empty keyed cover and lift it off. Seat the crank bearing squarely in P01.
+    check: Confirm the bearing is retained and turns smoothly. Keep all 61 track pins out until the disc and crank are in place.
+  - id: cradle
+    section: Cycloidal drives
+    title: Join the housing and motor
+    view: {target: [0, 0, -8], yaw: -0.42, pitch: -0.55, distance: 335, fov: 0.60}
+    show: [motor.A, motor.B, case]
+    add:
+      - [Frame/Motor - Frame/M3x40-socket-head, 3, Cradle screw, [0, 0, -30]]
+    do: Align P02 under P01. Start the three long screws from the motor side into the housing. Set the other six long screws aside for the shoulder frame.
+    check: Check that P02 sits flat and the bell still turns freely. Leave a clear path for the motor leads.
+  - id: rollers
+    section: Cycloidal drives
+    title: Stack the six output rollers
+    spread: 2
+    add:
+      - ["*/J65-*-P11-*", 1, P11 · axle bridge]
+      - ["*/Dowel-5x25", 6, Output axle, [0, 0, 10]]
+      - ["*/J65-*-P12-*", 12, P12 · roller spacer, [0, 0, 27]]
+      - ["*/Bearing-625ZZ", 6, Roller bearing, [0, 0, 37]]
+    do: Seat six axles in P11. On each axle slide on one P12, one 625ZZ and a second P12. Use the short 5 mm spacers here. The 15 mm sleeves belong on the frames.
+    check: Each spacer must contact only the inner ring. Remove any brim and check that all six outer rings spin freely.
+  - id: disc
+    section: Cycloidal drives
+    title: Fit the disc bearing
+    view: {target: [0, 0, 13], yaw: -0.58, pitch: -0.48, distance: 225, fov: 0.60}
+    add:
+      - ["*/J65-*-P08-*", 1, P08 · cycloidal disc]
+      - ["Bearing-6005ZZ@*:2", 1, Disc bearing, [0, 0, -32]]
+    do: Find the Ø47 pocket on the motor face of P08. Seat the bearing squarely against the internal shoulder. Keep this pocket facing P11 during installation.
+    check: The bearing face sits 2 mm below the pocket entrance. Confirm retention and free rotation before lowering the disc.
+  - id: lower
+    section: Cycloidal drives
+    title: Lower the bridge and disc
+    show: [case.A]
+    move:
+      - [rollers, Roller stack, P11 with six loaded axles, [0, 0, 51]]
+      - [disc, Disc assembly, P08 with seated bearing, [0, 0, 94]]
+    do: Lower P08 over the six rollers with the bearing pocket toward P11. Support both pieces together and lower them straight through the center of the housing from the cover side.
+    check: Keep the disc above the lower socket ring. Leave the pin track empty so the disc can shift sideways.
+  - id: eccentric
+    section: Cycloidal drives
+    title: Engage the eccentric journal
+    show: [rollers.A, rollers.D, disc]
+    add:
+      - ["*/J65-*-P07-*", 1, P07 · eccentric, [0, 0, 45]]
+      - ["*/M3x8-socket-head", 4, Crank screw, [0, 0, 112]]
+    do: From the cover side, slide P07 through the disc toward the crank bearing. Shift the disc sideways to engage the offset journal. Align all four motor holes before starting the screws.
+    check: Housing hidden for clarity. Turn the bell slowly by hand. The disc center must orbit without the journal lifting or binding.
+  - id: track
+    section: Cycloidal drives
+    title: Fill the pin track
+    show: [case.A, disc.A, eccentric.A]
+    add:
+      - ["*/Dowel-3x25", 61, Track pin, [0, 0, 36]]
+    do: Align the disc with the empty track. Slide each Ø3 pin down from the open cover side until it bottoms in its blind socket. Work around the full ring.
+    check: Count 61 pins. Each should project 3.3 mm above the split face. Reseat any pin that tips inward or stands high.
+  - id: carrier
+    section: Cycloidal drives
+    title: Prepare the loose carriers
+    spread: 0.65
+    add:
+      - ["*/J65-*-P09-*", 1, P09 · output carrier]
+      - ["Bearing-6005ZZ@*:[34]", 2, Output bearing, [0, 0, 24]]
+    do: Check both bearings on the output journal. Keep P09 loose and the rear access bore clear. Match one carrier to the J1 upper arm and the other to the J2 crank.
+    check: Use two full-size 6005ZZ bearings per output. Leave both covers off until the hub screws have been fitted.
+  - id: secure
+    section: Cycloidal drives
+    title: Secure the output carrier
+    show: [rollers.A, rollers.B, disc.A, carrier.A]
+    add:
+      - ["*/M3x20-socket-head", 6, Carrier screw, [0, 0, 27]]
+    do: With the hub retained, seat P09 over all six axle ends. Check that all six columns touch. Test the printed pilots on scrap first, then start the six screws in opposing pairs.
+    check: Nominal roller endplay is 0.4 mm. Turn by hand and check for shield rub, axle movement and rocking.
+  - id: close
+    section: Cycloidal drives
+    title: Align the keyed cover
+    show: [case.A, track, carrier]
+    add:
+      - ["*/J65-*-P04-*", 1, P04 · front cover, [0, 0, 46]]
+      - [Frame/Cover - Frame/M3x40-socket-head, 6, Reserve for frame, [0, 0, 84]]
+    do: Fit both output bearings. Match the raised boss to the larger cover recess. Lower P04 straight over the pins and bearings. Keep the six screws aside until the frame is in place.
+    check: The faces must meet by hand. Never pull the cover down with screws. Keep it supported until the frame secures it.

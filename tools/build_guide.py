@@ -110,6 +110,7 @@ def inventory(metadata, modules):
                         "path": path,
                         "name": name,
                         "occurrence": occ["name"],
+                        "origin": tuple(occ["transform"][-1][:3]) if "transform" in occ else (0, 0, 0),
                         "bodies": part["bodies"],
                         "definition": part["id"],
                         "source": files.get(part["id"]),
@@ -124,6 +125,33 @@ def inventory(metadata, modules):
     if not found or set(modules) - {p["name"] for p in found}:
         raise ValueError("Empty assembly or missing module")
     return found
+
+
+def drive_inventory(rows):
+    """Join split moving bodies into physical units using the library links."""
+    from collections import Counter
+    from tools.parts import MODULES, INDEX, document
+
+    for file in MODULES:
+        module = ROOT / "Library" / file
+        a, b = [Path(link["path"]).name for link in document(module)["links"].values()]
+        halves = [r for r in rows if Path(r["source"]).name in (a, b)]
+        rows = [r for r in rows if Path(r["source"]).name not in (a, b)]
+        left = [r for r in halves if Path(r["source"]).name == a]
+        right = {r["origin"]: r for r in halves if Path(r["source"]).name == b}
+        if len(left) != len(right) or len(halves) != 2 * len(right):
+            raise ValueError(f"Unmatched halves of {file}")
+        for first in left:
+            other = right.pop(first["origin"], None)
+            if not other:
+                raise ValueError(f"Unmatched halves of {file} at {first['origin']}")
+            rows.append(dict(first, name=module.stem, source=str(module),
+                             mate=other["path"], bodies=first["bodies"] + other["bodies"]))
+    with INDEX.open(encoding="utf-8-sig") as f:
+        expected = {r["SolidCraft file"]: int(r["Qty per joint"]) for r in csv.DictReader(f)}
+    if Counter(Path(r["source"]).name for r in rows) != expected:
+        raise ValueError("Drive does not match the per-joint parts register")
+    return rows
 
 
 def sourcing(recipe, placements):
@@ -163,7 +191,7 @@ def hardware(pages):
             if item["route"] == STOCK:
                 spec = " · ".join(filter(None, (item["spec"], item["note"])))
                 row = totals.setdefault(spec, {"spec": spec, "qty": 0, "steps": []})
-                row["qty"] += len(item["parts"])
+                row["qty"] += len(item["parts"]) * page.get("repeat", 1)
                 if step not in row["steps"]:
                     row["steps"].append(step)
     return [
@@ -178,10 +206,17 @@ def plan(recipe, metadata):
 
 
 def plan_rows(recipe, inventory_rows):
+    prior = {}
+    if "drive" in recipe:
+        modules = recipe["modules"]
+        drives = [p for p in inventory_rows if p["name"] in modules]
+        if sorted(p["name"] for p in drives) != sorted(modules):
+            raise ValueError("Missing or repeated shoulder drive")
+        prior["drives"] = [dict(key="A", parts=drives)]
+        inventory_rows = [p for p in inventory_rows if p["name"] not in modules]
     sourcing(recipe, inventory_rows)
     pages = []
     used = {}
-    prior = {}
     sections = []
     for step in recipe["steps"]:
         name = step["id"]
@@ -203,7 +238,7 @@ def plan_rows(recipe, inventory_rows):
                 raise ValueError(f"{name}: unknown row {ref}")
             context.extend(p for row in subset for p in row["parts"])
         items = []
-        for index, (selector, qty, label, *delta) in enumerate(step["add"]):
+        for index, (selector, qty, label, *delta) in enumerate(step.get("add", [])):
             if len(delta) > 1 or (
                 delta
                 and (len(delta[0]) != 3 or not all(math.isfinite(x) for x in delta[0]))
@@ -244,6 +279,12 @@ def plan_rows(recipe, inventory_rows):
                     "shift": delta[0] if delta else None,
                 }
             )
+        for group, label, spec, shift in step.get("move", []):
+            if group not in prior or len(shift) != 3 or not all(map(math.isfinite, shift)):
+                raise ValueError(f"{name}: invalid subassembly move {group}")
+            parts = [p for row in prior[group] for p in row["parts"]]
+            items.append(dict(key=chr(65 + len(items)), label=label, spec=spec,
+                              route="Built", parts=parts, shift=shift))
         if not 1 <= len(items) <= 7 or not step["do"] or not step["check"]:
             raise ValueError(f"{name}: need 1–7 rows, operations and a fit check")
         old = {b for p in context for b in p["bodies"]}
@@ -270,7 +311,7 @@ def scene(step, model, exploded):
             "browser.visibility",
             visible=True,
             isolate=True,
-            paths=[p["path"] for p in parts],
+            paths=[path for p in parts for path in paths(p)],
         )
     )
     for p in step["context"]:
@@ -279,7 +320,11 @@ def scene(step, model, exploded):
         for p in item["parts"]:
             colors.update(dict.fromkeys(p["bodies"], NEW))
             if exploded and item["shift"]:
-                moves.append({"occurrence": p["path"][-1], "translate": item["shift"]})
+                shift = list(item["shift"])
+                if step.get("spread"):
+                    shift[2] += step["spread"] * (p["origin"][2] - min(
+                        part["origin"][2] for part in item["parts"]))
+                moves.extend({"occurrence": path[-1], "translate": shift} for path in paths(p))
     if moves:
         cmds.extend(
             [
@@ -288,6 +333,10 @@ def scene(step, model, exploded):
             ]
         )
     return model, cmds, colors, step.get("view", "iso")
+
+
+def paths(part):
+    return [part["path"], part["mate"]] if "mate" in part else [part["path"]]
 
 
 def detail(step):
@@ -416,8 +465,8 @@ def drawing(cache, shot, width, height, items=(), anchors=()):
             if not record.get("pixel"):
                 continue
             if not any(
-                record["occurrence"][: len(p["path"])] == p["path"]
-                for p in item["parts"]
+                record["occurrence"][: len(path)] == path
+                for p in item["parts"] for path in paths(p)
             ):
                 continue
             x, y = record["pixel"]
@@ -517,6 +566,8 @@ def publish(
                     "Part number",
                     "CAD material",
                     "Occurrence paths",
+                    "Units illustrated",
+                    "Repeat",
                 ]
             )
             for num, (step, (hero, anchors, inset)) in enumerate(
@@ -532,30 +583,35 @@ def publish(
                 for item in step["items"]:
                     parts = item["parts"]
                     ref = item["key"]
-                    source = parts[0]["source"]
+                    moved = item["route"] == "Built"
+                    source = None if moved else parts[0]["source"]
                     rows.append(
                         {
                             "letter": ref,
                             "label": item["label"],
                             "route": item["route"],
                             "spec": item["spec"],
-                            "qty": len(parts),
+                            "qty": 1 if moved else len(parts),
                             "image": thumbs[source]["file"] + ".svg" if source else "",
                         }
                     )
+                    if moved:
+                        continue  # Existing subassembly. Its pieces were already counted.
                     writer.writerow(
                         [
                             num,
                             ref,
                             item["label"],
-                            len(parts),
+                            len(parts) * step.get("repeat", 1),
                             item["route"],
                             item["spec"],
                             item["note"],
                             step["add"][len(rows) - 1][0],
                             ", ".join(sorted({p["number"] for p in parts})),
                             ", ".join(sorted({p["material"] for p in parts})),
-                            "; ".join("/".join(map(str, p["path"])) for p in parts),
+                            "; ".join("/".join(map(str, path)) for p in parts for path in paths(p)),
+                            len(parts),
+                            step.get("repeat", 1),
                         ]
                     )
                 bundle["pages"].append(
@@ -563,6 +619,7 @@ def publish(
                         "id": name,
                         "title": step["title"],
                         "section": step["section"],
+                        "repeat": step.get("repeat", 1),
                         "body": step["do"],
                         "check": step["check"],
                         "parts": rows,
@@ -647,6 +704,24 @@ def publish(
     )
 
 
+def insert_drive(pages, recipe, metadata, drive_pages):
+    """Pause the repeated drive sequence while the two different hubs are accessible."""
+    config = recipe["drive"]
+    index, = [i for i, p in enumerate(pages) if p["id"] == config["handoff"]]
+    split, = [i for i, p in enumerate(drive_pages) if p["id"] == config["resume"]]
+    hubs = pages[index]
+    full = inventory(metadata, [])
+    for name in recipe["modules"]:
+        carrier, = [p for p in full if fnmatchcase(p["name"], name + "/" + config["carrier"])]
+        hubs["context"].append(carrier)
+    for page in drive_pages:
+        page["repeat"] = len(recipe["modules"])
+    combined = pages[:index] + drive_pages[:split] + [hubs] + drive_pages[split:] + pages[index + 1:]
+    if len({p["id"] for p in combined}) != len(combined):
+        raise ValueError("Conflicting arm and drive step IDs")
+    return combined
+
+
 def build(
     model,
     recipe_path,
@@ -671,9 +746,27 @@ def build(
     metadata = inspect(model, cache, watch_links)
     pages = plan(recipe, metadata)
     stamp = key(model_hash, version, 2)
+    if "drive" in recipe:
+        models = {Path(p["source"]) for p in inventory(metadata, recipe["modules"])
+                  if p["name"] in recipe["modules"]}
+        drive, = models
+        drive_hash = digest(drive)
+        if drive_hash != digest(ROOT / "cad/J65.sc"):
+            raise ValueError("Restage the arm with the current J65 drive")
+        guide = recipe_path.with_name(recipe["drive"]["recipe"])
+        if watch_links:
+            watch_links([guide, ROOT / "cad/J65.sc", ROOT / "reports/Parts.csv"])
+        folder = cache / "drive"
+        folder.mkdir(exist_ok=True)
+        rows = drive_inventory(inventory(inspect(drive, folder, watch_links), []))
+        drive_pages = plan_rows(yaml.safe_load(guide.read_text(encoding="utf-8")), rows)
+        for page in drive_pages:
+            page.update(model=drive, stamp=key(drive_hash, version, 2))
+        pages = insert_drive(pages, recipe, metadata, drive_pages)
     cover = snapshot(cache, "cover", (model, [], {}, recipe.get("view", "iso")), stamp)
     with ThreadPoolExecutor(workers) as pool:
-        views = list(pool.map(lambda page: render(page, model, cache, stamp), pages))
+        views = list(pool.map(lambda page: render(
+            page, page.get("model", model), cache, page.get("stamp", stamp)), pages))
         sources = {
             item["parts"][0]["source"] for page in pages for item in page["items"]
         } - {None}
@@ -684,7 +777,7 @@ def build(
                 strict=True,
             )
         )
-    if digest(model) != model_hash:
+    if digest(model) != model_hash or ("drive" in recipe and digest(drive) != drive_hash):
         raise ValueError("Model changed during build. Retry.")
     publish(
         recipe,
@@ -715,7 +808,7 @@ def watch_build(run_build, files):
 
     def watch_links(paths):
         nonlocal links
-        links = tuple(paths)
+        links = tuple(dict.fromkeys((*links, *paths)))
         for path in links:
             if path not in before:
                 before[path] = file_stamp(path)

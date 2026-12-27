@@ -1,6 +1,6 @@
 # Illustrated assembly guides
 
-Download the [ARC-07 guide](https://github.com/RyanHailey21/J65-Graphite/releases/tag/arc-07-guide-v1)
+Download the [ARC-07 guide](https://github.com/RyanHailey21/J65-Graphite/releases/tag/arc-07-guide-v2)
 or build it locally. Open `guide.html` for keyboard navigation, zoom and local check marks.
 Share `build/guide/guide.zip`. It contains the reader, PDF, step inventory,
 hardware totals and `guide.json` with CAD label points, versions and model hash.
@@ -11,14 +11,20 @@ Keep the render cache private.
 Each step identifies printed parts, off-the-shelf hardware, prebuilt kits,
 custom-fabricated parts and PETG fit prints. The latter substitute for metal
 or carbon parts on the [ARC-01 plate](../../tools/arm_plate.py) for unloaded
-checks only. Use the final page or `hardware.csv` for installed totals.
-Exclude hardware inside Rev M drives. Check for supplied servo horns first.
+checks only. The hardware appendix and `hardware.csv` include both drives.
+Check supplied motors, sensors, magnets and servo horns before ordering.
+
+Steps 1–15 build the Rev M drives. Use the quantities marked **per drive**
+once for each shoulder. Step 13 shows both hubs together. Fit their M4
+retainers before closing the carriers. Reserve six M3 × 40 screws per
+drive for the frames in step 16. The `Quantity` column in `inventory.csv`
+already includes both builds. Rows marked **Built** reuse earlier parts.
 
 ARC-07 uses the saved [arm definitions](../../cad/arm.json), prototype
 placements and original ARC hardware records. Dimensions are design targets.
 The model uses 19 mm tie mounts, 6704ZZ roll support and PA2 × 12 servo
 case screws. Confirm the servo variant and fasteners against your hardware.
-Steps 1 and 17 share ten M3 heat-set inserts. The straight Ø4 mm pockets
+The deck and pitch mount share ten M3 heat-set inserts. The straight Ø4 mm pockets
 are 4.5 mm deep. [McMaster's 94180A331](https://www.mcmaster.com/products/threaded-inserts/specifications-met~astm-standard/)
 specifies an 8° taper and a maximum hole diameter of 0.199 in. Verify a
 compatible insert before purchase or installation.
@@ -53,18 +59,23 @@ for the component tree, link paths and BOM. This cache can contain absolute path
   `Off-the-shelf`, `Custom` and `Kit`. Identical hardware specifications and notes
   merge across steps. Reuse YAML anchors for interchangeable items. Review
   this mapping when dimensions change under an existing name.
-- `modules` names purchased or prebuilt assemblies counted once per placement.
-  J1 and J2 include the frame screws. Follow [Rev M](../../Print/README.md)
-  for drive internals. Each split printed link is a kit of two halves and one
-  sleeve. Counts describe CAD placements, not loose pieces or purchase packs.
+- `modules` names prebuilt assemblies. ARC's `drive` block expands J1 and J2
+  with [drive.yaml](drive.yaml) using the linked J65 model. The builder pairs
+  motor components and bearing races by origin and checks each drive against
+  [Parts.csv](../../reports/Parts.csv). Keep the order aligned with the
+  [Rev M checks](../../Print/README.md#assembly-checks-with-power-isolated).
+  `handoff` inserts the arm hub step immediately before `resume`.
+  Split printed links count as kits of two halves and a sleeve.
 - Each step has a unique `id`, `section`, short `title`, `do`, `check` and
-  one to seven `add` rows. Keep sections contiguous. Each row contains a
+  one to seven `add` or `move` rows. Keep sections contiguous. Each `add` contains a
   component definition path, expected quantity, display name and optional
   exploded displacement in world millimeters. Quote wildcards. Use one
   definition per row for an accurate thumbnail. Counts come from placements.
   To select a particular instance, append its occurrence name (`End/Bolt@Bolt:2`).
   SolidCraft colors by body name. Keep other copies of the highlighted
-  definition out of the same step's installed context.
+  definition out of the same step's installed context. A `move` references
+  a completed step, label, description and displacement without adding stock.
+  `spread` adds axial separation proportional to the original Z spacing.
 - `show` references earlier step IDs or individual rows such as `deck.A`.
   `view` accepts a saved view or native camera object. A `detail` uses the
   first row's linked part, local body names and a local camera for a close-up.

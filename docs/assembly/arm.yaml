@@ -1,16 +1,19 @@
 title: ARC printed arm
 edition: ARC-07
 subtitle: Mechanical assembly • Rev M shoulder drives
-scope: Start with two Rev M drive kits. Support the arm and keep power disconnected. Printed substitutes are for unloaded fit checks only. Dimensions are in millimeters.
+scope: Build both Rev M drives first. Keep power disconnected and support the arm. Fit prints are for unloaded checks only. Dimensions are in millimeters.
 modules: [GROUND/J1, GROUND/J2]
+drive:
+  recipe: drive.yaml
+  handoff: outputs
+  resume: secure
+  carrier: "Load/Carrier - Load/*-P09-*"
 hardware_notes: >-
-  Check the servo boxes for horns. Verify the insert supplier’s pilot profile. The tapered 94180A331 is unconfirmed for the straight pockets. Drive kit hardware is counted separately.
+  Check the servo boxes for horns. Verify the insert supplier’s pilot profile. The tapered 94180A331 is unconfirmed for the straight pockets. Totals include both drives. Check supplied parts before ordering.
 # Linked definition, sourcing route for this prototype, specification.
 # Stock descriptions also key the combined hardware list. Use the same
 # description for interchangeable hardware with different CAD names.
 catalog:
-  - [J1, Kit, Rev M drive with six M3 × 40 screws]
-  - [J2, Kit, Rev M drive with six M3 × 40 screws]
   - [Ribbed-deck, Printed, ARC-07 ribbed base]
   - [Shoulder L, Printed, Rev M · PETG · left]
   - [Shoulder R, Printed, Rev M · PETG · right]
@@ -96,6 +99,26 @@ catalog:
   - [Servo_Horn_STS_disc, Off-the-shelf, *horn, *included]
   - [Torsion_Spring_Open, Off-the-shelf, RH torsion spring · 90° · 9271K56, Ø12.67 OD · Ø1.5 wire]
 steps:
+  - id: outputs
+    section: Cycloidal drives
+    title: Capture the two output hubs
+    add:
+      - [UPPER/J1_Output_Hub, 1, J1 output hub, [0, 18, 0]]
+      - [CRANK/J2_Output_Hub_Journal, 1, J2 journal hub, [0, -18, 0]]
+      - [UPPER/BHCS_M4x8_hub_J1, 1, J1 hub retainer, [0, -125, 0]]
+      - [CRANK/BHCS_M4x8_hub_J2, 1, J2 hub retainer, [0, 125, 0]]
+    do: Work on one drive at a time. With P09 loose, engage the hex and seat the journal in the Ø20.3 pilot. Start the M4 screw from the gearbox side through the Ø9 bore before closing.
+    check: Seat both retainers now. Check that each hub clears its cover opening. The screws cannot be reached after assembly.
+  - id: frames
+    section: Base
+    title: Register the shoulder frames
+    show: [drives]
+    add:
+      - [GROUND/Shoulder L, 1, A01 • left frame, [0, 34, 0]]
+      - [GROUND/Shoulder R, 1, A02 • right frame, [0, -34, 0]]
+      - [GROUND/ARC sleeve, 12, A03 • 15 mm sleeve]
+    do: Face motors out. Use A01 on J1. Pass six reserved M3 × 40 screws per frame. Add one A03 per shank. Seat the frame on the Ø56 cover register. Start into P01 by hand.
+    check: Seat every sleeve between its boss and P04. Keep the 5 mm roller spacers out of this stack. Leave linkage access open.
   - id: deck
     section: Base
     title: Prepare the ribbed deck
@@ -105,28 +128,6 @@ steps:
       - [GROUND/Cable_Clip_Base_0, 2, Cable clip, [0, 0, 32]]
     do: Set the ribs up. Verify the brass insert fits a straight Ø4 × 4.5 deep pocket before heat-setting three on each side. Place both tie mounts on the central strip.
     check: Confirm the supplier’s hole profile first. All six inserts must sit flush with clear threads. Leave both feet clear.
-  - id: outputs
-    section: Base
-    title: Capture the two output hubs
-    add:
-      - [GROUND/J1, 1, J1 drive kit]
-      - [GROUND/J2, 1, J2 drive kit]
-      - [UPPER/J1_Output_Hub, 1, J1 output hub, [0, 32, 0]]
-      - [CRANK/J2_Output_Hub_Journal, 1, J2 journal hub, [0, -32, 0]]
-      - [UPPER/BHCS_M4x8_hub_J1, 1, J1 hub retainer, [0, -125, 0]]
-      - [CRANK/BHCS_M4x8_hub_J2, 1, J2 hub retainer, [0, 125, 0]]
-    do: Work on one drive at a time. With P09 loose, engage the hex and seat the journal in the Ø20.3 pilot. Start the M4 screw from the gearbox side through the Ø9 bore before closing.
-    check: Both motor ends face out. Fit the output bearings before closing P04. The retainers are buried after assembly.
-  - id: frames
-    section: Base
-    title: Register the shoulder frames
-    show: [outputs.A, outputs.B]
-    add:
-      - [GROUND/Shoulder L, 1, A01 • left frame, [0, 34, 0]]
-      - [GROUND/Shoulder R, 1, A02 • right frame, [0, -34, 0]]
-      - [GROUND/ARC sleeve, 12, A03 • 15 mm sleeve]
-    do: Use A01 on J1. Pass six M3 × 40 screws from each drive kit through its frame and slide one A03 over each shank. Seat the frame on the Ø56 cover register. Start into P01 by hand.
-    check: Seat every sleeve between its boss and P04. Keep the 5 mm roller spacers out of this stack. Leave linkage access open.
   - id: foot
     section: Base
     title: Locate both feet
@@ -163,7 +164,7 @@ steps:
   - id: bearings
     section: Upper arm
     title: Seat the rail bearings
-    show: [rails, outputs.C]
+    show: [rails, outputs.A]
     add:
       - [UPPER/Brg_6700_Elbow_UA_L, 2, 6700 elbow bearing, [0, -22, 0]]
       - [UPPER/Brg_6701_Shoulder_UA_R, 1, 6701 shoulder bearing, [0, 36, 0]]
@@ -174,7 +175,7 @@ steps:
   - id: crank
     section: Upper arm
     title: Pair the crank plates
-    show: [outputs.D]
+    show: [outputs.B]
     add:
       - [CRANK/Crank_L, 1, Left crank, [0, -27, 0]]
       - [CRANK/Crank_R, 1, Right crank, [0, 27, 0]]

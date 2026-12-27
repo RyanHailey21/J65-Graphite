@@ -42,7 +42,7 @@
 #pos(150, 507, box(width: 72pt, align(right, heading("Steps"))))
 #hr(0, 522, 222)
 #for (i, part) in sections.enumerate() {
-  let y = 531 + i * 18
+  let y = 531 + i * 16
   let first = book.pages.position(p => p.section == part)
   let total = book.pages.filter(p => p.section == part).len()
   pos(0, y, part)
@@ -50,17 +50,17 @@
     str(first + 1) + "–" + str(first + total)
   })))
 }
-#hr(0, 527 + sections.len() * 18, 222, t: 0.8pt)
+#hr(0, 527 + sections.len() * 16, 222, t: 0.8pt)
 #pos(254, 507, heading("Reading the figures"))
 #pos(254, 532, [#swatch(orange) #h(3pt) Parts to add])
 #pos(254, 552, [#swatch(rgb("adbfce")) #h(3pt) Installed parts])
 #pos(254, 576, block(width: 214pt, text(size: 10pt)[
-  Each letter marks one example. Quantities cover the full step. A *fit print* substitutes for the specified material. *Custom* parts require fabrication.
+  Letters mark one example. #if book.pages.any(p => p.repeat > 1) [Use *per drive* quantities once for J1 and again for J2. ]A *fit print* is a substitute. Fabricate *custom* parts.
   #if book.hardware.len() > 0 { [See p. #(count + 2) for hardware totals.] }
 ]))
 #for (i, p) in book.pages.enumerate() {
   pagebreak()
-  running(p.section)
+  running(if p.repeat > 1 { p.section + " · quantities per drive · build " + str(p.repeat) } else { p.section })
   title([#text(fill: blue)[Step #(i+1).] #p.title])
 
   // The SVG and its label anchors share the same 532 by 315 coordinate system.
@@ -77,7 +77,7 @@
   pos(0, 398, heading("Ref."))
   pos(59, 398, heading("Component / specification"))
   pos(222, 398, heading("Source"))
-  pos(269, 398, box(width: 33pt, align(right, heading("Qty."))))
+  pos(269, 398, box(width: 33pt, align(right, heading(if p.repeat > 1 { "Each" } else { "Qty." }))))
   hr(0, 414, 302)
   for (k, part) in p.parts.enumerate() {
     let y = 415 + (k + 0.5) * pitch
