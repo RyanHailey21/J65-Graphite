@@ -2,6 +2,10 @@
 
 ## Stage 1 · USB encoder check
 
+[Print the one-page wiring card](../docs/wiring/stage1.pdf)
+
+![ESP32 and AS5600 V371 pin locations, four jumpers and conditional DIR ground link](../docs/wiring/stage1.png)
+
 The default PlatformIO target `stage1` builds only `src/stage1.cpp` for a
 classic ESP32 with the LOLIN32 Lite profile. Confirm the actual ESP32 board
 and flash size before uploading. No motor code or SimpleFOC is linked.
@@ -14,11 +18,13 @@ and motor supply. Wire with USB unplugged, then power from USB alone.
 | GND | G |
 | SDA | 19 |
 | SCL | 18 |
-| DIR | G for increasing clockwise counts viewed from the chip face |
+| DIR | Ground for increasing clockwise counts viewed from the chip face |
 | OUT, GPO | Leave open |
 
-Use the printed labels. Check that DIR is not strapped high before grounding
-it. The I²C pull-ups must go to 3.3 V. See the [AS5600 datasheet](https://www.mouser.com/pdfdocs/AMS_AS5600_Datasheet_EN.PDF).
+Match the printed labels on your boards. If DIR is floating, link it to GND.
+Skip the link if already grounded. If tied high or unknown, stop and verify
+before wiring DIR. The I²C pull-ups must go to 3.3 V.
+See the [AS5600 datasheet](https://www.mouser.com/pdfdocs/AMS_AS5600_Datasheet_EN.PDF).
 
 1. Build without uploading with `pio run -d Controller -e stage1`. After
    a separately authorized flash, open serial at 115200 baud with newline.

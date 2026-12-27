@@ -23,7 +23,9 @@ versions when validating a build. Keep evidence, hashes and approval gates.
 
 ## Start here
 
-- Read README.md and docs/README.txt. Run `python check.py -q` before and
+- Prefer existing software, standard file formats and maintained packages.
+  Check what is already available before adding custom tools or services.
+- Read README.md and docs/README.md. Run `python check.py -q` before and
   after edits. Use the existing engineering commands in README.md.
 - Use `python check.py --controller` for compile checks and
   `python check.py --controller-isolated` for disposable toolchain trials.
@@ -107,7 +109,7 @@ tools/migration is only for reproducing the original import.
 ## Revision control
 
 At each design handoff, review the per-joint metrics from `python check.py`.
-Follow the per-joint requirements in docs/README.txt.
+Follow the per-joint requirements in docs/README.md.
 Keep one active design. Preserve part IDs. Keep earlier geometry in Git history.
 For physical changes to the actuator or its mounts, use the next sequential
 revision and a specific change in cad/drive.py. Edit actuator parts in
@@ -115,7 +117,7 @@ Library/ and actuator placements in cad/make.py. Stage the actuator with
 `python tools/rebuild.py` and check its saved kinematics with `python check.py --review`.
 Before promoting an actuator release, run the full release command in README.md
 and inspect its outputs.
-Follow docs/README.txt for sealing and evidence. Never transfer physical results
+Follow docs/README.md for sealing and evidence. Never transfer physical results
 to changed geometry. Record only observed results with their build and source.
 Tie prototype material assignments to the build record. Keep the PETG design
 target and document which properties are estimates before using them in analysis.

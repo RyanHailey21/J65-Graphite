@@ -1,0 +1,38 @@
+metadata:
+  title: J65 Stage 1
+  description: USB-powered encoder test
+
+options:
+  fontname: Arial
+  color_mode: full
+  bgcolor: WH
+
+connectors:
+  ESP32:
+    type: ESP32
+    show_name: false
+    show_pincount: false
+    bgcolor_title: "#E3EDF3"
+    pins: ["3V", "G", 19, 18]
+    pinlabels: [3.3 V, Ground, SDA, SCL]
+  AS5600:
+    type: AS5600 V371
+    show_name: false
+    show_pincount: false
+    bgcolor_title: "#E3EDF3"
+    pins: [VCC, GND, SDA, SCL]
+    pinlabels: [3.3 V, Ground, Data, Clock]
+
+cables:
+  W1:
+    category: bundle
+    show_name: false
+    show_wirecount: false
+    colors: [RD, BK, BU, YE]
+    wirelabels: [Power, Ground, SDA, SCL]
+
+connections:
+  -
+    - ESP32: ["3V", "G", 19, 18]
+    - W1: [1-4]
+    - AS5600: [VCC, GND, SDA, SCL]

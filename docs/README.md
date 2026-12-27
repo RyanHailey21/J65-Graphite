@@ -1,16 +1,27 @@
-J65 engineering workflow
+# J65 documentation
 
-Run python check.py -q before and after edits with Python 3.11+ and Git.
+| Task | Start here |
+| --- | --- |
+| Print the Rev M parts | [Print instructions](../Print/README.md) · [Build status](../Print/STATUS.md) |
+| Assemble both drives and the arm | [ARC-07 illustrated guide](https://github.com/RyanHailey21/J65-Graphite/releases/download/arc-07-guide-v2/guide.pdf) · [Guide sources](assembly/README.md) |
+| Wire the ESP32 and AS5600 | [Stage 1 wiring card](wiring/stage1.pdf) · [USB test](../Controller/README.md) · [Wiring sources](wiring/README.md) |
+| Inspect an interface | [Arm](figures/Assembly.png) · [Shoulders](figures/Shoulders.png) · [Cover key](figures/Cover-key.png) · [Sockets](figures/Sockets.png) · [Rollers](figures/Rollers.png) |
+| Revise the design | [Parts library](../Library/README.md) · [Materials](materials.md) · [Revision procedure](#changing-the-design) |
+| Maintain the project | [Build storage](#build-storage) · [Cloud reviews](cloud-maintenance.md) · [Report style](j65.sty) |
+
+## Engineering workflow
+
+Run `python check.py -q` before and after edits with Python 3.11+ and Git.
 The check regenerates the recipe, compares saved interfaces, verifies mesh
 hashes, recorded motion, print events, physical records and firmware defaults.
 With PyYAML installed it also checks the guide sequence against the
 prototype placement recipe. CI installs the parser and runs the C++ homing
 test. Native body selection and rendering still require the guide build.
-The check writes build/rev-<revision>/manifest.json. GitHub Actions attaches that
+The check writes `build/rev-<revision>/manifest.json`. GitHub Actions attaches that
 record to the run identified by commit SHA. Text hashes use LF newlines.
 Keep G-code out of Git. Publish reviewed plates as release assets with hashes.
 
-Per-joint requirements
+## Per-joint requirements
 
 Run python check.py to see hardware variety, quantity, PETG and pricing
 coverage. Compare the manifest joint section against the prior revision.
@@ -25,7 +36,7 @@ An incomplete list leaves the hardware subtotal unknown. Refresh quotes
 before purchasing. Include any required off-model purchases when checking
 the $60 goal. Record supplied items, tax and freight separately.
 
-Changing the design
+## Changing the design
 
 1. Advance REVISION and write the intended CHANGE in cad/drive.py. Keep
    existing P numbers. Edit geometry and materials in Library/. Advance only
@@ -47,7 +58,7 @@ Changing the design
    tests/physical.csv to its header. Git retains prior evidence. Run the
    offline checks and python check.py --review before publishing.
 
-Build storage
+## Build storage
 
 Successful rebuilds mark numbered preview and CAD-only stages under build/.
 Each mode keeps its two newest completed stages per revision. Older marked
@@ -58,7 +69,7 @@ Release stages, ARC jobs, guide outputs, tools and audit records are outside
 the preview policy. Each new release verifies its analysis.zip against the
 generated slice/*.gcode before removing the loose analysis copies.
 
-Interference CLI
+## Interference CLI
 
 If an installed release stalls in interference checks, test a representative
 pose with a compatible portable build. Check the reopened geometry and require
@@ -67,7 +78,7 @@ zero skipped or unchecked pairs. Use python tools/rebuild.py --release
 default CLI still generates the CAD files. Revisions K through M used SolidCraft
 0.67.1 to build the assembly and a portable 0.66.0 CLI for the read-only sweep.
 
-Rev M shoulder inspection
+## Rev M shoulder inspection
 
 Open cad/ARC.sc. The printed arm with four-bar gripper supplies 266 retained
 solids. Two 138-solid actuators and two frames with six sleeves each bring
@@ -100,7 +111,7 @@ for the Ender-3 S1 Pro, 0.4 mm nozzle, 0.20 mm layers, four walls, five
 top and bottom layers, 25% gyroid, organic supports and 4 mm brims.
 The parts are for unloaded assembly checks. No new hardware is required.
 
-Recording a build
+## Recording a build
 
 Use the sliced and sent commands under Dispatch and tracking in Print/README.md for actual jobs. Include each
 P number in the filename separated by hyphens. For repeated parts use
@@ -110,15 +121,19 @@ Use the revision letter and a sequential build number, such as F-01.
 For a complete print record use the applicable full hashes
 separated by spaces in the evidence field, one per completed plate.
 
-For a bench observation save raw data in tests/data/ and run
-    python -m tools.revision --record BUILD YYYY-MM-DD TEST RESULT "OBSERVATION" tests/data/FILE
+For a bench observation save raw data in `tests/data/` and run
+
+```sh
+python -m tools.revision --record BUILD YYYY-MM-DD TEST RESULT "OBSERVATION" tests/data/FILE
+```
+
 RESULT is pass, fail or inconclusive. Use a separate test name for fit,
 retention, moving load, hold, temperature or wear. Commit the evidence and
 tests/physical.csv together. A print pass alone never qualifies the joint.
 
-Commissioning
+## Commissioning
 
-Follow Controller/README.md to refresh dependencies and build with PlatformIO.
+Follow the [controller instructions](../Controller/README.md) to refresh dependencies and build with PlatformIO.
 Keep power disabled. Verify current sensing, protection and actual wiring.
 Use independent angle measurement. tests/Test-log.csv is a blank template.
 Run python tools/test-duty.py FILE.csv for each single-direction hold.

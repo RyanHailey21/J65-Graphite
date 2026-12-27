@@ -1,0 +1,105 @@
+\documentclass[11pt]{article}
+\usepackage{j65,tikz}
+\pdfminorversion=7
+\pagestyle{empty}
+\definecolor{pcb}{HTML}{213241}
+\definecolor{edge}{HTML}{9DB3C2}
+\definecolor{power}{HTML}{CB342D}
+\definecolor{data}{HTML}{1267BE}
+\definecolor{clock}{HTML}{FFD049}
+\definecolor{copper}{HTML}{D5AF70}
+\definecolor{paper}{HTML}{F0F4F6}
+\begin{document}
+\paperheading{J65 \enspace$\cdot$\enspace Stage 1 encoder wiring}
+\textbf{Unplug USB before wiring.} Keep the ESP32 off the MKS Dual FOC shield.
+Leave the battery, motor leads and motor supply disconnected.
+
+\subsection*{1\quad Find the pins}
+Place both boards chip side up, with the ESP32 USB port on the right and the V371
+marking at the bottom. Check the printed labels on your boards.
+
+{\centering
+\begin{tikzpicture}[font=\sffamily\footnotesize, line join=round,
+  pad/.style={circle,inner sep=0pt,minimum size=3.5mm,draw=copper,line width=.85pt},
+  tag/.style={rounded corners=1.2pt,inner sep=2pt,font=\sffamily\bfseries\footnotesize}]
+  \node at (5,5.16) {\textbf{ESP32}\quad 13 pads per row};
+  \draw[fill=pcb,draw=pcb,rounded corners=6pt] (0,0) rectangle (10,4.7);
+  \foreach \x in {.43,9.57} \foreach \y in {.43,4.27}
+    \draw[fill=white,draw=copper,line width=1pt] (\x,\y) circle (.22);
+  \foreach \n [count=\i from 0] in {3V,22,19,23,18,5,17,16,4,0,2,15,13}{
+    \node[pad] at (1.04+.66*\i,4.28) {};
+    \node[text=white] at (1.04+.66*\i,3.72) {\n};}
+  \foreach \n [count=\i from 0] in {VP,VN,EN,34,35,32,33,25,26,27,14,12,G}{
+    \node[pad] at (1.04+.66*\i,.42) {};
+    \node[text=white] at (1.04+.66*\i,.98) {\n};}
+  \foreach \x/\n/\c/\t in {1.04/3V/power/white,2.36/19/data/white,3.68/18/clock/black}{
+    \node[pad,fill=\c,draw=white] at (\x,4.28) {};
+    \node[tag,fill=\c,text=\t] at (\x,3.72) {\n};}
+  \node[pad,fill=black,draw=white] at (8.96,.42) {};
+  \node[tag,fill=black,text=white] at (8.96,.98) {G};
+  \draw[copper,line width=2pt] (.12,1.47) -- (.12,3.12) -- (.4,3.12)
+    -- (.4,1.82) -- (.68,1.82) -- (.68,3.12) -- (.96,3.12) -- (.96,1.82);
+  \node[text=white,rotate=90] at (1.4,2.35) {Antenna};
+  \draw[fill=black!45!pcb,draw=edge] (2.5,1.48) rectangle (4.28,3.23);
+  \node[text=white] at (3.39,2.35) {ESP32};
+  \draw[fill=black!45!pcb,draw=edge] (4.88,1.77) rectangle (5.78,2.92);
+  \draw[fill=black!45!pcb,draw=edge] (6.64,2.34) rectangle (8.1,3.02);
+  \draw[fill=paper,draw=edge] (8.82,2.28) rectangle (10.12,3.28);
+  \node at (9.47,2.78) {USB};
+  \draw[fill=paper,draw=edge] (8.82,1.37) rectangle (10.12,2.01);
+  \node at (9.47,1.69) {BAT};
+  \begin{scope}[xshift=11cm]
+    \node at (2.55,5.16) {\textbf{AS5600}\quad V371};
+    \draw[fill=paper,draw=edge,rounded corners=6pt] (0,0) rectangle (5.1,4.7);
+    \foreach \x in {.52,4.58} \foreach \y in {.52,4.18}
+      \draw[fill=white,draw=edge] (\x,\y) circle (.29);
+    \node at (2.55,4.11) {C1\quad C2\quad R1};
+    \node at (2.55,.47) {R3\quad R2\quad R4};
+    \node at (1.24,.96) {V371};
+    \foreach \y in {1.97,2.22,2.47,2.72}
+      \draw[edge,line width=3pt] (1.86,\y) -- (3.24,\y);
+    \fill[pcb] (2.04,1.79) rectangle (3.06,2.91);
+    \fill[white] (2.18,2.77) circle (.043);
+    \foreach \x/\y/\dx/\n/\c/\t in {
+      1.43/3.04/.69/VCC/power/white,1.43/2.35/.69/OUT/paper/black,
+      1.43/1.66/.69/GND/black/white,3.67/3.385/4.41/DIR/white/black,
+      3.67/2.695/4.41/SCL/clock/black,3.67/2.005/4.41/SDA/data/white,
+      3.67/1.315/4.41/GPO/paper/black}{
+      \node[pad,fill=\c,draw=pcb] at (\x,\y) {};
+      \node[tag,fill=\c,text=\t] at (\dx,\y) {\n};}
+    \draw[pcb,dashed] (4.04,3.13) rectangle (4.88,3.64);
+  \end{scope}
+\end{tikzpicture}
+\par}
+
+\subsection*{2\quad Connect four leads}
+Match the labels at both ends. Use any jumper colors you have.
+Use \textbf{3.3\,V only} for VCC and both I$^2$C pull-ups. Leave OUT and GPO open.
+
+\centerline{\includegraphics[width=.97\linewidth,trim=30bp 33bp 30bp 33bp,clip]{../build/wiring/leads.pdf}}
+
+\subsection*{3\quad Check DIR before connecting USB}
+\begin{minipage}[c]{.32\linewidth}
+\centering
+\begin{tikzpicture}[font=\sffamily\bfseries\small]
+  \node[draw,rounded corners=2pt] (a) at (0,0) {G};
+  \node[draw,rounded corners=2pt] (b) at (3,0) {GND};
+  \node[draw,dashed,rounded corners=2pt] (c) at (3,1) {DIR};
+  \draw[thick] (a) -- (b);
+  \draw[thick,dashed] (1.26,0) |- (c);
+  \fill (1.26,0) circle (.065);
+  \node[font=\sffamily\scriptsize] at (0,-.55) {ESP32};
+  \node[font=\sffamily\scriptsize] at (3,-.55) {V371};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.65\linewidth}
+With DIR low, counts increase clockwise as viewed from
+the chip side. If DIR floats, add the dashed link to GND.
+If already grounded, skip it. \textbf{If DIR is tied high or
+you are unsure, stop and verify before linking.}
+\end{minipage}
+
+\vspace{6pt}\hrule
+\textbf{After flashing Stage 1}\quad Use USB power only. With the magnet centered,
+look for \texttt{0x36} and \texttt{OK} at 115200 baud. Turn the motor by hand. Never force the output.
+\end{document}

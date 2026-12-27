@@ -5,9 +5,9 @@ Keep the Rev K housing and cover. One 17.2 mm socket in each P09 mates
 with either original 17 mm hex hub. J1 drives the upper arm and J2 drives
 the crank. Both motors face outboard.
 
-![Rev M SolidCraft assembly at STOW](docs/Assembly.png)
+![Rev M SolidCraft assembly at STOW](docs/figures/Assembly.png)
 
-[Actuator](cad/J65.sc) · [STEP](cad/J65.step) · [Parts and assembly](Print/README.md) · [Print log](Print/STATUS.md) · [Revision record](reports/Revision.json)
+[Documentation](docs/README.md) · [Actuator](cad/J65.sc) · [STEP](cad/J65.step) · [Parts and assembly](Print/README.md) · [Print log](Print/STATUS.md) · [Revision record](reports/Revision.json)
 
 ## ARC-07 printed arm assembly guide
 
@@ -33,7 +33,7 @@ Use **Twin shoulder drives** or **Gripper** for detail.
 - `python tools/arc.py --review` checks the saved links, arm poses and drive angles.
   [Editing and rebuild instructions](Library/README.md#arc-arm) cover the library and layout.
 
-![Shoulder interfaces](docs/Shoulders.png)
+![Shoulder interfaces](docs/figures/Shoulders.png)
 
 The assembly spans 353.2 mm including the rear screws, before cables.
 Confirm chassis clearance, access, frame stiffness, hex fit and retention
@@ -91,7 +91,7 @@ The K1 SE PLA left plate with P04 and P09 drops from 153.77 g to 136.15 g.
 | Package the checked print set | `python tools/package_print.py` |
 
 Rebuilds keep the two newest completed previews per revision and mode.
-Add a `.keep` file inside a preview to pin it. See [build storage](docs/README.txt)
+Add a `.keep` file inside a preview to pin it. See [build storage](docs/README.md#build-storage)
 for release archives and exclusions.
 
 Lab preparation saves G-code, previews and preflight results. It publishes the
@@ -100,7 +100,7 @@ slice log on synchronized `main`. Add `--local` to log without publishing.
 [drive.py](cad/drive.py) owns the revision, shared dimensions and part names.
 [make.py](cad/make.py) places linked parts and defines motion. In SolidCraft select **Joint**
 for motion or **Axial stack** for the exploded view. See the
-[revision procedure](docs/README.txt) before promoting changes.
+[revision procedure](docs/README.md#changing-the-design) before promoting changes.
 
 GitHub Actions runs offline checks on pushes and pull requests and attaches
 a manifest to each successful run. Git history preserves superseded geometry.
@@ -156,6 +156,9 @@ and [Codex schedule](.agents/skills/astra-harness-audit/references/scheduled-mai
 Neither monitors the cloud conversation.
 
 ## Controller selection
+
+Start with the [Stage 1 wiring card](docs/wiring/stage1.pdf) and
+[USB encoder check](Controller/README.md).
 
 Run `python headroom.py` for the sensitivity comparison over the moving efficiency table.
 For measured data, pass both `--v-per-a` and `--swing` followed by their positive values.

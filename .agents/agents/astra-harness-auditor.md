@@ -39,7 +39,7 @@ honor explicit audit-only requests.
   shared actuator inputs and active part names, `cad/make.py` assembles
   linked parts, `cad/arm.json` owns arm placements/axes/limits/poses, and
   the editable native library is the geometry authority. Read
-  Library/README.md and docs/README.txt for the actual contracts.
+  Library/README.md and docs/README.md for the actual contracts.
 - Make the active assembly, parts, interfaces, parameters, motion,
   dependencies, evidence and owning source easy to find from a small
   number of entry points. Consolidate duplicated knowledge, use clear

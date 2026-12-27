@@ -2,7 +2,7 @@
 
 Use **Physical Material** in SolidCraft to inspect a body. Display colors
 are independent. Edit the native [part](../Library/) and update the
-[acceptance checks](../cad/materials.py), then follow the [revision procedure](README.txt). The
+[acceptance checks](../cad/materials.py), then follow the [revision procedure](README.md#changing-the-design). The
 [body register](../reports/Materials.csv) lists the CAD reference masses.
 
 | Bodies | Model | Bulk density (g/cm³) |

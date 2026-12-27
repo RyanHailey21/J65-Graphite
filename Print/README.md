@@ -9,7 +9,7 @@ leveling pivot and [A02](ARC/Shoulder-R.stl) for J2. Print one of each.
 Print six [A03 sleeves](ARC/Sleeve.stl) per frame, upright on the end face.
 These 15 mm sleeves are different from the 5 mm P12 roller spacers.
 
-![Shoulder assembly](../docs/Shoulders.png)
+![Shoulder assembly](../docs/figures/Shoulders.png)
 
 ## Work printers
 
@@ -36,7 +36,7 @@ Check the screw seats and bearing register for sag and remove any supports.
 
 ## Assembly checks with power isolated
 
-![P04 sockets and larger key recess around one screw](../docs/Cover-key.png)
+![P04 sockets and larger key recess around one screw](../docs/figures/Cover-key.png)
 
 - Confirm the 23 mm PCB has four holes on a centered 17 mm square.
   The provisional model assumes 3.2 mm clearance holes and 5.5 mm screw heads.
