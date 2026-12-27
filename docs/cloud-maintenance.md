@@ -9,7 +9,20 @@ Do not enable competing recurring schedules.
 
 Use the **J65-Graphite** Remote Agents project with only
 `RyanHailey21/J65-Graphite` attached. Open **J65-Graphite - Neon reviews**
-on the web or in `agy agentview --remote-agent`. Use Gemini Neon XHigh.
+on the web or use the [Agent View](https://antigravity.google/docs/cli/agent-view/)
+title filter with CLI 1.6.0 or newer.
+
+```shell
+agy agentview --remote-agent "title:J65-Graphite - Neon reviews"
+```
+
+Use Gemini Neon XHigh. Check the [Remote Agent](https://antigravity.google/docs/remote-agents/?tab=cli)
+permission preset separately from agent mode. Prefer **Request review**
+and the sandbox preset for this conversation. In the CLI check `/config`
+under **Remote Agent**. Report Turbo or an unverified preset. Neither
+local auditor frontmatter nor `--sandbox` proves the remote preset is
+active. Keep account defaults intact.
+
 On a new machine, find this thread with `/resume` and use its remote ID
 from the CLI exit message to run `git config --local j65.neonRemoteConversation ID`.
 The ID is a local shortcut. Never publish it. Resume by ID to keep the
@@ -20,6 +33,8 @@ Follow the [review skill](../.agents/skills/astra-harness-audit/SKILL.md#interac
 to fetch the exact trusted commit into a new detached remote worktree.
 Use the printed path throughout the review. A stale attachment is safe
 to leave untouched. Stop if the requested commit cannot be verified.
+Inspect the detached worktree in the remote terminal before integration.
+Use the helper for cleanup so even ignored build records block removal.
 
 Ordinary cloud reviews need no second provider login or scheduled dispatch.
 The following setup is for the separate scheduled handoff.

@@ -15,14 +15,40 @@ from tools import neon_audit
 
 
 class RemoteWorkspaceTests(AuditFixture):
+    project = Path(__file__).resolve().parents[1]
+    script = project / ".agents/skills/astra-harness-audit/scripts/worktree.sh"
+
+    @classmethod
+    def setUpClass(cls):
+        git = shutil.which("git")
+        if not git:
+            raise unittest.SkipTest("Remote worktree helper needs Git")
+        cls.bash = (Path(git).resolve().parent.parent / "bin/bash.exe"
+                    if os.name == "nt" else Path("/bin/bash"))
+        if not cls.bash.is_file():
+            raise unittest.SkipTest("Remote worktree helper needs Bash")
+        super().setUpClass()
+
+    def setUp(self):
+        super().setUp()
+        self.attachment = self.root.parent / "persistent checkout"
+        subprocess.run(["git", "clone", "-q", str(self.root), str(self.attachment)], check=True)
+        self.base = self.attachment / "build/neon-reviews"
+        self.sha = neon_audit.git(self.root, "rev-parse", "HEAD").decode().strip()
+
+    def helper(self, *args, cwd=None, prefix=b""):
+        return subprocess.run([self.bash, "-s", "--", *args], cwd=cwd or self.attachment,
+                              input=prefix + self.script.read_bytes(), capture_output=True)
+
+    def prepare(self, sha):
+        result = self.helper(sha)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        # Pass the original POSIX path back to Bash even on Windows.
+        path = result.stdout.decode().strip()
+        return path, self.base / Path(path).name
+
     def test_isolate_pinned_revision_from_stale_checkout_and_previous_proposal(self):
-        bash = (Path(shutil.which("git")).parents[1] / "bin/bash.exe"
-                if os.name == "nt" else Path("/bin/bash"))
-        if not bash.is_file():
-            self.skipTest("Remote worktree helper needs Bash")
-        script = Path(__file__).resolve().parents[1] / ".agents/skills/astra-harness-audit/scripts/worktree.sh"
-        attachment = self.root.parent / "persistent checkout"
-        subprocess.run(["git", "clone", "-q", str(self.root), str(attachment)], check=True)
+        attachment = self.attachment
         git = neon_audit.git
         old = git(attachment, "rev-parse", "HEAD")
         (attachment / "code.py").write_text("user edits\n")
@@ -30,17 +56,10 @@ class RemoteWorkspaceTests(AuditFixture):
         git(self.root, "commit", "-qam", "new remote revision")
         sha = git(self.root, "rev-parse", "HEAD").decode().strip()
 
-        def prepare(revision):
-            return subprocess.run([bash, "-s", "--", revision], cwd=attachment,
-                                  input=script.read_bytes(), capture_output=True)
-
         for invalid in ("main", "0" * 40):
-            self.assertNotEqual(prepare(invalid).returncode, 0)
+            self.assertNotEqual(self.helper(invalid).returncode, 0)
         for i in range(2):
-            result = prepare(sha)
-            self.assertEqual(result.returncode, 0, result.stderr)
-            # Git Bash reports a POSIX path even when Python runs on Windows.
-            review = attachment / "build/neon-reviews" / Path(result.stdout.decode().strip()).name
+            path, review = self.prepare(sha)
             self.assertEqual(git(review, "rev-parse", "HEAD").decode().strip(), sha)
             self.assertFalse(git(review, "branch", "--show-current").strip())
             self.assertFalse(git(review, "status", "--porcelain"))
@@ -48,9 +67,48 @@ class RemoteWorkspaceTests(AuditFixture):
                 first = review
                 (first / "code.py").write_text("proposal\n")
         self.assertNotEqual(first, review)
+        self.assertNotEqual(self.helper(sha, cwd=review).returncode, 0)
+        self.assertFalse((review / "build").exists())
+        self.assertNotEqual(self.helper("--remove", sha, path + "/../" + review.name).returncode, 0)
+        self.assertNotEqual(self.helper("--remove", sha[:12] + "0" * 28, path).returncode, 0)
+        result = self.helper("--remove", sha, path)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertFalse(review.exists())
         self.assertEqual((first / "code.py").read_text(), "proposal\n")
         self.assertEqual((attachment / "code.py").read_text(), "user edits\n")
         self.assertEqual(git(attachment, "rev-parse", "HEAD"), old)
+
+    def test_preserve_ignored_evidence_and_inspect_proposals(self):
+        path, review = self.prepare(self.sha)
+        evidence = review / "build/rev-M/manifest.json"
+        evidence.parent.mkdir(parents=True)
+        evidence.write_text("record")
+        self.assertFalse(neon_audit.git(review, "status", "--porcelain"))
+        self.assertNotEqual(self.helper("--remove", self.sha, path).returncode, 0)
+        self.assertEqual(evidence.read_text(), "record")
+        (review / "new.py").write_text("new\n")
+        (review / "code.py").write_text("proposal\n")
+        neon_audit.git(review, "add", "code.py")
+        result = self.helper("--inspect", self.sha, path)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        for item in (b"!! build/rev-M/manifest.json", b"?? new.py", b"+proposal"):
+            self.assertIn(item, result.stdout)
+        self.assertNotEqual(self.helper("--remove", self.sha, path).returncode, 0)
+        self.assertTrue((review / "new.py").is_file())
+
+    def test_failed_add_releases_empty_reservation(self):
+        stub = b'git() { if [[ " $* " == *" worktree add "* ]]; then return 1; fi; command git "$@"; }\n'
+        result = self.helper(self.sha, prefix=stub)
+        self.assertIn(b"Worktree setup failed", result.stderr)
+        self.assertEqual(list(self.base.iterdir()), [])
+
+    def test_cloud_setup_requires_explicit_supported_mode(self):
+        setup = self.project / "tools/setup_graphite_cloud.sh"
+        for args in ([], ["codex"], ["unknown"], ["antigravity", "extra"]):
+            result = subprocess.run([self.bash, setup.as_posix(), *args], cwd=self.root,
+                                    capture_output=True, env={**os.environ, "PATH": ""})
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertIn(b"codex-native|antigravity", result.stderr)
 
 
 class NeonAuditTests(AuditFixture):

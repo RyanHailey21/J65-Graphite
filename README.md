@@ -132,7 +132,8 @@ explicitly for a second opinion with conversation context.
 ### Cloud reviews
 
 Open [Antigravity](https://antigravity.google.com/) and select **J65-Graphite**
-→ **J65-Graphite - Neon reviews**, or run `agy agentview --remote-agent`.
+→ **J65-Graphite - Neon reviews**, or use the
+[Agent View title filter](docs/cloud-maintenance.md#persistent-project-review).
 The conversation, compaction and Neon tool execution live in Remote Agents.
 For each review, the [audit skill](.agents/skills/astra-harness-audit/SKILL.md)
 creates a clean detached Git worktree in the cloud at the requested GitHub

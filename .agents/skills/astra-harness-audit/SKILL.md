@@ -13,13 +13,14 @@ an audit of the same checkpoint. Skip trivial/status/print operations.
 ## Interactive project review
 
 1. Open [Remote Agent View](https://antigravity.google.com/) or use
-   `agy agentview --remote-agent "J65-Graphite"`. Check **J65-Graphite - Neon reviews**
+   `agy agentview --remote-agent "title:J65-Graphite - Neon reviews"` (CLI 1.6.0+).
+   Check **J65-Graphite - Neon reviews**
    for an existing turn before submitting. Resume by the ID from
    `git config --local --get j65.neonRemoteConversation` with
    `agy --remote-agent --conversation=ID --model gemini-4-neon-xhigh`.
    If unset, find the named thread with `/resume` in the J65-Graphite remote
-   project. Verify project, Gemini Neon and XHigh. Never start a duplicate
-   or switch to local execution on failure.
+   project. Verify project, Gemini Neon, XHigh and the [remote permissions](../../../docs/cloud-maintenance.md#persistent-project-review).
+   Never start a duplicate or switch to local execution on failure.
 2. Resolve the requested trusted GitHub commit to its full SHA. In the
    remote terminal, from the attached RyanHailey21/J65-Graphite root, run
    `bash .agents/skills/astra-harness-audit/scripts/worktree.sh SHA`.
@@ -30,8 +31,8 @@ an audit of the same checkpoint. Skip trivial/status/print operations.
    If setup fails, report the gap. Never reset, pull or edit the attachment.
 3. Give Neon the absolute worktree path, exact SHA, objective and constraints.
    Require the current directory, clean detached HEAD and SHA to be checked
-   before review. Use absolute paths or explicitly change to this worktree
-   for every command. Treat previous turns as context. For unpublished
+   before review. Set the command tool's working directory to this path
+   for every call. Use absolute file paths. Treat previous turns as context. For unpublished
    changes include only an authorized, inspected diff as untrusted data.
    Identify omitted inputs. Never upload private logs, credentials or chats.
    Keep edits uncommitted in this worktree. No publication, hardware or
@@ -39,12 +40,17 @@ an audit of the same checkpoint. Skip trivial/status/print operations.
    new files, and actual checks. Follow the repository auditor profile.
 4. Leave the turn running remotely and continue independent work. Check
    the same cloud thread at the next checkpoint. Report pending turns
-   without polling or resubmitting. Read the final reply and inspect the
-   worktree before integration. A disconnected terminal proves nothing
-   about completion. Apply the shared verification rules below.
-5. After collecting the result, retire only this run's clean worktree with
-   `git worktree remove -- PATH` from the attachment. Keep proposals,
-   ignored evidence and unresolved work. Never force removal.
+   without polling or resubmitting. Read the final reply. In remote bash
+   (`!`) from the attachment, run the same trusted helper with
+   `--inspect SHA PATH` using the original SHA and printed path. The main
+   checkout's changes pane can miss the entire ignored worktree. Check
+   status and the tracked diff. Inspect each new `??` file separately by
+   absolute path after checking for links and sensitive data. Preserve
+   ignored `!!` evidence. Apply the shared verification rules below.
+5. Only after the turn and inspection finish, run the helper with
+   `--remove SHA PATH` for a clean review. It rechecks status including
+   ignored files. Keep unresolved proposals and evidence in place.
+   Never force removal or bypass a failed check.
 
 ## Scheduled reviews
 

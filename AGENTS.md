@@ -66,7 +66,7 @@ Neon may inspect the entire tracked codebase and propose all related
 fixes in the review worktree. Named files are starting points.
 
 Send the review to the cloud thread and continue independent work.
-Check Remote Agent View (`agy agentview --remote-agent`) at the next
+Check the [Remote Agent View thread](docs/cloud-maintenance.md#persistent-project-review) at the next
 checkpoint. Never poll or duplicate a pending turn. If still running, report it as
 pending and proceed with local checks. The parent reviews proposals
 against the current checkout, integrates verified edits and reruns affected
