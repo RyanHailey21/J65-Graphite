@@ -25,6 +25,8 @@ versions when validating a build. Keep evidence, hashes and approval gates.
 
 - Read README.md and docs/README.txt. Run `python check.py -q` before and
   after edits. Use the existing engineering commands in README.md.
+- Use `python check.py --controller` for compile checks and
+  `python check.py --controller-isolated` for disposable toolchain trials.
 - Keep Rev M and its sealed evidence intact. Stage changes under build/.
   Never transfer test results to changed geometry. Preserve user work,
   physical records and release evidence. Never commit G-code or local caches.

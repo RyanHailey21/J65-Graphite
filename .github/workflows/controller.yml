@@ -1,9 +1,9 @@
 name: Controller build
 on:
   push:
-    paths: ["Controller/**", ".github/workflows/controller.yml"]
+    paths: ["Controller/**", "check.py", "tools/build_storage.py", ".github/workflows/controller.yml"]
   pull_request:
-    paths: ["Controller/**", ".github/workflows/controller.yml"]
+    paths: ["Controller/**", "check.py", "tools/build_storage.py", ".github/workflows/controller.yml"]
   workflow_dispatch:
 
 permissions:
@@ -18,4 +18,6 @@ jobs:
         with:
           persist-credentials: false
       - name: Compile with current PlatformIO dependencies
-        run: pipx run --spec platformio pio run -d Controller
+        run: |
+          pipx install platformio
+          PATH="$(pipx environment --value PIPX_BIN_DIR):$PATH" python check.py --controller

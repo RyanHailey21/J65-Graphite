@@ -4,6 +4,7 @@ import io
 import os
 import stat
 import subprocess
+import sys
 import unittest
 from tests.git_fixture import GitFixture
 from contextlib import redirect_stdout
@@ -22,6 +23,58 @@ class StorageTests(GitFixture):
         output = redirect_stdout(io.StringIO())
         output.__enter__()
         self.addCleanup(output.__exit__, None, None, None)
+
+    def test_controller_scratch_and_log(self):
+        build = self.root / "build"
+        for folder in (build / "pio-active", self.root / "Controller/.pio", self.root / "shared"):
+            folder.mkdir(parents=True)
+            (folder / "keep").write_text("existing")
+        shared = str(self.root / "shared")
+        spawn = subprocess.Popen
+
+        def compile_fixture(cmd, *, env, **kwargs):
+            self.assertEqual(cmd, ["pio", "run", "-d", str(self.root / "Controller"), "-e", "j65"])
+            work = Path(env["PLATFORMIO_WORKSPACE_DIR"])
+            self.assertEqual(work.parent.parent, build)
+            self.assertNotIn("PLATFORMIO_BUILD_DIR", env)
+            self.assertNotIn("PLATFORMIO_LIBDEPS_DIR", env)
+            work.mkdir()
+            (work / "firmware.bin").write_bytes(b"firmware")
+            if isolated:
+                self.assertNotIn("PLATFORMIO_PACKAGES_DIR", env)
+                core = Path(env["PLATFORMIO_CORE_DIR"])
+                self.assertEqual(core.parent, work.parent)
+                (core / "packages").mkdir(parents=True)
+            else:
+                self.assertEqual(env["PLATFORMIO_PACKAGES_DIR"], shared)
+            script = f"import sys; print('diagnostic {code}', file=sys.stderr); sys.exit({code})"
+            return spawn([sys.executable, "-c", script], env=env, **kwargs)
+
+        overrides = dict.fromkeys(("PLATFORMIO_BUILD_DIR", "PLATFORMIO_LIBDEPS_DIR",
+                                   "PLATFORMIO_PACKAGES_DIR"), shared)
+        with (
+            patch.object(os, "environ", {**os.environ, **overrides}),
+            patch.object(storage, "platformio", return_value="pio"),
+            patch.object(subprocess, "Popen", side_effect=compile_fixture),
+        ):
+            for isolated, code in [(False, 0), (True, 7)]:
+                self.assertEqual(storage.controller_build(self.root, isolated=isolated), code)
+                self.assertEqual((build / "controller.log").read_text().strip(), f"diagnostic {code}")
+                self.assertEqual(sorted(p.name for p in build.iterdir()), ["controller.log", "pio-active"])
+        self.assertEqual(len(list(self.root.rglob("keep"))), 3)
+
+    @patch.object(storage, "platformio", return_value="pio")
+    @patch.object(subprocess, "Popen")
+    def test_controller_interrupt(self, popen, _pio):
+        child = popen.return_value.__enter__.return_value
+        child.stdout.__iter__.side_effect = KeyboardInterrupt
+        child.communicate.side_effect = subprocess.TimeoutExpired("pio", 5)
+        with self.assertRaises(KeyboardInterrupt):
+            storage.controller_build(self.root, isolated=True)
+        child.communicate.assert_called_once_with(timeout=5)
+        child.kill.assert_called_once()
+        child.wait.assert_called_once()
+        self.assertEqual(list((self.root / "build").iterdir()), [])
 
     def stage(self, index, kind="preview"):
         stage = self.rev / f"{kind}-{index:03}"

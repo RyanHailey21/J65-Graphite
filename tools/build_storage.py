@@ -1,9 +1,10 @@
-"""Preview automatic cleanup of superseded J65 CAD stages. No printer operations."""
+"""Manage disposable build storage. The CLI previews superseded CAD stages."""
 
 import argparse
 import hashlib
 import os
 import re
+import shutil
 import stat
 import subprocess
 import tempfile
@@ -23,6 +24,61 @@ def regular(path):
         raise ValueError(f"Linked path: {path}")
     if not (stat.S_ISREG(flags.st_mode) or stat.S_ISDIR(flags.st_mode)):
         raise ValueError(f"Unexpected file type: {path}")
+
+
+def platformio():
+    pio = shutil.which("pio") or shutil.which("platformio")
+    if not pio:
+        local = Path.home() / ".platformio/penv"
+        binary = local / ("Scripts/pio.exe" if os.name == "nt" else "bin/pio")
+        if binary.is_file():
+            pio = str(binary)
+    if not pio:
+        raise SystemExit("Install PlatformIO Core to compile the controller.")
+    return pio
+
+
+def controller_build(root, *, isolated=False):
+    """Compile in a private workspace and publish only the last completed log."""
+    pio = platformio()
+    build = root / "build"
+    build.mkdir(exist_ok=True)
+    regular(build)
+    if build.resolve() != build:
+        raise ValueError(f"Unexpected build path: {build}")
+    with tempfile.TemporaryDirectory(prefix="pio-", dir=build) as tmp:
+        stage = Path(tmp)
+        env = os.environ.copy()
+        env["PLATFORMIO_WORKSPACE_DIR"] = str(stage / "work")
+        for key in ("BUILD", "LIBDEPS", "BUILD_CACHE"):
+            env.pop(f"PLATFORMIO_{key}_DIR", None)
+        if isolated:
+            env["PLATFORMIO_CORE_DIR"] = str(stage / "core")
+            for key in ("PLATFORMS", "PACKAGES", "CACHE", "GLOBALLIB"):
+                env.pop(f"PLATFORMIO_{key}_DIR", None)
+
+        log = stage / "compile.log"
+        cmd = [pio, "run", "-d", str(root / "Controller"), "-e", "j65"]
+        with log.open("x", encoding="utf-8") as output, subprocess.Popen(
+            cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            encoding="utf-8", errors="replace",
+        ) as process:
+            try:
+                for line in process.stdout:
+                    output.write(line)
+                    print(line, end="", flush=True)
+                status = process.wait()
+            except BaseException:
+                # Terminal Ctrl+C also reaches the compiler. Let it release open
+                # files before removing the workspace, particularly on Windows.
+                try:
+                    process.communicate(timeout=5)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait()
+                raise
+        log.replace(build / "controller.log")
+        return status
 
 
 def check_stage(root, stage):

@@ -81,6 +81,7 @@ The K1 SE PLA left plate with P04 and P09 drops from 153.77 g to 136.15 g.
 | Package approved [Prusa sets](Print/Prusa-releases.md) | GitHub Actions → Prusa release sets |
 | Verify the [parts library](Library/README.md) and [inventory](reports/Parts.csv) | `python tools/parts.py` |
 | Verify recorded evidence and generate the revision manifest | `python check.py -q` |
+| Compile the controller with automatic cleanup | `python check.py --controller` |
 | Replay 41 saved poses (motion only) | `python check.py --review` |
 | Stage a new SolidCraft assembly and replay motion | `python tools/rebuild.py` |
 | Preview automatic CAD cleanup without changing files | `python tools/build_storage.py` |

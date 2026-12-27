@@ -53,16 +53,21 @@ angle in tests/Test-log.csv. Never use the estimate as evidence of hold drift.
 
 ## Offline tests
 
-Refresh the ESP32 platform and SimpleFOC, then build without flashing.
+Run `python check.py --controller` from the repository root with PlatformIO
+Core installed. This compiles without flashing, reuses installed toolchains
+and keeps only the latest completed log in `build/controller.log`.
+Use `python check.py --controller-isolated` to test dependencies from scratch.
+That also discards its downloaded toolchain. Both clean up on success,
+failure or Ctrl+C and leave existing `Controller/.pio` files alone.
+A forced process kill or power loss can leave a `build/pio-*` directory.
+
 PlatformIO tracks Espressif32 8.x (Arduino-ESP32 3.x) and SimpleFOC 2.4 or
 newer. Espressif32 9 switched to Arduino-ESP32 4, where SimpleFOC 2.4.0
 fails to compile its MCPWM driver. Widen the platform range after a clean
 build with an updated driver. Recheck current sensing and timing after updates.
 
-```sh
-pio pkg update -d Controller
-pio run -d Controller
-```
+Use `pio pkg update -d Controller` to refresh installed dependencies
+and `pio run -d Controller` only when retaining local firmware artifacts.
 
 GitHub compiles controller changes in a clean environment. With a host
 compiler run `g++ -std=c++11 tests/homing.cpp -o build/homing` and execute the result.

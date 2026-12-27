@@ -33,11 +33,16 @@ parser.add_argument("-q", "--quiet", action="store_true", help="Show one line on
 mode = parser.add_mutually_exclusive_group()
 mode.add_argument("--live", action="store_true", help="Full J65 SolidCraft interference replay")
 mode.add_argument("--review", action="store_true", help="Quick SolidCraft motion only")
+mode.add_argument("--controller", action="store_true", help="Compile firmware and discard build files")
+mode.add_argument("--controller-isolated", action="store_true", help="Also discard the temporary PlatformIO toolchain")
 parser.add_argument("--model", type=pathlib.Path, help="Staged .sc file for --review")
 args = parser.parse_args()
 require(sys.flags.optimize == 0, "validation requires Python assertions")
 if args.model and not args.review:
     parser.error("--model requires --review")
+if args.controller or args.controller_isolated:
+    from tools.build_storage import controller_build
+    raise SystemExit(controller_build(root, isolated=args.controller_isolated))
 if args.live or args.review:
     cli = solidcraft_cli()
 if args.review:
