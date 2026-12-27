@@ -71,5 +71,6 @@ Local time | File | SHA-256 | Event | Printer | Estimate | Filament | Last obser
 2026-12-27 12:33 -0600 | `J65-RevO-P03-RevP-P06-Sleeve-PLA-Kate.gcode` | 7cac0354f56c58b8817cffa3c8b6a1f250c1832c3a4b46d43d48f20e67bc6f35 | Sliced | - | 27m 40s | 3.38 g | - |
 2026-12-27 12:33 -0600 | `J65-RevO-P03-RevP-P06-Sleeve-PLA-Kate.gcode` | 7cac0354f56c58b8817cffa3c8b6a1f250c1832c3a4b46d43d48f20e67bc6f35 | Sent | Kate | 27m 40s | 3.38 g | Printing at 2026-12-27 12:33 -0600 |
 2026-12-27 15:25 -0600 | `J65-RevP-P06-Carrier-Keeper-PLA-Kate.gcode` | 0bb7384e3ad0e1f2546999a27477f77db0d6dd90ab7661f821f04237ba2c9243 | Sliced | - | 16m 0s | 0.86 g | - |
-2026-12-27 15:25 -0600 | `J65-RevP-P06-Carrier-Keeper-PLA-Kate.gcode` | 0bb7384e3ad0e1f2546999a27477f77db0d6dd90ab7661f821f04237ba2c9243 | Sent | Kate | 16m 0s | 0.86 g | Printing at 2026-12-27 15:25 -0600 |
+2026-12-27 15:25 -0600 | `J65-RevP-P06-Carrier-Keeper-PLA-Kate.gcode` | 0bb7384e3ad0e1f2546999a27477f77db0d6dd90ab7661f821f04237ba2c9243 | Sent | Kate | 16m 0s | 0.86 g | Carrier detached from bed (reported by operator) |
+2026-12-27 16:03 -0600 | `J65-RevP-P06-Carrier-Retry-Brim4-PLA-Kate.gcode` | a4c68963933fe0fbe2933206edcfea965c60d9dc4a7f8b613eb9ff4b29644cd1 | Sliced | - | 8m 2s | 0.31 g | - |
 <!-- end standalone fit jobs -->
