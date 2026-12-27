@@ -6,6 +6,25 @@ from cad.drive import REVISION
 
 
 class Traceability(unittest.TestCase):
+    def test_local_selection(self):
+        from tools.revision import affected_tests
+        self.assertEqual(affected_tests(["docs/wiring/stage1.tex", "Controller/README.md"]), [])
+        self.assertEqual(affected_tests(["Library/Arm/Prototypes/electronics.py",
+                                        "tools/encoder.py", "tests/test_arc.py"]),
+                         ["tests.test_arc", "tests.test_parts"])
+        for unknown in ("cad/drive.py", "check.py", "tests/test_deleted.py", "docs/wiring/script.py"):
+            self.assertIsNone(affected_tests(["tools/arm_lab.py", unknown]))
+
+    def test_fixed_base_scope(self):
+        from tools.printed_arm import layout, configure, fixed_commands, DECK
+        data = layout()
+        configure(data)
+        commands = fixed_commands(data)
+        self.assertEqual(commands[0]["params"]["name"], "GROUND")
+        inserts = [c["params"] for c in commands[1:]]
+        self.assertTrue(all(p["parent"] == "GROUND" for p in inserts))
+        self.assertTrue({"J1", "J2", DECK, "Shoulder L", "Shoulder R"} <= {p["name"] for p in inserts})
+
     def test_joint_metrics(self):
         m = joint_metrics()
         self.assertEqual((m["cots_types"], m["cots_units"], m["printed_units"]), (12, 109, 21))

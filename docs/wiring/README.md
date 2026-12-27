@@ -64,7 +64,12 @@ DIR splice.
 
 ## Rebuild and checks
 
-Run `python tools/rebuild.py --encoder` with SolidCraft ≥0.75.0 and uv.
+Use SolidCraft ≥0.75.0 and uv. For iteration, run
+`python tools/rebuild.py --encoder-fit`. The `fit-*` stage includes the
+fixed base, drives at their default angles, mount and harness. It checks
+static fit and the three meshes. It omits arm motion and wire measurements.
+
+Run `python tools/rebuild.py --encoder` for the complete preview.
 The command rebuilds ARC-07 from source and records the CLI version.
 Keep `cad/ARC-07-RevO.sc` beside the staged library in the reported folder.
 Use the **Encoder jumpers** and **Controller** views. The stage includes

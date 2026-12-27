@@ -25,8 +25,11 @@ versions when validating a build. Keep evidence, hashes and approval gates.
 
 - Prefer existing software, standard file formats and maintained packages.
   Check what is already available before adding custom tools or services.
-- Read README.md and docs/README.md. Run `python check.py -q` before and
-  after edits. Use the existing engineering commands in README.md.
+- Read README.md and docs/README.md. Start with `git status -sb`. During
+  iteration run `python check.py --changed` on local edits or the affected
+  engineering command. Review changed visuals directly. Do not repeat
+  passing checks on unchanged inputs. Run `python check.py -q` once for
+  shared changes, a major handoff or release. CI keeps the full suite.
 - Use `python check.py --controller` for compile checks and
   `python check.py --controller-isolated` for disposable toolchain trials.
 - Keep Rev M and its sealed evidence intact. Stage changes under build/.
@@ -61,8 +64,10 @@ time. Preserve the attached checkout and any outstanding proposals.
 Local execution requires an explicit user request. If cloud access or
 inputs are missing, report the gap and continue independent checks.
 
-Major handoffs include design variants, mating geometry, firmware behavior,
-build, release and Codex workflows. One audit covers a revision, its
+Group related iterations into one handoff. Review a design variant, mating
+geometry, firmware behavior, build, release or Codex workflow when it is
+ready for handoff. Skip intermediate previews, test-only edits and
+documentation unless requested. One audit covers a revision, its
 commit and fixes to its findings. Verify those fixes locally. They do
 not trigger another audit. Skip routine printer operations, status and
 minor edits.
@@ -102,7 +107,10 @@ The builder owns placement, supports, analysis slices and packaging. Open
 the resulting 3MF as a project. Reuse `--slice-only` for staged meshes
 after profile changes. Do not dispatch the comparison G-code.
 For arm edits, follow Library/README.md from staging through saved-file review.
-Repeat the arm checks after changing either drive or its interfaces.
+For encoder and cable fit, use `python tools/rebuild.py --encoder-fit`.
+Run `--encoder` once for the finished variant. It includes the standalone
+drive replay and arm checks. For other drive or interface changes repeat
+the affected arm checks at handoff.
 Keep the sealed Rev M evidence in Library/ARC. The source converter under
 tools/migration is only for reproducing the original import.
 

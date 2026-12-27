@@ -15,11 +15,13 @@ root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
 mode = parser.add_mutually_exclusive_group()
 mode.add_argument("--encoder", action="store_true", help="Stage slotted P03 and the ARC-07 encoder routes")
+mode.add_argument("--encoder-fit", action="store_true", help="Static encoder and base fit only, no motion or release checks")
 mode.add_argument("--cad-only", action="store_true", help="Export SC, STEP and measurements only")
 mode.add_argument("--release", action="store_true", help="Run full interference, engineering, mesh and slice checks")
 parser.add_argument("--inspection-cli", type=Path,
                     help="Use a compatible SolidCraft CLI for the read-only interference replay")
 args = parser.parse_args()
+encoder = args.encoder or args.encoder_fit
 cli = solidcraft_cli()
 slicer = shutil.which("prusa-slicer") or Path(os.getenv("ProgramFiles","")) / "Prusa3D/PrusaSlicer/prusa-slicer-console.exe"
 if args.release and not Path(slicer).is_file():
@@ -30,12 +32,14 @@ if args.inspection_cli is not None:
     if not args.inspection_cli.is_file():
         parser.error(f"Inspection CLI does not exist: {args.inspection_cli}")
 inspection_cli = args.inspection_cli.resolve() if args.inspection_cli is not None else cli
-if args.encoder:
+if encoder:
     from tools.encoder import preflight, build
     version = preflight(cli)
 mode_name = "release" if args.release else "cad" if args.cad_only else "preview"
+if args.encoder_fit:
+    mode_name = "fit"
 for run_id in range(1, 10000):
-    revision = NEXT_REVISION if args.encoder else REVISION
+    revision = NEXT_REVISION if encoder else REVISION
     out = root / "build" / f"rev-{revision}" / f"{mode_name}-{run_id:03}"
     try:
         out.mkdir(parents=True)
@@ -60,11 +64,11 @@ def run(*cmd, log=None):
 py = sys.executable
 model = "cad/J65.sc"
 # Mirror the published relative layout. A staged assembly never writes into a source part.
-for part in sources(slotted=args.encoder):
+for part in sources(slotted=encoder):
     dest = out / part.relative_to(root)
     dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(part, dest)
-if args.encoder:
+if encoder:
     import json
     from cad.make import assembly
     (out/"solidcraft-cli.log").write_text(version+"\n", encoding="utf8")
@@ -73,9 +77,10 @@ else:
     run(py, root/"cad/make.py")
 if not (args.release or args.cad_only):
     run(cli, "run", "cad/J65.json", "--script-relative", "--save", model, "--quiet")
-    run(py, root/"check.py", "--review", "--model", model, *(["--encoder"] if args.encoder else []))
-    if args.encoder:
-        build(out)
+    if not args.encoder_fit:
+        run(py, root/"check.py", "--review", "--model", model, *(["--encoder"] if encoder else []))
+    if encoder:
+        build(out, fit_only=args.encoder_fit)
     completed_preview(root, out)
     sys.exit()
 run(cli, "run", "cad/J65.json", "--script-relative", "--save", model, "--out", "cad/J65.step", "--json-out", "reports/measure.json")

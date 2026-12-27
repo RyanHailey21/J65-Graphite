@@ -89,7 +89,7 @@ class StorageTests(GitFixture):
         os.utime(marker, (1, 1))
 
     def test_auto_prune_only_unchanged_older_managed_previews(self):
-        untouched = [self.stage(1), self.stage(1, "release"), self.stage(1, "cad")]
+        untouched = [self.stage(1), self.stage(1, "release"), self.stage(1, "cad"), self.stage(1, "fit")]
         for p in untouched[1:]:
             self.mark(p)
         for i in (2, 3, 4):

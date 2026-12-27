@@ -123,7 +123,7 @@ def require_clear(report):
         raise ValueError(f"Incomplete or failed clearance inspection: {report}")
 
 
-def split_part(folder, inspect_fit):
+def split_part(folder, inspect_fit, *, plates_needed=True):
     part = SOURCE
     model = folder / "Forearm-fit.sc"
     result = run(
@@ -150,6 +150,8 @@ def split_part(folder, inspect_fit):
     )
     if bores != sorted([(-80, 5.2, 11), (0, 10, 3), (350, 15, 3)] * 2):
         raise ValueError(f"Changed forearm interfaces: {bores}")
+    if not plates_needed:
+        return
     commands = [
         command(
             "solid.move", bodies=[name], translate=[dx, 0, 0], name="Separate " + name

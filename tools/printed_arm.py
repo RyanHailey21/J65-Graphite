@@ -176,10 +176,17 @@ def prototype_commands(data):
     return assembly(data)
 
 
-def assemble(root, data, *, staged_drive=False):
+def fixed_commands(data):
+    """Use the same ground placements as the full assembly, without its moving links."""
+    return [c for c in assembly(data)
+            if (c["command"] == "component.create" and c["params"]["name"] == "GROUND")
+            or (c["command"] == "component.insert_design" and c["params"]["parent"] == "GROUND")]
+
+
+def assemble(root, data, *, staged_drive=False, fixed_only=False):
     # A drive preview already contains its own J65 and linked actuator parts.
     work = root / "cad" if staged_drive else stage(ROOT / "cad/J65.sc", root).parent
-    commands = prototype_commands(data)
+    commands = fixed_commands(data) if fixed_only else prototype_commands(data)
     for path in {
         i["params"]["path"]
         for i in commands
@@ -201,7 +208,7 @@ def assemble(root, data, *, staged_drive=False):
         ):
             continue
         shutil.copyfile(ROOT / "cad" / path, dest)
-    model = work / f"{REV}.sc"
+    model = work / ("Fixed-base.sc" if fixed_only else f"{REV}.sc")
     camera = {
         "target": [-300, 0, 318],
         "yaw": -3.28,
@@ -225,7 +232,7 @@ def assemble(root, data, *, staged_drive=False):
         command("view.set_home", camera=camera),
     ]
     report = run(work, commands, root / "solids.json", save=model, measure=True)
-    if report["body_count"] != 536 or not all(b["closed"] for b in report["bodies"]):
+    if (not fixed_only and report["body_count"] != 536) or not all(b["closed"] for b in report["bodies"]):
         raise ValueError("Check solid count")
     print(model, flush=True)
     return model
@@ -394,7 +401,7 @@ def check_lock(cli, model, halves, sleeve):
     require_clear(dict(forced, count=0))
 
 
-def fabricate(root, cli):
+def fabricate(root, cli, *, plates_needed=True):
     """Derive two printable banks from the same solids used on the arm."""
     parts = root / "Library/Arm/Parts"
     folder = root / "print"
@@ -403,7 +410,7 @@ def fabricate(root, cli):
     def inspect_fit(model, halves, sleeve):
         check_lock(cli, model, halves, sleeve)
 
-    split_part(folder, inspect_fit)
+    split_part(folder, inspect_fit, plates_needed=plates_needed)
     for name in [LEFT, RIGHT, DRIVE, LEVEL2]:
         wide = name in (LEFT, RIGHT)
         seam = 184 if wide else (175 if name == LEVEL2 else 170)
@@ -443,6 +450,8 @@ def fabricate(root, cli):
         if len(result["bodies"]) != 3 or not all(b["closed"] for b in result["bodies"]):
             raise ValueError(name)
         inspect_fit(pair, halves, socket)
+        if not plates_needed:
+            continue
         if name == LEFT:
             detail = [
                 command("solid.move", bodies=[half], translate=[dx, 0, 0])
@@ -490,7 +499,8 @@ def fabricate(root, cli):
                 pair,
                 folder / (key + ".sc"),
             )
-    nest_links(folder, parts)
+    if plates_needed:
+        nest_links(folder, parts)
 
 
 def nest_links(folder, parts):

@@ -82,6 +82,9 @@ The K1 SE PLA left plate with P04 and P09 drops from 153.77 g to 136.15 g.
 | Rehearse one plate group privately, without dispatch or logging | `python tools/arm_lab.py --verify spares` |
 | Package approved [Prusa sets](Print/Prusa-releases.md) | GitHub Actions → Prusa release sets |
 | Verify the [parts library](Library/README.md) and [inventory](reports/Parts.csv) | `python tools/parts.py` |
+| Select local tests for staged, unstaged and new files | `python check.py --changed` |
+| Check encoder fit on the stationary base only | `python tools/rebuild.py --encoder-fit` |
+| Verify encoder changes across the drive and moving arm | `python tools/rebuild.py --encoder` |
 | Verify recorded evidence and generate the revision manifest | `python check.py -q` |
 | Compile the controller with automatic cleanup | `python check.py --controller` |
 | Replay 41 saved poses (motion only) | `python check.py --review` |
@@ -89,6 +92,11 @@ The K1 SE PLA left plate with P04 and P09 drops from 153.77 g to 136.15 g.
 | Preview automatic CAD cleanup without changing files | `python tools/build_storage.py` |
 | Stage a full release with interference checks and analysis slices | `uv run --isolated --upgrade --with-requirements requirements.txt tools/rebuild.py --release` |
 | Package the checked print set | `python tools/package_print.py` |
+
+Use `--changed` before committing local iterations. It falls back to the
+full offline check for shared or unknown inputs. It does not inspect
+committed history. Review edited diagrams and cards directly. Run the
+full check once at handoff. CI still checks the baseline.
 
 Rebuilds keep the two newest completed previews per revision and mode.
 Add a `.keep` file inside a preview to pin it. See [build storage](docs/README.md#build-storage)

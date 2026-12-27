@@ -33,6 +33,7 @@ parser.add_argument("-q", "--quiet", action="store_true", help="Show one line on
 mode = parser.add_mutually_exclusive_group()
 mode.add_argument("--live", action="store_true", help="Full J65 SolidCraft interference replay")
 mode.add_argument("--review", action="store_true", help="Quick SolidCraft motion only")
+mode.add_argument("--changed", action="store_true", help="Local iteration only. Select tests from staged, unstaged and new files")
 mode.add_argument("--controller", action="store_true", help="Compile firmware and discard build files")
 mode.add_argument("--controller-isolated", action="store_true", help="Also discard the temporary PlatformIO toolchain")
 parser.add_argument("--model", type=pathlib.Path, help="Staged .sc file for --review")
@@ -43,6 +44,27 @@ if args.encoder and not (args.model and args.review):
 require(sys.flags.optimize == 0, "validation requires Python assertions")
 if args.model and not args.review:
     parser.error("--model requires --review")
+if args.changed:
+    from tools.revision import affected_tests
+    def git(*options):
+        return subprocess.check_output(["git", *options], cwd=root)
+    paths = set()
+    for options in ((), ("--cached",)):
+        git_output = git("diff", *options, "--name-only", "--no-renames", "-z")
+        paths.update(git_output.decode("utf8").split("\0"))
+        run_check(["git", "diff", *options, "--check"], root)
+    paths.update(git("ls-files", "--others", "--exclude-standard", "-z").decode("utf8").split("\0"))
+    paths.discard("")
+    selected = affected_tests(paths)
+    if selected is not None:
+        if selected:
+            print("Focused checks:", ", ".join(selected), flush=True)
+            run_check([sys.executable, "-m", "unittest", "-q", *selected], root)
+        else:
+            print("Documentation only. Review edited outputs." if paths else "No local changes.")
+        print("PARTIAL  Local edits only. No committed history, full baseline or CAD verification.")
+        sys.exit()
+    print("Shared or unknown inputs. Running full offline checks.", flush=True)
 if args.controller or args.controller_isolated:
     from tools.build_storage import controller_build
     raise SystemExit(controller_build(root, isolated=args.controller_isolated))

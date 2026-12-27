@@ -13,6 +13,38 @@ from tools.parts import sources, live_links, verify, print_quantities, inventory
 from collections import Counter
 from cad.drive import ACTIVE, ARC_PARTS, CHANGE, PARTS, REVISION
 
+
+def affected_tests(paths):
+    """Return unittest modules for iteration, or None for full offline verification."""
+    groups = {
+        "tools/encoder.py": "parts arc",
+        "Library/Arm/Prototypes/electronics.py": "parts arc",
+        "tools/printed_arm.py": "parts arc arm_slices build_guide",
+        "tools/arm_slices.py": "arm_slices arm_lab",
+        "tools/arm_lab.py": "arm_lab",
+        "tools/print_status.py": "workflows arm_lab revision",
+        "tools/prusa_release.py": "prusa_release",
+        "tools/build_guide.py": "build_guide",
+        "tools/build_storage.py": "build_storage",
+        "tools/neon_audit.py": "neon_audit neon_sidecar",
+        "tools/neon_sidecar.py": "neon_sidecar",
+    }
+    selected = set()
+    for path in paths:
+        if path in groups:
+            selected.update("tests.test_"+name for name in groups[path].split())
+        elif re.fullmatch(r"tests/test_\w+\.py", path) and (ROOT/path).is_file():
+            selected.add("tests."+Path(path).stem)
+        elif path.startswith("docs/assembly/"):
+            selected.add("tests.test_build_guide")
+        elif (path in ("README.md", "Controller/README.md", "Print/README.md", "Library/README.md")
+              or path.startswith("docs/wiring/") and path.endswith((".md", ".png", ".tex", ".pdf", ".yaml"))):
+            continue
+        else:
+            return None
+    return sorted(selected)
+
+
 ROOT = Path(__file__).resolve().parents[1]
 SEAL = ROOT / "reports/Revision.json"
 STATUS = ROOT / "Print/STATUS.md"

@@ -1,9 +1,9 @@
 name: Controller build
 on:
   push:
-    paths: ["Controller/**", "check.py", "tools/build_storage.py", ".github/workflows/controller.yml"]
+    paths: ["Controller/**", "!Controller/**/*.md", "check.py", "tools/build_storage.py", ".github/workflows/controller.yml"]
   pull_request:
-    paths: ["Controller/**", "check.py", "tools/build_storage.py", ".github/workflows/controller.yml"]
+    paths: ["Controller/**", "!Controller/**/*.md", "check.py", "tools/build_storage.py", ".github/workflows/controller.yml"]
   workflow_dispatch:
 
 permissions:

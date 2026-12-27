@@ -86,7 +86,7 @@ def check_stage(root, stage):
     if (
         rev.parent != root / "build"
         or not re.fullmatch(r"rev-[A-Z]+", rev.name)
-        or not re.fullmatch(r"(preview|cad|release)-\d{3,4}", stage.name)
+        or not re.fullmatch(r"(preview|cad|fit|release)-\d{3,4}", stage.name)
     ):
         raise ValueError(f"Unexpected build location: {stage}")
     for part in [rev.parent, rev, stage]:
@@ -134,9 +134,9 @@ def prune(root, *, apply=False):
         regular(rev)
         if not rev.is_dir():
             continue
-        groups = {"cad": [], "preview": []}
+        groups = {"cad": [], "preview": [], "fit": []}
         for stage in rev.iterdir():
-            match = re.fullmatch(r"(preview|cad)-(\d{3,4})", stage.name)
+            match = re.fullmatch(r"(preview|cad|fit)-(\d{3,4})", stage.name)
             if not match:
                 continue
             try:

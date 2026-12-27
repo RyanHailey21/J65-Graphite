@@ -13,7 +13,7 @@ from Library.Arm.Prototypes.electronics import (
 from tools.arc import ROOT, run, review
 from tools.parts import document
 from tools.printed_arm import (
-    REV, DECK, layout, assemble, require_clear, sweep, make_structure, fabricate,
+    REV, DECK, configure, base_plate, layout, assemble, require_clear, sweep, make_structure, fabricate,
     build_grip, candidate_names, inspect_cli, compare_saved,
 )
 from tools.solidcraft_cli import solidcraft_cli
@@ -208,7 +208,7 @@ def stage_hardware(folder, mount):
     return len(names)+4  # two rails and two eyes
 
 
-def inspection(original, report, parts, linked_count):
+def inspection(original, report, parts, linked_count, *, fit_only=False):
     old = {b["name"] for b in original["bodies"]}
     current = [b["name"] for b in report["bodies"]]
     new = [n for n in current if n not in old]
@@ -216,22 +216,27 @@ def inspection(original, report, parts, linked_count):
     if (len(mounts) != 2 or len(new) != linked_count+len(parts)
             or not set(parts).issubset(new) or not old.issubset(current)):
         raise ValueError("Incomplete routed assembly")
-    return command("inspect.interference", bodies=candidate_names(original)+new+mounts,
+    existing = [DECK] if fit_only else candidate_names(original)
+    return command("inspect.interference", bodies=existing+new+mounts,
                    against="*", budget_s=240)
 
 
-def build(folder):
+def build(folder, *, fit_only=False):
     """Regenerate every arm module here. Never consume an unkeyed or open arm stage."""
     print(NEXT_CHANGE, flush=True)
     mount = folder/"Library"/(SLOTTED_P03+".sc")
     linked_count = stage_hardware(folder, mount)
     data = layout()
     cli = solidcraft_cli()
-    make_structure(data, folder)
-    fabricate(folder, cli)
-    build_grip(data, folder, run)
-    base = assemble(folder, data, staged_drive=True)
-    route_arm(folder, base, data, mount, linked_count, cli)
+    if fit_only:
+        configure(data)
+        base_plate(folder)
+    else:
+        make_structure(data, folder)
+        fabricate(folder, cli, plates_needed=False)
+        build_grip(data, folder, run)
+    base = assemble(folder, data, staged_drive=True, fixed_only=fit_only)
+    route_arm(folder, base, data, mount, linked_count, cli, fit_only=fit_only)
 
 
 def check_pads(model, folder, parts):
@@ -247,7 +252,7 @@ def check_pads(model, folder, parts):
         raise ValueError(f"Check deck contact area (mm²): {area}")
 
 
-def route_arm(folder, base, data, mount, linked_count, cli):
+def route_arm(folder, base, data, mount, linked_count, cli, *, fit_only=False):
     original = json.loads((folder/"solids.json").read_bytes())
     commands, parts = harness(data, mount, original["bodies"])
     camera = dict(target=[-160, 0, 183], yaw=-1.05, pitch=.38, distance=959, fov=.53)
@@ -255,14 +260,17 @@ def route_arm(folder, base, data, mount, linked_count, cli):
                  command("view.save", name="Controller", camera=dict(
                      target=[-148, 0, 147], yaw=-1.3, pitch=.58, distance=320, fov=.53)),
                  command("view.set_home", camera=camera)]
-    model = base.with_name(f"{REV}-Rev{NEXT_REVISION}.sc")
+    model = base.with_name(f"{base.stem}-Rev{NEXT_REVISION}.sc")
     report = run(base.parent, commands, folder/"harness.json", base, model, measure=True)
     sample = inspect_cli(cli, model, [], folder/"reopened.json", True)
     compare_saved(report, sample, original["body_count"]+len(parts)+linked_count)
-    check = inspection(original, report, parts, linked_count)
+    check = inspection(original, report, parts, linked_count, fit_only=fit_only)
     require_clear(inspect_cli(cli, model, [check], folder/"pilot.json")[0])
     check_pads(model, folder, parts)
-    sweep(model, folder, data, cli, check)
-    review(model, data, list(data["poses"]))
-    lengths(model, folder, data["poses"])
+    if fit_only:
+        print("Static base fit only. Run --encoder for motion and harness verification.")
+    else:
+        sweep(model, folder, data, cli, check)
+        review(model, data, list(data["poses"]))
+        lengths(model, folder, data["poses"])
     print(model, flush=True)
