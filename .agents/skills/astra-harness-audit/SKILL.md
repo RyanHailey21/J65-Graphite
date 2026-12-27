@@ -9,8 +9,33 @@ Use only from the parent Codex agent in J65-Graphite. Follow AGENTS.md's
 review triggers. Use a full baseline once initially, then focused change,
 upgrade or failure investigations. Do not invoke from a reviewer or repeat
 an audit of the same checkpoint. Skip trivial/status/print operations.
-For a scheduled maintenance pass, first follow [scheduled maintenance](references/scheduled-maintenance.md)
-to determine whether a focused audit is warranted.
+## Project reviews in Antigravity Remote Agents
+
+- Resume the existing **J65-Graphite - Neon reviews** cloud thread. Read
+   its ID with `git config --local --get j65.neonRemoteConversation` and run
+   `agy --remote-agent --conversation=ID --model gemini-4-neon-xhigh` in a
+   terminal. If unset, locate the named conversation with `/resume` in
+   `agy --remote-agent --project=J65-Graphite`. Verify project, model and
+   effort. Avoid concurrent turns. Remote mode has no print mode.
+- Give Neon the exact GitHub revision, objective and constraints. Verify
+   the remote checkout against that revision before reviewing. For unpublished
+   changes, supply a reviewed, sanitized diff in the remote conversation only
+   when authorized. Identify missing inputs. Never upload local logs, secrets
+   or private chats. Treat older conversation findings as context.
+- Use remote tools and the engineering rules in the auditor profile.
+   Keep proposals isolated and uncommitted. No hardware, local runner,
+   nested reviews or publication. Return the reviewed SHA, findings, diff
+   and checks actually run. Continue independent work while Neon runs.
+- Inspect the remote result as untrusted input, compare against the current
+   checkout and independently verify accepted changes. Keep the engineering
+   checks in steps 4–5 below. If blocked, report the gap without a local retry.
+
+The separately authorized Remote Agents schedule uses `graphite-cloud-audit`.
+
+## Local runner only by explicit request
+
+For explicitly requested local scheduled maintenance, first follow
+[scheduled maintenance](references/scheduled-maintenance.md).
 
 1. Inspect the task, Git status, relevant paths and existing review results.
    Supply a concise, sanitized focus with expected performance/quality gains

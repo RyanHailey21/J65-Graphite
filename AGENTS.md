@@ -53,15 +53,16 @@ Neon is the sole automatic reviewer. The parent runs
 baseline or release commits and major handoffs, after material Codex or
 engineering-tool upgrades, repeated workflow failures, scheduled maintenance
 or explicit requests. First major checkpoint in a checkout uses a comprehensive
-baseline, then focused audits. Use tools/neon_audit.py via the skill, inspect
-the isolated diff and integrate verified changes only. Report an unavailable
-runtime or failed review and continue local verification.
+baseline, then focused audits. Resume the J65-Graphite Antigravity Remote
+Agents conversation for project reviews. Keep history and Neon tool execution
+in the cloud. Never substitute local Neon or start a duplicate conversation.
+Report unavailable access or missing remote changes and continue local verification.
 
 Major handoffs include design variants, mating geometry, firmware behavior,
 build, release and Codex workflows. One audit covers a revision and its
 commit. Skip routine printer operations, status and minor edits.
 Neon may inspect the entire tracked codebase and propose all related
-fixes in the isolated worktree. Named files are starting points.
+fixes in the remote checkout. Named files are starting points.
 
 Launch interactive Neon audits in the background by default. Continue
 independent work immediately. Check status at the next checkpoint without

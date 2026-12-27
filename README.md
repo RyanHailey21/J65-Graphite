@@ -129,6 +129,18 @@ validates them. Neon can follow dependencies throughout the tracked repository
 and propose multiple fixes in one audit. Request [Sol](.codex/agents/sol_reviewer.toml)
 explicitly for a second opinion with conversation context.
 
+### Cloud reviews
+
+Open [Antigravity](https://antigravity.google.com/) and select **J65-Graphite**
+→ **J65-Graphite - Neon reviews**, or run `agy agentview --remote-agent`.
+The conversation, compaction and Neon tool execution live in Remote Agents.
+The attached GitHub checkout cannot see unpublished local changes. Verify
+the target commit on every review. See [cloud setup](docs/cloud-maintenance.md).
+
+### Optional local runner
+
+Use only when explicitly requested. Local conversations have separate history.
+
 On the Windows execution host, install and sign in to the Antigravity CLI,
 then from the repository root verify discovery and test the runner:
 

@@ -3,8 +3,22 @@
 Use this lane from any computer. GitHub is the durable cross-provider
 handoff; neither a Codex Cloud task nor an Antigravity Remote Agents
 conversation inherits the Windows desktop's native tools or local files.
-The existing interactive Codex audit and desktop sidecar remain alternative
-local workflows. Do not enable competing recurring schedules.
+Do not enable competing recurring schedules.
+
+## Persistent project review
+
+Use the **J65-Graphite** Remote Agents project with only
+`RyanHailey21/J65-Graphite` attached. Open **J65-Graphite - Neon reviews**
+on the web or in `agy agentview --remote-agent`. Use Gemini Neon XHigh.
+On a new machine, find this thread with `/resume` and use its remote ID
+from the CLI exit message to run `git config --local j65.neonRemoteConversation ID`.
+The ID is a local shortcut. Never publish it. Resume by ID to keep the
+same cloud history across machines. Verify the current GitHub SHA and
+review scope before relying on previous findings. A missing remote resource
+or stale checkout must be reported.
+
+Ordinary cloud reviews need no second provider login or scheduled dispatch.
+The following setup is for the separate scheduled handoff.
 
 ## Native subscription lane (preferred, experimental CLI dispatch)
 
