@@ -5,6 +5,7 @@ import json
 import subprocess
 import os
 from pathlib import Path
+import threading
 import unittest
 from tests.git_fixture import AuditFixture
 from unittest.mock import MagicMock, patch
@@ -48,7 +49,21 @@ class NeonAuditTests(AuditFixture):
         self.assertEqual(json.loads(record.read_bytes())["status"], "SUCCESS")
         self.assertFalse(record.with_suffix(".tmp").exists())
 
-    def simulate(self, response, *, model=neon_audit.MODEL, code=0, cwd=None, minutes=0):
+    def held_pipe(self, data=b""):
+        # Keep a duplicate writer open as a surviving descendant would. The
+        # watchdog releases it even if a regression waits indefinitely for EOF.
+        read_fd, write_fd = os.pipe()
+        writer = os.fdopen(write_fd, "wb", buffering=0)
+        self.addCleanup(writer.close)
+        writer.write(data)
+        watchdog = threading.Timer(5, writer.close)
+        watchdog.start()
+        self.addCleanup(watchdog.cancel)
+        self.pipe_writer = writer
+        return os.fdopen(read_fd, "rb")
+
+    def simulate(self, response, *, model=neon_audit.MODEL, code=0, cwd=None, minutes=0,
+                 stream=io.BytesIO):
         def run(command, **kwargs):
             self.assertIn("--sandbox", command)
             self.assertNotIn("--dangerously-skip-permissions", command)
@@ -62,11 +77,11 @@ class NeonAuditTests(AuditFixture):
                 {"event": "step_update", "step_update": dict(step_type="tool", state="DONE",
                                                              tool_name="read_file", tool_info="private")},
                 {"event": "result", "result": dict(status="ERROR" if code else "SUCCESS",
-                                                   error="timeout" if code else "", response=response)},
+                                                   error="timeout" if code == 3 else "", response=response)},
             ]
             proc = MagicMock(returncode=code)
             proc.__enter__.return_value = proc
-            proc.stdout = io.BytesIO(b"".join((json.dumps(e) + "\n").encode() for e in events))
+            proc.stdout = stream(b"".join((json.dumps(e) + "\n").encode() for e in events))
             return proc
 
         with patch.object(neon_audit.subprocess, "Popen", side_effect=run):
@@ -86,6 +101,14 @@ class NeonAuditTests(AuditFixture):
             self.simulate("review", cwd=self.repo.parent.as_posix())
         with self.assertRaisesRegex(RuntimeError, "timeout"):
             self.simulate("", code=3)
+        with self.assertRaisesRegex(RuntimeError, "0x40010004.*logoff"):
+            self.simulate("", code=0x40010004)
+
+    @patch.object(neon_audit, "DRAIN_SECONDS", 0.25)
+    def test_exit_with_inherited_stdout(self):
+        result = self.simulate("review", stream=self.held_pipe)
+        self.assertFalse(self.pipe_writer.closed)
+        self.assertEqual(result["response"], "review")
 
     def receipt(self, worktree, prompt):
         brief = worktree / "build/neon-context.md"
@@ -136,14 +159,16 @@ class NeonAuditTests(AuditFixture):
     def test_stall_does_not_export_a_patch(self):
         proc = MagicMock()
         proc.__enter__.return_value = proc
-        proc.stdout = io.BytesIO()
+        proc.stdout = self.held_pipe()
         proc.wait.side_effect = subprocess.TimeoutExpired("agy", 15)
         proc.poll.return_value = None
         with patch.object(neon_audit.subprocess, "Popen", return_value=proc), \
+                patch.object(neon_audit, "DRAIN_SECONDS", 0.1), \
                 patch.object(neon_audit, "STALL_SECONDS", 0), \
                 self.assertRaisesRegex(RuntimeError, "No AGY stream events"):
             neon_audit.invoke_agent("fake", self.repo, "review", 0, self.repo)
         proc.kill.assert_called_once()
+        self.assertFalse(self.pipe_writer.closed)
 
     def test_reject_read_only_edits_and_bad_whitespace(self):
         for readonly, content, reason in [(True, "new\n", "Read-only"),
@@ -224,6 +249,17 @@ class NeonAuditTests(AuditFixture):
                 self.assertRaisesRegex(RuntimeError, "failed"):
             neon_audit.run_audit(self.repo, self.args, "fake")
         archive = next((self.repo / "build" / "neon-audits").iterdir())
+        self.assertFalse((archive / "candidate.patch").exists())
+
+    def test_interrupted_agent_records_error_without_export(self):
+        with patch.object(neon_audit, "invoke_agent", side_effect=KeyboardInterrupt), \
+                self.assertRaises(KeyboardInterrupt):
+            neon_audit.run_audit(self.repo, self.args, "fake")
+        archive = next((self.repo / "build" / "neon-audits").iterdir())
+        record = json.loads((archive / "audit.json").read_bytes())
+        self.assertEqual(record["status"], "ERROR")
+        self.assertEqual(record["error"], "Audit interrupted")
+        self.assertIn("finished", record)
         self.assertFalse((archive / "candidate.patch").exists())
 
     def test_recursion_guard_blocks_real_nested_invocation(self):

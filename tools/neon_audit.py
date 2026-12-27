@@ -5,11 +5,12 @@ import json
 import os
 from pathlib import Path
 import shutil
+import signal
 import subprocess
 import sys
 import re
+import threading
 import time
-from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import uuid
 
@@ -17,6 +18,8 @@ import uuid
 MODEL = "gemini-4-neon-xhigh"
 AGENT = "astra-harness-auditor"
 STALL_SECONDS = 45 * 60
+HEARTBEAT_SECONDS = 15
+DRAIN_SECONDS = 5
 DIFF = ("--binary", "--full-index", "--no-ext-diff", "--no-textconv")
 
 
@@ -62,15 +65,15 @@ def save_json(path, value):
             time.sleep(0.05)
 
 
-def collect_events(stream, progress):
-    init, answer = {}, {}
+def collect_events(stream, progress, state):
     for line in stream:
         if not line.strip():
             continue
         progress["last_event"] = time.time()
+        state["last_event"] = time.monotonic()
         event = json.loads(line)
         if event.get("event") == "init":
-            init = event["init"]
+            state["init"] = event["init"]
         elif event.get("event") == "step_update":
             step = event["step_update"]
             if step.get("step_type") == "tool" and step.get("state") == "DONE":
@@ -78,8 +81,20 @@ def collect_events(stream, progress):
                 counts = progress["tools"]
                 counts[name] = counts.get(name, 0) + 1
         elif event.get("event") == "result":
-            answer = event["result"]
-    return init, answer
+            state["answer"] = event["result"]
+
+
+def stop_agent(proc):
+    if os.name != "nt" and isinstance(proc.pid, int):
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            pass
+    if proc.poll() is None:
+        try:
+            proc.kill()
+        except ProcessLookupError:
+            pass
 
 
 def invoke_agent(agy, worktree, prompt, minutes, archive):
@@ -90,37 +105,69 @@ def invoke_agent(agy, worktree, prompt, minutes, archive):
     ]
     env = dict(os.environ, J65_NEON_AUDIT="1")
     # Read the stream continuously. Keep counts and timing, never tool payloads.
-    progress = {"tools": {}, "last_event": time.time()}
     started = time.monotonic()
-    with (archive / "agy.stderr.txt").open("wb") as stderr, \
-            ThreadPoolExecutor(max_workers=1) as reader, \
-            subprocess.Popen(command, cwd=worktree, env=env, stdin=subprocess.DEVNULL,
-                             stdout=subprocess.PIPE, stderr=stderr) as result:
-        events = reader.submit(collect_events, result.stdout, progress)
+    progress = {"tools": {}, "last_event": time.time()}
+    state = {"init": {}, "answer": {}, "error": None, "last_event": started}
+
+    # A tool may inherit stdout and outlive AGY. Only the daemon reader owns
+    # the pipe, so neither close() nor executor shutdown can block the worker.
+    def drain(stream):
         try:
+            with stream:
+                collect_events(stream, progress, state)
+        except Exception as exc:
+            state["error"] = exc
+
+    with (archive / "agy.stderr.txt").open("wb") as stderr:
+        result = subprocess.Popen(
+            command, cwd=worktree, env=env, stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE, stderr=stderr,
+            start_new_session=os.name != "nt",
+        )
+        reader = threading.Thread(target=drain, args=(result.stdout,), daemon=True)
+        try:
+            reader.start()
             while True:
                 try:
-                    result.wait(timeout=15)
+                    result.wait(timeout=HEARTBEAT_SECONDS)
                     break
                 except subprocess.TimeoutExpired:
-                    if events.done():
-                        events.result()  # Surface malformed output without waiting for a timeout.
+                    if not reader.is_alive() and state["error"] is not None:
+                        raise state["error"]  # Surface malformed output without waiting for a timeout.
                     save_json(archive / "progress.json", dict(progress, tools=progress["tools"].copy()))
-                    if time.time() - progress["last_event"] >= STALL_SECONDS:
+                    if time.monotonic() - state["last_event"] >= STALL_SECONDS:
                         raise RuntimeError("No AGY stream events for 45 minutes")
                     if minutes and time.monotonic() - started > minutes * 60 + 60:
                         raise RuntimeError("AGY did not exit after the requested time limit")
-            init, answer = events.result()
+            reader.join(timeout=DRAIN_SECONDS)
+            # The reader may still be blocked on an inherited handle. Take
+            # one snapshot of the events received before the drain deadline.
+            received = state.copy()
+            if received["error"] is not None:
+                raise received["error"]
+            init = received["init"]
+            answer = received["answer"] if isinstance(received["answer"], dict) else {}
         finally:
             if result.poll() is None:
-                result.kill()
+                stop_agent(result)
+                try:
+                    result.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    pass
+                if reader.is_alive():
+                    reader.join(timeout=min(1, DRAIN_SECONDS))
             save_json(archive / "progress.json", dict(progress, tools=progress["tools"].copy()))
-    counts = progress["tools"]
+    counts = progress["tools"].copy()
     save_json(archive / "agy.json", answer)
     observed = {k: init.get(k) for k in ("agent", "model", "permission_mode")}
     print(f"AGY exit {result.returncode}, completed tools {counts}", flush=True)
     if result.returncode or answer.get("status") != "SUCCESS":
-        reason = answer.get("error") or "see agy.stderr.txt"
+        reason = answer.get("error")
+        if not reason and result.returncode == 0x40010004:
+            reason = "Windows terminated the process (0x40010004). Check for logoff or shutdown."
+        if not reason:
+            reason = ("see agy.stderr.txt" if (archive / "agy.stderr.txt").stat().st_size
+                      else "no successful result or stderr received")
         raise RuntimeError(f"Antigravity exited {result.returncode}: {reason}")
     if observed != dict(agent=AGENT, model=MODEL, permission_mode="request-review"):
         raise RuntimeError(f"Unverified Antigravity runtime: {observed}")
@@ -296,6 +343,9 @@ def finish_audit(archive, metadata, agy, prompt, receipt):
         print(f"Neon finished: {len(changed)} candidate files; inspect {archive / 'review.md'}",
               flush=True)
         return archive
+    except KeyboardInterrupt:
+        metadata.update(status="ERROR", error="Audit interrupted")
+        raise
     except Exception as exc:
         metadata.update(status="ERROR", error=str(exc))
         raise
@@ -361,7 +411,7 @@ def main():
         parser.error("Use a nonnegative timeout and a concise focus")
     try:
         root = Path(os.fsdecode(git(Path.cwd(), "rev-parse", "--show-toplevel")).strip())
-        if args.status:
+        if args.status is not None:
             return status(root, args.status)
         agy = shutil.which("agy") or shutil.which("agy.exe")
         if not agy:
