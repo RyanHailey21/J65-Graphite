@@ -2,6 +2,65 @@
 
 [Current commissioning procedure](README.md#stage-4a--unloaded-rotation-test)
 
+### Encoder cruise baseline · 2FC43C3B613A · 28 December 2026 UTC
+
+Attempt 6 completed 7.500129 s unloaded. The AS5600 recorded 18,174
+net counts and 50.01 motor rpm over the 4.5 s cruise. Startup dipped
+to −43 counts (−3.78°) at 0.55 s. The last four complete seconds
+measured 50.36, 49.54, 50.54 and 49.51 rpm. No Hold bias excursions
+occurred. The peak raw sum estimate was 1090 mA with a 1200 mA trip.
+Only attempt 6 was retained. Repeatability, torque and output motion
+remain unverified.
+
+Local record `jog-1798478414120.jsonl`. Espressif32 8.0.0, Arduino-ESP32
+3.3.12 and SimpleFOC 2.4.0. The commissioned image SHA-256 was
+`2FC43C3B613A4FAA692FA634777DF3DED25BB0A052B85CF28514B16C4B516A2F`.
+Tracked sources remain locked.
+
+### Parked hold · C8AFCA38F62C · 28 December 2026 UTC
+
+No sustained passes in seven attempts. Attempts 1, 5, 6 and 7 tripped
+at raw sums of 1284, 1362, 1260 and 1282 mA. GPIO39 request ticks were
+2687, 2823, 2795 and 2637 of 3200. Attempt 3 failed bias at tick 2879
+with −78 mV on GPIO39. These observations motivate trying ticks
+2240–2432. They cannot rule out real current spikes.
+
+Attempt 2 stopped on `WS_ACK`. Attempt 4 completed 7.5 s but recorded
+only +35, +16 and −20 counts over its last three one-second intervals.
+The encoder handoff algorithm acquired direction on 12 prior ramp traces
+and detected loss at 4.5 s in this fourth attempt (`jog-1798477733153.jsonl`).
+This replay used the old 50 ms logs. It cannot predict the motor's
+response to closed-loop commands.
+
+### Synchronized neutral hold · 0FB1B84EB8AC · 28 December 2026 UTC
+
+Attempts 2 and 3 ended in `BIAS` with M0 inhibited and zero powered
+pairs. Both ADC requests were in the intended 2240–2880 rising window.
+The terminal samples show excursions on GPIO39. They do not establish
+a persistent offset or justify subtracting one from the current estimate.
+
+| Local log | Hold (ms) | GPIO39 / 36 (mV) | Deviation (mV) | Request ticks |
+|---|---:|---:|---:|---:|
+| `jog-1798477360803.jsonl` | 43.953 | 1567 / 1636 | −65 / +8 | 2523 / 2263 |
+| `jog-1798477366823.jsonl` | 3.991 | 1562 / 1628 | −70 / +2 | 2249 / 2311 |
+
+### Neutral PWM preload · 012147168B36 · 28 December 2026 UTC
+
+Attempts 3 and 4 ended with `BIAS` during Hold. M0 remained inhibited
+and both logs show zero powered pairs and 0 µs of rotation. ADC requests
+were unsynchronized during preload. The live readings changed after the
+fault, so these logs cannot identify the triggering channel or amplitude.
+Attempts 1 and 2 were outside the capture.
+
+### Before neutral PWM preload · CDA541024075 · 28 December 2026 UTC
+
+Attempts 2–4 tripped on the first powered ADC pair at zero commanded
+voltage. GPIO39/36 deviations were +577/−459, +585/−465 and +707/−419 mV
+at 370, 374 and 371 µs from RUNNING, respectively. The earlier firmware
+could enable before all PWM updates took effect. These readings alone
+cannot establish the cause. Attempts 5–7 completed the 7.5 s profile,
+averaging 49.94, 50.06 and 50.00 motor rpm over the last four seconds.
+
 ### Working baseline · 50 motor rpm · 28 December 2026 UTC
 
 The second attempt completed the 7.5 s profile with 18,495 motor encoder

@@ -38,7 +38,33 @@ static_assert(SENSE_MV_PER_AMP == 500 && IDLE_LIMIT_MA == 500 && LIMIT_MA <= 120
               MIN_BIAS_MV*1000 - LIMIT_MA*SENSE_MV_PER_AMP >= (150+100)*1000,
               "Review M0 scale and trip before changing the bench profile");
 constexpr uint32_t PAIR_US = 1000;
-constexpr uint32_t LEASE_MS = 150;
+constexpr uint32_t PWM_HZ = 25000;
+constexpr uint32_t PWM_SETTLE_US = 2*(1000000/PWM_HZ);
+// One timer-zero transfers the last shadow write. Allow a second period
+// for both compare edges before permitting EN. Never blank ADC samples.
+struct PwmStartup {
+  bool requested = false, loaded = false;
+  uint32_t writtenUs = 0, leadUs = 0;
+  int enableTick = 0;
+  void record(uint32_t now) { writtenUs=now; loaded=true; }
+  bool sampledAfterSettle(uint32_t now, uint32_t firstRequest) const {
+    const uint32_t age=firstRequest-writtenUs;
+    return loaded && age>=PWM_SETTLE_US && age<=now-writtenUs;
+  }
+  bool ready(uint32_t now, uint32_t peak, uint32_t a, uint32_t b, uint32_t c,
+             bool pending) const {
+    return loaded && now-writtenUs>=PWM_SETTLE_US && peak && !(peak&1u) &&
+           !pending && a==peak/2 && b==a && c==a;
+  }
+  // With active-high, center-aligned PWM at 50%, all three outputs are
+  // low near the peak. Keep clear of both compare edges.
+  static constexpr bool lowWindow(uint32_t count, uint32_t peak) {
+    return peak && count<=peak && count*4>=peak*3;
+  }
+};
+// Unloaded Stage 4A only. Tolerate TCP delivery stalls, not a paused sender.
+constexpr uint32_t LEASE_MS = 250;
+constexpr uint32_t CLIENT_GAP_MS = 150;
 constexpr uint32_t SAMPLE_US = 4000;
 // Open-loop angle only. Tolerate one missed encoder interval, never an invalid
 // read. The independent current sampler and gate watchdog keep running.
@@ -54,12 +80,11 @@ constexpr uint32_t START_US = 1500000, CONFIRM_US = 10000;
 constexpr uint32_t WINDOW_US = 1000000, WINDOWS = 6;
 constexpr uint32_t RUN_US = WINDOW_US*WINDOWS, END_US = START_US+RUN_US;
 constexpr uint32_t RAMP_US = 1500000;
-constexpr int MOTOR_RPM = 50, ASSUMED_POLE_PAIRS = 7;
+constexpr int MOTOR_RPM = 50, ASSUMED_POLE_PAIRS = j65::POLE_PAIRS;
 constexpr float ENTRY_HZ = 2.f/3.f, CRUISE_HZ = MOTOR_RPM*ASSUMED_POLE_PAIRS/60.f;
 constexpr int CRUISE_MHZ = int(CRUISE_HZ*1000.f+.5f);
 static_assert(RAMP_US < RUN_US, "Leave time to observe steady rotation");
-// Integral of commanded electrical frequency. Preserve the original startup
-// and entry speed, then accelerate continuously into the constant-speed run.
+// Unwrapped trajectory reference. After ramp this is the tracking target.
 inline float electricalTurns(uint32_t us) {
   if (us<START_US) return .5f*us/START_US;
   const uint32_t run=us-START_US;
@@ -94,11 +119,50 @@ constexpr uint32_t MAX_HOLD_MS = 1000 + END_US/1000 + LEASE_MS;
 
 // Gate both requests on the same rising edge of the center-aligned carrier.
 // They can be several PWM cycles apart. The ADC aperture is not measured.
-constexpr uint32_t ADC_RISE_MIN = 70, ADC_RISE_MAX = 90;
+constexpr uint32_t ADC_RISE_MIN = 70, ADC_RISE_MAX = 76;
 constexpr bool sampleWindow(uint32_t count, bool down, uint32_t peak) {
   return !down && peak && count<=peak && count*100>=ADC_RISE_MIN*peak &&
          count*100<=ADC_RISE_MAX*peak;
 }
+
+// Learn the loaded field-to-rotor phase during each ramp. Mechanical travel
+// is unwrapped across AS5600 rollover. No saved electrical zero is assumed.
+struct RotorPhase {
+  static constexpr uint32_t handoff = START_US + RAMP_US;
+  static constexpr float turnsPerCount = ASSUMED_POLE_PAIRS/4096.f;
+  int direction = 0;
+  unsigned samples = 0;
+  float offset = 0, error = 0;
+  bool locked = false;
+  const char *update(uint32_t us, int countsFromRamp, float &angle) {
+    const float ref = electricalTurns(us);
+    float command=ref;
+    if (us>=handoff-500000) {
+      if (!direction) direction=countsFromRamp<0 ? -1 : 1;
+      const float rotor=direction*countsFromRamp*turnsPerCount;
+      const float difference=ref-rotor;
+      if (us<handoff) {
+        offset+=(difference-offset)/float(++samples);
+      } else {
+        error=difference-offset;
+        // At ramp end, verify travel within 1/4 electrical turn of the
+        // reference and require agreement with the measured running phase.
+        if (!locked && (!samples || fabsf(difference-.5f)>.25f || fabsf(error)>.125f))
+          return "PHASE_ACQUIRE";
+        locked=true;
+        // Never wrap away a missed pole or revert to a free-running field.
+        if (fabsf(error)>=.5f) return "PHASE_LOST";
+        const float correction=fmaxf(-1.f/12,fminf(1.f/12,.5f*error));
+        const float follow=rotor+offset+correction;
+        const float blend=fminf(1.f,(us-handoff)/50000.f);
+        command=ref+blend*(follow-ref);
+      }
+    }
+    angle=TWOPI_F*(command-floorf(command));
+    if (angle>=TWOPI_F) angle=0;
+    return nullptr;
+  }
+};
 
 struct CurrentTrend {
   int older = 0, previous = 0, raw = 0, median = 0;
@@ -151,6 +215,14 @@ enum class State { checking, ready, holding, running, ended };
 struct Heartbeat {
   bool started = false;
   uint32_t elapsedMs = 0, leaseUs = 0;
+  uint32_t lastEchoUs = 0;
+  // Process every beat. During catch-up, skip redundant echoes of delayed
+  // frames, but always echo the first beat and the return to fresh timing.
+  bool echoDue(uint32_t now) {
+    if (elapsedMs && now-leaseUs>=25000 && now-lastEchoUs<25000) return false;
+    lastEchoUs=now;
+    return true;
+  }
   static bool stripAttempt(char *msg, uint32_t id) {
     char *tag=strchr(msg,'@');
     if (!tag || *msg!='H') return false;
@@ -173,7 +245,7 @@ struct Heartbeat {
       started = true;
       leaseUs = now;
     } else {
-      if (ms<=elapsedMs || ms-elapsedMs>=LEASE_MS || now-leaseUs>=LEASE_MS*1000)
+      if (ms<=elapsedMs || ms-elapsedMs>=CLIENT_GAP_MS || now-leaseUs>=LEASE_MS*1000)
         return false;
       leaseUs += (now-leaseUs < (ms-elapsedMs)*1000) ? now-leaseUs : (ms-elapsedMs)*1000;
     }
@@ -203,7 +275,17 @@ struct Sample {
 struct CurrentTrace {
   struct Pair { uint32_t us; int16_t a, b; uint32_t uv; uint16_t mrad; Acquisition adc; };
   static constexpr unsigned size = 8;
-  Pair data[size] = {}, event[size+1] = {};
+  Pair data[size] = {}, event[size+1] = {}, first = {};
+  PwmStartup startup;
+  // Live ADC values keep updating after shutdown. Preserve the last disabled
+  // hold pair separately from the powered current history.
+  struct HoldReading {
+    uint32_t us;
+    int mv39, mv36, delta39, delta36, phase39, phase36;
+  } hold = {}, parked = {};
+  unsigned neutralPairs = 0;
+  HoldReading firstBias = {};
+  unsigned biasExcursions = 0, quietPairs = 0;
   unsigned eventCount = 0, trigger = 0;
   unsigned next = 0, count = 0;
   // Diagnostic only. Count isolated reversals by pin and read order.
@@ -232,6 +314,7 @@ struct CurrentTrace {
     ++pairs;
     data[next] = {us,int16_t(a),int16_t(b),uint32_t(volts*1e6f+.5f),uint16_t(angle*1000+.5f),adc};
     data[next].adc.requested39-=origin;
+    if (pairs==1) first=data[next];
     if (capture39) {
       first39[0]=oldest(count-2);
       first39[1]=oldest(count-1);
@@ -330,6 +413,7 @@ class Jog {
   CurrentTrace trace;
   SweepLog log;
   Rotation rotation;
+  RotorPhase phase;
   bool confirmed = false;
   CurrentTrend trend;
   CurrentRegulator regulator;
@@ -349,6 +433,9 @@ class Jog {
   }
   bool active() const {
     return state == State::holding || state == State::running;
+  }
+  bool syncAdcToPwm() const {
+    return state==State::running || (state==State::holding && trace.startup.loaded);
   }
   void end(const char *why) {
     if (state == State::ended) return;
@@ -434,6 +521,12 @@ class Jog {
     // monitor() enforces the tighter 1 ms gap on every running tick.
     if (state == State::holding && gap > PREP_US) return timing("PREP_GAP",gap,PREP_US);
     if (state == State::ready && gap > 40000) return timing("READY_GAP",gap,40000);
+    if (state == State::holding) {
+      trace.hold = {now-since,s.mv39,s.mv36,s.mv39-int(ref39.mean()),s.mv36-int(ref36.mean()),
+                    s.adc.a.phase,s.adc.b.phase};
+      if (trace.startup.loaded) ++trace.neutralPairs;
+      else trace.parked=trace.hold;
+    }
     monitor(now,s.mv39,s.mv36,s.adc);
     if (state == State::ended) return;
     if (missing) return end("ENCODER");
@@ -476,7 +569,17 @@ class Jog {
           return;
         }
       }
-      if (a > 50 || b > 50) return end("BIAS");
+      // A disabled transient can delay the same continuous hold. Never
+      // re-zero, retry a raw trip or extend the original start deadline.
+      if (state==State::holding) {
+        if (a>50 || b>50) {
+          if (!trace.biasExcursions) trace.firstBias=trace.hold;
+          ++trace.biasExcursions;
+          trace.quietPairs=0;
+        } else if (trace.biasExcursions && trace.quietPairs<5) {
+          ++trace.quietPairs;
+        }
+      }
     }
     if (input != Action::none && now - received > 30000)
       return timing("STALE_COMMAND",now-received,30000);
@@ -495,8 +598,22 @@ class Jog {
     if (state == State::holding) {
       if (now - since < 400000) return;
       // Do not cross into powered control on a late or stale hold sample.
-      if (now - since >= 1000000) return timing("START_TIMEOUT",now-since,1000000);
+      const bool recovering=trace.biasExcursions && trace.quietPairs<5;
+      if (now - since >= 1000000) {
+        if (recovering) return end("BIAS");
+        return timing("START_TIMEOUT",now-since,1000000);
+      }
+      if (recovering) return;
       if (!heldLongEnough || gap > SAMPLE_US || angleAgeUs > SAMPLE_US || now - lease > 30000) return;
+      // Qualify Hold under the same parked PWM as the frozen references.
+      // Then check an independent, synchronized pair with neutral PWM and
+      // EN low. All pairs above still pass the original bias and raw trips.
+      auto &startup=trace.startup;
+      if (!startup.requested) {
+        startup.requested=true;
+        return;
+      }
+      if (!startup.sampledAfterSettle(now,s.adc.requested39+s.adc.skew)) return;
       state = State::running;
       status = "RUNNING";
       peak39 = peak36 = peakSumMa = 0;
@@ -526,7 +643,7 @@ class Jog {
     }
     rotation.record(elapsed,travel);
     if (elapsed>=END_US) {
-      if (rotation.sustained() && confirmed) return end("SUSTAINED");
+      if (phase.locked && rotation.sustained() && confirmed) return end("SUSTAINED");
       return end(confirmed ? "INCONCLUSIVE" : "NO_MOTION_CONFIRMED");
     }
 
@@ -535,9 +652,7 @@ class Jog {
     const int uv = int(volts*1e6f+.5f);
     if (uv>peakCommandUv) peakCommandUv=uv;
     if (angleAgeUs<=SAMPLE_US) {
-      const float turns = electricalTurns(elapsed);
-      radians = TWOPI_F * (turns-int(turns));
-      if (radians>=TWOPI_F) radians=0;
+      if (const char *fault=phase.update(elapsed,travel-rotation.base,radians)) end(fault);
     }
   }
 };

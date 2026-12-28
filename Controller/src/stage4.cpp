@@ -1,4 +1,4 @@
-// Bench only. M0 current feedback with imposed angle. No automatic FOC alignment.
+// Bench only. M0 current feedback, ramp acquisition and encoder commutation.
 #include <Arduino.h>
 #include <SimpleFOC.h>
 #include <Wire.h>
@@ -48,6 +48,8 @@ struct Frame {
   uint32_t windowMisses;
   SweepLog::Point onset;
   Rotation rotation;
+  int phaseDirection, phaseErrorMrad;
+  unsigned biasExcursions;
   const CurrentTrace *trace;
   const SweepLog *log;
   bool canReset;
@@ -118,15 +120,15 @@ struct CurrentADC {
   bool sync(const ESP32MCPWMDriverParams *p) {
     // The sole 3PWM driver owns timer 0 in its group.
     if (!p || p->group_id<0 || p->group_id>=SOC_MCPWM_GROUPS ||
-        _findLastTimer(p->group_id)!=0 || p->pwm_frequency!=25000) return false;
+        _findLastTimer(p->group_id)!=0 || p->pwm_frequency!=PWM_HZ) return false;
     pwm=MCPWM_LL_GET_HW(p->group_id);
     peak=p->mcpwm_period;
     return peak && mcpwm_ll_timer_get_peak(pwm,0,true)==peak &&
            mcpwm_ll_timer_get_count_mode(pwm,0)==MCPWM_TIMER_COUNT_MODE_UP_DOWN;
   }
-  bool convert(adc_channel_t ch, bool powered, Conversion &v, uint32_t &requested) {
+  bool convert(adc_channel_t ch, bool syncPwm, Conversion &v, uint32_t &requested) {
     if (!calibrated) { jog.end("ADC_INIT"); return false; }
-    if (powered) {
+    if (syncPwm) {
       if (!pwm) { jog.end("PWM_SYNC"); return false; }
       const uint32_t start=esp_timer_get_time();
       for (;;) {
@@ -146,7 +148,7 @@ struct CurrentADC {
       requested=esp_timer_get_time();
     }
     if (adc_oneshot_read(unit,ch,&v.raw)!=ESP_OK) { jog.end("ADC_CONVERT"); return false; }
-    if (powered) {
+    if (syncPwm) {
       mcpwm_timer_status_reg_t phase;
       phase.val=pwm->timer[0].timer_status.val;
       v.returned=phase.timer_direction ? -int(phase.timer_value) : int(phase.timer_value);
@@ -154,12 +156,12 @@ struct CurrentADC {
     v.duration=uint32_t(esp_timer_get_time())-requested;
     return true;
   }
-  void pair(Sample &s, bool powered) {
+  void pair(Sample &s, bool syncPwm) {
     // GPIO39 had fewer isolated steps as the second conversion. No dummy
     // reads, retries or averaging. Preserve A/B identity for the Clarke loop.
     static_assert(stage2::SENSE0_B==36 && stage2::SENSE0_A==39,"Review ADC order");
     uint32_t ta, tb;
-    if (!convert(b,powered,s.adc.b,tb) || !convert(a,powered,s.adc.a,ta)) return;
+    if (!convert(b,syncPwm,s.adc.b,tb) || !convert(a,syncPwm,s.adc.a,ta)) return;
     s.adc.skew=-int(ta-tb);
     s.adc.requested39=ta;
     if (unsigned(s.adc.a.raw)>=4096 || unsigned(s.adc.b.raw)>=4096) {
@@ -179,7 +181,7 @@ struct Output {
   bool init() {
     if (!authorized || !board.valid()) return false;
     driver.voltage_power_supply = driver.voltage_limit = board.busVolts();
-    driver.pwm_frequency = 25000;
+    driver.pwm_frequency = PWM_HZ;
     if (!driver.init() || !currentADC.sync(static_cast<ESP32MCPWMDriverParams*>(driver.params)))
       return false;
     motor.linkDriver(&driver);
@@ -193,33 +195,75 @@ struct Output {
     delay(10);
     return lastInterrupt && uint32_t(esp_timer_get_time()) - lastInterrupt < SAMPLE_US;
   }
-  void apply(uint32_t sampleTime, uint32_t pairTime) {
+  bool neutralLatched(uint32_t now) const {
+    // The sole SimpleFOC 3PWM driver uses operators 0A, 0B and 1A.
+    // Reading the compare values alone would only verify the shadow writes.
+    static_assert(SIMPLEFOC_PWM_ACTIVE_HIGH,"Review neutral PWM polarity");
+    auto *pwm=currentADC.pwm;
+    mcpwm_gen_stmp_cfg_reg_t ab,c;
+    ab.val=pwm->operators[0].gen_stmp_cfg.val;
+    c.val=pwm->operators[1].gen_stmp_cfg.val;
+    return ab.gen_a_upmethod==1 && ab.gen_b_upmethod==1 && c.gen_a_upmethod==1 &&
+      jog.trace.startup.ready(now,currentADC.peak,
+        mcpwm_ll_operator_get_compare_value(pwm,0,0),
+        mcpwm_ll_operator_get_compare_value(pwm,0,1),
+        mcpwm_ll_operator_get_compare_value(pwm,1,0),
+        ab.gen_a_shdw_full || ab.gen_b_shdw_full || c.gen_a_shdw_full);
+  }
+  void apply(uint32_t sampleTime, uint32_t pairTime, bool starting) {
     if (stopRequested) jog.end("STOPPED");
     if (watchdogGap) jog.timing("ADC_WATCHDOG",watchdogGap,2*PAIR_US);
     if (!(jog.volts >= 0 && jog.volts <= board.ceiling() &&
           jog.radians >= 0 && jog.radians < TWOPI_F)) jog.end("COMMAND");
-    // Rotate the d-axis in an imposed reference frame, independent of the rotor.
-    if (jog.state == State::running)
-      motor.setPhaseVoltage(0,jog.volts,jog.radians);
-    portENTER_CRITICAL(&mux);
-    if (stopRequested) jog.end("STOPPED");
-    const uint32_t now = esp_timer_get_time();
-    if (watchdogGap) jog.timing("ADC_WATCHDOG",watchdogGap,2*PAIR_US);
-    jog.checkSample(now-sampleTime);
-    const uint32_t timerLimit = jog.state == State::running ? SAMPLE_US : PREP_US;
-    if (jog.active() && now - lastInterrupt > timerLimit)
-      jog.timing("TIMER_GAP",now-lastInterrupt,timerLimit);
-    if (jog.state == State::running && now - pairTime > PAIR_US)
-      jog.timing("OUTPUT_AGE",now-pairTime,PAIR_US);
-    if (jog.state == State::running) {
-      refreshed = pairTime;
-      if (!driving) GPIO.out_w1ts = 1u << EN;
-      driving = true;
-    } else {
+    auto &startup=jog.trace.startup;
+    if (jog.state==State::holding && startup.requested && !startup.loaded) {
+      // Only switch after Hold qualifies. EN remains low across the next pair.
       GPIO.out_w1tc = 1u << EN;
-      driving = false;
+      motor.setPhaseVoltage(0,0,0);
+      startup.record(esp_timer_get_time());
     }
-    portEXIT_CRITICAL(&mux);
+    if (jog.state==State::running) {
+      if (starting) {
+        if (driving || (GPIO.out & (1u<<EN)) || jog.volts!=0 || !neutralLatched(pairTime))
+          jog.end("PWM_PRELOAD");
+      } else {
+        motor.setPhaseVoltage(0,jog.volts,jog.radians);
+      }
+    }
+    for (;;) {
+      portENTER_CRITICAL(&mux);
+      if (stopRequested) jog.end("STOPPED");
+      const uint32_t now = esp_timer_get_time();
+      if (watchdogGap) jog.timing("ADC_WATCHDOG",watchdogGap,2*PAIR_US);
+      jog.checkSample(now-sampleTime);
+      const uint32_t timerLimit = jog.state == State::running ? SAMPLE_US : PREP_US;
+      if (jog.active() && now - lastInterrupt > timerLimit)
+        jog.timing("TIMER_GAP",now-lastInterrupt,timerLimit);
+      if (jog.state == State::running && now - pairTime > PAIR_US)
+        jog.timing("OUTPUT_AGE",now-pairTime,PAIR_US);
+      if (jog.state==State::running && starting) {
+        mcpwm_timer_status_reg_t phase;
+        phase.val=currentADC.pwm->timer[0].timer_status.val;
+        if (!PwmStartup::lowWindow(phase.timer_value,currentADC.peak)) {
+          // Release the lock between checks. The original pair deadline
+          // bounds this one-time wait even if the PWM counter stalls.
+          portEXIT_CRITICAL(&mux);
+          continue;
+        }
+        GPIO.out_w1ts = 1u << EN;
+        startup.enableTick=phase.timer_direction ? -int(phase.timer_value) : int(phase.timer_value);
+        startup.leadUs=now-startup.writtenUs;
+        driving=true;
+      }
+      if (jog.state==State::running) {
+        refreshed=pairTime;
+      } else {
+        GPIO.out_w1tc = 1u << EN;
+        driving=false;
+      }
+      portEXIT_CRITICAL(&mux);
+      break;
+    }
     if (jog.state == State::ended) {
       driver.disable(); // EN already low, park all three PWM channels
     }
@@ -233,6 +277,7 @@ bool inhibited() {
 // HTTP Stop and the control WebSocket run on different server tasks.
 std::atomic<const char *> stopReason{nullptr};
 std::atomic<uint32_t> maxBeatGapUs{0}, maxClientGapMs{0}, maxBeatLagUs{0};
+std::atomic<uint32_t> skippedEchoes{0}, maxEchoUs{0};
 void inhibit(const char *reason) {
   portENTER_CRITICAL(&mux);
   stopRequested = true;
@@ -281,6 +326,10 @@ esp_err_t telemetry(httpd_req_t *req) {
     "\"onset_ma\":%d,\"onset_median_ma\":%d,\"onset_counts\":%d,"
     "\"test\":\"rotation\",\"target_clarke_ma\":%d,\"feedback_ma\":%d,\"command_uv\":%d,"
     "\"control_period_us\":0,\"watchdog_period_us\":%u,\"raw_backoff_ma\":%d,"
+    "\"commutation\":\"encoder_cruise\",\"phase_direction\":%d,\"phase_error_mrad\":%d,"
+    "\"bias_excursions\":%u,"
+    "\"hold_pwm_sync\":true,\"parked_hold\":true,\"pwm_settle_us\":%u,\"pwm_lead_us\":%u,\"enable_tick\":%d,"
+    "\"first_pair_us\":%u,\"first_delta_mv\":[%d,%d],"
     "\"fast_start_ma\":%d,\"fast_full_ma\":%d,\"max_decay_mv_s\":%d,"
     "\"adc_first_gpio\":%u,\"adc_rise_pct\":[%u,%u],\"max_skew_us\":%u,\"sum_skew_us\":%u,"
     "\"startup_ms\":%lu,\"ramp_ms\":%lu,\"cruise_mhz\":%d,\"target_rpm\":%d,\"window_ms\":%lu,\"run_counts\":%d,"
@@ -289,6 +338,7 @@ esp_err_t telemetry(httpd_req_t *req) {
     "\"peak_sum_ma\":%d,\"max_pair_us\":%lu,\"adc_at_max_us\":%lu,\"after_adc_us\":%lu,"
     "\"peak_median_ma\":%d,\"peak_command_uv\":%d,\"trip_ma\":%d,"
     "\"beat_gap_us\":%u,\"client_gap_ms\":%u,\"beat_lag_us\":%u,"
+    "\"lease_ms\":%u,\"skipped_echoes\":%u,\"max_echo_us\":%u,"
     "\"max_angle_age_us\":%lu,\"read_at_max_us\":%lu,\"after_read_us\":%lu,\"pending_at_max_us\":%lu,"
     "\"elapsed_us\":%lu,\"fault_stage\":\"%s\",\"fault_us\":%lu,\"limit_us\":%lu,\"stop_reason\":\"%s\","
     "\"adc_pairs\":%u,\"isolated_steps\":[%u,%u,%u,%u],\"current_trace\":[",
@@ -301,6 +351,11 @@ esp_err_t telemetry(httpd_req_t *req) {
     onset.uv,onset.rawMa,onset.medianMa,onset.counts,
     authorized ? TARGET_MA : 0,f.feedbackMa,f.commandUv,
     unsigned(WATCHDOG_PERIOD_US),BACKOFF_MA,
+    f.phaseDirection,f.phaseErrorMrad,f.biasExcursions,
+    unsigned(PWM_SETTLE_US), f.trace ? unsigned(f.trace->startup.leadUs) : 0u,
+    f.trace ? f.trace->startup.enableTick : 0,
+    f.trace ? unsigned(f.trace->first.us) : 0u,
+    f.trace ? int(f.trace->first.a) : 0, f.trace ? int(f.trace->first.b) : 0,
     FAST_START_MA,FAST_FULL_MA,MAX_DECAY_MV_S,
     unsigned(stage2::SENSE0_B),unsigned(ADC_RISE_MIN),unsigned(ADC_RISE_MAX),
     f.trace ? unsigned(f.trace->maxSkewUs) : 0, f.trace ? unsigned(f.trace->sumSkewUs) : 0,
@@ -313,6 +368,7 @@ esp_err_t telemetry(httpd_req_t *req) {
     (unsigned long)f.adcAtMaxUs,(unsigned long)f.afterAdcUs,
     f.peakMedianMa,f.peakCommandUv,LIMIT_MA,
     unsigned(maxBeatGapUs.load()),unsigned(maxClientGapMs.load()),unsigned(maxBeatLagUs.load()),
+    unsigned(LEASE_MS),unsigned(skippedEchoes.load()),unsigned(maxEchoUs.load()),
     (unsigned long)f.maxAgeUs,(unsigned long)f.readUs,(unsigned long)(f.maxAgeUs-f.readUs),
     (unsigned long)f.pendingUs,
     (unsigned long)f.elapsed,f.faultStage,(unsigned long)f.faultUs,(unsigned long)f.limitUs,
@@ -361,6 +417,17 @@ esp_err_t telemetry(httpd_req_t *req) {
   }
   if (size_t(n)+2 > sizeof buf) return ESP_FAIL;
   buf[n++]=']';
+  if (f.trace && f.trace->hold.us) {
+    const auto &h=f.trace->hold;
+    const int k=snprintf(buf+n,sizeof buf-n,
+      ",\"hold_adc\":{\"us\":%u,\"mv\":[%d,%d],\"delta_mv\":[%d,%d],\"ticks\":[%d,%d],"
+      "\"parked_mv\":[%d,%d],\"neutral_pairs\":%u,\"first_bias_delta_mv\":[%d,%d]}",
+      unsigned(h.us),h.mv39,h.mv36,h.delta39,h.delta36,h.phase39,h.phase36,
+      f.trace->parked.mv39,f.trace->parked.mv36,f.trace->neutralPairs,
+      f.trace->firstBias.delta39,f.trace->firstBias.delta36);
+    if (k<=0 || size_t(k)>=sizeof buf-n) return ESP_FAIL;
+    n+=k;
+  }
   buf[n++]='}';
   httpd_resp_set_hdr(req,"Cache-Control","no-store");
   httpd_resp_set_type(req,"application/json");
@@ -463,8 +530,8 @@ esp_err_t stream(httpd_req_t *req) {
   }
   const uint32_t previousMs=heartbeat.elapsedMs;
   static uint32_t lastArrival=0;
-  if (heartbeat.started && now-lastArrival>maxBeatGapUs.load()) maxBeatGapUs=now-lastArrival;
   if (!heartbeat.accept(msg,now)) { inhibit("WS_STALE"); return ESP_FAIL; }
+  if (heartbeat.elapsedMs && now-lastArrival>maxBeatGapUs.load()) maxBeatGapUs=now-lastArrival;
   lastArrival=now;
   const uint32_t spacing=heartbeat.elapsedMs-previousMs;
   if (spacing>maxClientGapMs.load()) maxClientGapMs=spacing;
@@ -475,11 +542,15 @@ esp_err_t stream(httpd_req_t *req) {
   if (!xQueuePeek(commands,&pending,0) || pending.heldMs)
     xQueueOverwrite(commands,&hold);
   // Receipt of a valid beat only. An echo cannot extend the lease.
+  if (!heartbeat.echoDue(now)) { ++skippedEchoes; return ESP_OK; }
   httpd_ws_frame_t ack = {};
   ack.type=HTTPD_WS_TYPE_TEXT;
   ack.payload=f.payload;
   ack.len=strlen(msg);
+  const uint32_t before=esp_timer_get_time();
   if (httpd_ws_send_frame(req,&ack)!=ESP_OK) { inhibit("WS_ACK"); return ESP_FAIL; }
+  const uint32_t elapsed=uint32_t(esp_timer_get_time())-before;
+  if (elapsed>maxEchoUs.load()) maxEchoUs=elapsed;
   return ESP_OK;
 }
 
@@ -647,6 +718,7 @@ void loop() {
       portEXIT_CRITICAL(&mux);
       stopReason.store(nullptr);
       maxBeatGapUs=0; maxClientGapMs=0; maxBeatLagUs=0;
+      skippedEchoes=0; maxEchoUs=0;
       maxAgeUs=readUs=pendingUs=currentADC.windowMisses=0;
       adcAtMaxUs=afterAdcUs=0;
     }
@@ -674,7 +746,8 @@ void loop() {
   if (xQueueReceive(commands,&c,0) && c.attempt!=attempt.load()) c={};
   Sample s{};
   const uint32_t adcStart = esp_timer_get_time();
-  currentADC.pair(s,wasRunning);
+  // Synchronize as soon as neutral PWM starts, before raising EN.
+  currentADC.pair(s,jog.syncAdcToPwm());
   const uint32_t adcDone = esp_timer_get_time();
   // Consume the newest angle even if it arrived during ADC conversion.
   const uint32_t newestStart = readStarted.load(std::memory_order_relaxed);
@@ -716,7 +789,7 @@ void loop() {
     else jog.end("DRIVER");
   }
   if (authorized && out) {
-    out->apply(startUs,uint32_t(now));
+    out->apply(startUs,uint32_t(now),starting);
     if (jog.state == State::ended) out = nullptr;
   }
   if (jog.state==State::running) {
@@ -736,6 +809,8 @@ void loop() {
           int(jog.regulator.filteredMa+.5f),int(jog.volts*1e6f+.5f),
           jog.faultStage,jog.faultUs,jog.limitUs,maxAgeUs,readUs,pendingUs,
           currentADC.windowMisses,jog.confirmed ? jog.log.onset : SweepLog::Point{},jog.rotation,
+          jog.phase.locked ? jog.phase.direction : 0,int(jog.phase.error*TWOPI_F*1000.f),
+          jog.trace.biasExcursions,
           // Terminal data is immutable until reset.
           jog.state==State::ended ? &jog.trace : nullptr,
           jog.state==State::ended ? &jog.log : nullptr,

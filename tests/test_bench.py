@@ -103,7 +103,10 @@ class BenchTest(unittest.TestCase):
                         bus_upper_mv=12300, ceiling_uv=360000, trip_ma=1200, duration_ms=7500, target_rpm=50, cruise_mhz=5833, ramp_ms=1500, startup_ms=1500, window_ms=1000,
                         target_clarke_ma=470, control_period_us=0, watchdog_period_us=1000, raw_backoff_ma=800, feedback_ma=0, command_uv=0, attempt=1, can_reset=False,
                         fast_start_ma=900, fast_full_ma=1000, max_decay_mv_s=9600,
-                        adc_first_gpio=36, adc_rise_pct=[70, 90],
+                        adc_first_gpio=36, adc_rise_pct=[70, 76], lease_ms=250, pwm_settle_us=80,
+                        commutation="encoder_cruise", phase_direction=0, phase_error_mrad=0, bias_excursions=0,
+                        hold_pwm_sync=True, parked_hold=True,
+                        max_echo_us=155, skipped_echoes=2, beat_gap_us=193000, client_gap_ms=26, beat_lag_us=90000,
                         state=state, field="OK", travel=0, peak_sum_ma=0, elapsed_us=0,
                         peak_command_uv=0, window_counts=[0]*6, stop_reason="", fault_stage="")
             return Mock(status=200, read=Mock(return_value=json.dumps(data)))

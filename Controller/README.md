@@ -330,7 +330,7 @@ Once `READY` is reached, invalid readings latch. Recovery never starts the motor
 Keep the physical cutoff in reach. After two seconds stationary, press and
 hold **Hold to rotate M0**. Power can start after 400 ms. Keep holding through
 the 7.5 s rotation test for one attempt. Release or press **Stop**
-to request shutdown. A 150 ms heartbeat timeout backs up release.
+to request shutdown. A 250 ms heartbeat timeout backs up release on this unloaded bench profile.
 If anything is unexpected, cut supply power immediately.
 
 After a stopped attempt, select **Save log** to download the terminal
@@ -346,25 +346,31 @@ The dashboard and telemetry use HTTP port 80. The phone opens a dedicated
 WebSocket on port 81 at `/rotate-current`. Only that connection can
 sustain the attempt. Both the phone and ESP32 must observe at least
 400 ms of hold. The phone sends elapsed time and attempt ID every 25 ms and skips
-queued beats. The ESP32 echoes accepted timestamps. Delayed messages
-cannot accumulate extra lease time. Release requests Stop over both
+queued beats. The ESP32 processes every accepted timestamp. When delayed
+beats arrive in a burst it skips redundant echoes within 25 ms of the last
+echo. Fresh beats always receive an echo. Delayed messages cannot accumulate
+extra lease time. Release requests Stop over both
 WebSocket and HTTP. Reconnection cannot resume a jog.
 
 During a hold, a missed display poll clears readings and shows
 **Telemetry delayed**. Acknowledgments keep the hold independent of
 display polling. The phone requests Stop after 350 ms without a fresh
-echo. The ESP32 independently stops at 150 ms without a fresh hold.
+echo. The ESP32 independently stops when the last credited hold reaches
+250 ms of age. A gap of 150 ms or more in the sender's timestamps still
+invalidates the hold. Startup still requires a hold no older than 30 ms.
 The log records maximum spacing at the sender (`client_gap_ms`),
 maximum arrival spacing (`beat_gap_us`) and maximum additional delay
 relative to the fastest accepted beat (`beat_lag_us`). These maxima
-exclude any final heartbeat that never arrived.
+exclude any final heartbeat that never arrived. `lease_ms` identifies the
+timeout. `skipped_echoes` counts suppressed responses. `max_echo_us`
+measures time spent sending an echo on the ESP32, excluding network transit.
 
 For `STOPPED`, check `stop_reason`. `POINTERUP` means release, `WS_CLOSED`
 means the control socket closed, `WS_BACKLOG` indicates persistent queued data,
 `WS_STALE` indicates invalid or late hold timing, `WS_ACK` indicates an
 acknowledgment failure and `TELEMETRY` indicates loss of usable feedback.
 The controller reports `LINK_LOST` separately
-if the 150 ms lease expires first. Power down and investigate before retrying.
+if the 250 ms lease expires first. Power down and investigate before retrying.
 
 With enable low, hold qualification allows 20 ms sample gaps.
 Starting requires a loop gap and encoder age both at most 4 ms, plus a
@@ -372,9 +378,33 @@ hold command at most 30 ms old. During `HOLDING`, an older valid angle
 keeps the motor off until a fresh one arrives. Stop, invalid readings
 and heartbeat loss still cancel the attempt. If the conditions never
 coincide within one second of pressing Hold, the attempt ends with `START_TIMEOUT`.
+
+During the 400 ms hold, M0 stays disabled with PWM parked as it was
+during bias calibration. Once the hold qualifies, the controller loads
+50% duty on all three channels for zero phase-to-phase command. With M0
+still disabled, it requires a fresh ADC pair requested at least two
+25 kHz periods after preload. All compares must match with no update
+pending. A failed register check ends with `PWM_PRELOAD`.
+Enable occurs in the common low interval near the timer peak. The first
+powered ADC pair retains the full trip check. Terminal telemetry records
+`pwm_lead_us` from preload to enable, `enable_tick` (negative on descent),
+`first_pair_us` from RUNNING and `first_delta_mv` in GPIO39/36 order.
+
+After preload, Hold uses the same PWM sampling window as rotation.
+If either input deviates by more than 50 mV from its frozen reference
+during Hold, M0 stays disabled until five consecutive pairs are back
+within tolerance on the same hold. The original one-second deadline,
+release, heartbeat and 500 mA idle trip still apply. An unresolved shift
+ends in `BIAS`. See `bias_excursions` and `hold_adc.first_bias_delta_mv`.
+The terminal `hold_adc` record
+captures the last Hold pair in GPIO39/36 order, including elapsed µs,
+millivolts, signed deviations and PWM request ticks. Compare `parked_mv`
+with `mv` when `neutral_pairs` is positive. A zero count means the
+attempt never sampled neutral. Neither reading changes the reference.
+
 During motion the ADC pair limit is 1 ms. A valid angle older than 4 ms
-pauses increases until fresh data arrives. Shutdown remains on schedule. An angle older than 8 ms stops the jog. This allowance
-for one missed interval applies only to the open-loop bench experiment.
+freezes the phase command and pauses voltage increases until fresh data
+arrives. Shutdown remains on schedule. An angle older than 8 ms stops the jog.
 For timing trips the dashboard shows the guard, preceding state, measured
 interval and limit. The JSON fields are `state`, `fault_stage`, `fault_us`
 and `limit_us`.
@@ -388,10 +418,21 @@ Stage 4A. The controller does not regulate torque,
 individual phase currents or shaft speed.
 
 The first 1.5 s repeat the half-electrical-turn startup at up to 240 mV/s.
-The next 1.5 s ramp from ⅔ to 5⅚ electrical Hz. The final 4.5 s hold
-that frequency for a target of **50 motor rpm**, assuming seven pole
-pairs. Total commanded travel is about 4.52 motor turns with perfect
+The next 1.5 s ramp from ⅔ to 5⅚ electrical Hz. The final 4.5 s use
+encoder commutation with a **50 motor rpm** reference, assuming seven
+pole pairs. Total reference travel is about 4.52 motor turns with perfect
 tracking. Read measured rpm per one-second interval with `watch`.
+
+The ramp establishes direction and learns the running phase offset
+over its last 0.5 s. At handoff, ramp travel must agree within ¼ electrical
+turn and the offset within ⅛ turn of its mean. Otherwise `PHASE_ACQUIRE`
+stops the test. The command blends over 50 ms to measured rotor angle
+plus the learned offset and half the tracking error, with correction
+limited to ±30 electrical degrees. A half-turn of unwrapped error stops
+the drive with `PHASE_LOST`. `phase_direction` is zero before handoff
+and ±1 after. `phase_error_mrad` is electrical tracking error.
+This offset is specific to the run. It does not calibrate the rotor
+zero or the phase-current axes for torque FOC.
 Net travel of 20,480 counts (five motor turns) or a step above 24
 counts stops the drive.
 The controller filters the three-pair Clarke median with a 5 ms time constant
@@ -460,7 +501,7 @@ times include interrupts. Compare `max_pair_us` and `max_angle_age_us`
 with the previous run.
 An invalid angle, a rail reading or a
 current sampling gap above 1 ms stops the jog.
-Both ADC1 requests use the 70–90% rising window of the 25 kHz PWM counter.
+Both synchronized ADC1 requests use the 70–76% rising window of the 25 kHz PWM counter.
 Read GPIO36 before GPIO39 during calibration and motion. The channels
 remain sequential and may span several carrier periods. The counter
 at request and return cannot establish the exact conversion instant.

@@ -30,7 +30,9 @@ TRIP_MA = 1200
 PROFILE = dict(duration_ms=7500, startup_ms=1500, ramp_ms=1500, target_rpm=50, cruise_mhz=5833, window_ms=1000,
                target_clarke_ma=TARGET_MA, control_period_us=0, watchdog_period_us=1000, raw_backoff_ma=800,
                fast_start_ma=900, fast_full_ma=1000, max_decay_mv_s=9600,
-               adc_first_gpio=36, adc_rise_pct=[70, 90])
+               adc_first_gpio=36, adc_rise_pct=[70, 76], lease_ms=250, pwm_settle_us=80,
+               commutation="encoder_cruise",
+               hold_pwm_sync=True, parked_hold=True)
 IDLE = b"M0 INHIBITED | WAIT_ENCODER | EN_CMD=0 | DRIVING=0 | CTRL=0"
 LIVE = {"CHECKING", "WAIT_ENCODER", "WAIT_FRESH", "BIAS", "NOISY", "CHECK_BIAS",
         "READY", "HOLDING", "RUNNING"}
@@ -115,6 +117,8 @@ static_assert(stage4::authorized && stage4::board.busUpperMv==12300 &&
               stage4::END_US=={PROFILE['duration_ms']}000 && stage4::CRUISE_MHZ=={PROFILE['cruise_mhz']} &&
               stage4::MOTOR_RPM=={PROFILE['target_rpm']} && stage4::ASSUMED_POLE_PAIRS==7 &&
               stage4::RAMP_US==1500000 && stage4::TRAVEL_COUNTS==20480 && stage4::PAIR_US==1000 &&
+              stage4::LEASE_MS=={PROFILE['lease_ms']} && stage4::CLIENT_GAP_MS==150 &&
+              stage4::PWM_HZ==25000 && stage4::PWM_SETTLE_US=={PROFILE['pwm_settle_us']} &&
               stage4::board.ceiling()=={EXPECTED_MV}/1000.f && stage4::LIMIT_MA=={TRIP_MA} &&
               stage4::WATCHDOG_PERIOD_US==1000 && stage4::TARGET_MA=={TARGET_MA} && stage4::BACKOFF_MA==800 &&
               stage4::FAST_START_MA=={PROFILE['fast_start_ma']} && stage4::FAST_FULL_MA=={PROFILE['fast_full_ma']} &&
@@ -154,8 +158,8 @@ def build(config, reference, receipt, *, offline=False):
     image = cache / "build/stage4/firmware.bin"
     data = image.read_bytes()
     if not all(marker in data for marker in (b"J65 STAGE 4A | M0 VOLTAGE | CURRENT FEEDBACK", b"Hold to rotate M0",
-                                             b"window_counts", b"current_trace", b"near_trip", b"target_clarke_ma", b"SUSTAINED",
-                                             b"Reset test", b"X-Attempt", b"can_reset", b"isolated_steps", b"first_step39",
+                                             b"window_counts", b"current_trace", b"near_trip", b"target_clarke_ma", b"SUSTAINED", b"pwm_lead_us",
+                                             b"encoder_cruise", b"hold_adc", b"Reset test", b"X-Attempt", b"can_reset", b"isolated_steps", b"first_step39",
                                              b"/firmware", b"cruise_mhz", public_key(signing_key()))):
         raise ValueError("Unexpected Stage 4A image")
     if offline:
@@ -274,7 +278,7 @@ def phase_summary(s):
             fits.append((error, ("+" if scale>=0 else "-")+name))
         error, phase = min(fits)
         lines.append(f"GPIO{pin} closest to {phase} ({error:.0%} relative RMS error)")
-    return "Signed phase fit, imposed angle only: " + ", ".join(lines)
+    return "Signed phase fit, commanded angle: " + ", ".join(lines)
 
 
 def capture(archive, seconds, *, idle=False):
@@ -334,6 +338,23 @@ def capture(archive, seconds, *, idle=False):
                 if state not in LIVE or s.get("can_reset"):
                     print(f"{s['elapsed_us']/1000:g} ms  windows={s['window_counts']}"
                           f"  {s['stop_reason'] or s['fault_stage']}\n{path}")
+                    if "lease_ms" in s:
+                        print(f"Heartbeat timeout {s['lease_ms']} ms, max sender/arrival gap "
+                              f"{s['client_gap_ms']}/{s['beat_gap_us']/1000:.1f} ms, "
+                              f"max lag {s['beat_lag_us']/1000:.1f} ms, "
+                              f"max echo send {s['max_echo_us']/1000:.1f} ms, "
+                              f"{s['skipped_echoes']} redundant echoes skipped")
+                    if "phase_direction" in s:
+                        print(f"Hold deviations {s['bias_excursions']}, encoder direction {s['phase_direction']}, "
+                              f"tracking error {s['phase_error_mrad']} mrad")
+                    if h := s.get("hold_adc"):
+                        if "parked_mv" in h:
+                            print(f"Parked GPIO39/36 {h['parked_mv']} mV, neutral pairs {h['neutral_pairs']}")
+                        print(f"Last hold pair at {h['us']} us, GPIO39/36 {h['mv']} mV, "
+                              f"offsets {h['delta_mv']} mV, request ticks {h['ticks']}")
+                    if s.get("pwm_lead_us"):
+                        print(f"Neutral PWM for {s['pwm_lead_us']} us, enable tick {s['enable_tick']}, "
+                              f"first pair at {s['first_pair_us']} us, GPIO39/36 {s['first_delta_mv']} mV")
                     if s.get("windows_done") and "window_ms" in s:
                         rpm = [round(n*60000/(4096*s["window_ms"]),2)
                                for n in s["window_counts"][:s["windows_done"]]]

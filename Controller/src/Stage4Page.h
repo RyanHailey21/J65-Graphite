@@ -23,9 +23,15 @@ h1{font-size:24px;margin-top:4px}p{margin-top:6px}dt,dd{padding:6px 0}button{pad
 </style>
 <header><small>J65 &nbsp; / &nbsp; STAGE 4A &nbsp; / &nbsp; M0 ROTATION</small><h1 id="state">Connecting</h1>
 <p id="note">Waiting for telemetry.</p><p id="timing" hidden></p></header>
+<section id="controls" hidden><small id="link">Connecting controls</small>
+<p>Secure the unloaded drive. Keep clear and keep a hand at the supply cutoff. Hold for 0.4 s to start. Release to stop.</p>
+<button id="hold" disabled>Hold to rotate M0</button>
+<button id="stop">Stop</button></section>
 <section><dl>
 <dt>AS5600</dt><dd id="angle">—</dd>
 <dt>GPIO39 / 36</dt><dd id="sense">—</dd>
+<dt>Hold deviations</dt><dd id="bias">—</dd>
+<dt>Commutation</dt><dd id="phase">—</dd>
 <dt>Motor travel</dt><dd id="travel">—</dd>
 <dt>After startup</dt><dd id="run">—</dd>
 <dt>First motion</dt><dd id="onset">—</dd>
@@ -36,10 +42,6 @@ h1{font-size:24px;margin-top:4px}p{margin-top:6px}dt,dd{padding:6px 0}button{pad
 <dt>Oldest angle / read</dt><dd id="age">—</dd>
 <dt>Drive time</dt><dd id="time">—</dd>
 </dl></section>
-<section id="controls" hidden><small id="link">Connecting controls</small>
-<p>Secure the unloaded drive. Keep clear and keep a hand at the supply cutoff. Hold for 0.4 s to start. Release to stop.</p>
-<button id="hold" disabled>Hold to rotate M0</button>
-<button id="stop">Stop</button></section>
 <section id="again" hidden><a id="save">Save log</a><small id="trial"></small>
 <p id="result">Output disabled. Reset repeats the stationary checks.</p>
 <button id="reset" disabled>Reset test</button></section>
@@ -141,7 +143,7 @@ function offline(fatal=false){
   clearReadings();
 }
 function clearReadings(){
-  for(const id of ['angle','sense','travel','run','onset','feedback','sum','cmd','gap','age','time'])show(id,'—');
+  for(const id of ['angle','sense','bias','phase','travel','run','onset','feedback','sum','cmd','gap','age','time'])show(id,'—');
 }
 async function poll(){
   try{
@@ -157,14 +159,20 @@ async function poll(){
     stamp=s.ms;last=performance.now();
     show('state',s.state.replaceAll('_',' '));
     const stopped=s.state==='STOPPED' && s.stop_reason;
-    el('timing').hidden=!s.limit_us && !stopped;
+    const bias=s.state==='BIAS' && s.hold_adc;
+    el('timing').hidden=!s.limit_us && !stopped && !bias;
+    if(bias)show('timing','Hold at '+(bias.us/1000).toFixed(1)+' ms · GPIO39 / 36 deviation '+bias.delta_mv.join(' / ')+' mV');
     if(stopped)show('timing','Stop request · '+s.stop_reason.replaceAll('_',' '));
     if(s.limit_us)show('timing',s.fault_stage+' · '+s.fault_us+' µs measured · '+s.limit_us+' µs limit');
     show('note',s.locked?'Read only · No PWM. Keep all motor leads disconnected.':
-      (s.bus_upper_mv/1000).toFixed(2)+' V bus bound · '+(s.ceiling_uv/1000).toFixed(0)+' mV cap · '+s.trip_ma+' mA estimated sum trip');
+      (s.bus_upper_mv/1000).toFixed(2)+' V bus bound · '+(s.ceiling_uv/1000).toFixed(0)+' mV cap · '+
+      s.trip_ma+' mA estimated sum trip · '+s.lease_ms+' ms link timeout');
     const degrees=v=>(v*360/4096).toFixed(1)+'°';
     show('angle',s.field==='OK'?degrees(s.raw):'Invalid');
     show('sense',s.mv39+' / '+s.mv36+' mV');
+    show('bias',String(s.bias_excursions||0));
+    show('phase',s.phase_direction?'Encoder · '+(s.phase_error_mrad*.18/Math.PI).toFixed(1)+'° error':
+      (s.state==='RUNNING'?'Acquiring':'—'));
     show('travel',s.locked?'—':degrees(s.travel));
     show('run',s.elapsed_us<s.startup_ms*1000?'—':degrees(s.run_counts)+' · '+s.windows_done+'/6');
     show('onset',s.onset_us?(s.onset_uv/1000).toFixed(2)+' mV · '+s.onset_ma+' mA':'—');
