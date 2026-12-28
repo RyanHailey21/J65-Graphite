@@ -1,9 +1,9 @@
 name: Controller build
 on:
   push:
-    paths: ["Controller/**", "!Controller/**/*.md", "check.py", "tools/build_storage.py", ".github/workflows/controller.yml"]
+    paths: ["Controller/**", "tests/stage4_dashboard.py", "!Controller/**/*.md", "check.py", "tools/build_storage.py", ".github/workflows/controller.yml"]
   pull_request:
-    paths: ["Controller/**", "!Controller/**/*.md", "check.py", "tools/build_storage.py", ".github/workflows/controller.yml"]
+    paths: ["Controller/**", "tests/stage4_dashboard.py", "!Controller/**/*.md", "check.py", "tools/build_storage.py", ".github/workflows/controller.yml"]
   workflow_dispatch:
 
 permissions:
@@ -17,6 +17,10 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Exercise Stage 4A dashboard in Chrome
+        run: |
+          python -m pip install playwright
+          python tests/stage4_dashboard.py
       - name: Compile with current PlatformIO dependencies
         run: |
           pipx install platformio

@@ -203,19 +203,46 @@ static void testStage4() {
   using namespace stage4;
   static_assert(!authorized && !POWER_STAGE && !METER_VERIFIED, "Locked firmware only");
   constexpr Bench fixture{true,true,12100,true};
-  static_assert(fixture.ceiling()==.010f && fixture.busVolts()==12.1f, "Voltage profile");
+  static_assert(fixture.ceiling()==.360f && fixture.busVolts()==12.1f, "Voltage profile");
+  static_assert(TARGET_MA==470 && LIMIT_MA==1200 && BACKOFF_MA==800, "Clarke feedback and raw sum trip");
   static_assert(!Bench{true,true,0,true}.valid() && !Bench{true,true,12600,true}.valid(),
                 "Unverified or excessive bus");
-  static_assert(!Bench{true,true,12000,false}.valid() && SENSE_MV_PER_AMP==500 && LIMIT_MA==500,
+  static_assert(!Bench{true,true,12000,false}.valid() && SENSE_MV_PER_AMP==500 && IDLE_LIMIT_MA==500,
                 "Verified inline sensing required");
   static_assert(!Bench{false,true,12000,true}.valid() && !Bench{true,false,12000,true}.valid(),
                 "Driver and mechanical checks required");
   static_assert(fixture.valid() && !board.valid(), "Synthetic setup only");
-  const Sample still{true,4090,1650,1650};
+  static_assert(sampleWindow(2400,false,3200) && sampleWindow(2720,false,3200),"PWM window");
+  static_assert(!sampleWindow(640,true,3200) && !sampleWindow(640,false,3200),"Reject valley");
+  for (unsigned count=0;count<=3200;++count) {
+    assert(!sampleWindow(count,true,3200));
+    assert(sampleWindow(count,false,3200)==(2240<=count && count<=2880));
+  }
+  static_assert(!sampleWindow(1600,false,3200) && !sampleWindow(2550,true,3200) &&
+                !sampleWindow(3000,false,3200) && !sampleWindow(0,false,0),"Reject switching edges");
+  const Sample still{true,4090,1650,1650,{}};
   Heartbeat beat;
+  char staleBeat[]="H0@1", newBeat[]="H0@2", missingTag[]="H0";
+  assert(!Heartbeat::stripAttempt(staleBeat,2) && !Heartbeat::stripAttempt(missingTag,2));
+  assert(Heartbeat::stripAttempt(newBeat,2) && !strcmp(newBeat,"H0"));
   for(const char *bad : {"","H","H1","H-1","H1x","H2001","ARM"})
     assert(!beat.accept(bad,0));
   const uint32_t origin=0xffffd000u;
+  // Reproduce 446 us transfer and 7.35 ms idle on the old Wi-Fi core.
+  // Even 1 ms current intervals should request a new read by the second
+  // update. Never queue another read while waiting for the first.
+  for (uint32_t startTime : {origin,0xfffffe00u}) {
+    assert(!requestAngle(startTime+1499,startTime,startTime));
+    assert(requestAngle(startTime+1500,startTime,startTime));
+    assert(!requestAngle(startTime+8366,startTime+7796,startTime));
+    uint32_t started=startTime, published=startTime;
+    for (unsigned us=500; us<=END_US; us+=500) {
+      const uint32_t now=startTime+us;
+      if (now-started>=446) published=started;
+      assert(now-published<=SAMPLE_US);
+      if (requestAngle(now,started,published)) started=now;
+    }
+  }
   assert(beat.accept("H0",origin));
   assert(beat.accept("H35",origin+95000) && beat.leaseUs==origin+35000);
   assert(beat.accept("H70",origin+96000) && beat.leaseUs==origin+70000);
@@ -226,11 +253,10 @@ static void testStage4() {
   auto step = [&](Jog &j, Sample s, Action a, unsigned dt) {
     now += dt;
     j.tick(now,s,a,now);
-    assert(j.volts >= 0 && j.volts <= .010f);
+    assert(j.volts >= 0 && j.volts <= fixture.ceiling());
     assert(j.state == State::running || j.volts == 0);
   };
   for (Jog locked : {Jog(board,true),Jog(fixture,false)}) {
-    step(locked,still,Action::arm,1000);
     step(locked,still,Action::hold,1000);
     assert(!strcmp(locked.status,"LOCKED"));
   }
@@ -240,10 +266,10 @@ static void testStage4() {
     Jog startup(fixture,true);
     uint32_t t=0xffff0000u;
     for(int i=0;i<199;++i) startup.tick(t+=10000,still,Action::none,0);
-    const Sample bad=missing ? Sample{false,0,142,142} : still;
+    const Sample bad=missing ? Sample{false,0,142,142,{}} : still;
     for(int i=0;i<10;++i) {
       t+=10000;
-      startup.tick(t,bad,Action::arm,t,0,0,25796);
+      startup.tick(t,bad,Action::hold,t,0,0,25796);
       assert(startup.state==State::checking && !startup.volts);
       assert(!strcmp(startup.status,missing ? "WAIT_ENCODER" : "WAIT_FRESH"));
     }
@@ -253,52 +279,67 @@ static void testStage4() {
     for(int i=0;i<=200;++i) {
       assert(startup.state==State::checking);
       t+=10000;
-      startup.tick(t,still,Action::arm,t,0,0,1000);
+      startup.tick(t,still,Action::hold,t,0,0,1000);
     }
     assert(startup.state==State::ready && !startup.volts && !startup.limitUs);
     Jog pending=startup;
-    pending.tick(t+1000,bad,Action::arm,t+1000,0,0,25796);
+    pending.tick(t+1000,bad,Action::hold,t+1000,0,0,25796);
     assert(pending.state==State::ended);
-    startup.tick(t+1000,still,Action::arm,t+1000);
+    startup.tick(t+1000,still,Action::hold,t+1000);
     startup.tick(t+2000,bad,Action::hold,t+2000,0,0,25796);
-    startup.tick(t+3000,still,Action::arm,t+3000);
-    assert(startup.state==State::ended && !startup.volts);
+    startup.tick(t+3000,still,Action::hold,t+3000);
+    assert(!startup.volts);
+    if (!missing) { assert(startup.state==State::holding); continue; }
+    assert(startup.state==State::ended);
     assert(!strcmp(startup.status,missing ? "ENCODER" : "ENCODER_AGE"));
   }
   Jog bias(fixture,true), noisy(fixture,true);
-  step(bias,{true,4090,1300,1650},Action::none,10000);
+  step(bias,{true,4090,1300,1650,{}},Action::none,10000);
   assert(!strcmp(bias.status,"BIAS"));
   step(noisy,still,Action::none,10000);
-  step(noisy,{true,4090,1650,1751},Action::none,10000);
+  step(noisy,{true,4090,1650,1751,{}},Action::none,10000);
+  assert(!strcmp(noisy.status,"BIAS"));
+  step(noisy,still,Action::none,10000);
+  step(noisy,{true,4090,1650,1701,{}},Action::none,10000);
   assert(!strcmp(noisy.status,"NOISY"));
   for(int i=0;i<=200;++i) step(noisy,still,Action::none,10000);
   assert(noisy.state==State::ready);
   Jog ready(fixture,true);
   for (int i=0;i<=200;++i) step(ready,still,Action::none,10000);
   assert(ready.state == State::ready);
+  Jog stalled=ready;
+  stalled.tick(now+41000,still,Action::none,0);
+  assert(!strcmp(stalled.status,"CHECK_BIAS"));
+  for (unsigned i=1;i<=201;++i)
+    stalled.tick(now+41000+i*10000,{true,4090,1670,1650,{}},Action::none,0);
+  assert(stalled.state==State::ready && !strcmp(stalled.status,"READY"));
+  stalled.tick(now+2061000,{true,4090,1705,1650,{}},Action::none,0);
+  assert(!strcmp(stalled.status,"CHECK_BIAS")); // reference still 1650
   Jog idle=ready;
-  for(int i=0;i<230;++i) step(idle,{true,4090,1720,1650},Action::arm,10000);
+  for(int i=0;i<230;++i) step(idle,{true,4090,1720,1650,{}},Action::hold,10000);
   assert(!strcmp(idle.status,"CHECK_BIAS") && !idle.active());
-  for(int i=0;i<200;++i) step(idle,still,Action::arm,10000);
+  for(int i=0;i<200;++i) step(idle,still,Action::hold,10000);
   assert(!strcmp(idle.status,"READY") && !idle.active() && idle.peak39==0);
   now-=4300000;
   Jog idleTrip=ready;
-  idleTrip.tick(now+1000,{true,4090,1780,1650},Action::arm,now+1000);
+  idleTrip.tick(now+1000,{true,4090,1780,1650,{}},Action::hold,now+1000);
   assert(!strcmp(idleTrip.status,"CHECK_BIAS") && !idleTrip.active());
-  idleTrip.tick(now+2000,{true,4090,1820,1650},Action::arm,now+2000);
+  idleTrip.tick(now+2000,{true,4090,1900,1650,{}},Action::hold,now+2000);
   assert(!strcmp(idleTrip.status,"CURRENT_LIMIT") && idleTrip.state==State::ended);
   Jog bumped = ready;
-  bumped.tick(now+1000,{true,15,1790,1650},Action::arm,now+1000);
+  bumped.tick(now+1000,{true,15,1790,1650,{}},Action::hold,now+1000);
   assert(!strcmp(bumped.status,"NOT_STILL"));
-  step(ready,still,Action::hold,1000);
-  assert(ready.state == State::ready);
-  step(ready,still,Action::arm,1000);
-  assert(ready.state == State::armed);
-  Jog delayed=ready, slow=ready, timeout=ready;
+  // Waiting past the former five-second arm window consumes no attempt.
+  for (int i=0;i<600;++i) step(ready,still,Action::none,10000);
+  ready.tick(now+500,still,Action::hold,now+500,0,35);
+  assert(ready.state == State::ready); // a heartbeat cannot replace pointer-down
+  Jog delayed=ready, timeout=ready;
+  delayed.tick(now+1000,still,Action::hold,now+1000);
+  Jog slow=delayed;
   delayed.checkSample(PREP_US);
-  delayed.tick(now+PREP_US+1,still,Action::hold,now+PREP_US+1);
+  delayed.tick(now+1000+PREP_US+1,still,Action::hold,now+1000+PREP_US+1);
   delayed.timing("TIMER_GAP",12345,SAMPLE_US);
-  assert(!strcmp(delayed.status,"PREP_GAP") && !strcmp(delayed.faultStage,"ARMED"));
+  assert(!strcmp(delayed.status,"PREP_GAP") && !strcmp(delayed.faultStage,"HOLDING"));
   assert(delayed.faultUs==PREP_US+1 && delayed.limitUs==PREP_US && !delayed.volts);
   slow.checkSample(PREP_US+1);
   assert(!strcmp(slow.status,"PREP_SAMPLE"));
@@ -331,7 +372,7 @@ static void testStage4() {
   released.tick(at+2000,still,Action::hold,at+2000,0,402,1000);
   assert(!strcmp(released.status,"STOPPED") && !released.volts);
   Jog invalid=waiting;
-  invalid.tick(at+1000,{false,0,1650,1650},Action::none,0,0,0,8415);
+  invalid.tick(at+1000,{false,0,1650,1650,{}},Action::none,0,0,0,8415);
   assert(!strcmp(invalid.status,"ENCODER") && !invalid.volts);
   Jog disconnected=waiting;
   for (unsigned i=1;i<=600;++i) {
@@ -353,27 +394,217 @@ static void testStage4() {
   for(unsigned i=413;i<=522;++i)
     buffered.tick(now+i*1000,still,Action::none,0);
   assert(!strcmp(buffered.status,"LINK_LOST") && !buffered.volts);
-  Jog armed=ready;
-  armed.tick(now+1000,{true,4090,1770,1650},Action::hold,now+1000);
-  assert(!strcmp(armed.status,"BIAS") && armed.state==State::ended);
-  Jog expired = ready;
-  uint32_t armedAt = now;
-  for (int i=0;i<5000;++i) step(expired,still,Action::none,1000);
-  assert(!strcmp(expired.status,"ARM_EXPIRED"));
-  now = armedAt;
+  Jog pressed=ready;
+  pressed.tick(now+1000,still,Action::hold,now+1000);
+  pressed.tick(now+2000,{true,4090,1770,1650,{}},Action::hold,now+2000);
+  assert(!strcmp(pressed.status,"BIAS") && pressed.state==State::ended);
   for (int i=0;i<=400;++i) {
     if (i==400) assert(ready.state == State::holding);
     now+=1000;
-    ready.tick(now,{true,4090,1690,1630},i%40 ? Action::none : Action::hold,now,0,i);
+    ready.tick(now,{true,4090,1690,1630,{}},i%40 ? Action::none : Action::hold,now,0,i);
   }
   assert(ready.state == State::running);
   assert(ready.peak39==0 && ready.peak36==0);
-  Jog staleEncoder=ready;
-  staleEncoder.tick(now+500,still,Action::hold,now+500,0,500,SAMPLE_US+1);
+  assert(!ready.reset(fixture,true,true) && ready.state==State::running);
+  Jog broken(fixture,true);
+  broken.end("DRIVER");
+  assert(!broken.reset(fixture,true,true));
+  // Synthetic current response, not a motor model. Exercise saturation,
+  // recovery without windup and regulation across a change of gain.
+  assert(!clarkeMa(0,0));
+  for (unsigned deg=0;deg<360;++deg) {
+    const float angle=deg*TWOPI_F/360;
+    const int a=lroundf(235*cosf(angle)), b=lroundf(235*cosf(angle-TWOPI_F/3));
+    assert(abs(clarkeMa(a,b)-TARGET_MA)<3);
+    assert(clarkeMa(a,b)==clarkeMa(-a,-b) && clarkeMa(a,b)==clarkeMa(b,a));
+  }
+  // Replay the recorded signed deviations, using synthetic 400 us spacing.
+  Jog recorded=ready;
+  const int samples[][2]={{194,-255},{194,-261},{170,-243},{199,-243},
+                           {219,-234},{204,-263},{226,-252},{325,-326}};
+  unsigned when=now;
+  for(auto &p:samples) recorded.monitor(when+=400,1650+p[0],1650+p[1]);
+  assert(recorded.state==State::ended && !strcmp(recorded.status,"CURRENT_LIMIT"));
+  assert(recorded.peakSumMa==1302 && recorded.volts==0 && clarkeMa(325,-326)==752);
+  assert(recorded.trace.oldest(7).a==325 && !recorded.trace.eventCount);
+  // Recorded 50 rpm tail, jog-1798475233891. Replay the signed pairs at
+  // their measured intervals. Fixed inputs cannot predict motor response.
+  {
+    const int tail[][3]={{0,279,-266},{277,270,-252},{557,291,-271},{837,273,-252},
+                         {1412,285,-247},{1785,291,-235},{2037,285,-253},{2320,287,-338}};
+    Jog replay=ready;
+    replay.volts=.246236f;
+    replay.regulator.filteredMa=591;
+    float before=0;
+    for (unsigned i=0;i<8;++i) {
+      const auto &r=tail[i];
+      before=replay.volts;
+      replay.tick(now+400+r[0],{true,4090,1650+r[1],1650+r[2],{}},Action::none,0);
+      if(i<7) assert(replay.state==State::running && replay.volts<before);
+    }
+    assert(!strcmp(replay.status,"CURRENT_LIMIT") && replay.peakSumMa==1250 && !replay.volts);
+    assert(before>.228f && before<.229f);
+    assert(replay.trace.oldest(7).uv==uint32_t(before*1e6f+.5f));
+  }
+  {
+    CurrentTrend raw;
+    raw.add(400); raw.add(400); raw.add(1100);
+    assert(raw.median==400 && fabs(decayRate(raw)-.96f)<1e-5f);
+    raw.add(900);
+    assert(fabs(decayRate(raw)-.96f)<1e-5f);
+    raw.add(950);
+    assert(fabs(decayRate(raw)-5.28f)<1e-5f);
+    raw.add(1100); raw.add(1150);
+    assert(fabs(decayRate(raw)-9.6f)<1e-5f);
+    CurrentRegulator reg;
+    assert(!reg.update(.004f,.36f,raw,1000,true)); // never command a reversal
+    raw.add(300); raw.add(300);
+    assert(reg.update(0,.36f,raw,1000,true)<=.000241f);
+  }
+  Jog captured=ready;
+  for (unsigned i=1;i<=17;++i) {
+    Acquisition adc{};
+    adc.requested39=now+i*500-88;
+    captured.monitor(now+i*500,1650+(i==10?250:10),1650-250,adc);
+  }
+  const auto &window=captured.trace;
+  assert(window.eventCount==9 && window.trigger==4 && window.event[4].a==250);
+  assert(window.event[0].us==3000 && window.event[8].us==7000 && window.event[4].adc.requested39==4912);
+  assert(window.oldest(7).us==8500);
+  // The 39 excursion window must survive wrap and a later spike. Skew
+  // is signed for ordering, aggregated as absolute time across the attempt.
+  {
+    CurrentTrace c;
+    Acquisition adc{};
+    adc.skew=-120;
+    adc.a.returned=-1450;
+    for (unsigned i=1;i<=20;++i) {
+      adc.requested39=0xffffff00u+i*400-50;
+      c.add(i*400,i==10 || i==16 ? -363 : -190,189,.16f,2.89f,adc,false,0xffffff00u);
+    }
+    assert(c.maxSkewUs==120 && c.sumSkewUs==2400);
+    assert(c.hasFirst39 && c.first39[0].us==3600 && c.first39[1].us==4000 && c.first39[2].us==4400);
+    assert(c.first39[1].adc.requested39==3950 && c.first39[1].adc.a.returned==-1450);
+    assert(c.isolated[0]==0 && c.isolated[1]==2);
+  }
+  // Replaying the terminal signed pairs from attempts 2, 3 and 4 of
+  // 90B7E89F25AF must trip even with the new fixed GPIO36-first order.
+  const int adcTrips[][2]={{371,-240},{-449,165},{240,-366}};
+  for (auto &pair:adcTrips) {
+    Jog replay=ready;
+    Acquisition adc{};
+    adc.skew=-120;
+    replay.monitor(now+400,1650+pair[0],1650+pair[1],adc);
+    assert(!strcmp(replay.status,"CURRENT_LIMIT") && !replay.volts);
+    assert(replay.trace.count==1 && !replay.trace.hasFirst39);
+  }
+  Jog closed=ready;
+  for(unsigned i=1;i<=4200;++i) {
+    Sample s=still;
+    // Synthetic balanced current vector along the alpha axis.
+    const float ma=(i<=2100 ? 1000.f : i<=3300 ? 2000.f : 2500.f)*closed.volts;
+    s.mv39+=int(ma*.5f+.5f);
+    s.mv36-=int(ma*.25f+.5f);
+    const unsigned t=now+i*1000;
+    closed.tick(t,s,i%35?Action::none:Action::hold,t,0,400+i);
+    assert(closed.state==State::running);
+    if(i==2100) assert(closed.volts==fixture.ceiling() && closed.trace.oldest(7).uv==fixture.commandMv*1000);
+    if(i==2150) assert(closed.volts<fixture.ceiling()-.001f);
+    if(i==3000) assert(fabs(closed.regulator.filteredMa-TARGET_MA)<.01f*TARGET_MA);
+    if(i==3300 || i==4200) {
+      assert(fabs(closed.regulator.filteredMa-TARGET_MA)<3);
+      assert(fabs(closed.volts-(TARGET_MA/(i==3300?2000.f:2500.f)))<.002f);
+    }
+  }
+  closed.tick(now+4201000,{true,4090,1950,1350,{}},Action::none,0);
+  assert(!strcmp(closed.status,"CURRENT_LIMIT") && !closed.volts);
+  for (int channel : {0,1}) {
+    Jog missing=ready;
+    for(unsigned i=1;i<=1400;++i) {
+      Sample sample=still;
+      if(channel) sample.mv39+=10; else sample.mv36-=10;
+      const unsigned t=now+i*1000;
+      missing.tick(t,sample,i%35?Action::none:Action::hold,t,0,400+i);
+    }
+    assert(!strcmp(missing.status,"NO_FEEDBACK") && !missing.volts);
+  }
+  // Synthetic 854 mA spike, then foldback and shutdown. The previous
+  // bench trace recorded the peak magnitude but not its signed pair.
+  Jog trip=ready;
+  for(unsigned i=1;i<=25;++i)
+    trip.tick(now+i*1000,still,Action::none,0);
+  assert(trip.radians>0 && trip.radians<.13f && trip.volts>0);
+  const float beforeSpike=trip.volts;
+  trip.tick(now+25441,{true,4090,2050,1623,{}},Action::none,0);
+  assert(trip.state==State::running && trip.volts==beforeSpike && trip.peakSumMa==854);
+  assert(trip.trace.count==8 && trip.trace.oldest(0).us==19000);
+  const auto &last=trip.trace.oldest(7);
+  assert(last.us==25441 && last.a==400 && last.b==-27 && last.uv==6000 && last.mrad==52);
+  trip.tick(now+26000,{true,4090,2050,1650,{}},Action::hold,now+26000);
+  assert(trip.trend.median==BACKOFF_MA && trip.volts<beforeSpike && trip.peakMedianMa==BACKOFF_MA);
+  trip.tick(now+26500,{true,4090,2250,1650,{}},Action::none,0);
+  assert(!strcmp(trip.status,"CURRENT_LIMIT") && !trip.volts);
+  // Replay the last eight signed pairs from the 167.342 ms bench stop.
+  Jog logged=ready;
+  int history[][2]={{17,9},{5,-1},{36,11},{7,-2},{5,-5},{21,28},{16,11},{155,18}};
+  unsigned atPair=now;
+  for (auto &p:history) logged.monitor(atPair+=200,1650+p[0],1650+p[1]);
+  assert(logged.peakSumMa==346 && logged.peakMedianMa==98 && logged.state==State::running);
+  logged.monitor(atPair+200,1650,1400);
+  assert(logged.state==State::running && logged.peakSumMa==500);
+  logged.monitor(atPair+400,1650,1250);
+  assert(logged.state==State::running && logged.peakSumMa==800);
+  logged.monitor(atPair+600,1650,1150);
+  assert(logged.state==State::running && logged.peakSumMa==1000);
+  logged.monitor(atPair+800,1650,1050);
+  assert(logged.state==State::ended && logged.peakSumMa==LIMIT_MA);
+  // Measured deviations from jog-1798471354294. Read order was not
+  // recorded. Replay both orders and check that a raw trip always wins.
+  for (int sign : {-1,1}) {
+    Jog replay=ready;
+    const int pairs[][2]={{-47,271},{-56,270},{-187,270},{-68,273},
+                          {-71,266},{-61,268},{-76,266},{-289,279}};
+    Acquisition adc{};
+    unsigned at=now;
+    for(auto &pair:pairs) {
+      adc.skew=sign*(replay.trace.pairs%2?-40:40);
+      replay.monitor(at+=200,1650+pair[0],1650+pair[1],adc);
+    }
+    assert(replay.state==State::running && replay.peakSumMa==1136);
+    assert(replay.trace.isolated[sign>0?0:1]==1 && replay.trace.pairs==8);
+    assert(!replay.trace.isolated[2] && !replay.trace.isolated[3]);
+    replay.monitor(at+200,1650-321,1650+279,adc);
+    assert(!strcmp(replay.status,"CURRENT_LIMIT") && replay.peakSumMa==1200);
+    assert(replay.trace.oldest(7).adc.skew==adc.skew);
+  }
+  // Replay the last bench timing with synthetic current and motion.
+  // A late valid angle cannot increase drive, delay Stop or mask current.
+  Jog jitter=ready;
+  for(unsigned i=1;i<=40;++i)
+    jitter.tick(now+i*1000,still,i==35?Action::hold:Action::none,now+i*1000,0,435,1000);
+  const float before=jitter.volts;
+  jitter.tick(now+40327,still,Action::none,0,0,0,4113);
+  assert(jitter.state==State::running && jitter.volts==before && before>0);
+  Jog staleEncoder=jitter, interrupted=jitter, excessive=jitter;
+  interrupted.tick(now+40500,still,Action::stop,0,0,0,4286);
+  assert(!strcmp(interrupted.status,"STOPPED") && !interrupted.volts);
+  excessive.tick(now+40500,{true,4090,2250,1650,{}},Action::none,0,0,0,4286);
+  assert(!strcmp(excessive.status,"CURRENT_LIMIT") && !excessive.volts);
+  for(unsigned age=5000;age<=ENCODER_US;age+=1000)
+    staleEncoder.tick(now+36214+age,still,Action::none,0,0,0,age);
+  assert(staleEncoder.state==State::running && staleEncoder.volts==before);
+  staleEncoder.tick(now+36214+8366,still,Action::none,0,0,0,8366);
   assert(staleEncoder.state==State::ended && !strcmp(staleEncoder.status,"ENCODER_AGE"));
-  assert(staleEncoder.limitUs==SAMPLE_US && !staleEncoder.volts);
+  assert(staleEncoder.limitUs==ENCODER_US && !staleEncoder.volts);
+  for(unsigned i=41;i<=750;++i) {
+    Sample s=still;
+    if(i>200) s.raw=(4090+int((i>650?450:i-200)/2))%4096;
+    s.mv39+=20; s.mv36-=20;
+    jitter.tick(now+i*1000,s,i%35?Action::none:Action::hold,now+i*1000,0,400+i,1000);
+  }
+  assert(jitter.confirmed && jitter.log.onset.us==232000 && jitter.state==State::running);
   Jog peaks=ready;
-  peaks.tick(now+1000,{true,4090,1647,1662},Action::hold,now+1000);
+  peaks.tick(now+1000,{true,4090,1647,1662,{}},Action::hold,now+1000);
   assert(peaks.peak39==3 && peaks.peak36==12);
   uint32_t start = now;
   auto fault = [&](const char *why, Sample s, unsigned dt) {
@@ -381,11 +612,11 @@ static void testStage4() {
     now = start;
     step(j,s,Action::hold,dt);
     assert(!strcmp(j.status,why));
-    step(j,still,Action::arm,1000);
+    step(j,still,Action::hold,1000);
     assert(!strcmp(j.status,why) && j.state==State::ended);
   };
-  fault("RAIL",{true,4090,0,1650},1000);
-  fault("ENCODER",{false,0,1650,1650},1000);
+  fault("RAIL",{true,4090,0,1650,{}},1000);
+  fault("ENCODER",{false,0,1650,1650,{}},1000);
   // The logged maxima (124, 71 mV) were not simultaneous. Reproduce the
   // recorded 270 mA peak with synthetic pairs, then test a one-sided trip.
   Jog asymmetric=ready;
@@ -393,74 +624,169 @@ static void testStage4() {
   asymmetric.monitor(start+200,1650-64,1650+71);
   assert(asymmetric.state==State::running && asymmetric.peakSumMa==270);
   assert(asymmetric.peak39==124 && asymmetric.peak36==71);
-  asymmetric.monitor(start+300,1650,1650-169);
-  assert(asymmetric.state==State::running && asymmetric.peakSumMa==338);
-  asymmetric.monitor(start+400,1650,1650-170);
+  asymmetric.monitor(start+300,1650,1650-599);
+  assert(asymmetric.state==State::running && asymmetric.peakSumMa==1198);
+  asymmetric.monitor(start+400,1650,1650-600);
   assert(!strcmp(asymmetric.status,"CURRENT_LIMIT") && !asymmetric.volts);
-  fault("CURRENT_LIMIT",{true,4090,1650+124,1650+71},1000);
-  fault("CURRENT_LIMIT",{true,4090,1740,1560},1000);
+  fault("CURRENT_LIMIT",{true,4090,1650+124,1650+476,{}},1000);
+  fault("CURRENT_LIMIT",{true,4090,1950,1350,{}},1000);
   fault("SENSE_GAP",still,PAIR_US+1);
+  Jog delayedPair=ready;
+  delayedPair.monitor(start+1000,1650,1650);
+  assert(delayedPair.state==State::running && delayedPair.maxPairUs==1000);
+  delayedPair.monitor(start+2014,1650,1650);
+  assert(!strcmp(delayedPair.status,"SENSE_GAP") && delayedPair.maxPairUs==1014 &&
+         delayedPair.faultUs==1014 && delayedPair.limitUs==1000 && !delayedPair.volts);
   for (int a : {-1,1}) for (int b : {-1,1}) {
     Jog j=ready;
-    j.monitor(start+100,1650+a*84,1650+b*85);
-    assert(j.state==State::running && j.peakSumMa==338);
-    j.monitor(start+250,1650+a*85,1650+b*85);
-    assert(!strcmp(j.status,"CURRENT_LIMIT") && !j.volts && j.peakSumMa==340);
+    j.monitor(start+100,1650+a*299,1650+b*300);
+    assert(j.state==State::running && j.peakSumMa==1198);
+    j.monitor(start+250,1650+a*300,1650+b*300);
+    assert(!strcmp(j.status,"CURRENT_LIMIT") && !j.volts && j.peakSumMa==LIMIT_MA);
     assert(j.maxPairUs==150 && j.elapsed==250);
     j.tick(start+300,still,Action::hold,start+300);
     assert(!strcmp(j.status,"CURRENT_LIMIT") && !j.volts);
-    fault("CURRENT_LIMIT",{true,4090,1650+a*85,1650+b*85},1000);
+    fault("CURRENT_LIMIT",{true,4090,1650+a*300,1650+b*300,{}},1000);
   }
-  fault("RUN_GAP",still,SAMPLE_US+1);
+  fault("SENSE_GAP",still,SAMPLE_US+1);
   Jog late=ready;
   late.checkSample(SAMPLE_US+1);
   assert(!strcmp(late.status,"RUN_SAMPLE") && !strcmp(late.faultStage,"RUNNING"));
   assert(late.faultUs==SAMPLE_US+1 && late.limitUs==SAMPLE_US && !late.volts);
-  fault("STEP",{true,19,1650,1650},1000);
+  fault("STEP",{true,19,1650,1650,{}},1000);
+  // Keep the lease valid for the full duration, including qualification.
+  Heartbeat longHold;
+  for(unsigned i=0;i<MAX_HOLD_MS;i+=25) {
+    char msg[16];
+    snprintf(msg,sizeof msg,"H%u",i);
+    assert(longHold.accept(msg,start+i*1000));
+  }
+  char boundary[16];
+  snprintf(boundary,sizeof boundary,"H%u",unsigned(MAX_HOLD_MS));
+  assert(longHold.accept(boundary,start+MAX_HOLD_MS*1000));
+  snprintf(boundary,sizeof boundary,"H%u",unsigned(MAX_HOLD_MS+1));
+  assert(!longHold.accept(boundary,start+(MAX_HOLD_MS+1)*1000));
+  // One short queue stall, followed by a burst. Never credit the queue
+  // delay as fresh hold time, even across the micros() counter wrap.
+  Heartbeat delayedBeats;
+  assert(delayedBeats.accept("H0",origin));
+  assert(delayedBeats.accept("H25",origin+26000));
+  assert(delayedBeats.accept("H100",origin+142000));
+  assert(delayedBeats.leaseUs==origin+100000);
+  assert(delayedBeats.accept("H125",origin+143000));
+  assert(!delayedBeats.accept("H150",origin+275000));
   for (int sign : {-1,1})
-  for (const char *why : {"COMPLETE","STOPPED","LINK_LOST","NO_PROGRESS","TRAVEL","REVERSAL","STALLED","SHORT_TRAVEL","UNSETTLED","STALE_COMMAND"}) {
-    Jog j=ready;
-    now=start;
-    for (int i=1; i<=750 && j.active(); ++i) {
+  for (int profile=0;profile<6;++profile) {
+    Jog moved=ready;
+    int wraps=0;
+    for(unsigned i=1;i<=END_US/1000;++i) {
       Sample s=still;
-      Action a=i%40 ? Action::none : Action::hold;
-      if (!strcmp(why,"STOPPED")) a=Action::stop;
-      if (!strcmp(why,"LINK_LOST")) a=Action::none;
-      if (!strcmp(why,"TRAVEL") && i>200) s.raw=(4090+sign*(i-200)*2)%4096;
-      if (!strcmp(why,"REVERSAL") && i>200) s.raw=(4090+sign*(i<=260?i-200:320-i))%4096;
-      if (!strcmp(why,"UNSETTLED") && i>175) s.raw=(4090+sign*(i-175))%4096;
-      if (!strcmp(why,"STALLED") && i>200) s.raw=(4090+sign*(i<=280?i-200:80))%4096;
-      if (!strcmp(why,"COMPLETE")) {
-        int capture=i<150 ? -i/3 : -50;
-        int motion=i<=200 ? 0 : i<650 ? (i-200)/2 : 225;
-        s.raw=(4090+sign*(capture+motion))%4096;
+      // Independent seven-pair reference, including both encoder wrap directions.
+      const int runMs=i>1500 ? int(i)-1500 : 0;
+      int counts=i==70 || i>=1040 ? 16 : 0;
+      if(profile==0) counts=0; // stationary
+      if(profile==1) {
+        const double t=runMs/1000.;
+        const double turns=t<1.5 ? (2./3.+31.*t/18.)*t : 4.875+35./6.*(t-1.5);
+        counts+=int(turns*4096/7);
       }
-      if (!strcmp(why,"SHORT_TRAVEL") && i>200) s.raw=(4090+(i-200)/10)%4096;
-      if (!strcmp(why,"STALE_COMMAND")) j.tick(now,still,Action::hold,now-31000);
-      else step(j,s,a,1000);
-      if (!strcmp(why,"COMPLETE") && i>=150 && i<=200)
-        assert(j.volts==.010f && j.radians==0 && j.sweep==0);
+      if(profile==2) counts+=(runMs<1500 ? runMs : 1500)*2/5; // stall
+      if(profile==3) counts+=(runMs<3000 ? runMs : 6000-runMs)*2/5; // reversal
+      if(profile==4) counts+=runMs*2/5 + (runMs>=200 && runMs<240 ? -int((runMs-200)/2) :
+                                          runMs>=240 && runMs<280 ? -int((280-runMs)/2) : 0);
+      s.raw=(4090+sign*counts+TRAVEL_COUNTS)%4096;
+      if(i==1040) { s.mv39+=14; s.mv36-=6; }
+      if(i>=150 && i!=1040) { s.mv39+=20; s.mv36-=20; }
+      const unsigned t=start+i*1000;
+      const float lastAngle=moved.radians;
+      moved.tick(t,s,i%35?Action::none:Action::hold,t,0,400+i);
+      if(i==1050 && profile) assert(moved.confirmed && moved.state==State::running);
+      if(i<END_US/1000) {
+        assert(moved.state==State::running && moved.volts<=fixture.ceiling());
+        assert(fabs(moved.volts-fminf(fixture.ceiling(),.24f*i/1000))<.00001f);
+        assert(moved.radians>=0 && moved.radians<TWOPI_F);
+        if (moved.radians<lastAngle) ++wraps;
+        const float change=moved.radians-lastAngle+(moved.radians<lastAngle?TWOPI_F:0.f);
+        assert(change>0 && change<.03670f);
+        if(i>3000) assert(fabs(change-50.*7/60000*TWOPI_F)<.00004f);
+      }
     }
-    assert(j.state==State::ended && !strcmp(j.status,why) && j.volts==0);
-    if (!strcmp(why,"COMPLETE")) assert(j.sweep==sign*225 && j.travel==sign*175 && j.elapsed==750000);
+    assert(moved.state==State::ended && !moved.volts && moved.elapsed==END_US);
+    assert(wraps==31 && moved.peakCommandUv==fixture.commandMv*1000 && moved.rotation.completed==WINDOWS);
+    assert(moved.log.count==151 && moved.log.points[150].us==END_US);
+    const auto &ph=moved.log.points[40];
+    assert(ph.delta39==20 && ph.delta36==-20 && ph.mrad>1630 && ph.mrad<1655);
+    assert(ph.rawMa==2*(abs(ph.delta39)+abs(ph.delta36)));
+    if (profile) {
+      assert(moved.log.onset.us==1040000 && moved.log.onset.counts==sign*16);
+      assert(moved.log.onset.rawMa==40 && moved.log.onset.medianMa==80);
+      assert(moved.log.onset.uv>249000 && moved.log.onset.uv<250000);
+    }
+    if(profile==1 || profile==4) {
+      assert(!strcmp(moved.status,"SUSTAINED"));
+      for (int n:moved.rotation.counts) assert(n*sign>=190);
+    } else assert(!strcmp(moved.status,profile?"INCONCLUSIVE":"NO_MOTION_CONFIRMED"));
   }
-  for (int jam : {451,515,549,590,600}) {
+  assert(fabs(electricalTurns(START_US)-.5f)<1e-6f);
+  assert(fabs(electricalTurns(START_US+RAMP_US)-5.375f)<1e-6f);
+  assert(fabs(electricalTurns(END_US)-31.625f)<4e-6f);
+  for(int sign:{-1,1}) {
+    Jog limit=ready;
+    for(int i=1;i<=TRAVEL_COUNTS/4;++i) {
+      Sample s=still;
+      s.raw=(4090+TRAVEL_COUNTS+sign*i*4)%4096;
+      s.mv39+=20; s.mv36-=20;
+      const unsigned t=start+i*1000;
+      limit.tick(t,s,i%35?Action::none:Action::hold,t,0,400+i);
+    }
+    assert(limit.travel==sign*20480 && !strcmp(limit.status,"TRAVEL") && !limit.volts);
+  }
+  // A significant reversal inside a single positive window cannot pass.
+  Rotation backtrack;
+  backtrack.record(START_US,0);
+  backtrack.record(START_US+100000,80);
+  backtrack.record(START_US+200000,60);
+  for(unsigned i=1;i<=WINDOWS;++i) backtrack.record(START_US+i*WINDOW_US,i*100);
+  assert(!backtrack.sustained());
+  // A long-running attempt still stops on one raw 1200 mA pair or release.
+  for(int stop=0;stop<2;++stop) {
     Jog j=ready;
-    now=start;
-    for(int i=1;i<=750 && j.active();++i) {
-      int travel=(i<=200 ? 0 : ((i<jam?i:jam)-200)/2);
-      step(j,{true,(4090+travel)%4096,1650,1650},Action::hold,1000);
+    for(unsigned i=1;i<=4000;++i) {
+      const unsigned t=start+i*1000;
+      Sample s=still;
+      if(i==4000 && !stop) s.mv39+=600;
+      else { s.mv39+=20; s.mv36-=20; }
+      j.tick(t,s,i==4000 && stop?Action::stop:(i%35?Action::none:Action::hold),t,0,400+i);
     }
-    assert(!strcmp(j.status,"STALLED") && j.elapsed<=650000 && !j.volts);
+    assert(!j.volts && !strcmp(j.status,stop?"STOPPED":"CURRENT_LIMIT"));
+    assert(j.resettable() && !j.reset(fixture,true,false) && !j.reset(fixture,false,true));
+    assert(j.reset(fixture,true,true) && j.state==State::checking && !j.resettable());
+    assert(!j.trace.count && !j.log.count && !j.elapsed && !j.peakSumMa && !j.regulator.filteredMa);
+    // Recheck the entire stationary window. Held or replayed pulses cannot start.
+    for (unsigned i=0;i<=200;++i) {
+      unsigned t=start+4100000+i*10000;
+      j.tick(t,still,Action::hold,t,0,500);
+      assert(!j.active() && !j.volts);
+    }
+    assert(j.state==State::ready);
+    j.tick(start+6110000,still,Action::hold,start+6110000,0,510);
+    assert(j.state==State::ready);
+    j.tick(start+6120000,still,Action::hold,start+6120000);
+    assert(j.state==State::holding && !j.volts);
   }
-  Jog fade=ready;
-  now=start;
-  for(int i=1;i<=750;++i) {
-    int travel=i<=200 ? 0 : i<=550 ? (i-200)*80/350 : i<=650 ? 80+(i-550)/10 : 90;
-    step(fade,{true,(4090+travel)%4096,1650,1650},Action::hold,1000);
+  Jog gone=ready;
+  for(unsigned i=1;i<=150;++i) gone.tick(start+i*1000,still,Action::none,0);
+  assert(!strcmp(gone.status,"LINK_LOST") && !gone.volts);
+  Jog stale=ready;
+  stale.tick(start+100,still,Action::hold,start-31000);
+  assert(!strcmp(stale.status,"STALE_COMMAND") && !stale.volts);
+  Jog lateStop=ready;
+  for(unsigned i=1;i<=1100;++i) {
+    const unsigned t=start+i*1000;
+    lateStop.tick(t,{true,4090,1670,1630,{}},i==1100?Action::stop:(i%35?Action::none:Action::hold),t);
   }
-  assert(!strcmp(fade.status,"COMPLETE") && !fade.volts);
-  puts("PASS Stage 4A lock, voltage bounds, raw ADC, timing, both directions, stall and single jog");
+  assert(!strcmp(lateStop.status,"STOPPED") && !lateStop.volts);
+  puts("PASS Stage 4A sustained rotation, wrap, stall, reversal, onset, timing, release and current trip");
 }
 
 int main() {

@@ -28,6 +28,16 @@ def run_check(cmd, cwd):
         raise SystemExit(proc.returncode)
 
 
+def check_controller_defaults():
+    for file in ("main.cpp", "Stage4.h"):
+        lines = [line.split("//", 1)[0].strip() for line in
+                 (root / "Controller/src" / file).read_text(encoding="utf8").splitlines()]
+        for flag in ("METER_VERIFIED", "POWER_STAGE"):
+            require(lines.count(f"constexpr bool {flag}=false;") == 1, f"review {file} default {flag}")
+        if file == "Stage4.h":
+            require(lines.count("constexpr Bench board = {};") == 1, "Stage 4 default bench must be empty")
+
+
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("-q", "--quiet", action="store_true", help="Show one line on success and full check output on failure")
 mode = parser.add_mutually_exclusive_group()
@@ -56,7 +66,11 @@ if args.changed:
     paths.update(git("ls-files", "--others", "--exclude-standard", "-z").decode("utf8").split("\0"))
     paths.discard("")
     selected = affected_tests(paths)
+    if paths.intersection({"Controller/src/Stage4Page.h", "tests/stage4_dashboard.py"}):
+        run_check([sys.executable, "tests/stage4_dashboard.py"], root)
     if selected is not None:
+        if "tests.test_controller" in selected:
+            check_controller_defaults()
         if selected:
             print("Focused checks:", ", ".join(selected), flush=True)
             run_check([sys.executable, "-m", "unittest", "-q", *selected], root)
@@ -169,10 +183,7 @@ fw = (root/"Controller/src/main.cpp").read_text(encoding="utf-8")
 require("Wire1" not in fw and "loadRaw" not in fw and "CENTER_RAW" not in fw, "obsolete load sensor")
 require('!strcmp(line,"HOME")' in fw and "!joint.homed()" in fw, "manual home interlock")
 require(f"RATIO={D.ratio};" in (root/"Controller/src/JointReference.h").read_text(), "reduction ratio")
-bench = (root/"Controller/src/Stage4.h").read_text(encoding="utf-8")
-for flag in ("METER_VERIFIED=false;", "POWER_STAGE=false;"):
-    require(flag in fw, "review firmware default " + flag)
-    require(flag in bench, "review Stage 4 default " + flag)
+check_controller_defaults()
 loop = (root/"Controller/src/CurrentLoop.h").read_text(encoding="utf-8")
 require("constexpr float IQ_MAX = 0.5f;" in loop and "j65::configureCurrentLoop(motor)" in fw,
         "review shared current limit")

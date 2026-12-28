@@ -28,16 +28,22 @@ def affected_tests(paths):
         "tools/build_storage.py": "build_storage",
         "tools/neon_audit.py": "neon_audit neon_sidecar",
         "tools/neon_sidecar.py": "neon_sidecar",
+        "Controller/bench.py": "bench",
+        "Controller/platformio.ini": "controller bench",
+        "tests/homing.cpp": "controller",
+        "tests/stage4_dashboard.py": "bench",
     }
     selected = set()
     for path in paths:
         if path in groups:
             selected.update("tests.test_"+name for name in groups[path].split())
+        elif re.fullmatch(r"Controller/src/[^/]+\.(h|cpp)", path):
+            selected.update(("tests.test_controller", "tests.test_bench"))
         elif re.fullmatch(r"tests/test_\w+\.py", path) and (ROOT/path).is_file():
             selected.add("tests."+Path(path).stem)
         elif path.startswith("docs/assembly/"):
             selected.add("tests.test_build_guide")
-        elif (path in ("README.md", "Controller/README.md", "Print/README.md", "Library/README.md")
+        elif (path in ("README.md", "Controller/README.md", "Controller/Bench-log.md", "Print/README.md", "Library/README.md")
               or path.startswith("docs/wiring/") and path.endswith((".md", ".png", ".tex", ".pdf", ".yaml"))):
             continue
         else:

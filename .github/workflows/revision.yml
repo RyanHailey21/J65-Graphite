@@ -14,10 +14,6 @@ jobs:
         with:
           python-version: "3.x"
           check-latest: true
-      - name: Run host homing regression
-        run: |
-          g++ -std=c++11 -Wall -Wextra -Werror tests/homing.cpp -o "$RUNNER_TEMP/homing"
-          "$RUNNER_TEMP/homing"
       - name: Install assembly recipe parser
         run: "python -m pip install --upgrade --only-binary=:all: PyYAML"
       - run: python check.py -q

@@ -12,6 +12,9 @@ class Traceability(unittest.TestCase):
         self.assertEqual(affected_tests(["Library/Arm/Prototypes/electronics.py",
                                         "tools/encoder.py", "tests/test_arc.py"]),
                          ["tests.test_arc", "tests.test_parts"])
+        self.assertEqual(affected_tests(["Controller/bench.py"]), ["tests.test_bench"])
+        self.assertEqual(affected_tests(["Controller/src/Stage4.h", "tests/homing.cpp"]),
+                         ["tests.test_bench", "tests.test_controller"])
         for unknown in ("cad/drive.py", "check.py", "tests/test_deleted.py", "docs/wiring/script.py"):
             self.assertIsNone(affected_tests(["tools/arm_lab.py", unknown]))
 
