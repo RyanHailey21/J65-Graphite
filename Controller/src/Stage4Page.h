@@ -45,6 +45,10 @@ h1{font-size:24px;margin-top:4px}p{margin-top:6px}dt,dd{padding:6px 0}button{pad
 <section id="again" hidden><a id="save">Save log</a><small id="trial"></small>
 <p id="result">Output disabled. Reset repeats the stationary checks.</p>
 <button id="reset" disabled>Reset test</button></section>
+<section id="history" hidden>
+<a href="/history.jsonl" download="j65-results.jsonl">Download controller history</a>
+</section>
+<button id="backup" hidden>Download browser backup</button>
 <script>
 const el=id=>document.getElementById(id);
 const show=(id,v)=>el(id).textContent=v;
@@ -52,6 +56,18 @@ let pointer=null,last=0,stamp=-1,generation=0;
 let socket=null,retry=0,pressed=0;
 let ackAt=0,sentAt=0;
 let attempt=null,resetting=false,logged=null;
+const backupPrefix='j65-result:';
+function backupKeys(){
+  return Object.keys(localStorage).filter(k=>k.startsWith(backupPrefix)).sort();
+}
+try{el('backup').hidden=!backupKeys().length}catch{}
+el('backup').onclick=()=>{
+  const records=backupKeys().map(k=>localStorage.getItem(k)+'\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(records,{type:'application/x-ndjson'}));
+  a.download='j65-browser-results.jsonl';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
 function detach(){
   ++generation;pointer=null;pressed=null;
   const old=socket;socket=null;old?.close();
@@ -161,7 +177,7 @@ async function poll(){
     const stopped=s.state==='STOPPED' && s.stop_reason;
     const bias=s.state==='BIAS' && s.hold_adc;
     el('timing').hidden=!s.limit_us && !stopped && !bias;
-    if(bias)show('timing','Hold at '+(bias.us/1000).toFixed(1)+' ms · GPIO39 / 36 deviation '+bias.delta_mv.join(' / ')+' mV');
+    if(bias)show('timing','Hold at '+((bias.last_bias_us||bias.us)/1000).toFixed(1)+' ms · GPIO39 / 36 deviation '+(bias.last_bias_delta_mv||bias.delta_mv).join(' / ')+' mV');
     if(stopped)show('timing','Stop request · '+s.stop_reason.replaceAll('_',' '));
     if(s.limit_us)show('timing',s.fault_stage+' · '+s.fault_us+' µs measured · '+s.limit_us+' µs limit');
     show('note',s.locked?'Read only · No PWM. Keep all motor leads disconnected.':
@@ -185,10 +201,19 @@ async function poll(){
     const ended=!s.locked && s.can_reset===true && Number.isInteger(attempt) && s.command_uv===0;
     el('again').hidden=!ended;
     el('reset').disabled=!ended || resetting;
+    el('history').hidden=!s.history_ready || !s.inhibited || s.state==='HOLDING';
     if(ended && logged!==attempt){
       detach();logged=attempt;
       show('trial','ATTEMPT '+attempt);
-      show('result','Output disabled. Save the log before resetting. A new hold is required.');
+      let message='Controller storage unavailable. Save the log before resetting.';
+      if(s.archived)message='Output disabled. Result saved on controller.';
+      else if(s.boot)try{
+        const key=backupPrefix+s.boot+':'+attempt;
+        if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(s));
+        el('backup').hidden=false;
+        message='Controller storage unavailable. Saved in this browser only.';
+      }catch{}
+      show('result',message);
       const link=el('save');
       if(link.href)URL.revokeObjectURL(link.href);
       link.href=URL.createObjectURL(new Blob([JSON.stringify(s)+'\n'],{type:'application/json'}));

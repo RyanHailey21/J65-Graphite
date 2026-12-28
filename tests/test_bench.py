@@ -30,6 +30,20 @@ class BenchTest(unittest.TestCase):
         self.idle = bench.IDLE + b"\r\nNET CLIENT http://192.0.2.1/ http://test.local/\r\n"
         (self.archive / "idle.txt").write_bytes(self.idle)
 
+    def test_history_preserves_reboot_and_attempt_boundaries(self):
+        def row(boot, attempt, state):
+            return (json.dumps(dict(boot=boot*16, attempt=attempt, state=state,
+                   stage=4, mode="4A", archived=True, inhibited=True, command_uv=0,
+                   app_digest="a"*64))+"\n").encode()
+        lines = [row("a", 1, "SUSTAINED"), row("a", 2, "BIAS"), row("b", 1, "STOPPED")]
+        self.assertEqual(bench.import_results(lines), (3, 3))
+        self.assertEqual(bench.import_results(lines), (0, 3))
+        with self.assertRaises(ValueError):
+            bench.import_results([row("a", 1, "CURRENT_LIMIT")])
+        with self.assertRaises(ValueError):
+            bench.import_results([row("/", 4, "STOPPED")])
+        self.assertCountEqual([p.read_bytes() for p in (self.base/"results").glob("*.jsonl")], lines)
+
     def test_wrong_device_or_changed_image_never_written(self):
         with patch.object(bench, "command", return_value=self.mac[:-1] + b"2") as cmd:
             with self.assertRaisesRegex(ValueError, "Different ESP32"):
@@ -98,13 +112,13 @@ class BenchTest(unittest.TestCase):
         self.assertEqual(bench.phase_summary(s), "")
 
     def test_read_only_reconnect_and_capture(self):
-        def reply(ms, state):
+        def reply(ms, state, attempt=1):
             data = dict(ms=ms, stage=4, mode="4A", test="rotation", locked=False,
                         bus_upper_mv=12300, ceiling_uv=360000, trip_ma=1200, duration_ms=7500, target_rpm=50, cruise_mhz=5833, ramp_ms=1500, startup_ms=1500, window_ms=1000,
-                        target_clarke_ma=470, control_period_us=0, watchdog_period_us=1000, raw_backoff_ma=800, feedback_ma=0, command_uv=0, attempt=1, can_reset=False,
+                        target_clarke_ma=470, control_period_us=0, watchdog_period_us=1000, raw_backoff_ma=800, feedback_ma=0, command_uv=0, attempt=attempt, can_reset=False,
                         fast_start_ma=900, fast_full_ma=1000, max_decay_mv_s=9600,
                         adc_first_gpio=36, adc_rise_pct=[70, 76], lease_ms=250, pwm_settle_us=80,
-                        commutation="encoder_cruise", phase_direction=0, phase_error_mrad=0, bias_excursions=0,
+                        commutation="encoder_cruise", soft_start_us=200000, phase_direction=0, phase_error_mrad=0, bias_excursions=0,
                         hold_pwm_sync=True, parked_hold=True,
                         max_echo_us=155, skipped_echoes=2, beat_gap_us=193000, client_gap_ms=26, beat_lag_us=90000,
                         state=state, field="OK", travel=0, peak_sum_ma=0, elapsed_us=0,
@@ -122,6 +136,13 @@ class BenchTest(unittest.TestCase):
             log, = self.archive.glob("*.jsonl")
             self.assertEqual([json.loads(row)["state"] for row in log.read_text().splitlines()],
                              ["READY", "RUNNING", "INCONCLUSIVE"])
+            conn.getresponse.side_effect = [reply(100, "CURRENT_LIMIT"), reply(200, "CURRENT_LIMIT"),
+                                            reply(300, "READY", 2), reply(400,"SUSTAINED", 2)]
+            with patch.object(bench.time, "monotonic", side_effect=[0,0,.1,.2,.3,3]):
+                bench.capture(self.archive, 2, follow=True)
+            captures = [p for p in self.archive.glob("*.jsonl") if p!=log]
+            self.assertCountEqual([[json.loads(line)["state"] for line in p.read_text().splitlines()]
+                                   for p in captures], [["CURRENT_LIMIT"], ["READY","SUSTAINED"]])
             conn.getresponse.side_effect = [reply(5000, "RUNNING")]
             with self.assertRaisesRegex(ValueError, "idle check"):
                 bench.capture(self.archive, 2, idle=True)

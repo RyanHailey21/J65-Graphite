@@ -275,7 +275,9 @@ Ctrl+C ends monitoring and cannot stop the motor.
 
 Use `watch` in place of `run` to resume read-only capture without touching
 USB, `flash` to finish after idle verification, or `build` to compile offline.
-Use `--seconds 600` for a longer watch. The printed archive path holds the
+The monitor follows resets and starts a new JSONL file per attempt.
+Use `--once` for one result or `--seconds 600` for a longer watch.
+The printed archive path holds the
 image, sources, build log, flash receipt, idle checks and timestamped JSONL.
 A failed USB write keeps the last verified receipt and leaves
 `pending-usb.json`. Inspect the archive and recover via USB before using OTA or watch.
@@ -333,13 +335,28 @@ the 7.5 s rotation test for one attempt. Release or press **Stop**
 to request shutdown. A 250 ms heartbeat timeout backs up release on this unloaded bench profile.
 If anything is unexpected, cut supply power immediately.
 
-After a stopped attempt, select **Save log** to download the terminal
-JSONL record. Investigate faults before retrying. **Reset test** clears the
+After shutdown the controller automatically saves the terminal JSONL
+record before offering Reset, even without a connected monitor. The record
+includes the application digest, boot ID, attempt number and sampled traces.
+Use **Save log** for one attempt, **Download controller history** for the
+archive, or `uv run Controller/bench.py history` while stopped to copy
+new records into `build/controller/results/`. Repeated imports skip
+identical records. Live polling adds PC timestamps separately.
+
+Storage uses LittleFS on the data partition labeled `spiffs`. Only a
+fully erased partition is initialized. History is finite and never
+automatically purged. If unavailable or full, the dashboard tries to save
+a browser-local backup when it receives the terminal frame. Download
+that backup from the same browser and address. If both stores fail, save
+the log manually before reset. Power loss before writing can lose the
+current attempt.
+
+Investigate faults before retrying. **Reset test** clears the
 attempt in RAM without rebooting the controller. It requires a stopped
 state, zero command and M0 enable low. The board discards queued holds,
 rechecks the encoder and current offsets for two seconds and waits for
 a new press. Hardware initialization failures require local inspection.
-Reset cannot clear a physical fault. It replaces the on-board trace.
+Reset cannot clear a physical fault. It preserves saved results.
 
 Reload the dashboard after updating. Wait for `READY` and **Hold to rotate M0** to become available.
 The dashboard and telemetry use HTTP port 80. The phone opens a dedicated
@@ -417,7 +434,12 @@ sum imply 471 mA peak, rounded down. The independent 1,200 mA raw
 Stage 4A. The controller does not regulate torque,
 individual phase currents or shaft speed.
 
-The first 1.5 s repeat the half-electrical-turn startup at up to 240 mV/s.
+The first 1.5 s cover half an electrical turn. The field starts at rest
+and reaches ⅔ Hz continuously. The voltage envelope eases from zero
+to the original 240 mV/s rise rate over 200 ms. After a sustained pass,
+the next start uses the AS5600 position and the prior field relationship
+at ramp entry (`seed_direction` ±1). A reset after a failed attempt or
+a reboot discards that estimate. A cold start can still move backward.
 The next 1.5 s ramp from ⅔ to 5⅚ electrical Hz. The final 4.5 s use
 encoder commutation with a **50 motor rpm** reference, assuming seven
 pole pairs. Total reference travel is about 4.52 motor turns with perfect

@@ -31,7 +31,7 @@ PROFILE = dict(duration_ms=7500, startup_ms=1500, ramp_ms=1500, target_rpm=50, c
                target_clarke_ma=TARGET_MA, control_period_us=0, watchdog_period_us=1000, raw_backoff_ma=800,
                fast_start_ma=900, fast_full_ma=1000, max_decay_mv_s=9600,
                adc_first_gpio=36, adc_rise_pct=[70, 76], lease_ms=250, pwm_settle_us=80,
-               commutation="encoder_cruise",
+               commutation="encoder_cruise", soft_start_us=200000,
                hold_pwm_sync=True, parked_hold=True)
 IDLE = b"M0 INHIBITED | WAIT_ENCODER | EN_CMD=0 | DRIVING=0 | CTRL=0"
 LIVE = {"CHECKING", "WAIT_ENCODER", "WAIT_FRESH", "BIAS", "NOISY", "CHECK_BIAS",
@@ -119,6 +119,7 @@ static_assert(stage4::authorized && stage4::board.busUpperMv==12300 &&
               stage4::RAMP_US==1500000 && stage4::TRAVEL_COUNTS==20480 && stage4::PAIR_US==1000 &&
               stage4::LEASE_MS=={PROFILE['lease_ms']} && stage4::CLIENT_GAP_MS==150 &&
               stage4::PWM_HZ==25000 && stage4::PWM_SETTLE_US=={PROFILE['pwm_settle_us']} &&
+              stage4::SOFT_START_US=={PROFILE['soft_start_us']} &&
               stage4::board.ceiling()=={EXPECTED_MV}/1000.f && stage4::LIMIT_MA=={TRIP_MA} &&
               stage4::WATCHDOG_PERIOD_US==1000 && stage4::TARGET_MA=={TARGET_MA} && stage4::BACKOFF_MA==800 &&
               stage4::FAST_START_MA=={PROFILE['fast_start_ma']} && stage4::FAST_FULL_MA=={PROFILE['fast_full_ma']} &&
@@ -159,7 +160,7 @@ def build(config, reference, receipt, *, offline=False):
     data = image.read_bytes()
     if not all(marker in data for marker in (b"J65 STAGE 4A | M0 VOLTAGE | CURRENT FEEDBACK", b"Hold to rotate M0",
                                              b"window_counts", b"current_trace", b"near_trip", b"target_clarke_ma", b"SUSTAINED", b"pwm_lead_us",
-                                             b"encoder_cruise", b"hold_adc", b"Reset test", b"X-Attempt", b"can_reset", b"isolated_steps", b"first_step39",
+                                             b"/history.jsonl", b"encoder_cruise", b"hold_adc", b"Reset test", b"X-Attempt", b"can_reset", b"isolated_steps", b"first_step39",
                                              b"/firmware", b"cruise_mhz", public_key(signing_key()))):
         raise ValueError("Unexpected Stage 4A image")
     if offline:
@@ -281,19 +282,20 @@ def phase_summary(s):
     return "Signed phase fit, commanded angle: " + ", ".join(lines)
 
 
-def capture(archive, seconds, *, idle=False):
+def capture(archive, seconds, *, idle=False, follow=False):
     hosts = addresses(archive)
     receipt = archive / "receipt.json"
     profile = load(receipt).get("profile", {"duration_ms": 4500}) if receipt.exists() else PROFILE
     if "target_clarke_ma" not in profile:
         profile = dict(profile, target_sum_ma=600)  # pre-Clarke receipt
     deadline = time.monotonic() + seconds
-    path = archive / f"jog-{time.time_ns() // 1_000_000}.jsonl"
+    current = None
+    complete = False
     previous = stamp = None
     error = "no terminal frame"
     conn = None
     if not idle:
-        print(f"Read-only monitor · http://{hosts[0]}/ · {path.name}", flush=True)
+        print(f"Read-only monitor · http://{hosts[0]}/", flush=True)
     try:
         while time.monotonic() < deadline:
             try:
@@ -326,6 +328,14 @@ def capture(archive, seconds, *, idle=False):
                 print("USB and LAN idle verified. EN_CMD=0 DRIVING=0 CTRL=0", flush=True)
                 return
             state = s["state"]
+            key = s.get("boot"), s["attempt"]
+            if current != key or (stamp is not None and s["ms"] < stamp):
+                current, previous, stamp, complete = key, None, None, False
+                path = archive / f"jog-{time.time_ns()}-{s['attempt']}.jsonl"
+                print(f"Attempt {s['attempt']} · {path.name}", flush=True)
+            if complete:
+                time.sleep(.3)
+                continue
             if stamp != s["ms"]:
                 stamp = s["ms"]
                 error = "no terminal frame"
@@ -384,12 +394,15 @@ def capture(archive, seconds, *, idle=False):
                         t = s["current_trace"][-1]
                         print(f"Last pair: GPIO{39 if t[5]>0 else 36} first, "
                               f"{abs(t[5])} us apart, ADC durations {t[10]}/{t[11]} us")
-                    return
+                    if not follow:
+                        return
+                    complete=True
             time.sleep(.12 if state in ("HOLDING", "RUNNING") else .2)
     finally:
         if conn:
             conn.close()
-    raise TimeoutError(f"Telemetry timed out ({error})")
+    if not complete:
+        raise TimeoutError(f"Telemetry timed out ({error})")
 
 
 def ota_info(conn):
@@ -478,24 +491,66 @@ def wireless(archive, previous):
     raise TimeoutError("OTA sent once. Reboot not verified. Inspect before retrying")
 
 
+def import_results(lines):
+    folder = BASE / "results"
+    folder.mkdir(exist_ok=True)
+    added = total = 0
+    for line in lines:
+        s = json.loads(line)
+        boot, attempt, digest = s["boot"], s["attempt"], s["app_digest"]
+        if (not re.fullmatch("[a-f0-9]{16}", boot) or not re.fullmatch("[a-f0-9]{64}", digest)
+                or type(attempt) is not int or not 0 < attempt < 2**32
+                or s["stage"] != 4 or s["mode"] != "4A" or s["archived"] is not True
+                or s["inhibited"] is not True or s["command_uv"] != 0):
+            raise ValueError("Invalid Stage 4A history record")
+        path = folder / f"jog-{boot}-{attempt:010}.jsonl"
+        total += 1
+        if path.exists():
+            if load(path) != s:
+                raise ValueError(f"Conflicting record for {path.name}")
+            continue
+        tmp = path.with_suffix(".tmp")
+        tmp.write_bytes(line)
+        tmp.replace(path)
+        added += 1
+    return added, total
+
+
+def history(archive):
+    conn = http.client.HTTPConnection(addresses(archive)[0], timeout=10)
+    try:
+        conn.request("GET", "/history.jsonl")
+        response = conn.getresponse()
+        if response.status != 200:
+            raise ValueError(f"History unavailable (HTTP {response.status}). Check firmware and idle state")
+        added, total = import_results(response)
+        print(f"Saved {added} new results from {total} on device in {BASE / 'results'}")
+    finally:
+        conn.close()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["run", "build", "flash", "watch", "ota"],
+    parser.add_argument("action", choices=["run", "build", "flash", "watch", "ota", "history"],
                         help="run = USB flash + idle + watch. flash (USB) and ota (Wi-Fi) stop after idle.")
     parser.add_argument("--seconds", type=int, default=240, help="watch timeout")
+    parser.add_argument("--once", action="store_true", help="stop watching after the first result")
     args = parser.parse_args()
     if not (BASE / "bench.json").exists():
         parser.error("No local bench profile. See Controller/README.md before commissioning.")
     config = load(BASE / "bench.json")
     reference = BASE / config["reference"]
     receipt = load(reference / "receipt.json")
-    if args.action in ("watch","ota"):
+    if args.action in ("watch","ota","history"):
         if (BASE / "pending-usb.json").exists():
             raise ValueError("USB write unverified. Inspect pending-usb.json and recover over USB first")
         latest = BASE / "latest.json"
         archive = BASE / load(latest)["archive"] if latest.exists() else reference
         if not (archive / "receipt.json").exists():
             raise ValueError("No verified receipt for last upload")
+        if args.action=="history":
+            history(archive)
+            return
         if args.action=="ota":
             signing_key()  # Never generate a replacement key for an OTA update.
             wireless(build(config, reference, receipt), archive)
@@ -518,7 +573,7 @@ def main():
         if args.action == "flash":
             return
         print("Disconnect USB before reconnecting VIN. Use the dashboard for manual motion.")
-    capture(archive, args.seconds)
+    capture(archive, args.seconds, follow=not args.once)
 
 
 if __name__ == "__main__":

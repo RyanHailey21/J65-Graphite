@@ -15,6 +15,9 @@ def exercise(browser, event, source=PAGE):
     tab.clock.pause_at(tab.evaluate("new Date(Date.now()+1000).toISOString()"))
     tab.evaluate("""() => {
       window.calls=[];window.stops=[];window.connections=0;
+      const storage={};
+      Object.defineProperty(window,'localStorage',{value:Object.assign(storage,{
+        getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v})});
       let state='READY', reason='', attempt=1;
       window.finish=(result='CURRENT_LIMIT')=>{state=result};
       window.resets=[];
@@ -45,9 +48,10 @@ def exercise(browser, event, source=PAGE):
         if(url==='/telemetry')return {ok:true,json:async()=>({
           mode:'4A',test:'rotation',lease_ms:250,ms:Date.now(),state,stop_reason:reason,peak_delta_mv:[0,0],
           attempt,can_reset:['CURRENT_LIMIT','STOPPED','BIAS'].includes(state),
+          boot:"0123456789abcdef",history_ready:true,inhibited:state!=='RUNNING',archived:state==='CURRENT_LIMIT',
           phase_direction:state==='CURRENT_LIMIT'?1:0,phase_error_mrad:100,
           bias_excursions:state==='BIAS'?2:0,
-          hold_adc:state==='BIAS'?{us:2100,delta_mv:[51,-12]}:null,
+          hold_adc:state==='BIAS'?{us:4100,delta_mv:[0,1],last_bias_us:2100,last_bias_delta_mv:[51,-12]}:null,
           field:'OK',raw:1254,mv39:1631,mv36:1629,locked:false,
           bus_upper_mv:12300,ceiling_uv:360000,trip_ma:1200,elapsed_us:2500000,travel:400,duration_ms:7500,target_rpm:50,cruise_mhz:5833,startup_ms:1500,run_counts:384,windows_done:2,
           target_clarke_ma:470,control_period_us:0,watchdog_period_us:1000,raw_backoff_ma:800,feedback_ma:467,command_uv:['CURRENT_LIMIT','STOPPED','BIAS'].includes(state)?0:281250,
@@ -89,10 +93,15 @@ def exercise(browser, event, source=PAGE):
         tab.evaluate("finish('BIAS')" if event=="bias" else "finish()")
         tab.clock.run_for(400)
         if event=="bias":
+            assert 'Saved in this browser' in tab.locator("#result").text_content()
+            assert tab.locator("#backup").is_visible()
+            assert tab.evaluate("JSON.parse(localStorage.getItem('j65-result:0123456789abcdef:1')).state")== "BIAS"
             assert tab.locator("#timing").is_visible()
             assert "2.1 ms · GPIO39 / 36 deviation 51 / -12 mV" in tab.locator("#timing").text_content()
             assert tab.locator("#bias").text_content()=="2"
         else:
+            assert 'saved on controller' in tab.locator("#result").text_content()
+            assert tab.locator("#history a").get_attribute("href")=="/history.jsonl"
             assert "Encoder · 5.7°" in tab.locator("#phase").text_content()
         assert tab.locator("#reset").is_visible() and not tab.locator("#hold").is_visible()
         assert tab.locator("#save").get_attribute("href").startswith("blob:")

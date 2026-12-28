@@ -3,6 +3,8 @@
 #include "../Controller/src/Stage2.h"
 #include "../Controller/src/Stage3.h"
 #include "../Controller/src/Stage4.h"
+#include "../Controller/src/Stage4History.h"
+#include <string>
 #include <cassert>
 #include <cstdio>
 #include <cstring>
@@ -531,13 +533,20 @@ static void testStage4() {
     const int tail[][3]={{0,279,-266},{277,270,-252},{557,291,-271},{837,273,-252},
                          {1412,285,-247},{1785,291,-235},{2037,285,-253},{2320,287,-338}};
     Jog replay=ready;
+    // Start this high-voltage replay beyond the soft-start envelope.
+    for(unsigned i=1;i<=1200;++i) {
+      const unsigned t=now+i*1000;
+      replay.tick(t,{true,4090,1670,1630,{}},i%25?Action::none:Action::hold,t,0,400+i);
+    }
+    replay.trend={};
+    replay.regulator.magnitude={};
     replay.volts=.246236f;
     replay.regulator.filteredMa=591;
     float before=0;
     for (unsigned i=0;i<8;++i) {
       const auto &r=tail[i];
       before=replay.volts;
-      replay.tick(now+400+r[0],{true,4090,1650+r[1],1650+r[2],{}},Action::none,0);
+      replay.tick(now+1200400+r[0],{true,4090,1650+r[1],1650+r[2],{}},Action::none,0);
       if(i<7) assert(replay.state==State::running && replay.volts<before);
     }
     assert(!strcmp(replay.status,"CURRENT_LIMIT") && replay.peakSumMa==1250 && !replay.volts);
@@ -654,7 +663,7 @@ static void testStage4() {
   assert(trip.state==State::running && trip.volts==beforeSpike && trip.peakSumMa==854);
   assert(trip.trace.count==8 && trip.trace.oldest(0).us==19000);
   const auto &last=trip.trace.oldest(7);
-  assert(last.us==25441 && last.a==400 && last.b==-27 && last.uv==6000 && last.mrad==52);
+  assert(last.us==25441 && last.a==400 && last.b==-27 && last.uv==375 && last.mrad==0);
   trip.tick(now+26000,{true,4090,2050,1650,{}},Action::hold,now+26000);
   assert(trip.trend.median==BACKOFF_MA && trip.volts<beforeSpike && trip.peakMedianMa==BACKOFF_MA);
   trip.tick(now+26500,{true,4090,2250,1650,{}},Action::none,0);
@@ -854,7 +863,8 @@ static void testStage4() {
       }
       if(i<END_US/1000) {
         assert(moved.state==State::running && moved.volts<=fixture.ceiling());
-        assert(fabs(moved.volts-fminf(fixture.ceiling(),.24f*i/1000))<.00001f);
+        const float ms=i<200 ? i*i/400.f : i-100.f;
+        assert(fabs(moved.volts-fminf(fixture.ceiling(),.24f*ms/1000))<.00001f);
         assert(moved.radians>=0 && moved.radians<TWOPI_F);
         if (moved.radians<lastAngle) ++wraps;
         const float change=moved.radians-lastAngle+(moved.radians<lastAngle?TWOPI_F:0.f);
@@ -875,12 +885,19 @@ static void testStage4() {
     if (profile) {
       assert(moved.log.onset.us==1040000 && moved.log.onset.counts==sign*16);
       assert(moved.log.onset.rawMa==40 && moved.log.onset.medianMa==80);
-      assert(moved.log.onset.uv>249000 && moved.log.onset.uv<250000);
+      assert(moved.log.onset.uv>225000 && moved.log.onset.uv<226000);
     }
     assert(!strcmp(moved.status,"SUSTAINED"));
     for (int n:moved.rotation.counts) assert(n*sign>=190);
+    const int prior=moved.rampRaw;
+    assert(moved.reset(fixture,true,true) && moved.seedDirection==sign);
+    assert(!moved.phase.locked && !moved.volts && !moved.active());
+    const float seed=moved.seedOffset+sign*prior*RotorPhase::turnsPerCount;
+    assert(fabsf(seed-.5f)<.00001f);
   }
   assert(fabs(electricalTurns(START_US)-.5f)<1e-6f);
+  assert(electricalTurns(1000)<.000001f);
+  assert(fabsf((electricalTurns(START_US)-electricalTurns(START_US-1000))*1000.f-ENTRY_HZ)<.001f);
   assert(fabs(electricalTurns(START_US+RAMP_US)-5.375f)<1e-6f);
   assert(fabs(electricalTurns(END_US)-31.625f)<4e-6f);
   for(int sign:{-1,1}) {
@@ -948,7 +965,23 @@ static void testStage4() {
   puts("PASS Stage 4A sustained rotation, wrap, stall, reversal, onset, timing, release and current trip");
 }
 
-int main() {
+static void testHistory(const char *root) {
+  stage4::ResultStore store{root};
+  const char *id="abcdef0123456789-0000000001";
+  const std::string first="{\"attempt\":1,\"trace\":\""+std::string(13500,'a')+"\"}";
+  assert(store.append(id,first.c_str(),first.size()));
+  assert(!store.append(id,"{}",2) && !store.append("../bad","{}",2));
+  assert(store.append("abcdef0123456789-0000000002","{}",2));
+  stage4::ResultStore reopened{root};
+  assert(!reopened.stream([](const char *,size_t) {return false;}));
+  std::string lines;
+  assert(reopened.stream([&](const char *p,size_t n) {lines.append(p,n);return true;}));
+  assert(lines==first+"\n{}\n" || lines=="{}\n"+first+"\n");
+  puts("PASS terminal results survive reopen and cannot overwrite prior evidence");
+}
+
+int main(int argc,char **argv) {
+  if(argc==2) testHistory(argv[1]);
   testStage1();
   testStage2();
   testWifiSetup();

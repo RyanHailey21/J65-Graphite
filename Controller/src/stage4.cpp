@@ -8,6 +8,7 @@
 #include <esp_adc/adc_cali_scheme.h>
 #include <hal/mcpwm_ll.h>
 #include <esp_http_server.h>
+#include <esp_littlefs.h>
 #include <esp_log.h>
 #include <esp_timer.h>
 #include <lwip/sockets.h>
@@ -15,6 +16,7 @@
 #include "Stage2Network.h"
 #include "Stage4.h"
 #include "Stage4Update.h"
+#include "Stage4History.h"
 #include "Stage4Page.h"
 
 namespace {
@@ -48,12 +50,40 @@ struct Frame {
   uint32_t windowMisses;
   SweepLog::Point onset;
   Rotation rotation;
-  int phaseDirection, phaseErrorMrad;
+  int phaseDirection, phaseErrorMrad, seedDirection;
   unsigned biasExcursions;
   const CurrentTrace *trace;
   const SweepLog *log;
-  bool canReset;
+  bool canReset, archived;
 };
+ResultStore history{"/benchfs/j65"};
+char bootId[17]={}, imageId[65]={};
+bool historyReady=false;
+void mountHistory() {
+  uint8_t nonce[8];
+  esp_fill_random(nonce,sizeof nonce);
+  for (unsigned i=0;i<sizeof nonce;++i) snprintf(bootId+2*i,3,"%02x",nonce[i]);
+  uint8_t digest[32];
+  const auto *app=esp_ota_get_running_partition();
+  if (!app || esp_partition_get_sha256(app,digest)!=ESP_OK) return;
+  for (unsigned i=0;i<sizeof digest;++i) snprintf(imageId+2*i,3,"%02x",digest[i]);
+  const auto *data=esp_partition_find_first(ESP_PARTITION_TYPE_DATA,ESP_PARTITION_SUBTYPE_DATA_SPIFFS,"spiffs");
+  if (!data) return;
+  // Only initialize an entirely erased data partition. Never format on
+  // a failed mount of an existing filesystem or touch the OTA slots.
+  bool blank=true;
+  uint8_t block[512];
+  for (size_t pos=0;blank && pos<data->size;pos+=sizeof block) {
+    if (esp_partition_read(data,pos,block,sizeof block)!=ESP_OK) return;
+    for (auto v:block) if (v!=0xff) { blank=false; break; }
+  }
+  esp_vfs_littlefs_conf_t cfg={};
+  cfg.base_path="/benchfs";
+  cfg.partition_label="spiffs";
+  cfg.format_if_mount_failed=blank;
+  if (esp_vfs_littlefs_register(&cfg)!=ESP_OK) return;
+  historyReady=mkdir(history.root,0700)==0 || errno==EEXIST;
+}
 QueueHandle_t latest, commands;
 bool online = false, bus = false;
 portMUX_TYPE mux = portMUX_INITIALIZER_UNLOCKED;
@@ -299,6 +329,8 @@ esp_err_t page(httpd_req_t *req) {
   return httpd_resp_sendstr(req,PAGE);
 }
 
+using ResultBuffer=char[6144+72*SweepLog::capacity];
+int encode(const Frame &f,ResultBuffer &buf);
 esp_err_t telemetry(httpd_req_t *req) {
   if (firmware.blocked()) {
     httpd_resp_set_status(req,"503 Service Unavailable");
@@ -312,8 +344,15 @@ esp_err_t telemetry(httpd_req_t *req) {
     httpd_resp_set_status(req,"503 Service Unavailable");
     return httpd_resp_sendstr(req,"Stale");
   }
-  // The HTTP server is the sole writer. Keep the buffer off its task stack.
-  static char buf[5120 + 64*SweepLog::capacity];
+  static ResultBuffer buf;
+  const int n=encode(f,buf);
+  if (n<=0) return ESP_FAIL;
+  httpd_resp_set_hdr(req,"Cache-Control","no-store");
+  httpd_resp_set_type(req,"application/json");
+  return httpd_resp_send(req,buf,n);
+}
+
+int encode(const Frame &f,ResultBuffer &buf) {
   const auto &onset = f.onset;
   static_assert(WINDOWS==6,"Update telemetry for changed rotation window count");
   const auto &bins = f.rotation.counts;
@@ -321,12 +360,14 @@ esp_err_t telemetry(httpd_req_t *req) {
   int n = snprintf(buf,sizeof buf,
     "{\"stage\":4,\"mode\":\"4A\",\"locked\":%s,\"ms\":%llu,\"state\":\"%s\",\"field\":\"%s\","
     "\"attempt\":%u,\"can_reset\":%s,\"inhibited\":%s,"
+    "\"boot\":\"%s\",\"app_digest\":\"%s\",\"archived\":%s,\"history_ready\":%s,"
     "\"raw\":%d,\"mv39\":%d,\"mv36\":%d,\"travel\":%d,"
     "\"window_misses\":%lu,\"duration_ms\":%lu,\"onset_us\":%lu,\"onset_uv\":%d,"
     "\"onset_ma\":%d,\"onset_median_ma\":%d,\"onset_counts\":%d,"
     "\"test\":\"rotation\",\"target_clarke_ma\":%d,\"feedback_ma\":%d,\"command_uv\":%d,"
     "\"control_period_us\":0,\"watchdog_period_us\":%u,\"raw_backoff_ma\":%d,"
     "\"commutation\":\"encoder_cruise\",\"phase_direction\":%d,\"phase_error_mrad\":%d,"
+    "\"soft_start_us\":%u,\"seed_direction\":%d,"
     "\"bias_excursions\":%u,"
     "\"hold_pwm_sync\":true,\"parked_hold\":true,\"pwm_settle_us\":%u,\"pwm_lead_us\":%u,\"enable_tick\":%d,"
     "\"first_pair_us\":%u,\"first_delta_mv\":[%d,%d],"
@@ -345,13 +386,14 @@ esp_err_t telemetry(httpd_req_t *req) {
     authorized ? "false" : "true", (unsigned long long)f.ms, f.status,
     f.sample.valid ? "OK" : "INVALID",
     unsigned(attempt.load()),f.canReset ? "true" : "false",inhibited() ? "true" : "false",
+    bootId,imageId,f.archived ? "true":"false",historyReady ? "true":"false",
     f.sample.valid ? f.sample.raw : -1,
     f.sample.mv39,f.sample.mv36,f.travel,
     (unsigned long)f.windowMisses,(unsigned long)(END_US/1000),(unsigned long)onset.us,
     onset.uv,onset.rawMa,onset.medianMa,onset.counts,
     authorized ? TARGET_MA : 0,f.feedbackMa,f.commandUv,
     unsigned(WATCHDOG_PERIOD_US),BACKOFF_MA,
-    f.phaseDirection,f.phaseErrorMrad,f.biasExcursions,
+    f.phaseDirection,f.phaseErrorMrad,unsigned(SOFT_START_US),f.seedDirection,f.biasExcursions,
     unsigned(PWM_SETTLE_US), f.trace ? unsigned(f.trace->startup.leadUs) : 0u,
     f.trace ? f.trace->startup.enableTick : 0,
     f.trace ? unsigned(f.trace->first.us) : 0u,
@@ -421,17 +463,31 @@ esp_err_t telemetry(httpd_req_t *req) {
     const auto &h=f.trace->hold;
     const int k=snprintf(buf+n,sizeof buf-n,
       ",\"hold_adc\":{\"us\":%u,\"mv\":[%d,%d],\"delta_mv\":[%d,%d],\"ticks\":[%d,%d],"
-      "\"parked_mv\":[%d,%d],\"neutral_pairs\":%u,\"first_bias_delta_mv\":[%d,%d]}",
+      "\"parked_mv\":[%d,%d],\"neutral_pairs\":%u,\"first_bias_delta_mv\":[%d,%d],"
+      "\"last_bias_us\":%u,\"last_bias_delta_mv\":[%d,%d]}",
       unsigned(h.us),h.mv39,h.mv36,h.delta39,h.delta36,h.phase39,h.phase36,
       f.trace->parked.mv39,f.trace->parked.mv36,f.trace->neutralPairs,
-      f.trace->firstBias.delta39,f.trace->firstBias.delta36);
+      f.trace->firstBias.delta39,f.trace->firstBias.delta36,
+      unsigned(f.trace->lastBias.us),f.trace->lastBias.delta39,f.trace->lastBias.delta36);
     if (k<=0 || size_t(k)>=sizeof buf-n) return ESP_FAIL;
     n+=k;
   }
   buf[n++]='}';
+  return n;
+}
+
+esp_err_t historyDownload(httpd_req_t *req) {
+  if (!historyReady || firmware.blocked() || !inhibited() || resetPending.load()) {
+    httpd_resp_set_status(req,"503 Service Unavailable");
+    return httpd_resp_sendstr(req,"History unavailable or M0 active");
+  }
   httpd_resp_set_hdr(req,"Cache-Control","no-store");
-  httpd_resp_set_type(req,"application/json");
-  return httpd_resp_send(req,buf,n);
+  httpd_resp_set_hdr(req,"Content-Disposition","attachment; filename=j65-results.jsonl");
+  httpd_resp_set_type(req,"application/x-ndjson");
+  if (!history.stream([&](const char *chunk,size_t n) {
+    return inhibited() && httpd_resp_send_chunk(req,chunk,n)==ESP_OK;
+  })) return ESP_FAIL;
+  return httpd_resp_send_chunk(req,nullptr,0);
 }
 
 // HTTP never starts a hold. Only the control loop can consume a reset.
@@ -595,6 +651,9 @@ bool start() {
   r.handler = telemetry;
   if (!add()) return false;
   if (!authorized) return true;
+  r.uri="/history.jsonl";
+  r.handler=historyDownload;
+  if (!add()) return false;
   r.uri = "/bench";
   r.method = HTTP_POST;
   r.handler = control;
@@ -679,6 +738,7 @@ void setup() {
   Serial.begin(115200);
   Serial.println(authorized ? "J65 STAGE 4A | M0 VOLTAGE | CURRENT FEEDBACK" : "J65 STAGE 4A | LOCKED | NO PWM");
   esp_log_level_set("i2c.master",ESP_LOG_NONE);
+  if (authorized) mountHistory();
   online = start();
   if (!online) {
     WiFi.mode(WIFI_OFF);
@@ -707,8 +767,10 @@ void loop() {
   }
   static uint32_t maxAgeUs = 0, readUs = 0, pendingUs = 0;
   static uint32_t adcAtMaxUs = 0, afterAdcUs = 0;
+  static bool recorded=false, saved=false;
   if (resetPending.load()) {
     if (jog.reset(board,authorized,!out && inhibited())) {
+      recorded=saved=false;
       xQueueReset(latest);
       xQueueReset(commands);
       ++attempt;
@@ -810,11 +872,25 @@ void loop() {
           jog.faultStage,jog.faultUs,jog.limitUs,maxAgeUs,readUs,pendingUs,
           currentADC.windowMisses,jog.confirmed ? jog.log.onset : SweepLog::Point{},jog.rotation,
           jog.phase.locked ? jog.phase.direction : 0,int(jog.phase.error*TWOPI_F*1000.f),
-          jog.trace.biasExcursions,
+          jog.seedDirection,jog.trace.biasExcursions,
           // Terminal data is immutable until reset.
           jog.state==State::ended ? &jog.trace : nullptr,
           jog.state==State::ended ? &jog.log : nullptr,
-          authorized && !out && inhibited() && jog.resettable()};
+          authorized && !out && inhibited() && jog.resettable(),saved};
+  // Record once, after the driver is parked and before publishing Reset.
+  // No flash writes, file I/O or serialization during motion.
+  if (jog.state==State::ended && !recorded && authorized && !out && inhibited() && !f.commandUv) {
+    recorded=true;
+    if (historyReady) {
+      static ResultBuffer record;
+      char id[32];
+      snprintf(id,sizeof id,"%s-%010u",bootId,unsigned(attempt.load()));
+      f.archived=true;
+      const int n=encode(f,record);
+      saved=f.archived=n>0 && history.append(id,record,size_t(n));
+      f.ms=esp_timer_get_time()/1000;
+    }
+  }
   xQueueOverwrite(latest,&f);
   if (jog.state != State::running) delay(jog.active() ? 1 : 10);
 }

@@ -86,13 +86,24 @@ constexpr int CRUISE_MHZ = int(CRUISE_HZ*1000.f+.5f);
 static_assert(RAMP_US < RUN_US, "Leave time to observe steady rotation");
 // Unwrapped trajectory reference. After ramp this is the tracking target.
 inline float electricalTurns(uint32_t us) {
-  if (us<START_US) return .5f*us/START_US;
+  if (us<START_US) {
+    // Integral of smoothstep. Start at rest, match ENTRY_HZ at the ramp.
+    const float t=float(us)/START_US;
+    return t*t*t*(1.f-.5f*t);
+  }
   const uint32_t run=us-START_US;
   const float ramp=(run<RAMP_US ? run : RAMP_US)*1e-6f;
   return .5f + ramp*(ENTRY_HZ + .5f*(CRUISE_HZ-ENTRY_HZ)*ramp/(RAMP_US*1e-6f))
          + (run>RAMP_US ? (run-RAMP_US)*1e-6f*CRUISE_HZ : 0.f);
 }
 constexpr float SLEW_V_PER_S = Bench::commandMv*1000.f/START_US;
+constexpr uint32_t SOFT_START_US = 200000;
+inline float startupCeiling(uint32_t us) {
+  // Integrate a linear increase from zero to the original maximum slew.
+  const float equivalent = us<SOFT_START_US ? .5f*us*float(us)/SOFT_START_US
+                                            : us-.5f*SOFT_START_US;
+  return SLEW_V_PER_S*equivalent*1e-6f;
+}
 constexpr int TRAVEL_COUNTS = 5*4096; // 31.625 electrical turns, ~4.52 motor turns at 7 pairs
 constexpr int MOTION_COUNTS = 16;
 constexpr int BACKOFF_MA = 800;
@@ -133,6 +144,7 @@ struct RotorPhase {
   int direction = 0;
   unsigned samples = 0;
   float offset = 0, error = 0;
+  float origin = 0;
   bool locked = false;
   const char *update(uint32_t us, int countsFromRamp, float &angle) {
     const float ref = electricalTurns(us);
@@ -154,10 +166,12 @@ struct RotorPhase {
         if (fabsf(error)>=.5f) return "PHASE_LOST";
         const float correction=fmaxf(-1.f/12,fminf(1.f/12,.5f*error));
         const float follow=rotor+offset+correction;
-        const float blend=fminf(1.f,(us-handoff)/50000.f);
+        const float t=fminf(1.f,(us-handoff)/50000.f);
+        const float blend=t*t*(3.f-2.f*t);
         command=ref+blend*(follow-ref);
       }
     }
+    command+=origin;
     angle=TWOPI_F*(command-floorf(command));
     if (angle>=TWOPI_F) angle=0;
     return nullptr;
@@ -284,7 +298,7 @@ struct CurrentTrace {
     int mv39, mv36, delta39, delta36, phase39, phase36;
   } hold = {}, parked = {};
   unsigned neutralPairs = 0;
-  HoldReading firstBias = {};
+  HoldReading firstBias = {}, lastBias = {};
   unsigned biasExcursions = 0, quietPairs = 0;
   unsigned eventCount = 0, trigger = 0;
   unsigned next = 0, count = 0;
@@ -414,6 +428,10 @@ class Jog {
   SweepLog log;
   Rotation rotation;
   RotorPhase phase;
+  // One successful run can seed the next start on this powered assembly.
+  // This is a loaded field estimate, never a saved electrical calibration.
+  int seedDirection=0, rampRaw=0;
+  float seedOffset=0;
   bool confirmed = false;
   CurrentTrend trend;
   CurrentRegulator regulator;
@@ -426,9 +444,13 @@ class Jog {
   }
   bool reset(Bench b, bool permitted, bool inhibited) {
     if (!resettable() || !inhibited || !permitted || !b.valid()) return false;
+    const int direction=phase.locked && !strcmp(status,"SUSTAINED") ? phase.direction : 0;
+    const float offset=phase.origin+.5f-direction*rampRaw*RotorPhase::turnsPerCount;
     // Reconstruct in place. The log is too large for a temporary on the loop stack.
     this->~Jog();
     new (this) Jog(b,permitted);
+    seedDirection=direction;
+    seedOffset=direction ? offset : 0;
     return true;
   }
   bool active() const {
@@ -574,6 +596,7 @@ class Jog {
       if (state==State::holding) {
         if (a>50 || b>50) {
           if (!trace.biasExcursions) trace.firstBias=trace.hold;
+          trace.lastBias=trace.hold;
           ++trace.biasExcursions;
           trace.quietPairs=0;
         } else if (trace.biasExcursions && trace.quietPairs<5) {
@@ -619,6 +642,10 @@ class Jog {
       peak39 = peak36 = peakSumMa = 0;
       lastPair = now;
       previous = s.raw;
+      if (seedDirection) {
+        const float field=seedOffset+seedDirection*s.raw*RotorPhase::turnsPerCount;
+        phase.origin=field-floorf(field);
+      }
       since = now;
     }
     const int step = delta(s.raw, previous);
@@ -628,7 +655,8 @@ class Jog {
     if (abs(travel) >= TRAVEL_COUNTS) return end("TRAVEL");
     elapsed = now - since;
     // Correlate displacement with the previous command, before advancing it.
-    const float next = regulator.update(volts,ceiling,trend,elapsed ? gap : 0,angleAgeUs<=SAMPLE_US);
+    const float next = regulator.update(volts,fminf(ceiling,startupCeiling(elapsed)),trend,
+                                        elapsed ? gap : 0,angleAgeUs<=SAMPLE_US);
     const SweepLog::Point point{elapsed,int(volts*1e6f+.5f),trend.raw,trend.median,travel,
                                 int(regulator.filteredMa+.5f),
                                 int16_t(s.mv39-int(ref39.mean())),int16_t(s.mv36-int(ref36.mean())),
@@ -641,6 +669,7 @@ class Jog {
         else if (elapsed-log.onset.us>=CONFIRM_US) confirmed=true;
       }
     }
+    if (!rotation.started && elapsed>=START_US) rampRaw=s.raw;
     rotation.record(elapsed,travel);
     if (elapsed>=END_US) {
       if (phase.locked && rotation.sustained() && confirmed) return end("SUSTAINED");

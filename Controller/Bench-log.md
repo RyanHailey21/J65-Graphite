@@ -2,6 +2,31 @@
 
 [Current commissioning procedure](README.md#stage-4a--unloaded-rotation-test)
 
+### Soft start and automatic history · 4B2333E774F1 · 28 December 2026 UTC
+
+The controller saved all six unloaded attempts. Downloaded terminal
+records matched the live captures. Three reached sustained rotation.
+The 50 ms samples show 2.02° of backward startup travel in attempt 2
+and none in attempts 3–6. Only 4 and 6 used the prior run's phase seed.
+No bias or heartbeat fault occurred.
+
+| Attempt | Result | Time (s) | Cruise (motor rpm) | Peak raw sum (mA) |
+|---:|---|---:|---:|---:|
+| 1 | SENSE_GAP | 0.002 | — | 58 |
+| 2 | CURRENT_LIMIT | 6.697 | — | 1320 |
+| 3 | SUSTAINED | 7.500 | 49.86 | 1190 |
+| 4 | CURRENT_LIMIT | 1.954 | — | 1468 |
+| 5 | SUSTAINED | 7.500 | 49.99 | 1196 |
+| 6 | SUSTAINED | 7.500 | 50.09 | 1166 |
+
+The first gap was 1044 µs. Both current trips coincided with sudden
+GPIO36 changes. These observations cannot distinguish measurement
+interference from real current. Output speed and load capacity are unverified.
+Local records are under `build/controller/results/` for boot `33b46698ed13b810`.
+Espressif32 8.0.0, Arduino-ESP32 3.3.12 and SimpleFOC 2.4.0.
+Commissioned SHA-256
+`4B2333E774F15A541CD07CFD72B0BF38019BCB716F7C281C36A687B6BBDFBD6B`.
+
 ### Encoder cruise baseline · 2FC43C3B613A · 28 December 2026 UTC
 
 Attempt 6 completed 7.500129 s unloaded. The AS5600 recorded 18,174

@@ -17,4 +17,6 @@ class ControllerTests(unittest.TestCase):
             exe = Path(tmp) / ("homing.exe" if os.name == "nt" else "homing")
             subprocess.run(["g++", "-std=c++11", "-Wall", "-Wextra", "-Werror",
                             Path(__file__).with_name("homing.cpp"), "-o", exe], check=True)
-            subprocess.run([exe], check=True)
+            history = Path(tmp) / "results"
+            history.mkdir()
+            subprocess.run([exe, history], check=True)
