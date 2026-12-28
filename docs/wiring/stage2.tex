@@ -1,0 +1,101 @@
+\documentclass[10pt]{article}
+\usepackage{j65,tikz}
+\geometry{top=.65in,bottom=.65in,left=.85in,right=.85in}
+\pagestyle{empty}
+\definecolor{pcb}{HTML}{213241}
+\definecolor{redlead}{HTML}{BD372E}
+\definecolor{bluelead}{HTML}{1267BE}
+\definecolor{amber}{HTML}{CB8614}
+\definecolor{paper}{HTML}{EFF4F6}
+\definecolor{terminal}{HTML}{257363}
+\newcommand{\stephead}[1]{\par\smallskip{\large\bfseries #1\par}}
+\begin{document}
+\paperheading{Check the encoder on the MKS Dual FOC V3.2 PLUS}
+\textbf{Stage 2 \enspace Electronics only.} Leave all six motor terminals empty.
+Never combine USB and external power. Remove both before changing wires.
+
+\stephead{1\quad Confirm the encoder 0 connections}
+Use the separate, unloaded drive on the bench. Keep the arm supported and unpowered.
+Use the tested AS5600 with four 2.54\,mm female jumper leads. The original Rev M P03
+cannot pass the supplied headers. Use the slotted mount or keep the sensor separate.
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\footnotesize, line join=round,>=stealth]
+  \fill[pcb,rounded corners=5pt] (0,0) rectangle (10.2,2.85);
+  \foreach \x in {1.35,1.95,...,8.55} \foreach \y in {.29,2.56}
+    \draw[fill=white,draw=amber,line width=.8pt] (\x,\y) circle (.086);
+  \foreach \y/\n in {2.03/G,.8/13} \node[white] at (1.35,\y) {\n};
+  \foreach \y/\n in {2.03/VP,.8/3V} \node[white] at (8.55,\y) {\n};
+  \foreach \x/\n/\c in {7.35/19/bluelead,6.15/18/amber}{
+    \draw[fill=\c,draw=white] (\x,.29) circle (.12);
+    \node[white] at (\x,.8) {\n};}
+  \node[white] at (7.95,2.03) {VN};
+  \begin{scope}[shift={(10.2,2.85)},rotate=180]
+  \draw[amber,very thick] (.3,.45) -- (.83,.45) -- (.83,.85) -- (.3,.85)
+    -- (.3,1.25) -- (.83,1.25) -- (.83,1.65) -- (.3,1.65) -- (.3,2.05) -- (.83,2.05);
+  \end{scope}
+  \node[white] at (4.9,1.42) {\textbf{ESP32}\quad component side up};
+  \draw[fill=paper,draw=pcb] (-.35,.96) rectangle (.82,1.89);
+  \node at (.24,1.42) {USB};
+  \node[anchor=west,text width=5.7cm,align=left] at (10.85,1.43)
+    {\textbf{Meter check with all power off}\\[3pt]
+    Probe the header pads. GPIO19 and GPIO18 are the third and fifth contacts from the lower right.
+    Stop on a mismatch or a short between rails.};
+\end{tikzpicture}
+\end{center}
+
+\stephead{2\quad Move the four leads to the verified encoder header}
+This is a signal map. Follow the labels and meter readings on your board. The two columns
+of the MKS header can appear reversed when viewed from the opposite side.
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small,line cap=round]
+  \fill[paper,rounded corners=5pt] (0,0) rectangle (4.7,3.5);
+  \fill[pcb,rounded corners=5pt] (12.35,0) rectangle (17.05,3.5);
+  \node at (2.35,3.03) {\textbf{V371 / AS5600}};
+  \node[white] at (14.7,3.03) {\textbf{MKS / encoder 0}};
+  \foreach \y/\from/\to/\pin/\colour in {2.38/VCC/3V3/MKS rail/redlead,1.79/GND/G/Common/black,
+      1.20/SDA/SDA0/GPIO19/bluelead,.61/SCL/SCL0/GPIO18/amber}{
+    \node[anchor=east] at (4.08,\y) {\textbf{\from}};
+    \draw[\colour,line width=2pt] (4.38,\y) -- (12.67,\y);
+    \foreach \x in {4.38,12.67} \fill[\colour,draw=white] (\x,\y) circle (.105);
+    \node[white,anchor=west] at (12.97,\y) {\textbf{\to}};
+    \node[white,anchor=east] at (16.76,\y) {\pin};}
+  \node[align=left] at (1.38,1.48) {OUT, GPO\\open};
+\end{tikzpicture}
+\end{center}
+Keep DIR as tested. Never bridge the two 3V3 rails.
+With VIN, motor and encoder leads removed, use verified USB power alone for flashing.
+Run \texttt{uv run Controller/wifi.py COM7 join} from the repo root to set up trusted
+2.4\,GHz Wi-Fi. Save the printed address. For the fallback key, send
+\texttt{AP KEY} with newline at 115200 baud. Keep the key private.
+
+Unplug USB and fit the four leads. For an authorized bench check use only the fused,
+current-limited 12\,V supply. Verify 3.3\,V at the sensor. Open the saved address.
+If the network is unavailable for 15\,s, join \texttt{J65-xxxxxx} and open
+\texttt{http://192.168.4.1/}. Expect \texttt{Live}, \texttt{OK} and zero failed reads per window.
+
+\stephead{3\quad After Stage 2, stage the motor wiring with all power removed}
+Verify zero volts. Secure the unloaded drive. With the motor isolated, compare all three
+phase-pair resistances and check each lead for isolation from the case. Label the leads.
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\footnotesize,line cap=round]
+  \fill[pcb] (1.35,1.15) circle (1.08);
+  \node[white,align=center] at (1.35,1.15) {\textbf{5010}\\360 KV};
+  \foreach \y/\lead/\terminal/\colour in {1.8/U/A0/bluelead,1.15/V/B0/amber,.5/W/C0/black}{
+    \draw[\colour,line width=2pt] (2.23,\y) -- (6.1,\y);
+    \node[fill=white] at (3.3,\y) {\lead};
+    \fill[terminal,rounded corners=2pt] (6.1,\y-.29) rectangle (7.55,\y+.29);
+    \node[white] at (6.82,\y) {\textbf{\terminal}};}
+  \node[anchor=west,text width=3.65cm] at (7.96,1.15)
+    {\textbf{M0 only}\\Use the printed suffix 0. Leave A1, B1 and C1 empty.};
+  \draw[redlead,thick,rounded corners=3pt] (12.3,.04) rectangle (17,2.26);
+  \node[align=center,text=redlead] at (14.65,1.15)
+    {\textbf{DC input $+$ and $-$}\\[3pt]Leave both empty.\\No motor test yet.};
+\end{tikzpicture}
+\end{center}
+Use the terminal markings, independent of wire colour or viewing angle. Record the order.
+Leave the assembly unpowered. A loose carrier, damaged magnet seat or unverified current
+sensing blocks motor testing. A supply current limit cannot enforce the phase-current limit.
+\end{document}

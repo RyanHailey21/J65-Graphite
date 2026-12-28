@@ -6,7 +6,7 @@ import re
 import subprocess
 
 from cad.arm import command
-from cad.drive import NEXT_REVISION, NEXT_CHANGE, SLOTTED_P03, mesh_name
+from cad.drive import NEXT_REVISION, NEXT_CHANGE, SLOTTED_P03, P06_CARRIER, P06_KEEPER, mesh_name
 from Library.Arm.Prototypes.electronics import (
     PITCH, SOCKET, EYE, RAIL, ROWS, supports, controller, station,
 )
@@ -74,17 +74,18 @@ def harness(data, mount, bodies):
             raise ValueError(f"J{i} magnet gap changed")
         for side, pins in [(-1, ("VCC", None, "GND")), (1, ("DIR", "SCL", "SDA", None))]:
             x = sx + side*pitch/2
-            row = f"J{i} {len(pins)}-way"
-            block(row, [x, sign*(back+PITCH/2), sz], [PITCH, PITCH, len(pins)*PITCH], "#e49c28")
             for j, signal in enumerate(pins):
                 dz = sign*((len(pins)-1)/2-j)*PITCH
                 z = sz+dz
                 if signal not in COLORS:
-                    block(f"{row} pin {j+1}", [x, sign*(back+PITCH+3), z], [.64, 6, .64], "#bf9048")
                     continue
                 name = f"J{i} {signal}"
                 exit_y = back+PITCH+SOCKET
                 block(name+" socket", [x, sign*(exit_y-SOCKET/2), z], [PITCH, SOCKET, PITCH], "#282e37")
+                # The V371 owns the pins. Allow 0.1 mm on each side and 0.3 mm at the end.
+                commands.append(command("solid.box", name=name+" contact cavity", operation="cut",
+                                        targets=[name+" socket"], length=.84, width=6.6, height=.84,
+                                        center=[x, sign*(back+PITCH+3), z]))
                 start = (x, exit_y, z)
                 if signal == "DIR":
                     # Conditional short pigtail to the surface of the ground lead.
@@ -181,8 +182,8 @@ def preflight(cli):
     return version
 
 
-def export_mesh(folder, source, name, filename, *, flat=False):
-    move = dict(axis=[1, 0, 0], angle="90 deg") if flat else dict(translate=[0, 0, 42.6])
+def export_mesh(folder, source, name, filename, *, flat=False, lift=42.6):
+    move = dict(axis=[1, 0, 0], angle="90 deg") if flat else dict(translate=[0, 0, lift])
     target = folder/filename
     report = run(folder, [command("solid.move", bodies=[name], **move),
                           command("file.export", path=str(target), overwrite=True)],
@@ -196,6 +197,10 @@ def export_mesh(folder, source, name, filename, *, flat=False):
 
 def stage_hardware(folder, mount):
     meshes = [export_mesh(folder, mount, "P03 Rear sensor", mesh_name("P03"))]
+    for source, body, lift in [(P06_CARRIER, "P06 Magnet carrier", 34.6),
+                               (P06_KEEPER, "P06 Stationary keeper", 33.82)]:
+        meshes.append(export_mesh(folder, folder/"Library"/(source+".sc"), body,
+                                  source.split("-", 2)[2]+".stl", lift=lift))
     board, names = controller()
     for name, commands in {**supports(), "MKS-V32-PLUS": board}.items():
         path = folder/"Library"/(name+".sc")
@@ -212,8 +217,12 @@ def inspection(original, report, parts, linked_count, *, fit_only=False):
     old = {b["name"] for b in original["bodies"]}
     current = [b["name"] for b in report["bodies"]]
     new = [n for n in current if n not in old]
-    mounts = [n for n in current if n.startswith("P03 ")]
-    if (len(mounts) != 2 or len(new) != linked_count+len(parts)
+    sensor_parts = ("P03 Rear sensor", "P06 Magnet carrier", "P06 Stationary keeper",
+                    "Motor magnet", "Rear shaft end", "V371 3-way collar", "V371 4-way collar",
+                    *(f"V371 {signal} pin" for signal in (*COLORS, "OUT", "GPO")))
+    mounts = [n for n in current if n.split(" (")[0] in sensor_parts]
+    if (any(sum(n.split(" (")[0] == part for n in mounts) != 2 for part in sensor_parts)
+            or len(new) != linked_count+len(parts)
             or not set(parts).issubset(new) or not old.issubset(current)):
         raise ValueError("Incomplete routed assembly")
     existing = [DECK] if fit_only else candidate_names(original)

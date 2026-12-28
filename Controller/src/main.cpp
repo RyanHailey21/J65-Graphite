@@ -4,6 +4,7 @@
 #include <driver/gpio.h>
 
 #include <SimpleFOC.h>
+#include "CurrentLoop.h"
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
@@ -11,10 +12,11 @@
 #include <atomic>
 JointReference joint;
 constexpr bool METER_VERIFIED=false; // external validation required
-constexpr float OHMS=.010f, GAIN=50.0f; // replace with actual shunt and gain
+using j65::OHMS;
+using j65::GAIN;
 constexpr float SIGN_A=-1, SIGN_B=-1; // confirm wiring and signs independently
 constexpr bool POWER_STAGE=false; // change only after checks, unloaded
-constexpr float IQ_MAX=0.5f;     // commissioning ceiling, not a continuous rating
+using j65::IQ_MAX;
 bool healthy=true,ready=false,driving=false,driverReady=false;
 void releasePhases(){
  for(int p: {32,33,25,26,27,14}){gpio_reset_pin((gpio_num_t)p);pinMode(p,INPUT);}
@@ -59,7 +61,7 @@ public:
   return TWOPI_F*u/4096.f;
  }
 } rotor;
-BLDCMotor motor(7);
+BLDCMotor motor(j65::POLE_PAIRS);
 BLDCDriver3PWM drv(32,33,25);
 InlineCurrentSense cs(OHMS,GAIN,39,36);
 uint32_t lastCommand=0,lastSense=0,lastTick=0,lastPrint=0;
@@ -80,12 +82,7 @@ bool calibrate(){
  if(!cs.init())return false;
  cs.gain_a*=SIGN_A;cs.gain_b*=SIGN_B;cs.skip_align=true;
  motor.linkCurrentSense(&cs);
- motor.controller=MotionControlType::torque;
- motor.torque_controller=TorqueControlType::foc_current;
- motor.voltage_sensor_align=.25f;motor.voltage_limit=4;motor.current_limit=IQ_MAX;
- motor.PID_current_q.P=motor.PID_current_d.P=.12f;
- motor.PID_current_q.I=motor.PID_current_d.I=20.f;
- motor.LPF_current_q.Tf=motor.LPF_current_d.Tf=.0005f;
+ j65::configureCurrentLoop(motor);
  if(calibrationRaw.load()<0)return false;
  motor.init();
  return calibrationRaw.load()>=0 && motor.initFOC() && healthy && motor.pp_check_result &&

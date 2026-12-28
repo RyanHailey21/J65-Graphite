@@ -1,7 +1,8 @@
 # Illustrated assembly guides
 
-Download the [ARC-07 guide](https://github.com/RyanHailey21/J65-Graphite/releases/tag/arc-07-guide-v2)
-or build it locally. Open `guide.html` for keyboard navigation, zoom and local check marks.
+The [v2 release](https://github.com/RyanHailey21/J65-Graphite/releases/tag/arc-07-guide-v2)
+covers mechanical steps 1–41. Build locally for the complete 43-step guide.
+Open `guide.html` for keyboard navigation, zoom and local check marks.
 Share `build/guide/guide.zip`. It contains the reader, PDF, step inventory,
 hardware totals and `guide.json` with CAD label points, versions and model hash.
 Keep the render cache private.
@@ -21,6 +22,13 @@ drive for the frames in step 16. **Built** rows in the PDF and offline reader
 reuse earlier parts. The inventory CSV omits those rows and its `Quantity`
 column already includes both builds.
 
+Steps [42](../wiring/mks-install.pdf) and [43](../wiring/stage2.pdf) cover
+one ESP32 and MKS Dual FOC V3.2 PLUS on the bench. Check the unpowered board
+before seating the ESP32. Verify the USB power path before plugging it in.
+Use USB alone for flashing and 12 V alone for the [Wi-Fi check](../../Controller/README.md#stage-2--mks-dual-foc-v32-plus).
+Keep motors unplugged during diagnostics. Use one existing encoder and motor. The bench
+stock is counted once and has blank CAD fields in the inventory.
+
 ARC-07 uses the saved [arm definitions](../../cad/arm.json), prototype
 placements and original ARC hardware records. Dimensions are design targets.
 The model uses 19 mm tie mounts, 6704ZZ roll support and PA2 × 12 servo
@@ -32,7 +40,7 @@ compatible insert before purchase or installation.
 
 ## Build
 
-Use SolidCraft CLI (tested with 0.68.0), Python 3.11+ and uv. The guide refreshes
+Use SolidCraft CLI (tested with 0.75.0), Python 3.11+ and uv. The guide refreshes
 its dependencies, including Typst, at launch. Use uv’s offline mode to reuse
 a local cache when disconnected.
 
@@ -81,6 +89,12 @@ for the component tree, link paths and BOM. This cache can contain absolute path
   `view` accepts a saved view or native camera object. A `detail` uses the
   first row's linked part, local body names and a local camera for a close-up.
   The two sleeve arrows assume the joint runs horizontally.
+- Optional `cards` append checkable one-page PDFs after the mechanical steps.
+  Use a unique `id`, `section`, `title` and recipe-relative `pdf`. List each
+  additional off-the-shelf item as `[label, quantity, specification, note]`
+  under `stock`. Omit reused components. The watcher tracks the PDFs and
+  the manifest records their hashes. [Rebuild the wiring cards](../wiring/README.md#rebuild-the-card)
+  after changing their LaTeX sources.
 - Validate every new edition on the bench. The renderer checks links, part
   coverage, quantities, visible anchors and render failures. Recheck clearances,
   tool access, assembly order, callouts, copy length and all physical fits.

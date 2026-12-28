@@ -1,0 +1,90 @@
+\documentclass[10pt]{article}
+\usepackage{j65,tikz}
+\geometry{top=.75in,bottom=.75in,left=.85in,right=.85in}
+\pagestyle{empty}
+\definecolor{pcb}{HTML}{213241}
+\definecolor{terminal}{HTML}{257363}
+\definecolor{redlead}{HTML}{BD372E}
+\definecolor{bluelead}{HTML}{1267BE}
+\definecolor{amber}{HTML}{CB8614}
+\definecolor{paper}{HTML}{EFF4F6}
+\newcommand{\stephead}[1]{\par\smallskip{\large\bfseries #1\par}}
+\begin{document}
+\paperheading{Fit the ESP32 to the MKS Dual FOC V3.2 PLUS}
+\textbf{One controller on the bench.} Use the supplied MKS board, one 26-pin ESP32
+and two 13-pin header strips. Have a multimeter ready. No printed adapter is required.
+
+\stephead{1\quad Identify the mounting side}
+Confirm the \texttt{stage2} diagnostic is loaded on the separate ESP32. Disconnect USB,
+the battery and the 12\,V supply. Leave both motors and the encoder unplugged.
+Look at the side marked \textbf{V3.2 PLUS}. Hold the six motor terminals at the bottom.
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\footnotesize,line join=round,>=stealth]
+  \fill[pcb!83,rounded corners=4pt] (0,0) rectangle (10.8,5.3);
+  \foreach \x in {.35,10.45} \foreach \y in {.35,4.95}
+    \fill[white] (\x,\y) circle (.17);
+  \foreach \i in {0,...,5}{
+    \fill[terminal] (3.7+.86*\i,-.39) rectangle (4.51+.86*\i,.12);
+    \fill[paper] (4.105+.86*\i,-.14) circle (.12);}
+  \foreach \i in {0,1} \fill[terminal] (5.25+.86*\i,5.17) rectangle (6.06+.86*\i,5.67);
+  \node[white] at (6.1,4.8) {DC input empty};
+  \node[white] at (6.23,.47) {Motor terminals empty};
+  \foreach \i in {0,...,8} \foreach \x in {.34,.75}
+    \draw[amber,fill=paper] (\x,1+.41*\i) circle (.095);
+  \node[white,rotate=90] at (1.19,2.64) {$2\times9$ header};
+  \draw[fill=pcb,draw=white,rounded corners=3pt] (2.22,.92) rectangle (10.08,4.37);
+  \foreach \i in {0,...,12} \foreach \y in {1.22,4.07}
+    \draw[fill=paper,draw=amber] (3.12+.45*\i,\y) circle (.081);
+  \foreach \x/\y/\n in {3.12/3.6/G,8.52/3.6/VP,3.12/1.69/13,8.52/1.69/3V}
+    \node[white] at (\x,\y) {\textbf{\n}};
+  \foreach \x/\n/\c in {7.62/19/bluelead,6.72/18/amber}{
+    \draw[fill=\c,draw=white] (\x,1.22) circle (.114);
+    \node[white] at (\x,1.69) {\n};}
+  \draw[fill=white,draw=pcb] (1.65,2.19) rectangle (2.91,3.1);
+  \node at (2.28,2.65) {\textbf{USB}};
+  \draw[amber,very thick] (9.14,1.38) -- (9.76,1.38) -- (9.76,1.88) -- (9.14,1.88)
+     -- (9.14,2.38) -- (9.76,2.38) -- (9.76,2.88) -- (9.14,2.88)
+     -- (9.14,3.38) -- (9.76,3.38) -- (9.76,3.88);
+  \node[white] at (5.95,2.65) {\textbf{ESP32 \enspace components up}};
+  \node[anchor=west,align=left,text width=5.35cm] at (11.32,2.72)
+    {\textbf{Dry fit only}\\[4pt]
+     USB faces the $2\times9$ header on the left. The antenna follows the outline on the right.\\[7pt]
+     Check G and VP along the top, then 13 and 3V below. All 26 contacts must line up.\\[7pt]
+     Lift the ESP32 away for the meter checks.};
+\end{tikzpicture}
+\end{center}
+
+\stephead{2\quad Check the empty board}
+Black lead in \textbf{COM}, red in \textbf{V/$\Omega$}. In DC volts, verify 0\,V across
+the input and from each logic rail to G. Wait for capacitors to discharge. Only then switch
+to continuity or resistance. Touch the probes together to establish the lead resistance.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\textbf{First probe} & \textbf{Second probe} & \textbf{Expected result}\\
+\midrule
+DC input $-$ & Header G & Continuity\\
+DC input $-$ & DC input $+$ & No sustained short\\
+G & 3V3, then 5V & No sustained short on either rail\\
+3V3 & 5V & No sustained short\\
+Header G & ESP32 G seat & Continuity\\
+Header 3V3 & ESP32 3V seat & Verify 3.3\,V path before use\\
+Encoder 0 SDA, then SCL & Seats 19, then 18 & Continuity to the matching seat\\
+\bottomrule
+\end{tabular*}
+\end{center}
+A brief beep may be capacitor charging. Stop for persistent near-zero resistance across
+different rails, an unexpected connection or an uncertain pin. Check the actual board markings.
+
+\stephead{3\quad Seat both rows together}
+The long header pins point down from the ESP32. If the MKS has bare holes, fit compatible
+female sockets before seating. A loose pin in a hole is not a connection. Support the board
+and press evenly. Check for bent pins or a one-position offset. Repeat the short checks.
+
+\textbf{\textcolor{redlead}{Stop before USB.}} Continuity cannot establish reverse-current
+protection. Verify the stack can accept USB power without backfeeding the MKS regulator.
+If uncertain, leave it unplugged. Keep the 12\,V input empty.
+\end{document}

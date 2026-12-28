@@ -3,7 +3,7 @@ import argparse, zipfile
 from tools.solidcraft_cli import solidcraft_cli
 from headroom import limits
 from cad.materials import definition_name
-from cad.drive import ACTIVE as D, PARTS, mesh_name
+from cad.drive import ACTIVE as D, ENCODER_EXTRA_BODIES, PARTS, mesh_name
 from tools.revision import compare_recipe, verify_revision
 from tools.parts import verify, live_links, print_quantities
 import csv, json, pathlib, shutil, subprocess, sys, tempfile
@@ -91,10 +91,11 @@ if args.review:
         doc, *frames = json.loads(result.read_text(encoding="utf-8"))
     issues = [f for f in doc["timeline"] if f.get("error") or f.get("warning")]
     require(not issues, str(issues))
-    require(len(doc["bodies"]) == drive.body_count, "unexpected body count")
+    count = drive.body_count + (ENCODER_EXTRA_BODIES if args.encoder else 0)
+    require(len(doc["bodies"]) == count, "unexpected body count")
     if args.encoder:
         from tools.encoder import verify_interference
-        frames = verify_interference(frames, drive.body_count)
+        frames = verify_interference(frames, count)
     require(len(frames) == len(poses), "incomplete replay")
     expected = list(linked_placements(slotted=args.encoder))
     for i, frame in enumerate(frames):
@@ -168,8 +169,13 @@ fw = (root/"Controller/src/main.cpp").read_text(encoding="utf-8")
 require("Wire1" not in fw and "loadRaw" not in fw and "CENTER_RAW" not in fw, "obsolete load sensor")
 require('!strcmp(line,"HOME")' in fw and "!joint.homed()" in fw, "manual home interlock")
 require(f"RATIO={D.ratio};" in (root/"Controller/src/JointReference.h").read_text(), "reduction ratio")
-for flag in ("METER_VERIFIED=false;", "POWER_STAGE=false;", "IQ_MAX=0.5f;"):
+bench = (root/"Controller/src/Stage4.h").read_text(encoding="utf-8")
+for flag in ("METER_VERIFIED=false;", "POWER_STAGE=false;"):
     require(flag in fw, "review firmware default " + flag)
+    require(flag in bench, "review Stage 4 default " + flag)
+loop = (root/"Controller/src/CurrentLoop.h").read_text(encoding="utf-8")
+require("constexpr float IQ_MAX = 0.5f;" in loop and "j65::configureCurrentLoop(motor)" in fw,
+        "review shared current limit")
 if not args.quiet: print("PASS  Inventory, recorded slice counts and firmware defaults")
 require(limits(.5, 1.3) == (2.6, 2.6) and limits(.2, 1.3) == (6.5, 4.9)
         and limits(.2, .8) == (4, 4), "current range model")

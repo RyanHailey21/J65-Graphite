@@ -3,7 +3,7 @@ import csv
 import json
 import unittest
 from collections import Counter
-from cad.drive import LIBRARY, PRINTED, SLOTTED_P03
+from cad.drive import LIBRARY, PRINTED, SLOTTED_P03, P06_CARRIER, P06_KEEPER
 from cad.make import assembly
 from tools.parts import INDEX, MODEL, document, inventory, placements, sources, verify
 
@@ -11,20 +11,26 @@ from tools.parts import INDEX, MODEL, document, inventory, placements, sources, 
 class Parts(unittest.TestCase):
     def test_encoder_preview(self):
         from tools.encoder import harness, layout, COLORS, station, ROWS, PITCH
-        sealed = assembly()
-        preview = assembly(slotted=True)
-        changed = [(a, b) for a, b in zip(sealed, preview, strict=True) if a != b]
-        (old, new), = changed
-        self.assertEqual(old["params"]["name"], PRINTED["P03"])
-        self.assertEqual(new["params"]["name"], SLOTTED_P03)
-        self.assertEqual(new["params"]["parent"], "Sensor - Frame")
-        # Axial extents of the two opposed Rev M encoder stacks, in world mm.
+        preview = placements(slotted=True)
+        keeper, = [p for p in preview if p["name"] == P06_KEEPER]
+        self.assertEqual(keeper["parent"], "Sensor - Frame")
+        preview.remove(keeper)
+        swaps = [(a["name"], b["name"], b["parent"])
+                 for a, b in zip(placements(), preview, strict=True) if a != b]
+        self.assertEqual(swaps, [
+            (PRINTED["P03"], SLOTTED_P03, "Sensor - Frame"),
+            ("Encoder-AS5600", "Encoder-AS5600-V371", "Sensor - Frame"),
+            (PRINTED["P06"], P06_CARRIER, "Sensor - Crank"),
+            ("Magnet-6x2.5", "Magnet-4x2", "Sensor - Crank"),
+            ("Motor-5010-rotor", "Motor-5010-button-rotor", "Motor - Crank"),
+        ])
+        # Axial extents of the two opposed prototype encoder stacks, in world mm.
         bodies = [
             dict(name=name, center_of_mass=[0, sign*lo, 0],
                  bbox={"min": [0, min(sign*lo, sign*hi), 0], "max": [0, max(sign*lo, sign*hi), 0]})
             for sign in (-1, 1)
             for name, lo, hi in [("Motor PCB", 168, 169.6), ("Motor AS5600", 166.5, 168),
-                                 ("Motor magnet", 162.5, 165)]
+                                 ("Motor magnet", 163, 165)]
         ]
         commands, _ = harness(layout(), LIBRARY/(SLOTTED_P03+".sc"), bodies)
         routes = [c["params"] for c in commands if c["command"] == "route.create"]
@@ -32,7 +38,10 @@ class Parts(unittest.TestCase):
         inserts = [c["params"]["name"] for c in commands if c["command"] == "component.insert_design"]
         self.assertEqual(Counter(inserts), {"Controller rail": 2, "Harness eye": 2, "MKS-V32-PLUS": 1})
         sockets = [c["params"] for c in commands if c["command"] == "solid.box"
-                   and c["params"]["body_name"].endswith(" socket")]
+                   and c["params"].get("body_name", "").endswith(" socket")]
+        cavities = [c["params"]["targets"][0] for c in commands if c["command"] == "solid.box"
+                    and c["params"].get("operation") == "cut"]
+        self.assertCountEqual(cavities, [c["body_name"] for c in sockets])
         self.assertEqual(len(sockets), 10)
         self.assertTrue(all(c["length"] == c["height"] == PITCH for c in sockets))
         self.assertEqual({c["name"] for c in routes}, {f"J{i} {s}" for i in (1, 2) for s in COLORS})

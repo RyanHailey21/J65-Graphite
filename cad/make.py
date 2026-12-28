@@ -4,9 +4,9 @@ from pathlib import Path
 import json
 
 if __package__:
-    from .drive import ACTIVE as D, PRINTED, SLOTTED_P03, parameters
+    from .drive import ACTIVE as D, PRINTED, SLOTTED_P03, P06_CARRIER, P06_KEEPER, V371, parameters
 else:
-    from drive import ACTIVE as D, PRINTED, SLOTTED_P03, parameters
+    from drive import ACTIVE as D, PRINTED, SLOTTED_P03, P06_CARRIER, P06_KEEPER, V371, parameters
 
 LAYERS = dict(Sensor=-335, Motor=-265, Cam=-196, Case=-90, Bridge=22,
               Cycloid=122, Carrier=216, Cover=307)
@@ -48,15 +48,18 @@ def assembly(*, slotted=False):
     # The printed parts, motor and encoder retain their interface datums.
     mount = SLOTTED_P03 if slotted else "P03"
     place("Sensor", "Frame", mount)
-    place("Sensor", "Frame", "Encoder-AS5600")
+    place("Sensor", "Frame", V371 if slotted else "Encoder-AS5600")
     half = float(next(p["expr"] for p in parameters(mount) if p["name"] == "mountPitch").removesuffix(" mm")) / 2
     screws("Sensor", "Frame", [(x,y) for x in (-half,half) for y in (-half,half)], 6, -37, tapped=True)
-    place("Sensor", "Crank", "P06")
-    place("Sensor", "Crank", "Magnet-6x2.5")
+    place("Sensor", "Crank", P06_CARRIER if slotted else "P06")
+    place("Sensor", "Crank", "Magnet-4x2" if slotted else "Magnet-6x2.5")
+    if slotted:
+        place("Sensor", "Frame", P06_KEEPER)
     screws("Sensor", "Frame", [(-19,0),(19,0)], 16, -42.6, down=True, tapped=True)
     place("Motor", "Frame", "P02")
     place("Motor", "Frame", "Components/Motor-5010-stator")
-    place("Motor", "Crank", "Components/Motor-5010-rotor")
+    rotor = "Motor-5010-button-rotor" if slotted else "Motor-5010-rotor"
+    place("Motor", "Crank", "Components/" + rotor)
     screws("Motor", "Frame", circle(69,3,90), 40, -30.3, down=True, tapped=True)
     screws("Motor", "Frame", [(8,0),(-8,0),(0,9.5),(0,-9.5)], 6, -30.3, down=True)
     place("Cam", "Crank", "P07")

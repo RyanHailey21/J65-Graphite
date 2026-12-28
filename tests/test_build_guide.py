@@ -121,6 +121,17 @@ class BuildGuideTests(unittest.TestCase):
             book = guide.insert_drive(pages, recipe, None, steps)
         ids = [p["id"] for p in book]
         self.assertEqual(len(book), 41)
+        watched = []
+        cards = guide.setup_cards(recipe, guide.ASSETS / "arm.yaml", book, watched.extend)
+        self.assertEqual([p["id"] for p in cards], ["mks", "mks-encoder"])
+        self.assertEqual([p.name for p in watched], ["mks-install.pdf", "stage2.pdf"])
+        all_stock = guide.hardware(book, cards)
+        self.assertEqual([(row["qty"], row["steps"]) for row in all_stock
+                          if row["spec"].startswith("MKS Dual FOC")], [(1, "42")])
+        self.assertEqual([(row["qty"], row["steps"]) for row in all_stock
+                          if row["spec"].startswith("Female-to-female")], [(4, "43")])
+        self.assertEqual([r for r in all_stock if r["steps"] not in ("42", "43")],
+                         guide.hardware(book))
         order = ["lower", "eccentric", "track", "carrier", "outputs", "secure", "close", "frames"]
         self.assertEqual([i for i in ids if i in order], order)
         loose = book[ids.index("outputs")]["context"]
@@ -156,6 +167,18 @@ class BuildGuideTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "duplicate step"):
                 guide.plan(recipe, None)
         return pages
+
+    def test_setup_card_checks(self):
+        path = guide.ASSETS / "arm.yaml"
+        self.assertEqual(guide.setup_cards({}, path, []), [])
+        card = dict(id="meter", title="Test", section="Bench", pdf="bad.pdf")
+        with self.assertRaisesRegex(ValueError, "Missing setup PDF"):
+            guide.setup_cards(dict(cards=[card]), path, [])
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            guide.setup_cards(dict(cards=[card]), path, [dict(id="meter")])
+        card.update(pdf="../wiring/stage2.pdf", stock=[["Wire", 0, "Jumper", ""]])
+        with self.assertRaisesRegex(ValueError, "Invalid stock"):
+            guide.setup_cards(dict(cards=[card]), path, [])
 
     def test_catalog_separates_prints_and_combines_stock_across_steps(self):
         spec = recipe()

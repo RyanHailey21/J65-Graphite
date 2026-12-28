@@ -34,7 +34,7 @@ class StorageTests(GitFixture):
 
         def compile_fixture(cmd, *, env, **kwargs):
             self.assertEqual(cmd, ["pio", "run", "-d", str(self.root / "Controller"),
-                                   "-e", "stage1", "-e", "j65"])
+                                   "-e", "stage1", "-e", "stage2", "-e", "stage3", "-e", "stage4", "-e", "j65"])
             work = Path(env["PLATFORMIO_WORKSPACE_DIR"])
             self.assertEqual(work.parent.parent, build)
             self.assertNotIn("PLATFORMIO_BUILD_DIR", env)

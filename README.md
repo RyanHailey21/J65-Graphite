@@ -13,11 +13,13 @@ the crank. Both motors face outboard.
 
 [Illustrated PDF](https://github.com/RyanHailey21/J65-Graphite/releases/download/arc-07-guide-v2/guide.pdf) · [Offline guide (ZIP)](https://github.com/RyanHailey21/J65-Graphite/releases/download/arc-07-guide-v2/ARC-07-guide.zip) · [Parts by step (CSV)](https://github.com/RyanHailey21/J65-Graphite/releases/download/arc-07-guide-v2/inventory.csv) · [Hardware totals (CSV)](https://github.com/RyanHailey21/J65-Graphite/releases/download/arc-07-guide-v2/hardware.csv)
 
-The 41 steps start with both Rev M cycloidal drives. Steps 1–15 cover
+The published v2 guide has 41 mechanical steps. Steps 1–15 cover
 the internals, hub retainers and keyed covers. Fit the shoulder frames
 in step 16. The hardware totals include both drives.
 Keep power disconnected. For zoom and check marks, extract the ZIP and open
-`guide.html`. See the [guide sources](docs/assembly/README.md) to regenerate it.
+`guide.html`. The [current guide build](docs/assembly/README.md) adds
+step 42, [ESP32 installation and meter checks](docs/wiring/mks-install.pdf),
+and step 43, [MKS encoder and motor wiring](docs/wiring/stage2.pdf).
 
 ## Open the integrated arm
 
@@ -165,7 +167,7 @@ Neither monitors the cloud conversation.
 
 ## Controller selection
 
-See the [Rev O slotted P03 preview and wire lengths](docs/wiring/README.md).
+See the [Rev Q magnet carrier, V371 headers and wire lengths](docs/wiring/README.md).
 Start with the [Stage 1 wiring card](docs/wiring/stage1.pdf) and
 [USB encoder check](Controller/README.md).
 

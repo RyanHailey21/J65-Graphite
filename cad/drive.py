@@ -60,9 +60,13 @@ class Drive:
 REVISION = "M"
 CHANGE = "Split each ARC frame into self-supporting screw seats and six removable 15 mm sleeves."
 # Unsealed prototype. The released links, inventory and physical records stay on M.
-NEXT_REVISION = "O"
-NEXT_CHANGE = "Reinforce P03 and retain both encoder harnesses at the central MKS controller."
-SLOTTED_P03 = f"J65-Rev{NEXT_REVISION}-P03-encoder-mount"
+NEXT_REVISION = "Q"
+NEXT_CHANGE = "Side-load the 4 x 2 mm magnet in a flat-based P06 and fit the V371 header pins."
+SLOTTED_P03 = "J65-RevO-P03-encoder-mount"
+P06_CARRIER = "J65-RevQ-P06-magnet-carrier"
+P06_KEEPER = "J65-RevP-P06-keeper"
+V371 = "Encoder-AS5600-V371"
+ENCODER_EXTRA_BODIES = 1 + 2 + 7  # Keeper, two collars and seven pin contacts
 ARC_PARTS = {"A01": "Shoulder-L", "A02": "Shoulder-R", "A03": "Sleeve"}
 ARC_SLEEVE_LENGTH = 15
 ARC_COVER_FACE = 53

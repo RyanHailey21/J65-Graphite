@@ -1,6 +1,8 @@
-# Rev O · Encoder mount and harness
+# Rev Q · Encoder fit prototype
 
 [Stage 1 wiring card](stage1.pdf) · [USB test](../../Controller/README.md) · [Native P03](../../Library/J65-RevO-P03-encoder-mount.sc)
+
+[Install the ESP32](mks-install.pdf) · [Stage 2 wiring card](stage2.pdf) · [MKS and motor checks](../../Controller/README.md#stage-2--mks-dual-foc-v32-plus)
 
 **Stage 1 uses one ESP32 and one V371 on USB.** Leave the MKS, motor,
 battery and motor supply disconnected. Keep the same headers for installation.
@@ -8,13 +10,60 @@ Rev M remains the sealed baseline. Its solid P03 cannot accept these headers.
 
 ![Header installation, rear jumper access and USB wiring](stage1.png)
 
+## P06 dry assembly
+
+Print the [Rev Q carrier](../../Library/J65-RevQ-P06-magnet-carrier.sc) in PETG,
+flat face down, hex up. Reuse Rev O P03, the [Rev P keeper](../../Library/J65-RevP-P06-keeper.sc)
+and the installed motor screw. The magnet slides in from the side after printing.
+
+![Magnet slot and two-step hex key](P06-carrier.png)
+
+![Section through the rotating screw, carrier, magnet and two stationary stops](P06-section.png)
+
+The orange carrier turns with the screw above it. The pink magnet faces the
+chip below. The teal keeper spans the black PCB screw heads. Its shoulder
+catches the carrier if it lifts off the screw when the motor points down.
+
+1. With the motor disconnected, inspect the short bridge over the opening.
+   Slide the Ø4 × 2 mm magnet past the narrow entrance into the round seat.
+   Stop if the roof sags, the magnet needs force, or it rocks or spins.
+2. Fit the printed hex gently into the rotating button screw. A 1.5 mm Allen
+   key fits. The printed key steps from 1.28 to 1.44 mm across flats. Reject
+   rocking, bottoming or lost motion when reversing. Leave the screw tight.
+3. Slip the keeper over the magnet end. Its pilot enters P02. Align the
+   four diagonal pads with the four M3 × 6 PCB screw heads on the P03 assembly.
+   Fit P03 without forcing it. The screw heads limit lift. The keeper stays
+   stationary while the carrier turns.
+4. Turn the bell slowly by hand in both directions. Stop for contact, slip
+   or binding. On USB only, check for steady `OK` and one smooth AS5600
+   revolution per bell turn, including at reversals. Verify diametric
+   magnetization and field strength before considering motor power.
+
+The screw crown is assumed 2.4 mm below P02's rear face with a 1.0 mm deep
+socket. At those dimensions the magnet starts 1.5 mm from the chip.
+The nominal 0.38 mm travel leaves 0.46 mm of key engagement. Check these
+on the actual assembly. Magnetic attraction alone cannot establish retention.
+This is an unpowered fit trial only.
+
+PrusaSlicer 2.9.7 estimates 0.31 g and 5m32s for Rev Q versus 0.31 g and
+6m01s for Rev P at 0.12 mm layers, two walls, 6% gyroid PETG and a 2 mm brim.
+No new hardware. The [Rev P PLA trial](../../Library/J65-RevP-P06-magnet-carrier.sc)
+on Kate had brim obstruction, possible finger damage and unreliable seating
+without the keeper. Do not use a cracked part for motion testing.
+
 ## Dry-fit before soldering
+
+![Three- and four-pin headers on the back of the AS5600 board](V371-headers.png)
+
+The [V371 fit model](../../Library/Encoder-AS5600-V371.sc) assumes 0.64 mm
+square pins with 6 mm exposed mating length, 3 mm solder tails and 2.54 mm
+collars. Confirm with the supplied strips. Solder fillets are omitted.
 
 1. Put the plastic collars of the supplied 3- and 4-pin strips against the
    PCB back. Seat both strips through P03. Fit every adjacent socket together.
    Check the PCB lies flat and all four M3 × 6 heads clear pads and solder.
 2. Check the 17 mm mounting square and measure the header row spacing.
-   The photo estimate is 13.2 mm. Adjust `headerPitch` and rebuild if needed.
+   The photo estimate is 13.2 mm. Match `headerPitch` on the board and P03.
    The 4.2 × 11.4 mm slots have 0.85 mm corner radii. The minimum nominal
    ligament at an M3 thread increased from 0.85 to 1.30 mm. Check the tapped
    PETG for splitting. Verify the chip faces the magnet and the nominal
@@ -67,14 +116,17 @@ DIR splice.
 Use SolidCraft ≥0.75.0 and uv. For iteration, run
 `python tools/rebuild.py --encoder-fit`. The `fit-*` stage includes the
 fixed base, drives at their default angles, mount and harness. It checks
-static fit and the three meshes. It omits arm motion and wire measurements.
+static fit and five meshes. It omits arm motion and wire measurements.
 
 Run `python tools/rebuild.py --encoder` for the complete preview.
 The command rebuilds ARC-07 from source and records the CLI version.
-Keep `cad/ARC-07-RevO.sc` beside the staged library in the reported folder.
+Keep `cad/ARC-07-RevQ.sc` beside the staged library in the reported folder.
 Use the **Encoder jumpers** and **Controller** views. The stage includes
-`jumpers.csv`, `P03-encoder-mount.stl`, `Controller-rail.stl` and
+`jumpers.csv`, `P03-encoder-mount.stl`, `P06-magnet-carrier.stl`,
+`P06-keeper.stl`, `Controller-rail.stl` and
 `Harness-eye.stl`. These are prototype exports.
+
+## Rev O reference results
 
 SolidCraft 0.75.0 checked the standalone drive at 41 poses. The arm check
 compares all 616 solids after reopening and tests 58 arm bodies, both P03s
@@ -108,3 +160,11 @@ Compare the pin labels to the physical boards and `Wire.begin` in
 [the firmware](../../Controller/src/stage1.cpp). Check the single-page layout,
 then replace the PDF and PNG in this directory. The board views are manual.
 WireViz supplies the four-lead diagram in step 3.
+
+For the [installation](mks-install.tex) and [Stage 2](stage2.tex) cards, run
+the same two PDF commands from `docs` with `mks-install` and `stage2` in place
+of `stage1`. Keep USB at left in both views. Check against the
+[V3.2 PLUS reference photos](https://manuals.plus/ae/1005005062262750),
+[meter guidance](https://www.fluke.com/en-sg/learn/blog/electrical/what-is-continuity)
+and [firmware pins](../../Controller/src/Stage2.h). Replace the reviewed PDF
+and PNG pairs in this directory. The assembly guide embeds the PDFs.

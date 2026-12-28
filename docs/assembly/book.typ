@@ -37,12 +37,13 @@
 #centerline(110, image("cover.svg", width: 408pt, height: 352pt, fit: "contain"))
 #centerline(467, text(size: 10pt)[#book.title (#book.edition). #h(3pt) #text(fill: gray)[CAD #book.hash]])
 #let sections = book.pages.map(p => p.section).dedup()
+#let section-pitch = calc.min(16, 112 / sections.len())
 #hr(0, 500, 222, t: 0.8pt)
 #pos(0, 507, heading("Assembly sequence"))
 #pos(150, 507, box(width: 72pt, align(right, heading("Steps"))))
 #hr(0, 522, 222)
 #for (i, part) in sections.enumerate() {
-  let y = 531 + i * 16
+  let y = 531 + i * section-pitch
   let first = book.pages.position(p => p.section == part)
   let total = book.pages.filter(p => p.section == part).len()
   pos(0, y, part)
@@ -50,7 +51,7 @@
     str(first + 1) + "–" + str(first + total)
   })))
 }
-#hr(0, 527 + sections.len() * 16, 222, t: 0.8pt)
+#hr(0, 527 + sections.len() * section-pitch, 222, t: 0.8pt)
 #pos(254, 507, heading("Reading the figures"))
 #pos(254, 532, [#swatch(orange) #h(3pt) Parts to add])
 #pos(254, 552, [#swatch(rgb("adbfce")) #h(3pt) Installed parts])
@@ -60,6 +61,12 @@
 ]))
 #for (i, p) in book.pages.enumerate() {
   pagebreak()
+  if "card" in p {
+    running(p.section + " · bench only")
+    centerline(-14, text(size: 12pt, weight: "bold", fill: blue)[Step #(i+1)])
+    pos(-47, 1, image(p.card, width: 562pt))
+    continue
+  }
   running(if p.repeat > 1 { p.section + " · quantities per drive · build " + str(p.repeat) } else { p.section })
   title([#text(fill: blue)[Step #(i+1).] #p.title])
 

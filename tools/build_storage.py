@@ -58,7 +58,8 @@ def controller_build(root, *, isolated=False):
                 env.pop(f"PLATFORMIO_{key}_DIR", None)
 
         log = stage / "compile.log"
-        cmd = [pio, "run", "-d", str(root / "Controller"), "-e", "stage1", "-e", "j65"]
+        cmd = [pio, "run", "-d", str(root / "Controller"),
+               "-e", "stage1", "-e", "stage2", "-e", "stage3", "-e", "stage4", "-e", "j65"]
         with log.open("x", encoding="utf-8") as output, subprocess.Popen(
             cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
             encoding="utf-8", errors="replace",

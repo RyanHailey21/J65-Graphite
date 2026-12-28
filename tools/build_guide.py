@@ -187,21 +187,46 @@ def sourcing(recipe, placements):
         raise ValueError(f"Unused catalog records: {sorted(unused)}")
 
 
-def hardware(pages):
+def hardware(pages, cards=()):
     """Counts are installed quantities, independent of stock on hand or pack size."""
     totals = {}
-    for step, page in enumerate(pages, 1):
+    for step, page in enumerate([*pages, *cards], 1):
         for item in page["items"]:
             if item["route"] == STOCK:
                 spec = " · ".join(filter(None, (item["spec"], item["note"])))
                 row = totals.setdefault(spec, {"spec": spec, "qty": 0, "steps": []})
-                row["qty"] += len(item["parts"]) * page.get("repeat", 1)
+                row["qty"] += item["qty"] if "qty" in item else len(item["parts"]) * page.get("repeat", 1)
                 if step not in row["steps"]:
                     row["steps"].append(step)
     return [
         dict(r, steps=", ".join(map(str, r["steps"])))
         for _, r in sorted(totals.items())
     ]
+
+
+def setup_cards(recipe, recipe_path, pages, watch_links=None):
+    """Single-page bench instructions with explicit stock outside the CAD BOM."""
+    ids = {page["id"] for page in pages}
+    cards = []
+    for raw in recipe.get("cards", []):
+        name = raw["id"]
+        if name in ids or not raw["title"].strip() or not raw["section"].strip():
+            raise ValueError(f"Duplicate or incomplete setup card: {name}")
+        ids.add(name)
+        path = (recipe_path.parent / raw["pdf"]).resolve()
+        if watch_links:
+            watch_links([path])
+        if path.suffix.lower() != ".pdf" or not path.is_file():
+            raise ValueError(f"Missing setup PDF: {path.name}")
+        items = []
+        for label, qty, spec, note in raw.get("stock", []):
+            if type(qty) is not int or qty <= 0 or not label.strip() or not spec.strip():
+                raise ValueError(f"Invalid stock in {name}")
+            items.append(dict(label=label, qty=qty, spec=spec, note=note, route=STOCK))
+        cards.append(dict(id=name, title=raw["title"], section=raw["section"],
+                          path=path, items=items))
+    validate_sections([*pages, *cards])
+    return cards
 
 
 def plan(recipe, metadata):
@@ -527,11 +552,11 @@ def drawing(cache, shot, width, height, items=(), anchors=()):
 
 
 def publish(
-    recipe, pages, views, cover, cache, target, version, model_hash, template, thumbs
+    recipe, pages, views, cover, cache, target, version, model_hash, template, thumbs, cards=()
 ):
     import typst
 
-    stock = hardware(pages)
+    stock = hardware(pages, cards)
     appendix = [
         stock[i : i + HARDWARE_ROWS] for i in range(0, len(stock), HARDWARE_ROWS)
     ]
@@ -647,6 +672,18 @@ def publish(
                     }
                 )
                 trace.append({"step": name, "render": hero["id"], "labels": anchors})
+            for num, card in enumerate(cards, len(pages) + 1):
+                filename = f"card-{num}.pdf"
+                shutil.copyfile(card["path"], work / filename)
+                sha = digest(work / filename)
+                bundle["pages"].append(dict(
+                    id=card["id"], title=card["title"], section=card["section"],
+                    repeat=1, card=filename, sha256=sha, parts=card["items"],
+                ))
+                trace.append(dict(step=card["id"], pdf=card["path"].name, sha256=sha))
+                for item in card["items"]:
+                    writer.writerow([num, "", item["label"], item["qty"], item["route"],
+                                     item["spec"], item["note"], "", "", "", "", item["qty"], 1])
         (work / "book.json").write_text(
             json.dumps(bundle, ensure_ascii=False), encoding="utf-8"
         )
@@ -663,7 +700,7 @@ def publish(
 
         pdf = compile_book("pdf")
         sheets = compile_book("svg")
-        if len(sheets) != len(pages) + 1 + len(appendix):
+        if len(sheets) != len(bundle["pages"]) + 1 + len(appendix):
             raise ValueError("Unexpected page breaks. Check copy length.")
         (work / "guide.pdf").write_bytes(pdf)
         markup = (template / "reader.html").read_text(encoding="utf-8")
@@ -671,9 +708,9 @@ def publish(
             "fingerprint": key(bundle),
             "title": bundle["title"],
             "edition": bundle["edition"],
-            "steps": len(pages),
+            "steps": len(bundle["pages"]),
             "pages": ["Overview"]
-            + [p["title"] for p in pages]
+            + [p["title"] for p in bundle["pages"]]
             + [
                 "Hardware" if len(appendix) == 1 else f"Hardware {i + 1}"
                 for i in range(len(appendix))
@@ -713,7 +750,7 @@ def publish(
         for filename in [*files, "guide.zip"]:
             (work / filename).replace(target / filename)
     print(
-        f"{len(pages)} steps. Open {target / 'guide.html'} or {target / 'guide.pdf'}",
+        f"{len(bundle['pages'])} steps. Open {target / 'guide.html'} or {target / 'guide.pdf'}",
         flush=True,
     )
 
@@ -806,6 +843,7 @@ def build(
         for page in drive_pages:
             page.update(model=drive, stamp=key(drive_hash, version, 2))
         pages = insert_drive(pages, recipe, metadata, drive_pages)
+    cards = setup_cards(recipe, recipe_path, pages, watch_links)
     cover = snapshot(cache, "cover", (model, [], {}, recipe.get("view", "iso")), stamp)
     with ThreadPoolExecutor(workers) as pool:
         views = list(pool.map(lambda page: render(
@@ -833,6 +871,7 @@ def build(
         model_hash,
         template,
         thumbs,
+        cards,
     )
 
 

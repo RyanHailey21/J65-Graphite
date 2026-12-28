@@ -1,7 +1,22 @@
 title: ARC printed arm
 edition: ARC-07
-subtitle: Mechanical assembly • Rev M shoulder drives
-scope: Build both Rev M drives first. Keep power disconnected and support the arm. Fit prints are for unloaded checks only. Dimensions are in millimeters.
+subtitle: Rev M shoulder drives • Mechanical assembly and controller setup
+scope: Build both drives with power disconnected. Support the arm. Steps 42–43 cover one separate bench controller. Fit prints are for unloaded checks only. Dimensions are in millimeters.
+cards:
+  - id: mks
+    title: Fit the ESP32 to the MKS board
+    section: Controller setup
+    pdf: ../wiring/mks-install.pdf
+    stock:
+      - [MKS driver, 1, MKS Dual FOC V3.2 PLUS, supplied kit]
+      - [ESP32 module, 1, ESP32 LOLIN32 Lite style · 2 × 13, supplied kit]
+      - [ESP32 header, 2, 1 × 13 straight male header · 2.54 pitch, supplied kit]
+  - id: mks-encoder
+    title: Check the encoder and stage M0
+    section: Controller setup
+    pdf: ../wiring/stage2.pdf
+    stock:
+      - [Encoder jumper, 4, Female-to-female jumper · 2.54 pitch, reuse bench leads]
 modules: [GROUND/J1, GROUND/J2]
 drive:
   recipe: drive.yaml
@@ -12,7 +27,7 @@ drive:
   output_races: [Load/Carrier - Load/Bearing-6005-inner, Frame/Cover - Frame/Bearing-6005-outer]
   frame_faces: ["Frame/Case - Frame/*-P01-*", "Frame/Cover - Frame/*-P04-*"]
 hardware_notes: >-
-  Check the servo boxes for horns. Verify the insert supplier’s pilot profile. The tapered 94180A331 is unconfirmed for the straight pockets. Totals include both drives. Check supplied parts before ordering.
+  Check the servo boxes for horns. Verify the insert supplier’s pilot profile. The tapered 94180A331 is unconfirmed for the straight pockets. Totals include both drives and one controller kit. For a bare MKS footprint check socket fit before ordering two 1 × 13 female strips. Reuse the encoder and motor.
 # Linked definition, sourcing route for this prototype, specification.
 # Stock descriptions also key the combined hardware list. Use the same
 # description for interchangeable hardware with different CAD names.

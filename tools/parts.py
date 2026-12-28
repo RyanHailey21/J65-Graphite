@@ -39,6 +39,8 @@ def print_quantities():
 
 def sources(*, slotted=False):
     paths = {ROOT / "cad" / p["path"] for p in placements(slotted=slotted)}
+    # Keep the stock module links intact even with a different rotor in the preview.
+    paths.update(LIBRARY / link["path"] for m in MODULES for link in document(LIBRARY/m)["links"].values())
     return sorted({p.resolve() for p in paths} | {LIBRARY / m for m in MODULES})
 
 

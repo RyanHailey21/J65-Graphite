@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from cad.arm import assembly, command
+from cad.drive import ENCODER_EXTRA_BODIES
 from Library.Arm.Prototypes.end_effector import (
     CUSTOM,
     build_grip,
@@ -232,7 +233,8 @@ def assemble(root, data, *, staged_drive=False, fixed_only=False):
         command("view.set_home", camera=camera),
     ]
     report = run(work, commands, root / "solids.json", save=model, measure=True)
-    if (not fixed_only and report["body_count"] != 536) or not all(b["closed"] for b in report["bodies"]):
+    expected = 536 + (2*ENCODER_EXTRA_BODIES if staged_drive else 0)
+    if (not fixed_only and report["body_count"] != expected) or not all(b["closed"] for b in report["bodies"]):
         raise ValueError("Check solid count")
     print(model, flush=True)
     return model
