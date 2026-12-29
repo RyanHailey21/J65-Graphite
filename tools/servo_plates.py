@@ -114,7 +114,6 @@ class ServoJob(Job):
 
 def kit_slice(core, parse, job, mesh, folder):
     opts = options(job)
-    opts["extra_options"]["arrange"] = 0
     out = folder / "fixed"
     out.mkdir(exist_ok=True)
     path = out / job.filename
@@ -126,7 +125,7 @@ def kit_slice(core, parse, job, mesh, folder):
     return path, preflight(job, path, None)
 
 
-def prepare(printer):
+def prepare(printer, core, parse):
     label, items = JOBS[printer]
     kit = printer == "Steve"
     job = ServoJob(
@@ -162,7 +161,6 @@ def prepare(printer):
         folder / "export.json",
         model,
     )
-    core, parse = engine(Path.home() / "mcp/creality-slicer", None)
     if kit:
         path, info = kit_slice(core, parse, job, mesh, folder)
     else:
@@ -174,5 +172,6 @@ def prepare(printer):
 
 
 if __name__ == "__main__":
+    core, parse = engine(Path.home() / "mcp/creality-slicer", None)
     for printer in sys.argv[1:] or JOBS:
-        prepare(printer)
+        prepare(printer, core, parse)

@@ -177,8 +177,9 @@ printer. Confirm the physical result separately.
   halves. Do not add the sleeve from the standard forearm plate.
 - Use a full reviewed stage, the ERB CLI and the Creality slicer core
   (default `~/mcp/creality-slicer`, override with `--slicer-root`). Use
-  `--orca PATH` for a different OrcaSlicer executable. Keep Creality presets
-  installed. The script keeps native orientations and retries a brim
+  an installed stable OrcaSlicer or pass `--orca PATH` for a portable copy.
+  The slicer MCP selects matching profiles and preserves packed 3MF layouts.
+  The script keeps native orientations and retries a brim
   crossing the purge or edge margin once with a 2 mm outer brim.
 - Review the JSON preflight, first layer and isometric image. Confirm the
   material, machine and on-site checks before starting each job separately.

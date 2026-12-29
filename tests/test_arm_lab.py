@@ -29,6 +29,25 @@ class LabPlan(unittest.TestCase):
         self.root = Path(tmp.name)
         self.deck = lab.WAVES["base"][0]
 
+    def test_engine_uses_installed_or_explicit_orca_with_matching_profiles(self):
+        core, preview = Mock(), Mock()
+        orca = self.root / "orca-slicer.exe"
+        orca.touch()
+        bambu = self.root / "bambu-studio.exe"
+        bambu.touch()
+        with (patch.dict("sys.modules", slicer_core=core, gcode_preview=preview),
+              patch.object(lab.sys, "path", [])):
+            for invalid in (None, str(bambu), str(self.root / "missing/orca-slicer.exe")):
+                core.ORCA_EXE = invalid
+                with self.assertRaises(FileNotFoundError):
+                    lab.engine(self.root, None)
+            core.ORCA_EXE = str(orca)
+            self.assertEqual(lab.engine(self.root, None), (core, preview.parse))
+            core.configure_slicer.assert_not_called()
+            lab.engine(self.root, orca)
+            core.configure_slicer.assert_called_once_with(orca.resolve())
+            self.assertEqual(lab.sys.path, [str(self.root)])
+
     def test_inventory_and_profiles(self):
         jobs = [j for group in lab.WAVES.values() for j in group]
         self.assertCountEqual([j.plate for j in jobs], lab.PLATES)
@@ -41,7 +60,7 @@ class LabPlan(unittest.TestCase):
             self.assertEqual(job.material, "PETG" if job.printer == "Steve" else "PLA")
             self.assertEqual(opts["enable_support"], job.plate != lab.FORKS)
             self.assertFalse(opts["arrange"] or opts["auto_orient"])
-            self.assertEqual(opts["extra_options"]["wall-loops"], 2)
+            self.assertEqual((opts["wall_loops"], opts["shell_layers"]), (2, 2))
             self.assertEqual(opts["infill_density"], 4)
 
     def test_spares_are_explicit_and_rehearsal_is_private(self):
@@ -49,9 +68,10 @@ class LabPlan(unittest.TestCase):
         self.assertEqual(lab.SPARES.pieces, 81)
         opts = lab.options(lab.SPARES)
         self.assertEqual(opts["layer_height"], 0.25)
-        self.assertEqual(opts["extra_options"]["wall-loops"], 2)
+        self.assertEqual((opts["wall_loops"], opts["shell_layers"]), (2, 2))
         self.assertEqual(opts["infill_density"], 4)
-        self.assertEqual(opts["extra_options"]["arrange"], 0)
+        self.assertFalse(opts["arrange"])
+        self.assertNotIn("arrange", opts["extra_options"])
         self.assertFalse(opts["enable_support"] or opts["auto_orient"])
         for mode, dest in [("--verify", None), ("--prepare", lab.BUILD / "lab")]:
             with (
