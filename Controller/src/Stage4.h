@@ -136,7 +136,11 @@ constexpr int MOTION_COUNTS = 16;
 // Both 857853F4DF5D traces handed off close to 173 mV.
 constexpr int ALIGNMENT_MV = 175;
 static_assert(ALIGNMENT_MV>0 && ALIGNMENT_MV<=Bench::baseMv,"Alignment voltage envelope");
-constexpr uint32_t MAX_HOLD_MS = 1000 + END_US/1000 + LEASE_MS;
+constexpr uint32_t MAX_CYCLE_US = stage5::enabled ? stage5::Servo::longUs : END_US;
+constexpr uint32_t MAX_HOLD_MS = 1000 + MAX_CYCLE_US/1000 + LEASE_MS;
+constexpr uint32_t cycleUs(int excursion) {
+  return stage5::enabled && stage5::Servo::longMove(excursion) ? MAX_CYCLE_US : END_US;
+}
 
 // One-way velocity PI in volts. Seed from the last alignment command.
 struct VelocityLoop {
@@ -365,7 +369,7 @@ struct SweepLog {
   };
   static constexpr uint32_t period = 50000;
   static constexpr unsigned initial = HANDOFF_US/period;
-  static constexpr unsigned capacity = initial+(END_US-HANDOFF_US)/(2*period)+2;
+  static constexpr unsigned capacity = initial+(MAX_CYCLE_US-HANDOFF_US)/(2*period)+2;
   Point points[capacity] = {}, onset = {};
   unsigned count = 0;
   void record(Point p) {
@@ -649,7 +653,7 @@ class Jog {
       }
     }
     if (!stage5::enabled && phase.locked) rotation.record(elapsed,travel);
-    if (elapsed>=END_US) {
+    if (elapsed>=cycleUs(servo.excursion)) {
       if (stage5::enabled) return end("POSITION_TIMEOUT");
       if (phase.locked && rotation.sustained() && confirmed)
         return end(rotation.onSpeed() ? "SUSTAINED" : "OFF_SPEED");

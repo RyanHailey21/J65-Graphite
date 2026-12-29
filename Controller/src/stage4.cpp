@@ -63,6 +63,7 @@ struct Frame {
   bool homed, canHome;
   int excursion, goal, positionMdeg, reachedMdeg, referenceMilliRpm;
   uint32_t reachedUs;
+  int peakReferenceMrpm, peakMeasuredMrpm;
 };
 ResultStore history{"/benchfs/j65"};
 char bootId[17]={}, imageId[65]={};
@@ -295,15 +296,18 @@ int encode(const Frame &f,ResultBuffer &buf) {
   const auto &bins = f.rotation.counts;
   const char *reason = stopReason.load();
   using stage5::Servo;
-  char details[448]={};
+  char details[512]={};
   if (stage5::enabled) {
     const int size=snprintf(details,sizeof details,
       "\"homed\":%s,\"can_home\":%s,\"ratio\":%d,\"excursion_deg\":%d,\"goal_deg\":%d,"
       "\"position_mdeg\":%d,\"reached_mdeg\":%d,\"reached_us\":%u,"
-      "\"accel_rpm_s\":%d,\"settle_ms\":%d,\"tolerance_mdeg\":%d,",
+      "\"accel_rpm_s\":%d,\"settle_ms\":%d,\"tolerance_mdeg\":%d,"
+      "\"long_deg\":%d,\"long_duration_ms\":%u,\"cycle_ms\":%u,"
+      "\"peak_reference_mrpm\":%d,\"peak_measured_mrpm\":%d,",
       f.homed?"true":"false",f.canHome?"true":"false",RATIO,f.excursion,f.goal,
       f.positionMdeg,f.reachedMdeg,unsigned(f.reachedUs),Servo::accelRpmS,
-      Servo::settleMs,Servo::toleranceMdeg);
+      Servo::settleMs,Servo::toleranceMdeg,Servo::longDegrees,unsigned(Servo::longUs/1000),
+      unsigned(cycleUs(f.excursion)/1000),f.peakReferenceMrpm,f.peakMeasuredMrpm);
     if (size<=0 || size>=int(sizeof details)) return ESP_FAIL;
   }
   int n = snprintf(buf,sizeof buf,
@@ -790,7 +794,8 @@ void loop() {
           !strcmp(jog.status,"READY") && !jog.servo.excursion && jog.servo.joint.stationary(uint32_t(now)),
           jog.servo.excursion,jog.servo.goal(),int(lroundf(jog.servo.position*1000.f)),jog.servo.reachedMdeg,
           int(lroundf((stage5::enabled ? jog.servo.reference : referenceRpm(jog.elapsed))*1000.f)),
-          jog.servo.reachedUs};
+          jog.servo.reachedUs,int(lroundf(jog.servo.peakRef*1000.f)),
+          int(lroundf(jog.servo.peakMeasured*1000.f))};
   // Record once, after the driver is parked and before publishing Reset.
   // No flash writes, file I/O or serialization during motion.
   if (jog.state==State::ended && !recorded && authorized && !out && inhibited() && !f.commandUv) {

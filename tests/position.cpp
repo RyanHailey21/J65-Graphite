@@ -43,7 +43,8 @@ static void cycle(int target,int sign,float friction) {
   auto &j=t.jog;
   float counts=0, rpm=0;
   int polarity=0;
-  for(unsigned i=0;i<30000 && j.active();++i) {
+  float peakRef=0, peakRpm=0;
+  for(unsigned i=0;i<stage4::MAX_CYCLE_US/500+1 && j.active();++i) {
     if(!j.phase.locked) {
       counts=sign*(RotorPhase::alignField(j.elapsed)-2*RotorPhase::probe)/RotorPhase::turnsPerCount;
     } else {
@@ -59,7 +60,15 @@ static void cycle(int target,int sign,float friction) {
     }
     t.tick(t.zero+int(lroundf(counts)),i%50==0?Action::hold:Action::none);
     assert(j.volts<=j.available && j.volts>=0 && j.volts<=fixture.ceiling());
-    assert(fabsf(j.servo.reference)<=stage5::Servo::maxRpm);
+    peakRef=fmaxf(peakRef,fabsf(j.servo.reference));
+    peakRpm=fmaxf(peakRpm,fabsf(j.speed.rpm));
+    assert(peakRef<=stage5::Servo::maxRpm);
+  }
+  assert(j.servo.peakRef==peakRef && j.servo.peakMeasured==peakRpm);
+  if(abs(target)==90) {
+    assert(peakRef==300.f && peakRpm>250.f);
+    assert(j.log.count>SweepLog::initial && j.log.count<SweepLog::capacity);
+    assert(j.elapsed-j.log.points[j.log.count-1].us<=100000);
   }
   if(strcmp(j.status,"POSITIONED"))
     fprintf(stderr,"%d %d %s at %.3f, reached %d, elapsed %u\n",target,sign,j.status,j.servo.position,j.servo.reachedMdeg,j.elapsed);
@@ -71,10 +80,12 @@ static void cycle(int target,int sign,float friction) {
 int main() {
   assert(!authorized && stage5::enabled);
   for(const char *bad:{"","0","+5","-30a","--5","31","5.0","-0"}) assert(!stage5::Servo::parse(bad));
-  assert(stage5::Servo::parse("-15")==-15);
-  for(int sign:{1,-1}) for(int target:{-30,-15,-5,5,15,30})
+  assert(stage5::Servo::parse("-15")==-15 && stage5::Servo::parse("-90")==-90);
+  assert(stage5::Servo::parse("90")==90 && !stage5::Servo::parse("91"));
+  assert(cycleUs(30)==14400000 && cycleUs(-90)==20000000);
+  for(int sign:{1,-1}) for(int target:{-30,-15,-5,5,15,30,-90,90})
     for(float loss:{.105f,.125f,.175f}) cycle(target,sign,loss);
-  puts("PASS 36 simulated servo round trips including inverse commutation and encoder wraps");
+  puts("PASS 48 simulated servo round trips including inverse commutation and encoder wraps");
   Trial t;
   t.ready(5);
   t.now+=11000;
@@ -93,7 +104,7 @@ int main() {
   assert(!s.inRange());
   s.position=0;
   VelocityLoop pi;
-  assert(!strcmp(s.update(191,20000,0,0,.36f,pi),"OVERSPEED"));
+  assert(!strcmp(s.update(361,20000,0,0,.36f,pi),"OVERSPEED"));
   assert(!s.update(0,20000,0,0,.36f,pi)); // release neutral before applying voltage
   for(int i=0;i<29;i++) assert(!s.update(0,20000,0,.18f,.36f,pi));
   const char *fault=s.update(0,20000,0,.18f,.36f,pi);

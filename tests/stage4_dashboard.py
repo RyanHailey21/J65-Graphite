@@ -86,7 +86,9 @@ def exercise(browser, event, source=PAGE):
             if(url!=='/telemetry')return r;
             const s=await r.json();
             return {ok:true,json:async()=>({...s,stage:5,mode:'5',ratio:60,test:'position',
-              homed:!!target,can_home:!target,target_rpm:120,excursion_deg:target,
+              homed:!!target,can_home:!target,target_rpm:300,excursion_deg:target,
+              long_deg:90,long_duration_ms:20000,cycle_ms:Math.abs(target)===90?20000:14400,
+              peak_reference_mrpm:300000,peak_measured_mrpm:288900,
               position_mdeg:0,goal_deg:target,reached_us:0})}
           };
         }""")
@@ -97,12 +99,17 @@ def exercise(browser, event, source=PAGE):
     if event=="position":
         assert tab.locator("#start").is_disabled()
         assert tab.locator("#home").is_enabled()
-        tab.locator("#degrees").select_option("-5")
+        assert tab.locator("#degrees").input_value()=="5"
+        assert "14.4 s max" in tab.locator("#link").text_content()
+        tab.locator("#degrees").select_option("-90")
+        tab.clock.run_for(300)
+        assert "20 s max" in tab.locator("#link").text_content()
+        assert "90° arc" in tab.locator("#instructions").text_content()
         tab.locator("#home").evaluate("e=>e.click()")
         tab.clock.run_for(300)
         assert tab.evaluate("calls.length===0")
         assert tab.locator("#start").is_enabled()
-        assert "-5° → 0°" in tab.locator("#start").text_content()
+        assert "-90° → 0°" in tab.locator("#start").text_content()
         assert tab.locator("#stop").bounding_box()["y"]+tab.locator("#stop").bounding_box()["height"]<=675
         tab.locator("#start").evaluate("e=>e.click()")
         tab.clock.run_for(850)

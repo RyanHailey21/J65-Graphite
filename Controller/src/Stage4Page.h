@@ -32,6 +32,7 @@ h1{font-size:24px;margin-top:4px}p{margin-top:6px}dt,dd{padding:6px 0}button{pad
 <option value="5">+5°</option><option value="-5">−5°</option>
 <option value="15">+15°</option><option value="-15">−15°</option>
 <option value="30">+30°</option><option value="-30">−30°</option>
+<option value="90">+90°</option><option value="-90">−90°</option>
 </select><button id="home" disabled>Set home here</button></div>
 <p id="position" hidden></p>
 <button id="start" disabled>Start test</button>
@@ -40,6 +41,7 @@ h1{font-size:24px;margin-top:4px}p{margin-top:6px}dt,dd{padding:6px 0}button{pad
 <dt>AS5600</dt><dd id="angle">—</dd>
 <dt>Commutation</dt><dd id="phase">—</dd>
 <dt>Target / encoder</dt><dd id="speed">—</dd>
+<dt id="peakLabel" hidden>Peak target / measured</dt><dd id="peaks" hidden>—</dd>
 <dt>Voltage ceiling</dt><dd id="cap">—</dd>
 <dt>Motor travel</dt><dd id="travel">—</dd>
 <dt id="runLabel">After startup</dt><dd id="run">—</dd>
@@ -179,7 +181,7 @@ function offline(fatal=false){
   clearReadings();
 }
 function clearReadings(){
-  for(const id of ['position','angle','phase','speed','cap','travel','run','onset','ff','demand','cmd','gap','age','time','steps'])show(id,'—');
+  for(const id of ['position','peaks','angle','phase','speed','cap','travel','run','onset','ff','demand','cmd','gap','age','time','steps'])show(id,'—');
 }
 async function poll(){
   try{
@@ -196,13 +198,16 @@ async function poll(){
     stamp=s.ms;last=performance.now();
     show('title',joint?'J65   /   STAGE 5   /   M0 JOINT':'J65   /   STAGE 4A   /   M0 ROTATION');
     if(joint){
-      show('instructions',s.homed?'Alignment moves both ways. Return to zero is automatic. Keep this page open and stay at the cutoff.':
+      const longMove=Math.abs(s.homed?s.excursion_deg:Number(el('degrees').value))===s.long_deg;
+      show('instructions',longMove?'Clear the full 90° arc and return path. Alignment moves both ways. Keep this page open and stay at the cutoff.':s.homed?'Alignment moves both ways. Return to zero is automatic. Keep this page open and stay at the cutoff.':
         'Secure the unloaded drive. Mark the current output angle as zero. Choose a target, then set home with the motor off.');
       el('homeRow').hidden=s.homed;
       el('home').disabled=!s.can_home || s.state!=='READY' || !s.inhibited;
       el('position').hidden=false;
       show('position',s.homed?'Estimated '+(s.position_mdeg/1000).toFixed(2)+'°   /   Goal '+s.goal_deg+'°':'Home unset');
       show('runLabel','Outbound estimate');
+      el('peaks').hidden=el('peakLabel').hidden=false;
+      show('peaks',s.phase_direction?[s.peak_reference_mrpm,s.peak_measured_mrpm].map(v=>(v/1000).toFixed(1)).join(' / ')+' rpm':'—');
     }
     show('state',s.state==='HOLDING'?'STARTING':s.state.replaceAll('_',' '));
     const stopped=s.state==='STOPPED' && s.stop_reason;
@@ -255,7 +260,8 @@ async function poll(){
     }
     el('controls').hidden=s.locked || !['READY','HOLDING','RUNNING'].includes(s.state);
     if(!s.locked && s.state==='READY' && !socket && performance.now()>=retry)connect();
-    show('link',connected()?(joint?'Out and back · '+s.target_rpm+' motor rpm · ':s.step_rpm+' → '+s.target_rpm+' rpm · ')+(s.duration_ms/1000)+' s max':'Connecting controls');
+    const limit=joint && !s.homed && Math.abs(Number(el('degrees').value))===s.long_deg?s.long_duration_ms:(s.cycle_ms??s.duration_ms);
+    show('link',connected()?(joint?'Up to '+s.target_rpm+' motor rpm · ':s.step_rpm+' → '+s.target_rpm+' rpm · ')+(limit/1000)+' s max':'Connecting controls');
     if(startedAt!==null && el('controls').hidden)stop('STATE_CHANGE');
     const busy=startedAt!==null || s.state==='HOLDING' || s.state==='RUNNING';
     el('start').disabled=busy || (joint && !s.homed) || !connected() || s.state!=='READY' || s.locked;

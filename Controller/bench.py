@@ -34,8 +34,8 @@ PROFILE = dict(duration_ms=14400, startup_ms=1900, ramp_ms=1500, step_rpm=50, ta
                alignment_mv=175, start_mode="single_tap",
                parked_hold=True)
 SERVO = dict(PROFILE, stage=5, mode="5", test="position", ratio=60,
-             target_rpm=120, accel_rpm_s=120, settle_ms=400, tolerance_mdeg=300,
-             ramp_ms=0, step_rpm=0, window_ms=0, cruise_mhz=14000, max_assist_mv=0,
+             target_rpm=300, accel_rpm_s=120, long_deg=90, long_duration_ms=20000, settle_ms=400, tolerance_mdeg=300,
+             ramp_ms=0, step_rpm=0, window_ms=0, cruise_mhz=35000, max_assist_mv=0,
              max_rise_mv_s=240)
 IDLE = b"M0 INHIBITED | WAIT_ENCODER | EN_CMD=0 | DRIVING=0 | CTRL=0"
 LIVE = {"CHECKING", "WAIT_ENCODER", "WAIT_FRESH", "RECHECKING",
@@ -164,6 +164,8 @@ def build(config, reference, receipt, *, offline=False, servo=False):
 static_assert(stage5::enabled && RATIO=={SERVO['ratio']} &&
               stage5::Servo::maxRpm=={SERVO['target_rpm']} &&
               stage5::Servo::accelRpmS=={SERVO['accel_rpm_s']} &&
+              stage5::Servo::longDegrees=={SERVO['long_deg']} &&
+              stage5::Servo::longUs=={SERVO['long_duration_ms']}000 &&
               stage5::Servo::settleMs=={SERVO['settle_ms']} &&
               stage5::Servo::toleranceMdeg=={SERVO['tolerance_mdeg']}, "Check servo profile");
 """
@@ -354,6 +356,9 @@ def capture(archive, seconds, *, idle=False, follow=False):
                               f"last estimate {s['position_mdeg']/1000}°" if s["stage"]==5 else f"windows={s['window_counts']}")
                     print(f"{s['elapsed_us']/1000:g} ms  {result}"
                           f"  {s['stop_reason'] or s['fault_stage']}\n{path}")
+                    if "peak_reference_mrpm" in s:
+                        print(f"Peak demand {s['peak_reference_mrpm']/1000:.1f} rpm, "
+                              f"peak measured {s['peak_measured_mrpm']/1000:.1f} rpm")
                     if "lease_ms" in s:
                         print(f"Heartbeat timeout {s['lease_ms']} ms, max sender/arrival gap "
                               f"{s['client_gap_ms']}/{s['beat_gap_us']/1000:.1f} ms, "

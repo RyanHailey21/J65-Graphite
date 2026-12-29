@@ -2,6 +2,29 @@
 
 [Rotation](README.md#stage-4a--unloaded-rotation-test) · [Joint positioning](README.md#stage-5--joint-positioning)
 
+### Stage 5 · 300 rpm command · 505E3401C042 · 29 December 2026 UTC
+
+All four unloaded cycles on boot `f70648f0851df05e` finished POSITIONED
+and inhibited M0. Acceleration was 120 motor rpm/s. The ±90° cycle used
+a 20 s deadline. Shorter moves retained 14.4 s.
+
+| Attempt | Target (°) | Outbound estimate (°) | Return estimate (°) | Cycle (s) | Peak motor rpm |
+|---:|---:|---:|---:|---:|---:|
+| 1 | +90 | +89.804 | +0.141 | 14.416 | 313.9 |
+| 2 | +90 | +89.870 | +0.240 | 14.416 | 312.4 |
+| 3 | -30 | -29.881 | -0.167 | 9.607 | 200.9 |
+| 4 | -90 | -89.829 | -0.195 | 14.563 | 290.4 |
+
+The three 90° cycles requested 300 rpm. Across their six legs, the fastest
+0.50 ± 0.01 s intervals averaged 268.1–286.2 motor rpm, calculated from
+change in unwrapped counts and actual elapsed time. Peaks alone do not
+establish sustained 5 rpm output. Angles are AS5600 estimates at 60:1.
+Backlash, external output accuracy, load capacity and heat remain unmeasured.
+
+Firmware SHA-256 `505E3401C042902030B1238E5A9ED9622006A46E07F23355BEB22C092E67AA39`.
+Signed OTA verified the active slot, application digest and unhomed idle.
+Espressif32 8.0.0, Arduino-ESP32 3.3.12, SimpleFOC 2.4.0.
+
 ### Stage 5 positioning · DAD6C0475F11 · 29 December 2026 UTC
 
 All four unloaded attempts on boot `ff0ed231be022d2a` finished POSITIONED

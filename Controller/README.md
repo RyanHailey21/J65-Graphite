@@ -201,16 +201,26 @@ The existing `watch` and `history` commands read both versions.
    alignment. The joint then moves to the selected angle and returns to zero.
    Stop requests immediate shutdown. The heartbeat lease is 250 ms.
 4. At POSITIONED check the physical marks before **Reset test** clears home.
-   Repeat with −5° before trying ±15° or ±30°. A fault ends the test without
-   a powered return. Re-establish a known zero before the next attempt.
+   Repeat with −5° before trying ±15° or ±30°. For a speed test, clear the
+   entire arc in both directions before selecting +90° or −90°. A fault
+   ends the test without a powered return. Re-establish a known zero
+   before the next attempt.
 
 [Stage5.h](src/Stage5.h) converts unwrapped motor counts to estimated joint
 degrees using −360/(4096 × 60). Alignment travel is included. Backlash and
 slip are invisible to the motor encoder. A position loop sets signed motor
-speed for the existing velocity PI. The first profile requests at most
-120 rpm and 120 rpm/s (12°/s and 12°/s² at the joint). It allows 14.4 s
-including calibration and stops if the estimate goes more than 2° outside
-the commanded interval. Those are software checks, not mechanical stops.
+speed for the existing velocity PI. The speed test requests up to 300 motor
+rpm at 120 rpm/s (30°/s and 12°/s² at the joint). At this acceleration,
+speeding up and braking from 300 rpm requires at least 75° of ideal travel.
+The ±90° test allows 20 s including alignment and return. Short moves retain
+14.4 s. The controller stops if the estimate goes more than 2° outside
+the commanded interval. Allow clearance beyond the nominal endpoints.
+
+The dashboard and logs show separate peak absolute speed demand
+(`peak_reference_mrpm`) and motor speed (`peak_measured_mrpm`) after
+alignment. Both use thousandths of an rpm. Check the time series for
+sustained tracking. [120 rpm baseline](Bench-log.md) results apply only
+to that firmware.
 
 Both endpoints require 400 ms within 0.30° at ≤3 motor rpm and zero voltage
 command. The outbound estimate and time are `reached_mdeg` and `reached_us`
