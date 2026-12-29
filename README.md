@@ -169,14 +169,17 @@ Neither monitors the cloud conversation.
 
 See the [Rev Q magnet carrier, V371 headers and wire lengths](docs/wiring/README.md).
 Start with the [Stage 1 wiring card](docs/wiring/stage1.pdf) and
-[USB encoder check](Controller/README.md).
+[USB encoder check](Controller/Commissioning.md).
 
 Run `python headroom.py` for the sensitivity comparison over the moving efficiency table.
 For measured data, pass both `--v-per-a` and `--swing` followed by their positive values.
 Use the largest absolute measured slope and the smallest available linear voltage swing
 across both channels and polarities, allowing for measurement uncertainty and offset.
 The calculation caps swing at 1.30 V and current at the firmware design guard of 4.9 A.
-The actual commissioning limit remains 0.5 A with power disabled.
+The separate `j65` torque controller defaults to 0.5 A with power disabled.
+[Stage 4A rotation](Controller/README.md#stage-4a--unloaded-rotation-test) and
+[Stage 5 joint positioning](Controller/README.md#stage-5--joint-positioning)
+use encoder feedback and voltage control without phase-current sensing.
 
 At 65% assumed efficiency, the moving estimate is 4.833 A. The largest modeled sensitivity
 at that current is 0.269 V/A before transient margin. With a 10 mΩ shunt the

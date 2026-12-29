@@ -15,8 +15,9 @@ class ControllerTests(unittest.TestCase):
             self.skipTest("Install g++ for the controller regression")
         with tempfile.TemporaryDirectory() as tmp:
             exe = Path(tmp) / ("homing.exe" if os.name == "nt" else "homing")
-            subprocess.run(["g++", "-std=c++11", "-Wall", "-Wextra", "-Werror",
-                            Path(__file__).with_name("homing.cpp"), "-o", exe], check=True)
-            history = Path(tmp) / "results"
-            history.mkdir()
-            subprocess.run([exe, history], check=True)
+            for test in ("homing.cpp", "position.cpp"):
+                subprocess.run(["g++", "-std=c++11", "-Wall", "-Wextra", "-Werror",
+                                Path(__file__).with_name(test), "-o", exe], check=True)
+                history = Path(tmp) / "results"
+                history.mkdir(exist_ok=True)
+                subprocess.run([exe, history], check=True)

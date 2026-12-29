@@ -1,9 +1,9 @@
 name: Controller build
 on:
   push:
-    paths: ["Controller/**", "tests/stage4_dashboard.py", "!Controller/**/*.md", "check.py", "tools/build_storage.py", ".github/workflows/controller.yml"]
+    paths: ["Controller/**", "tests/homing.cpp", "tests/position.cpp", "tests/test_controller.py", "tests/test_bench.py", "tests/stage4_dashboard.py", "!Controller/**/*.md", "check.py", "tools/build_storage.py", ".github/workflows/controller.yml"]
   pull_request:
-    paths: ["Controller/**", "tests/stage4_dashboard.py", "!Controller/**/*.md", "check.py", "tools/build_storage.py", ".github/workflows/controller.yml"]
+    paths: ["Controller/**", "tests/homing.cpp", "tests/position.cpp", "tests/test_controller.py", "tests/test_bench.py", "tests/stage4_dashboard.py", "!Controller/**/*.md", "check.py", "tools/build_storage.py", ".github/workflows/controller.yml"]
   workflow_dispatch:
 
 permissions:
@@ -17,7 +17,9 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Exercise Stage 4A dashboard in Chrome
+      - name: Run controller and bench regressions
+        run: python -m unittest tests.test_controller tests.test_bench -q
+      - name: Exercise Stage 4A and 5 dashboards in Chrome
         run: |
           python -m pip install playwright
           python tests/stage4_dashboard.py

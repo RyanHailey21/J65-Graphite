@@ -2,13 +2,12 @@
 # requires-python = ">=3.11"
 # dependencies = ["pyserial>=3.5", "cryptography>=43"]
 # ///
-"""Stage 4A bench. Use flash/run on USB alone, ota on stationary M0. Motion is manual."""
+"""Stage 4A and 5 bench. Use flash/run on USB alone, ota on stationary M0. Motion is manual."""
 import argparse
 from datetime import datetime, timezone
 import hashlib
 import http.client
 import json
-import math
 import os
 from pathlib import Path
 import re
@@ -24,17 +23,22 @@ from tools.build_storage import platformio
 BASE = HERE.parent / "build/controller"
 WORK = BASE / "stage4a-bench-current"
 KEY = Path.home() / ".j65" / "stage4a-ota.pem"
-EXPECTED_MV = 360  # Independently checked against the build and live telemetry.
-TARGET_MA = 470
-TRIP_MA = 1200
-PROFILE = dict(duration_ms=7500, startup_ms=1500, ramp_ms=1500, target_rpm=50, cruise_mhz=5833, window_ms=1000,
-               target_clarke_ma=TARGET_MA, control_period_us=0, watchdog_period_us=1000, raw_backoff_ma=800,
-               fast_start_ma=900, fast_full_ma=1000, max_decay_mv_s=9600,
-               adc_first_gpio=36, adc_rise_pct=[70, 76], lease_ms=250, pwm_settle_us=80,
-               commutation="encoder_cruise", soft_start_us=200000,
-               hold_pwm_sync=True, parked_hold=True)
+EXPECTED_MV = 760  # Independently checked against the build and live telemetry.
+PROFILE = dict(duration_ms=14400, startup_ms=1900, ramp_ms=1500, step_rpm=50, target_rpm=300, cruise_mhz=35000, window_ms=1000,
+               approach_ms=400, kp_mv_per_rpm=1, ki_mv_per_rpm_s=10, max_assist_mv=25,
+               ff_entry_uv_per_rpm=1600, ff_knee_rpm=25, ff_run_uv_per_rpm=2000,
+               control_period_us=500, watchdog_period_us=1000,
+               max_rise_mv_s=480,
+               lease_ms=250, pwm_settle_us=80,
+               commutation="encoder_zero_velocity_voltage_pi", soft_start_us=200000, probe_deg=120, quadrature_rise_us=100000, pole_pairs=7,
+               alignment_mv=175, start_mode="single_tap",
+               parked_hold=True)
+SERVO = dict(PROFILE, stage=5, mode="5", test="position", ratio=60,
+             target_rpm=120, accel_rpm_s=120, settle_ms=400, tolerance_mdeg=300,
+             ramp_ms=0, step_rpm=0, window_ms=0, cruise_mhz=14000, max_assist_mv=0,
+             max_rise_mv_s=240)
 IDLE = b"M0 INHIBITED | WAIT_ENCODER | EN_CMD=0 | DRIVING=0 | CTRL=0"
-LIVE = {"CHECKING", "WAIT_ENCODER", "WAIT_FRESH", "BIAS", "NOISY", "CHECK_BIAS",
+LIVE = {"CHECKING", "WAIT_ENCODER", "WAIT_FRESH", "RECHECKING",
         "READY", "HOLDING", "RUNNING"}
 
 
@@ -115,27 +119,37 @@ def stage_header(source, approved):
 constexpr unsigned char OTA_PUBLIC_KEY[] = {{{public}}};
 static_assert(stage4::authorized && stage4::board.busUpperMv==12300 &&
               stage4::END_US=={PROFILE['duration_ms']}000 && stage4::CRUISE_MHZ=={PROFILE['cruise_mhz']} &&
-              stage4::MOTOR_RPM=={PROFILE['target_rpm']} && stage4::ASSUMED_POLE_PAIRS==7 &&
-              stage4::RAMP_US==1500000 && stage4::TRAVEL_COUNTS==20480 && stage4::PAIR_US==1000 &&
+              stage4::MOTOR_RPM=={PROFILE['target_rpm']} && stage4::ASSUMED_POLE_PAIRS=={PROFILE['pole_pairs']} &&
+              stage4::START_US=={PROFILE['startup_ms']}000 && stage4::APPROACH_US=={PROFILE['approach_ms']}000 &&
+              stage4::RAMP_US=={PROFILE['ramp_ms']}000 && stage4::TRAVEL_COUNTS==34*4096 &&
+              stage4::Bench::baseMv==360 && stage4::STEP_RPM=={PROFILE['step_rpm']} && stage4::LOOP_US==1000 &&
               stage4::LEASE_MS=={PROFILE['lease_ms']} && stage4::CLIENT_GAP_MS==150 &&
               stage4::PWM_HZ==25000 && stage4::PWM_SETTLE_US=={PROFILE['pwm_settle_us']} &&
               stage4::SOFT_START_US=={PROFILE['soft_start_us']} &&
-              stage4::board.ceiling()=={EXPECTED_MV}/1000.f && stage4::LIMIT_MA=={TRIP_MA} &&
-              stage4::WATCHDOG_PERIOD_US==1000 && stage4::TARGET_MA=={TARGET_MA} && stage4::BACKOFF_MA==800 &&
-              stage4::FAST_START_MA=={PROFILE['fast_start_ma']} && stage4::FAST_FULL_MA=={PROFILE['fast_full_ma']} &&
-              stage4::MAX_DECAY_MV_S=={PROFILE['max_decay_mv_s']} &&
-              stage4::ADC_RISE_MIN=={PROFILE['adc_rise_pct'][0]} && stage4::ADC_RISE_MAX=={PROFILE['adc_rise_pct'][1]} &&
-              stage4::SLEW_V_PER_S==.240f && stage4::IDLE_LIMIT_MA==500 &&
-              stage4::MAX_BIAS_MV==1750,
+              stage4::RotorPhase::probeDeg=={PROFILE['probe_deg']} &&
+              stage4::RotorPhase::riseUs=={PROFILE['quadrature_rise_us']} &&
+              stage4::VelocityLoop::kpMvPerRpm=={PROFILE['kp_mv_per_rpm']} &&
+              stage4::VelocityLoop::kiMvPerRpmS=={PROFILE['ki_mv_per_rpm_s']} &&
+              stage4::VelocityLoop::ffEntryUvPerRpm=={PROFILE['ff_entry_uv_per_rpm']} &&
+              stage4::VelocityLoop::ffKneeRpm=={PROFILE['ff_knee_rpm']} &&
+              stage4::VelocityLoop::ffRunUvPerRpm=={PROFILE['ff_run_uv_per_rpm']} &&
+              stage4::VelocityLoop::maxAssistMv=={PROFILE['max_assist_mv']} &&
+              stage4::ALIGNMENT_MV=={PROFILE['alignment_mv']} &&
+              stage4::board.ceiling()=={EXPECTED_MV}/1000.f &&
+              stage4::WATCHDOG_PERIOD_US==1000 &&
+              stage4::VoltageControl::maxRiseMvS=={PROFILE['max_rise_mv_s']} &&
+              stage4::SLEW_V_PER_S==.240f &&
+              stage4::CONTROL_PERIOD_US=={PROFILE['control_period_us']},
               "Recheck the Stage 4A bench profile");
 """
 
 
-def build(config, reference, receipt, *, offline=False):
+def build(config, reference, receipt, *, offline=False, servo=False):
     approved = reference / "src/Stage4.h"
     if sha(approved) != receipt["source"]["Stage4.h"] or sha(reference / "firmware.bin") != receipt["image"]:
         raise ValueError("Reference does not match the approved flash receipt")
-    print(f"Motor-capable Stage 4A (12.30 V, {TARGET_MA} mA Clarke target, {EXPECTED_MV} mV cap, {TRIP_MA} mA trip)", flush=True)
+    env_name = "stage5" if servo else "stage4"
+    print(f"Motor-capable {env_name} (12.30 V, direct voltage PI, {EXPECTED_MV} mV cap, encoder only)", flush=True)
     src = WORK / "src"
     src.mkdir(parents=True, exist_ok=True)
     files = [HERE / "platformio.ini", *(HERE / "src").glob("*.h"), HERE / "src/stage4.cpp"]
@@ -145,6 +159,14 @@ def build(config, reference, receipt, *, offline=False):
     for path, target in zip(files, targets):
         if path.name == "Stage4.h":
             text = stage_header(path.read_text(encoding="utf8"), approved.read_text(encoding="utf8"))
+            if servo:
+                text += f"""
+static_assert(stage5::enabled && RATIO=={SERVO['ratio']} &&
+              stage5::Servo::maxRpm=={SERVO['target_rpm']} &&
+              stage5::Servo::accelRpmS=={SERVO['accel_rpm_s']} &&
+              stage5::Servo::settleMs=={SERVO['settle_ms']} &&
+              stage5::Servo::toleranceMdeg=={SERVO['tolerance_mdeg']}, "Check servo profile");
+"""
             data = text.replace("\n", os.linesep).encode("utf8")
         else:
             data = path.read_bytes()
@@ -154,19 +176,21 @@ def build(config, reference, receipt, *, offline=False):
     cache = BASE / config.get("cache", "stage4a-bench-current/.pio")
     env = dict(os.environ, PLATFORMIO_BUILD_DIR=str(cache / "build"),
                PLATFORMIO_LIBDEPS_DIR=str(cache / "libdeps"))
-    command([platformio(), "run", "-d", WORK, "-e", "stage4", "-j", "8"],
+    command([platformio(), "run", "-d", WORK, "-e", env_name, "-j", "8"],
             WORK / "build.log", timeout=600, env=env)
-    image = cache / "build/stage4/firmware.bin"
+    image = cache / "build" / env_name / "firmware.bin"
     data = image.read_bytes()
-    if not all(marker in data for marker in (b"J65 STAGE 4A | M0 VOLTAGE | CURRENT FEEDBACK", b"Hold to rotate M0",
-                                             b"window_counts", b"current_trace", b"near_trip", b"target_clarke_ma", b"SUSTAINED", b"pwm_lead_us",
-                                             b"/history.jsonl", b"encoder_cruise", b"hold_adc", b"Reset test", b"X-Attempt", b"can_reset", b"isolated_steps", b"first_step39",
+    markers = ((b"J65 STAGE 5 | M0 JOINT SERVO", b"Set home here", b"POSITIONED", b"JOINT_LIMIT")
+               if servo else (b"J65 STAGE 4A | M0 VOLTAGE | VELOCITY PI", b"Start test", b"SUSTAINED"))
+    if not all(marker in data for marker in (*markers,
+                                             b"window_counts", b"max_loop_us", b"alignment_mv", b"pwm_lead_us",
+                                             b"/history.jsonl", b"encoder_zero_velocity_voltage_pi", b"zero_mrad", b"request_mv", b"Reset test", b"X-Attempt", b"can_reset",
                                              b"/firmware", b"cruise_mhz", public_key(signing_key()))):
-        raise ValueError("Unexpected Stage 4A image")
+        raise ValueError(f"Unexpected {env_name} image")
     if offline:
         print(f"Built {sha(image)[:12]} at {image}")
         return
-    archive = BASE / ("stage4a-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ"))
+    archive = BASE / (("stage5-" if servo else "stage4a-") + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ"))
     archive.mkdir()
     shutil.copytree(src, archive / "src")
     for path in [WORK / "platformio.ini", WORK / "build.log", image]:
@@ -175,8 +199,8 @@ def build(config, reference, receipt, *, offline=False):
         raise ValueError("Staged files changed during compilation")
     meta = dict(created=now(), image=sha(image), source=hashes, address="0x10000",
                 reference=reference.name, equipment=receipt["equipment"], port=receipt["port"],
-                target_clarke_ma=TARGET_MA, trip_ma=TRIP_MA, ceiling_uv=EXPECTED_MV*1000,
-                profile=PROFILE, digest=app_digest(data))
+                ceiling_uv=EXPECTED_MV*1000,
+                profile=SERVO if servo else PROFILE, digest=app_digest(data))
     save(archive / "build.json", meta)
     print(f"Built {meta['image'][:12]} in {archive.relative_to(HERE.parent)}", flush=True)
     return archive
@@ -250,43 +274,24 @@ def frame(conn, profile=PROFILE):
     if response.status != 200:
         raise OSError(f"HTTP {response.status}")
     s = json.loads(body)
-    required = dict(stage=4, mode="4A", test="rotation", bus_upper_mv=12300,
-                    ceiling_uv=EXPECTED_MV*1000, trip_ma=TRIP_MA, **profile)
-    if s.get("locked") is not False or any(s.get(k) != v for k, v in required.items()):
+    required = dict(bus_upper_mv=12300,
+                    ceiling_uv=(EXPECTED_MV if "step_rpm" in profile else 360)*1000, **profile)
+    if profile.get("stage") != 5:
+        required.update(stage=4, mode="4A", test="rotation")
+    if s.get("trip_ma") != required.get("trip_ma") or s.get("locked") is not False or any(
+            s.get(k) != v for k, v in required.items()):
         raise ValueError("Unexpected controller or bench settings")
     return s
-
-
-def phase_summary(s):
-    """Fit each signed sensor against the three commanded phase voltages."""
-    samples = [r for r in s.get("sweep_log", []) if len(r) == 9 and
-               r[0] >= s["startup_ms"]*1000 and r[1] > 0]
-    # Require one full observation turn. A short arc cannot separate phases.
-    if len(samples) < 30 or samples[-1][0]-samples[0][0] < 1450000:
-        return ""
-    lines = []
-    for pin, index in ((39, 6), (36, 7)):
-        y = [r[index] for r in samples]
-        power = sum(v*v for v in y)
-        if not power:
-            lines.append(f"GPIO{pin} has no signed response")
-            continue
-        fits = []
-        for i, name in enumerate("ABC"):
-            x = [r[1]*math.cos(r[8]/1000-i*math.tau/3) for r in samples]
-            scale = sum(a*b for a,b in zip(x,y)) / sum(a*a for a in x)
-            error = math.sqrt(sum((a*scale-b)**2 for a,b in zip(x,y))/power)
-            fits.append((error, ("+" if scale>=0 else "-")+name))
-        error, phase = min(fits)
-        lines.append(f"GPIO{pin} closest to {phase} ({error:.0%} relative RMS error)")
-    return "Signed phase fit, commanded angle: " + ", ".join(lines)
 
 
 def capture(archive, seconds, *, idle=False, follow=False):
     hosts = addresses(archive)
     receipt = archive / "receipt.json"
-    profile = load(receipt).get("profile", {"duration_ms": 4500}) if receipt.exists() else PROFILE
-    if "target_clarke_ma" not in profile:
+    installed = load(receipt) if receipt.exists() else {}
+    profile = installed.get("profile", {"duration_ms": 4500}) if installed else load(archive / "build.json").get("profile", PROFILE)
+    if "trip_ma" in installed:  # Older images stored this setting outside the profile.
+        profile = dict(profile, trip_ma=installed["trip_ma"])
+    if "target_clarke_ma" not in profile and "kp_mv_per_rpm" not in profile:
         profile = dict(profile, target_sum_ma=600)  # pre-Clarke receipt
     deadline = time.monotonic() + seconds
     current = None
@@ -316,7 +321,7 @@ def capture(archive, seconds, *, idle=False, follow=False):
             if idle:
                 save(archive / "lan-idle.json", s)
                 if (s["state"] != "WAIT_ENCODER" or s["elapsed_us"] or s["peak_command_uv"]
-                        or s["command_uv"] or s["feedback_ma"] or s["can_reset"] or s["attempt"]!=1
+                        or s["command_uv"] or s["can_reset"] or s["attempt"]!=1
                         or s["window_counts"] != [0] * 6):
                     raise ValueError("LAN idle check failed")
                 if receipt.exists():
@@ -342,11 +347,12 @@ def capture(archive, seconds, *, idle=False, follow=False):
                 with path.open("a", encoding="utf8") as log:
                     print(json.dumps(dict(s, utc=now()), separators=(",", ":")), file=log)
                 if previous != state:
-                    print(f"{state}  field={s['field']}  travel={s['travel']*360/4096:.2f}°"
-                          f"  peak={s['peak_sum_ma']} mA", flush=True)
+                    print(f"{state}  field={s['field']}  travel={s['travel']*360/4096:.2f}°", flush=True)
                 previous = state
-                if state not in LIVE or s.get("can_reset"):
-                    print(f"{s['elapsed_us']/1000:g} ms  windows={s['window_counts']}"
+                if (state not in LIVE and state not in ("BIAS", "NOISY", "CHECK_BIAS")) or s.get("can_reset"):
+                    result = (f"target {s['excursion_deg']}°, outbound {s['reached_mdeg']/1000 if s['reached_us'] else 'unreached'}, "
+                              f"last estimate {s['position_mdeg']/1000}°" if s["stage"]==5 else f"windows={s['window_counts']}")
+                    print(f"{s['elapsed_us']/1000:g} ms  {result}"
                           f"  {s['stop_reason'] or s['fault_stage']}\n{path}")
                     if "lease_ms" in s:
                         print(f"Heartbeat timeout {s['lease_ms']} ms, max sender/arrival gap "
@@ -354,46 +360,29 @@ def capture(archive, seconds, *, idle=False, follow=False):
                               f"max lag {s['beat_lag_us']/1000:.1f} ms, "
                               f"max echo send {s['max_echo_us']/1000:.1f} ms, "
                               f"{s['skipped_echoes']} redundant echoes skipped")
-                    if "phase_direction" in s:
-                        print(f"Hold deviations {s['bias_excursions']}, encoder direction {s['phase_direction']}, "
-                              f"tracking error {s['phase_error_mrad']} mrad")
-                    if h := s.get("hold_adc"):
-                        if "parked_mv" in h:
-                            print(f"Parked GPIO39/36 {h['parked_mv']} mV, neutral pairs {h['neutral_pairs']}")
-                        print(f"Last hold pair at {h['us']} us, GPIO39/36 {h['mv']} mV, "
-                              f"offsets {h['delta_mv']} mV, request ticks {h['ticks']}")
+                    if "request_mv" in s:
+                        print(f"Direction {s['phase_direction']}, PI request {s['request_mv']} mV, lead {s['lead_mrad']} mrad")
+                    if "peak_assist_mv" in s:
+                        print(f"Peak startup assist {s['peak_assist_mv']} mV, final feedforward {s['feedforward_mv']} mV")
+                    times = s.get("high_speed_us", {})
+                    if times.get("total"):
+                        print("Above 50 rpm target · " + ", ".join(
+                            f"{key} {times[key]/times['total']:.1%}"
+                            for key in ("ceiling", "foldback", "recovery") if key in times))
                     if s.get("pwm_lead_us"):
-                        print(f"Neutral PWM for {s['pwm_lead_us']} us, enable tick {s['enable_tick']}, "
-                              f"first pair at {s['first_pair_us']} us, GPIO39/36 {s['first_delta_mv']} mV")
+                        print(f"Neutral PWM for {s['pwm_lead_us']} us, enable tick {s['enable_tick']}")
+                    if "max_loop_us" in s:
+                        print(f"Longest control gap {s['max_loop_us']} us")
                     if s.get("windows_done") and "window_ms" in s:
                         rpm = [round(n*60000/(4096*s["window_ms"]),2)
                                for n in s["window_counts"][:s["windows_done"]]]
+                        if "step_rpm" in s:
+                            print("Plateau targets (rpm):", [s["step_rpm"]*(i+1) for i in range(len(rpm))])
                         print(f"Motor rpm per {s['window_ms']} ms: {rpm}")
-                    summary = phase_summary(s)
-                    if summary:
-                        print(summary)
-                    if s.get("adc_pairs"):
-                        if "adc_at_max_us" in s:
-                            adc, after = s["adc_at_max_us"], s["after_adc_us"]
-                            before = s["max_pair_us"] - adc - after
-                            print(f"Longest pair gap {s['max_pair_us']} us: before ADC {before}, ADC {adc}, after ADC {after}")
-                        a1,a2,b1,b2 = s["isolated_steps"]
-                        print(f"{s['adc_pairs']} pairs, isolated steps first/second: "
-                              f"GPIO39 {a1}/{a2}, GPIO36 {b1}/{b2}")
-                        if "sum_skew_us" in s:
-                            print(f"Request separation mean/max {s['sum_skew_us']/s['adc_pairs']:.1f}/"
-                                  f"{s['max_skew_us']} us")
-                            if s['adc_pairs']>2:
-                                scale = 1000/(s['adc_pairs']-2)
-                                print(f"Isolated steps per 1000 interior pairs: "
-                                      f"GPIO39 {(a1+a2)*scale:.2f}, GPIO36 {(b1+b2)*scale:.2f}")
-                        if s.get("near_trip"):
-                            rows = s["near_trip"]
-                            raw = [2*(abs(row[1])+abs(row[2])) for row in rows]
-                            print(f"Near-trip raw sum (mA), trigger index {s['trigger_index']}: {raw}")
-                        t = s["current_trace"][-1]
-                        print(f"Last pair: GPIO{39 if t[5]>0 else 36} first, "
-                              f"{abs(t[5])} us apart, ADC durations {t[10]}/{t[11]} us")
+                    if "probe_counts" in s:
+                        print(f"Alignment counts {s['probe_counts']}, electrical zero {s['zero_mrad']} mrad")
+                    if "alignment_span_counts" in s:
+                        print(f"Alignment window spans {s['alignment_span_counts']} counts")
                     if not follow:
                         return
                     complete=True
@@ -463,32 +452,52 @@ def wireless(archive, previous):
     finally:
         conn.close()
     print("Image accepted. Checking reboot, active slot and idle telemetry.", flush=True)
+    verify_ota(archive, previous)
+
+
+def verify_ota(archive, previous):
+    """Resume verification after a delayed reboot. No signing, POST or motion."""
+    meta = load(archive / "build.json")
+    old = load(previous / "receipt.json")
+    data = (archive / "firmware.bin").read_bytes()
+    host = addresses(archive)[0]
+    if ((archive / "receipt.json").exists() or meta["previous"] != previous.name
+            or host not in addresses(previous)
+            or {int(meta["address"],16), int(old["address"],16)} != {0x10000,0x150000}
+            or hashlib.sha256(data).hexdigest().upper()!=meta["image"]
+            or app_digest(data)!=meta["digest"]):
+        raise ValueError("Expected the pending image, previous receipt and opposite slot")
     deadline=time.monotonic()+35
     while time.monotonic()<deadline:
         time.sleep(1)
         conn = http.client.HTTPConnection(host, timeout=2)
         try:
-            s = frame(conn)
-            if s["state"] in ("CHECKING","WAIT_FRESH","BIAS","NOISY"):
+            s = frame(conn, meta["profile"])
+            if s["state"] in ("CHECKING","WAIT_FRESH","RECHECKING"):
                 continue
             live = ota_info(conn)
         except (OSError, http.client.HTTPException):
             continue
         finally:
             conn.close()
-        if live["address"]!=info["next"] or live["digest"]!=meta["digest"]:
+        if (live["address"]!=int(meta["address"],16) or live["digest"]!=meta["digest"]
+                or s["app_digest"]!=meta["digest"]):
             raise ValueError("New application or slot not confirmed. Inspect before retrying")
         save(archive / "lan-idle.json", s)
         if (s["state"] not in ("WAIT_ENCODER","READY") or s["inhibited"] is not True or
                 s["attempt"]!=1 or s["can_reset"] or s["elapsed_us"] or s["command_uv"] or
-                s["peak_command_uv"] or s["feedback_ma"] or s["window_counts"]!=[0]*6):
+                s["peak_command_uv"] or s["request_mv"] or s["feedforward_mv"] or
+                s["assist_mv"] or s["peak_assist_mv"] or s["window_counts"]!=[0]*6):
             raise ValueError("New image booted but M0 idle not confirmed")
+        if s["stage"]==5 and (s["homed"] is not False or s["excursion_deg"] or s["goal_deg"] or
+                              s["position_mdeg"] or s["reached_us"] or s["reference_mrpm"]):
+            raise ValueError("Stage 5 did not start unhomed and idle")
         save(archive / "receipt.json", dict(meta, flashed=now(), scope="OTA and idle",
              verification="ESP-IDF running app digest, changed slot and inhibited idle"))
         save(BASE / "latest.json", {"archive": archive.name})
         print(f"Verified OTA {meta['image'][:12]} · {s['state']} · M0 inhibited, command 0")
         return
-    raise TimeoutError("OTA sent once. Reboot not verified. Inspect before retrying")
+    raise TimeoutError(f"Reboot unverified. Once idle run uv run Controller/bench.py verify-ota {archive.name}")
 
 
 def import_results(lines):
@@ -500,9 +509,9 @@ def import_results(lines):
         boot, attempt, digest = s["boot"], s["attempt"], s["app_digest"]
         if (not re.fullmatch("[a-f0-9]{16}", boot) or not re.fullmatch("[a-f0-9]{64}", digest)
                 or type(attempt) is not int or not 0 < attempt < 2**32
-                or s["stage"] != 4 or s["mode"] != "4A" or s["archived"] is not True
+                or (s["stage"],s["mode"]) not in ((4,"4A"),(5,"5")) or s["archived"] is not True
                 or s["inhibited"] is not True or s["command_uv"] != 0):
-            raise ValueError("Invalid Stage 4A history record")
+            raise ValueError("Invalid bench history record")
         path = folder / f"jog-{boot}-{attempt:010}.jsonl"
         total += 1
         if path.exists():
@@ -531,29 +540,39 @@ def history(archive):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["run", "build", "flash", "watch", "ota", "history"],
+    parser.add_argument("action", choices=["run", "build", "flash", "watch", "ota", "history", "verify-ota"],
                         help="run = USB flash + idle + watch. flash (USB) and ota (Wi-Fi) stop after idle.")
+    parser.add_argument("archive", nargs="?", help="Pending OTA archive name for verify-ota only")
+    parser.add_argument("--stage5", action="store_true", help="Build the manual-home joint position bench target")
     parser.add_argument("--seconds", type=int, default=240, help="watch timeout")
     parser.add_argument("--once", action="store_true", help="stop watching after the first result")
     args = parser.parse_args()
+    if args.action=="verify-ota":
+        if not re.fullmatch(r"stage(?:4a|5)-[0-9]{8}T[0-9]{12}Z",args.archive or ""):
+            parser.error("Supply the pending OTA archive name printed during the build")
+    elif args.archive:
+        parser.error("An archive name is only accepted by verify-ota")
     if not (BASE / "bench.json").exists():
         parser.error("No local bench profile. See Controller/README.md before commissioning.")
     config = load(BASE / "bench.json")
     reference = BASE / config["reference"]
     receipt = load(reference / "receipt.json")
-    if args.action in ("watch","ota","history"):
+    if args.action in ("watch","ota","history","verify-ota"):
         if (BASE / "pending-usb.json").exists():
             raise ValueError("USB write unverified. Inspect pending-usb.json and recover over USB first")
         latest = BASE / "latest.json"
         archive = BASE / load(latest)["archive"] if latest.exists() else reference
         if not (archive / "receipt.json").exists():
             raise ValueError("No verified receipt for last upload")
+        if args.action=="verify-ota":
+            verify_ota(BASE / args.archive, archive)
+            return
         if args.action=="history":
             history(archive)
             return
         if args.action=="ota":
             signing_key()  # Never generate a replacement key for an OTA update.
-            wireless(build(config, reference, receipt), archive)
+            wireless(build(config, reference, receipt, servo=args.stage5), archive)
             return
     else:
         if args.action != "build":
@@ -563,7 +582,7 @@ def main():
             if not any(p.device == receipt["port"] and (p.vid, p.pid) == (0x1a86, 0x7523)
                        for p in comports()):
                 raise ValueError(f"Expected CH340 missing on {receipt['port']}")
-        archive = build(config, reference, receipt, offline=args.action == "build")
+        archive = build(config, reference, receipt, offline=args.action == "build", servo=args.stage5)
         if args.action == "build":
             return
         upload(archive, reference)

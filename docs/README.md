@@ -4,10 +4,11 @@
 | --- | --- |
 | Print the Rev M parts | [Print instructions](../Print/README.md) · [Build status](../Print/STATUS.md) |
 | Assemble both drives and the arm | [ARC-07 illustrated guide](https://github.com/RyanHailey21/J65-Graphite/releases/download/arc-07-guide-v2/guide.pdf) · [Guide sources](assembly/README.md) |
-| Wire the ESP32 and AS5600 | [Stage 1 wiring card](wiring/stage1.pdf) · [USB test](../Controller/README.md) · [Wiring sources](wiring/README.md) |
-| Prepare the MKS and 5010 | [42 · Install the ESP32](wiring/mks-install.pdf) · [43 · Wire encoder 0 and M0](wiring/stage2.pdf) · [Wi-Fi diagnostics](../Controller/README.md#stage-2--mks-dual-foc-v32-plus) |
-| Check the current loop with motors unplugged | [Stage 3 · Locked current-loop test](../Controller/README.md#stage-3--locked-current-loop-test) |
-| Prepare the first unloaded motor jog | [Stage 4A · Voltage mode](../Controller/README.md#stage-4a--unloaded-voltage-jog) |
+| Wire the ESP32 and AS5600 | [Stage 1 wiring card](wiring/stage1.pdf) · [USB test](../Controller/Commissioning.md) · [Wiring sources](wiring/README.md) |
+| Prepare the MKS and 5010 | [42 · Install the ESP32](wiring/mks-install.pdf) · [43 · Wire encoder 0 and M0](wiring/stage2.pdf) · [Wi-Fi diagnostics](../Controller/Commissioning.md#stage-2--mks-dual-foc-v32-plus) |
+| Check the current loop with motors unplugged | [Stage 3 · Locked current-loop test](../Controller/Commissioning.md#stage-3--locked-current-loop-test) |
+| Prepare the first unloaded motor jog | [Stage 4A · Voltage mode](../Controller/README.md#stage-4a--unloaded-rotation-test) |
+| Test unloaded joint positioning | [Stage 5 · Manual home and return](../Controller/README.md#stage-5--joint-positioning) |
 | Inspect an interface | [Arm](figures/Assembly.png) · [Shoulders](figures/Shoulders.png) · [Cover key](figures/Cover-key.png) · [Sockets](figures/Sockets.png) · [Rollers](figures/Rollers.png) |
 | Revise the design | [Parts library](../Library/README.md) · [Materials](materials.md) · [Revision procedure](#changing-the-design) |
 | Maintain the project | [Build storage](#build-storage) · [Cloud reviews](cloud-maintenance.md) · [Report style](j65.sty) |

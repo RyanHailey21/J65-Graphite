@@ -31,6 +31,7 @@ def affected_tests(paths):
         "Controller/bench.py": "bench",
         "Controller/platformio.ini": "controller bench",
         "tests/homing.cpp": "controller",
+        "tests/position.cpp": "controller",
         "tests/stage4_dashboard.py": "bench",
     }
     selected = set()
@@ -43,7 +44,8 @@ def affected_tests(paths):
             selected.add("tests."+Path(path).stem)
         elif path.startswith("docs/assembly/"):
             selected.add("tests.test_build_guide")
-        elif (path in ("README.md", "Controller/README.md", "Controller/Bench-log.md", "Print/README.md", "Library/README.md")
+        elif (path in ("README.md", "Print/README.md", "Library/README.md")
+              or re.fullmatch(r"Controller/[^/]+\.md", path)
               or path.startswith("docs/wiring/") and path.endswith((".md", ".png", ".tex", ".pdf", ".yaml"))):
             continue
         else:

@@ -1,8 +1,8 @@
 # Rev Q · Encoder fit prototype
 
-[Stage 1 wiring card](stage1.pdf) · [USB test](../../Controller/README.md) · [Native P03](../../Library/J65-RevO-P03-encoder-mount.sc)
+[Stage 1 wiring card](stage1.pdf) · [USB test](../../Controller/Commissioning.md) · [Native P03](../../Library/J65-RevO-P03-encoder-mount.sc)
 
-[Install the ESP32](mks-install.pdf) · [Stage 2 wiring card](stage2.pdf) · [MKS and motor checks](../../Controller/README.md#stage-2--mks-dual-foc-v32-plus)
+[Install the ESP32](mks-install.pdf) · [Stage 2 wiring card](stage2.pdf) · [MKS and motor checks](../../Controller/Commissioning.md#stage-2--mks-dual-foc-v32-plus)
 
 **Stage 1 uses one ESP32 and one V371 on USB.** Leave the MKS, motor,
 battery and motor supply disconnected. Keep the same headers for installation.

@@ -22,6 +22,7 @@ class JointReference {
 public:
   bool homed() const { return valid; }
   void clear() { valid=false; travel=0; seen=false; }
+  int32_t motorCounts() const { return travel; }
   float jointRadians() const { return valid ? -travel*(TWOPI_F/(4096.f*RATIO)) : NAN; }
 
   bool sample(uint16_t raw, uint32_t now) {

@@ -205,26 +205,22 @@ static void testStage4() {
   using namespace stage4;
   static_assert(!authorized && !POWER_STAGE && !METER_VERIFIED, "Locked firmware only");
   constexpr Bench fixture{true,true,12100,true};
-  static_assert(fixture.ceiling()==.360f && fixture.busVolts()==12.1f, "Voltage profile");
-  static_assert(TARGET_MA==470 && LIMIT_MA==1200 && BACKOFF_MA==800, "Clarke feedback and raw sum trip");
+  static_assert(fixture.ceiling()==.760f && fixture.baseMv==360 && fixture.busVolts()==12.1f, "Voltage profile");
+  static_assert(ALIGNMENT_MV==175 && VelocityLoop::kpMvPerRpm==1 && VelocityLoop::kiMvPerRpmS==10, "Voltage profile");
   static_assert(!Bench{true,true,0,true}.valid() && !Bench{true,true,12600,true}.valid(),
                 "Unverified or excessive bus");
-  static_assert(!Bench{true,true,12000,false}.valid() && SENSE_MV_PER_AMP==500 && IDLE_LIMIT_MA==500,
-                "Verified inline sensing required");
+  static_assert(CONTROL_PERIOD_US==500 && WATCHDOG_PERIOD_US==1000 && LOOP_US==1000,
+                "Control pacing and independent watchdog");
   static_assert(!Bench{false,true,12000,true}.valid() && !Bench{true,false,12000,true}.valid(),
                 "Driver and mechanical checks required");
   static_assert(fixture.valid() && !board.valid(), "Synthetic setup only");
-  static_assert(sampleWindow(2400,false,3200) && !sampleWindow(2720,false,3200),"PWM window");
-  for (int tick : {2687,2879,2823,2795,2637}) assert(!sampleWindow(tick,false,3200));
   {
     PwmStartup pwm;
     const uint32_t t=0xfffffff0u; // cross timer wrap during hold
     assert(!pwm.ready(t,3200,1600,1600,1600,false));
     pwm.record(t);
-    assert(!pwm.sampledAfterSettle(t+500,t-1));
-    assert(!pwm.sampledAfterSettle(t+500,t+79));
-    assert(pwm.sampledAfterSettle(t+500,t+80));
-    assert(!pwm.sampledAfterSettle(t+500,t+501));
+    assert(!pwm.settled(t+79));
+    assert(pwm.settled(t+80));
     assert(!pwm.ready(t+79,3200,1600,1600,1600,false));
     assert(pwm.ready(t+80,3200,1600,1600,1600,false));
     assert(pwm.ready(t+400000,3200,1600,1600,1600,false));
@@ -237,14 +233,7 @@ static void testStage4() {
     for (unsigned i=0;i<=3201;++i)
       assert(PwmStartup::lowWindow(i,3200)==(i>=2400 && i<=3200));
   }
-  static_assert(!sampleWindow(640,true,3200) && !sampleWindow(640,false,3200),"Reject valley");
-  for (unsigned count=0;count<=3200;++count) {
-    assert(!sampleWindow(count,true,3200));
-    assert(sampleWindow(count,false,3200)==(2240<=count && count<=2432));
-  }
-  static_assert(!sampleWindow(1600,false,3200) && !sampleWindow(2550,true,3200) &&
-                !sampleWindow(3000,false,3200) && !sampleWindow(0,false,0),"Reject switching edges");
-  const Sample still{true,4090,1650,1650,{}};
+  const Sample still{true,4090};
   Heartbeat beat;
   char staleBeat[]="H0@1", newBeat[]="H0@2", missingTag[]="H0";
   assert(!Heartbeat::stripAttempt(staleBeat,2) && !Heartbeat::stripAttempt(missingTag,2));
@@ -252,20 +241,24 @@ static void testStage4() {
   for(const char *bad : {"","H","H1","H-1","H1x","H2001","ARM"})
     assert(!beat.accept(bad,0));
   const uint32_t origin=0xffffd000u;
-  // Reproduce 446 us transfer and 7.35 ms idle on the old Wi-Fi core.
-  // Even 1 ms current intervals should request a new read by the second
-  // update. Never queue another read while waiting for the first.
+  // A completed 446 us read becomes available at the next control tick.
+  // Schedule every third tick even when I2C starts a few us after notification.
   for (uint32_t startTime : {origin,0xfffffe00u}) {
-    assert(!requestAngle(startTime+1499,startTime,startTime));
-    assert(requestAngle(startTime+1500,startTime,startTime));
-    assert(!requestAngle(startTime+8366,startTime+7796,startTime));
+    AngleSchedule schedule;
     uint32_t started=startTime, published=startTime;
-    for (unsigned us=500; us<=END_US; us+=500) {
+    for (unsigned us=0;us<END_US;us+=CONTROL_PERIOD_US) {
       const uint32_t now=startTime+us;
       if (now-started>=446) published=started;
       assert(now-published<=SAMPLE_US);
-      if (requestAngle(now,started,published)) started=now;
+      const bool due=schedule.due(started,published);
+      assert(due==(us%ANGLE_PERIOD_US==0));
+      if (due) started=now+13;
     }
+    // Do not queue work while the previous transfer is outstanding.
+    assert(!schedule.due(42,21));
+    assert(!schedule.due(42,21));
+    assert(schedule.due(42,42));
+    assert(!schedule.due(42,42));
   }
   assert(beat.accept("H0",origin));
   assert(beat.accept("H35",origin+95000) && beat.leaseUs==origin+35000);
@@ -286,12 +279,12 @@ static void testStage4() {
     assert(!strcmp(locked.status,"LOCKED"));
   }
   // Replay the 25.796 ms startup sample and a disconnected encoder. Neither
-  // may arm on recovery or retain any part of the old bias window.
+  // may arm on recovery or retain any part of the old stationary window.
   for (bool missing : {false,true}) {
     Jog startup(fixture,true);
     uint32_t t=0xffff0000u;
     for(int i=0;i<199;++i) startup.tick(t+=10000,still,Action::none,0);
-    const Sample bad=missing ? Sample{false,0,142,142,{}} : still;
+    const Sample bad=missing ? Sample{false,0} : still;
     for(int i=0;i<10;++i) {
       t+=10000;
       startup.tick(t,bad,Action::hold,t,0,0,25796);
@@ -318,41 +311,21 @@ static void testStage4() {
     assert(startup.state==State::ended);
     assert(!strcmp(startup.status,missing ? "ENCODER" : "ENCODER_AGE"));
   }
-  Jog bias(fixture,true), noisy(fixture,true);
-  step(bias,{true,4090,1300,1650,{}},Action::none,10000);
-  assert(!strcmp(bias.status,"BIAS"));
-  step(noisy,still,Action::none,10000);
-  step(noisy,{true,4090,1650,1751,{}},Action::none,10000);
-  assert(!strcmp(noisy.status,"BIAS"));
-  step(noisy,still,Action::none,10000);
-  step(noisy,{true,4090,1650,1701,{}},Action::none,10000);
-  assert(!strcmp(noisy.status,"NOISY"));
-  for(int i=0;i<=200;++i) step(noisy,still,Action::none,10000);
-  assert(noisy.state==State::ready);
   Jog ready(fixture,true);
   for (int i=0;i<=200;++i) step(ready,still,Action::none,10000);
   assert(ready.state == State::ready);
   Jog stalled=ready;
   stalled.tick(now+41000,still,Action::none,0);
-  assert(!strcmp(stalled.status,"CHECK_BIAS"));
+  assert(!strcmp(stalled.status,"RECHECKING"));
   for (unsigned i=1;i<=201;++i)
-    stalled.tick(now+41000+i*10000,{true,4090,1670,1650,{}},Action::none,0);
+    stalled.tick(now+41000+i*10000,{true,4090},Action::none,0);
   assert(stalled.state==State::ready && !strcmp(stalled.status,"READY"));
-  stalled.tick(now+2061000,{true,4090,1705,1650,{}},Action::none,0);
-  assert(!strcmp(stalled.status,"CHECK_BIAS")); // reference still 1650
-  Jog idle=ready;
-  for(int i=0;i<230;++i) step(idle,{true,4090,1720,1650,{}},Action::hold,10000);
-  assert(!strcmp(idle.status,"CHECK_BIAS") && !idle.active());
-  for(int i=0;i<200;++i) step(idle,still,Action::hold,10000);
-  assert(!strcmp(idle.status,"READY") && !idle.active() && idle.peak39==0);
-  now-=4300000;
-  Jog idleTrip=ready;
-  idleTrip.tick(now+1000,{true,4090,1780,1650,{}},Action::hold,now+1000);
-  assert(!strcmp(idleTrip.status,"CHECK_BIAS") && !idleTrip.active());
-  idleTrip.tick(now+2000,{true,4090,1900,1650,{}},Action::hold,now+2000);
-  assert(!strcmp(idleTrip.status,"CURRENT_LIMIT") && idleTrip.state==State::ended);
+  stalled.tick(now+2102000,still,Action::none,0);
+  assert(!strcmp(stalled.status,"RECHECKING"));
+  stalled.tick(now+2103000,{true,15},Action::none,0);
+  assert(!strcmp(stalled.status,"NOT_STILL"));
   Jog bumped = ready;
-  bumped.tick(now+1000,{true,15,1790,1650,{}},Action::hold,now+1000);
+  bumped.tick(now+1000,{true,15},Action::hold,now+1000);
   assert(!strcmp(bumped.status,"NOT_STILL"));
   // Waiting past the former five-second arm window consumes no attempt.
   for (int i=0;i<600;++i) step(ready,still,Action::none,10000);
@@ -369,14 +342,6 @@ static void testStage4() {
   slow.checkSample(PREP_US+1);
   assert(!strcmp(slow.status,"PREP_SAMPLE"));
   // Delays with the driver off are tolerable, but cannot start the jog.
-  auto neutralPair=[&](uint32_t t) {
-    Sample s=still;
-    s.adc.skew=-120;
-    s.adc.requested39=t-100;
-    s.adc.a.phase=2323;
-    s.adc.b.phase=2263;
-    return s;
-  };
   for (unsigned i=1;i<=101;++i) {
     uint32_t t=now+10000*i;
     timeout.tick(t,still,Action::hold,t,0,(i-1)*10);
@@ -384,9 +349,9 @@ static void testStage4() {
       assert(timeout.state==State::holding && !timeout.volts);
       Jog fresh=timeout;
       fresh.tick(t+1000,still,Action::none,t+1000);
-      assert(fresh.state==State::holding && fresh.trace.startup.requested);
-      fresh.trace.startup.record(t+1050);
-      fresh.tick(t+2000,neutralPair(t+2000),Action::none,0);
+      assert(fresh.state==State::holding && fresh.startup.requested);
+      fresh.startup.record(t+1050);
+      fresh.tick(t+2000,still,Action::none,0);
       assert(fresh.state==State::running);
     }
   }
@@ -402,16 +367,16 @@ static void testStage4() {
   const uint32_t at=now+401000;
   Jog recovered=waiting;
   recovered.tick(at+1000,still,Action::none,0,0,0,SAMPLE_US);
-  assert(recovered.state==State::holding && recovered.trace.startup.requested);
-  recovered.trace.startup.record(at+1050);
-  recovered.tick(at+2000,neutralPair(at+2000),Action::none,0);
+  assert(recovered.state==State::holding && recovered.startup.requested);
+  recovered.startup.record(at+1050);
+  recovered.tick(at+2000,still,Action::none,0);
   assert(recovered.state==State::running && recovered.elapsed==0);
   Jog released=waiting;
   released.tick(at+1000,still,Action::stop,at+1000,0,0,8415);
   released.tick(at+2000,still,Action::hold,at+2000,0,402,1000);
   assert(!strcmp(released.status,"STOPPED") && !released.volts);
   Jog invalid=waiting;
-  invalid.tick(at+1000,{false,0,1650,1650,{}},Action::none,0,0,0,8415);
+  invalid.tick(at+1000,{false,0},Action::none,0,0,0,8415);
   assert(!strcmp(invalid.status,"ENCODER") && !invalid.volts);
   Jog disconnected=waiting;
   for (unsigned i=1;i<=600;++i) {
@@ -434,286 +399,86 @@ static void testStage4() {
     buffered.tick(now+i*1000,still,Action::none,0);
   assert(!strcmp(buffered.status,"LINK_LOST") && !buffered.volts);
   Jog pressed=ready;
-  assert(!pressed.syncAdcToPwm());
   pressed.tick(now+1000,still,Action::hold,now+1000);
-  assert(!pressed.syncAdcToPwm());
-  assert(!pressed.trace.startup.requested);
-  Sample disturbed=still;
-  disturbed.mv39=1700;
-  disturbed.mv36=1600;
-  disturbed.adc.a.phase=2400;
-  disturbed.adc.b.phase=2500;
-  pressed.tick(now+2000,disturbed,Action::none,0);
-  assert(pressed.state==State::holding && !pressed.volts);
-  Jog holdTrip=pressed;
-  disturbed.mv39=1850;
-  holdTrip.tick(now+3000,disturbed,Action::none,0);
-  assert(!strcmp(holdTrip.status,"CURRENT_LIMIT") && holdTrip.trace.hold.delta39==200);
-  disturbed.mv39=1701;
-  pressed.tick(now+3000,disturbed,Action::hold,now+3000);
-  assert(pressed.trace.biasExcursions==1 && pressed.state==State::holding);
-  pressed.tick(now+4000,still,Action::none,0);
-  const auto &h=pressed.trace.firstBias;
-  assert(!pressed.syncAdcToPwm() && !pressed.trace.pairs && !pressed.volts);
-  assert(h.us==2000 && h.mv39==1701 && h.mv36==1600 && h.delta39==51 && h.delta36==-50);
-  assert(h.phase39==2400 && h.phase36==2500);
+  assert(!pressed.startup.requested);
   pressed.tick(now+5000,still,Action::stop,0);
   assert(!strcmp(pressed.status,"STOPPED"));
-  assert(pressed.reset(fixture,true,true) && !pressed.trace.hold.us && !pressed.syncAdcToPwm());
+  assert(pressed.reset(fixture,true,true) && !pressed.startup.requested);
   for (int i=0;i<=400;++i) {
     now+=1000;
-    ready.tick(now,{true,4090,1690,1630,{}},i%40 ? Action::none : Action::hold,now,0,i);
-    assert(ready.state==State::holding && !ready.syncAdcToPwm());
-    assert(ready.trace.startup.requested==(i==400));
+    ready.tick(now,{true,4090},i%40 ? Action::none : Action::hold,now,0,i);
+    assert(ready.state==State::holding);
+    assert(ready.startup.requested==(i==400));
   }
-  assert(ready.trace.parked.us==400000 && ready.trace.parked.mv39==1690);
-  ready.trace.startup.record(now+50);
-  assert(ready.syncAdcToPwm());
-  // 0FB1B84EB8AC attempts 2 and 3. A real shift under neutral must still
-  // inhibit M0 even if the full parked hold was clean.
-  for (int drop:{65,70,78}) {
-    Jog failed=ready;
-    auto s=neutralPair(now+1000);
-    s.mv39-=drop;
-    s.mv36+=drop==65 ? 8 : drop==70 ? 2 : 1;
-    failed.tick(now+1000,s,Action::none,0);
-    assert(failed.state==State::holding && !failed.volts && !failed.trace.pairs);
-    assert(failed.trace.neutralPairs==1 && failed.trace.hold.delta39==-drop);
-    assert(failed.trace.parked.mv39==1690 && failed.trace.parked.mv36==1630);
-    Jog transient=failed;
-    for(unsigned i=2;i<=6;++i) {
-      transient.tick(now+i*1000,neutralPair(now+i*1000),Action::none,0);
-      assert(transient.state==(i<6 ? State::holding : State::running));
-    }
-    assert(!transient.volts && transient.trace.firstBias.delta39==-drop);
-    Jog lost=failed;
-    for(unsigned i=2;i<=250;++i) lost.tick(now+i*1000,s,Action::none,0);
-    assert(!strcmp(lost.status,"LINK_LOST") && !lost.volts);
-    for(unsigned i=2;i<=600;++i)
-      failed.tick(now+i*1000,s,i%25?Action::none:Action::hold,now+i*1000,0,400+i);
-    assert(!strcmp(failed.status,"BIAS") && !failed.volts && !failed.trace.pairs);
-    assert(failed.reset(fixture,true,true) && !failed.trace.startup.requested &&
-           !failed.trace.neutralPairs && !failed.trace.parked.us);
-  }
+  ready.startup.record(now+50);
   Jog early=ready;
-  early.tick(now+349,neutralPair(now+349),Action::none,0); // GPIO36 at +79 us
+  early.tick(now+129,still,Action::none,0); // preload at +50 us
   assert(early.state==State::holding && !early.volts);
-  early.tick(now+1000,neutralPair(now+1000),Action::stop,0);
+  early.tick(now+1000,still,Action::stop,0);
   assert(!strcmp(early.status,"STOPPED") && !early.volts);
   now+=1000;
-  ready.tick(now,neutralPair(now),Action::hold,now,0,401);
-  assert(ready.trace.neutralPairs==1 && ready.trace.hold.mv39==1650);
-  assert(ready.state == State::running && ready.syncAdcToPwm());
-  assert(ready.peak39==0 && ready.peak36==0);
+  ready.tick(now,still,Action::hold,now,0,401);
+  assert(ready.state == State::running && ready.startup.settled(now));
   assert(!ready.reset(fixture,true,true) && ready.state==State::running);
   Jog broken(fixture,true);
   broken.end("DRIVER");
   assert(!broken.reset(fixture,true,true));
-  // Synthetic current response, not a motor model. Exercise saturation,
-  // recovery without windup and regulation across a change of gain.
-  assert(!clarkeMa(0,0));
-  for (unsigned deg=0;deg<360;++deg) {
-    const float angle=deg*TWOPI_F/360;
-    const int a=lroundf(235*cosf(angle)), b=lroundf(235*cosf(angle-TWOPI_F/3));
-    assert(abs(clarkeMa(a,b)-TARGET_MA)<3);
-    assert(clarkeMa(a,b)==clarkeMa(-a,-b) && clarkeMa(a,b)==clarkeMa(b,a));
-  }
-  // Replay the recorded signed deviations, using synthetic 400 us spacing.
-  Jog recorded=ready;
-  const int samples[][2]={{194,-255},{194,-261},{170,-243},{199,-243},
-                           {219,-234},{204,-263},{226,-252},{325,-326}};
-  unsigned when=now;
-  for(auto &p:samples) recorded.monitor(when+=400,1650+p[0],1650+p[1]);
-  assert(recorded.state==State::ended && !strcmp(recorded.status,"CURRENT_LIMIT"));
-  assert(recorded.peakSumMa==1302 && recorded.volts==0 && clarkeMa(325,-326)==752);
-  assert(recorded.trace.oldest(7).a==325 && !recorded.trace.eventCount);
-  // Recorded 50 rpm tail, jog-1798475233891. Replay the signed pairs at
-  // their measured intervals. Fixed inputs cannot predict motor response.
   {
-    const int tail[][3]={{0,279,-266},{277,270,-252},{557,291,-271},{837,273,-252},
-                         {1412,285,-247},{1785,291,-235},{2037,285,-253},{2320,287,-338}};
-    Jog replay=ready;
-    // Start this high-voltage replay beyond the soft-start envelope.
-    for(unsigned i=1;i<=1200;++i) {
-      const unsigned t=now+i*1000;
-      replay.tick(t,{true,4090,1670,1630,{}},i%25?Action::none:Action::hold,t,0,400+i);
+    VelocityLoop pi;
+    pi.begin(.5f);
+    pi.recovery=1;
+    RegulationTimes times;
+    auto step=[&](bool fresh) {
+      return VoltageControl::update(.4f,.5f,1000,fresh,&pi,&times);
+    };
+    assert(fabsf(step(true)-.40048f)<1e-6f && times.recovery==1000);
+    assert(step(false)==.4f);
+    assert(VoltageControl::update(.4999f,.5f,1000,true,&pi,&times)==.5f);
+    assert(times.ceiling==1000);
+    pi.requestV=0;
+    assert(!VoltageControl::update(.0003f,.5f,1000,false,&pi));
+  }
+  // Independent encoder stimulus: start aligned at 240 degrees, approach
+  // 120 degrees, probe out and back, then track the seven-pair schedule.
+  auto shaft=[](unsigned us) {
+    if(us<1900000) {
+      const double approach=fmax(0.,fmin(1.,(double(us)-800000.)/180000.));
+      const double out=fmax(0.,fmin(1.,(double(us)-1200000.)/180000.));
+      const double back=fmax(0.,fmin(1.,(double(us)-1550000.)/180000.));
+      return (-approach+out-back)/3.;
     }
-    replay.trend={};
-    replay.regulator.magnitude={};
-    replay.volts=.246236f;
-    replay.regulator.filteredMa=591;
-    float before=0;
-    for (unsigned i=0;i<8;++i) {
-      const auto &r=tail[i];
-      before=replay.volts;
-      replay.tick(now+1200400+r[0],{true,4090,1650+r[1],1650+r[2],{}},Action::none,0);
-      if(i<7) assert(replay.state==State::running && replay.volts<before);
+    const double t=(us-1900000)*1e-6;
+    double turns=t<1.5 ? (2./3.+31.*t/18.)*t : 4.875;
+    for(int j=0;j<6;++j) {
+      const double u=fmax(0.,fmin(2.,t-1.5-2*j)), rise=fmax(0.,u-1.);
+      turns+=35./6.*((j+1)*u+.5*rise*rise);
     }
-    assert(!strcmp(replay.status,"CURRENT_LIMIT") && replay.peakSumMa==1250 && !replay.volts);
-    assert(before>.228f && before<.229f);
-    assert(replay.trace.oldest(7).uv==uint32_t(before*1e6f+.5f));
-  }
-  {
-    CurrentTrend raw;
-    raw.add(400); raw.add(400); raw.add(1100);
-    assert(raw.median==400 && fabs(decayRate(raw)-.96f)<1e-5f);
-    raw.add(900);
-    assert(fabs(decayRate(raw)-.96f)<1e-5f);
-    raw.add(950);
-    assert(fabs(decayRate(raw)-5.28f)<1e-5f);
-    raw.add(1100); raw.add(1150);
-    assert(fabs(decayRate(raw)-9.6f)<1e-5f);
-    CurrentRegulator reg;
-    assert(!reg.update(.004f,.36f,raw,1000,true)); // never command a reversal
-    raw.add(300); raw.add(300);
-    assert(reg.update(0,.36f,raw,1000,true)<=.000241f);
-  }
-  Jog captured=ready;
-  for (unsigned i=1;i<=17;++i) {
-    Acquisition adc{};
-    adc.requested39=now+i*500-88;
-    captured.monitor(now+i*500,1650+(i==10?250:10),1650-250,adc);
-  }
-  const auto &window=captured.trace;
-  assert(window.eventCount==9 && window.trigger==4 && window.event[4].a==250);
-  assert(window.event[0].us==3000 && window.event[8].us==7000 && window.event[4].adc.requested39==4912);
-  assert(window.oldest(7).us==8500);
-  assert(window.first.us==500 && window.first.a==10 && window.first.b==-250);
-  // The 39 excursion window must survive wrap and a later spike. Skew
-  // is signed for ordering, aggregated as absolute time across the attempt.
-  {
-    CurrentTrace c;
-    Acquisition adc{};
-    adc.skew=-120;
-    adc.a.returned=-1450;
-    for (unsigned i=1;i<=20;++i) {
-      adc.requested39=0xffffff00u+i*400-50;
-      c.add(i*400,i==10 || i==16 ? -363 : -190,189,.16f,2.89f,adc,false,0xffffff00u);
-    }
-    assert(c.maxSkewUs==120 && c.sumSkewUs==2400);
-    assert(c.hasFirst39 && c.first39[0].us==3600 && c.first39[1].us==4000 && c.first39[2].us==4400);
-    assert(c.first39[1].adc.requested39==3950 && c.first39[1].adc.a.returned==-1450);
-    assert(c.isolated[0]==0 && c.isolated[1]==2);
-  }
-  // Replaying the terminal signed pairs from attempts 2, 3 and 4 of
-  // 90B7E89F25AF must trip even with the new fixed GPIO36-first order.
-  const int adcTrips[][2]={{371,-240},{-449,165},{240,-366}};
-  for (auto &pair:adcTrips) {
-    Jog replay=ready;
-    Acquisition adc{};
-    adc.skew=-120;
-    replay.monitor(now+400,1650+pair[0],1650+pair[1],adc);
-    assert(!strcmp(replay.status,"CURRENT_LIMIT") && !replay.volts);
-    assert(replay.trace.count==1 && !replay.trace.hasFirst39);
-  }
-  // CDA541024075 runs 2–4 stopped on the first powered pair at zero command.
-  const int startupTrips[][3]={{370,577,-459},{374,585,-465},{371,707,-419}};
-  for (const auto &p:startupTrips) {
-    Jog replay=ready;
-    replay.trace.startup.record(now-400000);
-    replay.monitor(now+p[0],1650+p[1],1650+p[2]);
-    assert(!strcmp(replay.status,"CURRENT_LIMIT") && !replay.volts);
-    const auto &first=replay.trace.first;
-    assert(first.us==unsigned(p[0]) && first.a==p[1] && first.b==p[2] && !first.uv);
-    assert(replay.reset(fixture,true,true));
-    assert(!replay.trace.startup.loaded && !replay.trace.first.us);
-  }
-  auto trackingRaw=[](unsigned i) {
-    return (4090+int(electricalTurns(i*1000)*4096/7))%4096;
+    return turns-1./3.;
   };
+  auto trackingRaw=[&](unsigned i) {
+    return (4090+int(shaft(i*1000)*4096/7))%4096;
+  };
+  // Replay alignment, handoff and a speed deficit.
   Jog closed=ready;
   for(unsigned i=1;i<=4200;++i) {
-    Sample s=still;
-    // Synthetic balanced current vector along the alpha axis.
-    s.raw=trackingRaw(i);
-    const float ma=(i<=2100 ? 1000.f : i<=3300 ? 2000.f : 2500.f)*closed.volts;
-    s.mv39+=int(ma*.5f+.5f);
-    s.mv36-=int(ma*.25f+.5f);
     const unsigned t=now+i*1000;
-    closed.tick(t,s,i%35?Action::none:Action::hold,t,0,400+i);
+    const int raw=trackingRaw(i>3000 ? 3000+(i-3000)/2 : i);
+    const Action action=i%35?Action::none:Action::hold;
+    closed.tick(t,{true,raw},action,t,0,400+i);
     assert(closed.state==State::running);
-    if(i==2100) assert(closed.volts==fixture.ceiling() && closed.trace.oldest(7).uv==fixture.commandMv*1000);
-    if(i==2150) assert(closed.volts<fixture.ceiling()-.001f);
-    if(i==3000) assert(fabs(closed.regulator.filteredMa-TARGET_MA)<.01f*TARGET_MA);
-    if(i==3300 || i==4200) {
-      assert(fabs(closed.regulator.filteredMa-TARGET_MA)<3);
-      assert(fabs(closed.volts-(TARGET_MA/(i==3300?2000.f:2500.f)))<.002f);
-    }
+    if(i==1900) assert(fabsf(closed.volts-.175f)<1e-6f);
   }
-  closed.tick(now+4201000,{true,4090,1950,1350,{}},Action::none,0);
-  assert(!strcmp(closed.status,"CURRENT_LIMIT") && !closed.volts);
-  for (int channel : {0,1}) {
-    Jog missing=ready;
-    for(unsigned i=1;i<=1400;++i) {
-      Sample sample=still;
-      if(channel) sample.mv39+=10; else sample.mv36-=10;
-      const unsigned t=now+i*1000;
-      missing.tick(t,sample,i%35?Action::none:Action::hold,t,0,400+i);
-    }
-    assert(!strcmp(missing.status,"NO_FEEDBACK") && !missing.volts);
-  }
-  // Synthetic 854 mA spike, then foldback and shutdown. The previous
-  // bench trace recorded the peak magnitude but not its signed pair.
-  Jog trip=ready;
-  for(unsigned i=1;i<=25;++i)
-    trip.tick(now+i*1000,still,Action::none,0);
-  assert(trip.radians>0 && trip.radians<.13f && trip.volts>0);
-  const float beforeSpike=trip.volts;
-  trip.tick(now+25441,{true,4090,2050,1623,{}},Action::none,0);
-  assert(trip.state==State::running && trip.volts==beforeSpike && trip.peakSumMa==854);
-  assert(trip.trace.count==8 && trip.trace.oldest(0).us==19000);
-  const auto &last=trip.trace.oldest(7);
-  assert(last.us==25441 && last.a==400 && last.b==-27 && last.uv==375 && last.mrad==0);
-  trip.tick(now+26000,{true,4090,2050,1650,{}},Action::hold,now+26000);
-  assert(trip.trend.median==BACKOFF_MA && trip.volts<beforeSpike && trip.peakMedianMa==BACKOFF_MA);
-  trip.tick(now+26500,{true,4090,2250,1650,{}},Action::none,0);
-  assert(!strcmp(trip.status,"CURRENT_LIMIT") && !trip.volts);
-  // Replay the last eight signed pairs from the 167.342 ms bench stop.
-  Jog logged=ready;
-  int history[][2]={{17,9},{5,-1},{36,11},{7,-2},{5,-5},{21,28},{16,11},{155,18}};
-  unsigned atPair=now;
-  for (auto &p:history) logged.monitor(atPair+=200,1650+p[0],1650+p[1]);
-  assert(logged.peakSumMa==346 && logged.peakMedianMa==98 && logged.state==State::running);
-  logged.monitor(atPair+200,1650,1400);
-  assert(logged.state==State::running && logged.peakSumMa==500);
-  logged.monitor(atPair+400,1650,1250);
-  assert(logged.state==State::running && logged.peakSumMa==800);
-  logged.monitor(atPair+600,1650,1150);
-  assert(logged.state==State::running && logged.peakSumMa==1000);
-  logged.monitor(atPair+800,1650,1050);
-  assert(logged.state==State::ended && logged.peakSumMa==LIMIT_MA);
-  // Measured deviations from jog-1798471354294. Read order was not
-  // recorded. Replay both orders and check that a raw trip always wins.
-  for (int sign : {-1,1}) {
-    Jog replay=ready;
-    const int pairs[][2]={{-47,271},{-56,270},{-187,270},{-68,273},
-                          {-71,266},{-61,268},{-76,266},{-289,279}};
-    Acquisition adc{};
-    unsigned at=now;
-    for(auto &pair:pairs) {
-      adc.skew=sign*(replay.trace.pairs%2?-40:40);
-      replay.monitor(at+=200,1650+pair[0],1650+pair[1],adc);
-    }
-    assert(replay.state==State::running && replay.peakSumMa==1136);
-    assert(replay.trace.isolated[sign>0?0:1]==1 && replay.trace.pairs==8);
-    assert(!replay.trace.isolated[2] && !replay.trace.isolated[3]);
-    replay.monitor(at+200,1650-321,1650+279,adc);
-    assert(!strcmp(replay.status,"CURRENT_LIMIT") && replay.peakSumMa==1200);
-    assert(replay.trace.oldest(7).adc.skew==adc.skew);
-  }
-  // Replay the last bench timing with synthetic current and motion.
-  // A late valid angle cannot increase drive, delay Stop or mask current.
+  assert(closed.volts>.3f && closed.phase.locked);
+  // A late angle cannot increase voltage or delay Stop.
   Jog jitter=ready;
   for(unsigned i=1;i<=40;++i)
     jitter.tick(now+i*1000,still,i==35?Action::hold:Action::none,now+i*1000,0,435,1000);
   const float before=jitter.volts;
   jitter.tick(now+40327,still,Action::none,0,0,0,4113);
   assert(jitter.state==State::running && jitter.volts==before && before>0);
-  Jog staleEncoder=jitter, interrupted=jitter, excessive=jitter;
+  Jog staleEncoder=jitter, interrupted=jitter;
   interrupted.tick(now+40500,still,Action::stop,0,0,0,4286);
   assert(!strcmp(interrupted.status,"STOPPED") && !interrupted.volts);
-  excessive.tick(now+40500,{true,4090,2250,1650,{}},Action::none,0,0,0,4286);
-  assert(!strcmp(excessive.status,"CURRENT_LIMIT") && !excessive.volts);
   for(unsigned age=5000;age<=ENCODER_US;age+=1000)
     staleEncoder.tick(now+36214+age,still,Action::none,0,0,0,age);
   assert(staleEncoder.state==State::running && staleEncoder.volts==before);
@@ -723,13 +488,9 @@ static void testStage4() {
   for(unsigned i=41;i<=750;++i) {
     Sample s=still;
     if(i>200) s.raw=(4090+int((i>650?450:i-200)/2))%4096;
-    s.mv39+=20; s.mv36-=20;
     jitter.tick(now+i*1000,s,i%35?Action::none:Action::hold,now+i*1000,0,400+i,1000);
   }
   assert(jitter.confirmed && jitter.log.onset.us==232000 && jitter.state==State::running);
-  Jog peaks=ready;
-  peaks.tick(now+1000,{true,4090,1647,1662,{}},Action::hold,now+1000);
-  assert(peaks.peak39==3 && peaks.peak36==12);
   uint32_t start = now;
   auto fault = [&](const char *why, Sample s, unsigned dt) {
     Jog j = ready;
@@ -739,45 +500,20 @@ static void testStage4() {
     step(j,still,Action::hold,1000);
     assert(!strcmp(j.status,why) && j.state==State::ended);
   };
-  fault("RAIL",{true,4090,0,1650,{}},1000);
-  fault("ENCODER",{false,0,1650,1650,{}},1000);
-  // The logged maxima (124, 71 mV) were not simultaneous. Reproduce the
-  // recorded 270 mA peak with synthetic pairs, then test a one-sided trip.
-  Jog asymmetric=ready;
-  asymmetric.monitor(start+100,1650+124,1650-11);
-  asymmetric.monitor(start+200,1650-64,1650+71);
-  assert(asymmetric.state==State::running && asymmetric.peakSumMa==270);
-  assert(asymmetric.peak39==124 && asymmetric.peak36==71);
-  asymmetric.monitor(start+300,1650,1650-599);
-  assert(asymmetric.state==State::running && asymmetric.peakSumMa==1198);
-  asymmetric.monitor(start+400,1650,1650-600);
-  assert(!strcmp(asymmetric.status,"CURRENT_LIMIT") && !asymmetric.volts);
-  fault("CURRENT_LIMIT",{true,4090,1650+124,1650+476,{}},1000);
-  fault("CURRENT_LIMIT",{true,4090,1950,1350,{}},1000);
-  fault("SENSE_GAP",still,PAIR_US+1);
-  Jog delayedPair=ready;
-  delayedPair.monitor(start+1000,1650,1650);
-  assert(delayedPair.state==State::running && delayedPair.maxPairUs==1000);
-  delayedPair.monitor(start+2014,1650,1650);
-  assert(!strcmp(delayedPair.status,"SENSE_GAP") && delayedPair.maxPairUs==1014 &&
-         delayedPair.faultUs==1014 && delayedPair.limitUs==1000 && !delayedPair.volts);
-  for (int a : {-1,1}) for (int b : {-1,1}) {
-    Jog j=ready;
-    j.monitor(start+100,1650+a*299,1650+b*300);
-    assert(j.state==State::running && j.peakSumMa==1198);
-    j.monitor(start+250,1650+a*300,1650+b*300);
-    assert(!strcmp(j.status,"CURRENT_LIMIT") && !j.volts && j.peakSumMa==LIMIT_MA);
-    assert(j.maxPairUs==150 && j.elapsed==250);
-    j.tick(start+300,still,Action::hold,start+300);
-    assert(!strcmp(j.status,"CURRENT_LIMIT") && !j.volts);
-    fault("CURRENT_LIMIT",{true,4090,1650+a*300,1650+b*300,{}},1000);
-  }
-  fault("SENSE_GAP",still,SAMPLE_US+1);
+  fault("ENCODER",{false,0},1000);
+  fault("LOOP_GAP",still,LOOP_US+1);
+  Jog delayedLoop=ready;
+  delayedLoop.tick(start+1000,still,Action::none,0);
+  assert(delayedLoop.state==State::running && delayedLoop.maxLoopUs==1000);
+  delayedLoop.tick(start+2014,still,Action::none,0);
+  assert(!strcmp(delayedLoop.status,"LOOP_GAP") && delayedLoop.maxLoopUs==1014 &&
+         delayedLoop.faultUs==1014 && delayedLoop.limitUs==1000 && !delayedLoop.volts);
+  fault("LOOP_GAP",still,SAMPLE_US+1);
   Jog late=ready;
   late.checkSample(SAMPLE_US+1);
   assert(!strcmp(late.status,"RUN_SAMPLE") && !strcmp(late.faultStage,"RUNNING"));
   assert(late.faultUs==SAMPLE_US+1 && late.limitUs==SAMPLE_US && !late.volts);
-  fault("STEP",{true,19,1650,1650,{}},1000);
+  fault("STEP",{true,19},1000);
   // Keep the lease valid for the full duration, including qualification.
   Heartbeat longHold;
   for(unsigned i=0;i<MAX_HOLD_MS;i+=25) {
@@ -813,126 +549,283 @@ static void testStage4() {
   }
   assert(burst.accept("H200",origin+201000) && burst.echoDue(origin+201000));
   assert(!burst.accept("H225",origin+450000));
-  for (int sign : {-1,1})
-  for (int profile=0;profile<6;++profile) {
+  // The two approaches end at the same angle with identical motion.
+  assert(RotorPhase::alignField(0)==2*RotorPhase::probe);
+  for(unsigned t=0;t<=350000;t+=1000) {
+    const float a=RotorPhase::alignField(800000+t);
+    assert(a==RotorPhase::alignField(1550000+t));
+    assert(a>=RotorPhase::probe && a<=2*RotorPhase::probe);
+  }
+  assert(RotorPhase::alignField(1200000)==RotorPhase::probe);
+  assert(RotorPhase::alignField(1550000)==2*RotorPhase::probe);
+  // Both failed starts on 0911E7331B2F had signed legs of -123 and
+  // -235 counts. Approach samples must not qualify either probe leg.
+  RotorPhase failedProbe;
+  for(unsigned t=0;t<START_US;t+=2000)
+    failedProbe.observe(t,t<800000 ? 235 : t<1200000 ? 0 : t<1550000 ? -123 : -358);
+  assert(!strcmp(failedProbe.calibrate(3017,-358),"ALIGN_TRAVEL"));
+  assert(!failedProbe.locked && failedProbe.outbound==-123 && failedProbe.returning==-235);
+  // Calibrate across wrap in both directions. A fixed encoder angle must
+  // give a fixed field after the torque blend, even as reference speed rises.
+  for (int sign:{-1,1}) {
+    for(int raw:{2,953,3363,3364,4090}) {
+      RotorPhase phase;
+      for(unsigned us=0;us<START_US;us+=2000)
+        phase.observe(us,sign*int(shaft(us)*4096/7));
+      assert(!phase.calibrate(raw,-sign*195) && phase.direction==sign && phase.locked);
+      assert(fabsf(phase.field(START_US,raw,0)-1.f/3)<.00001f);
+      const float q=phase.field(START_US+RotorPhase::riseUs,raw,0);
+      assert(fabsf(q-(1.f/3+.25f))<.001f);
+      assert(fabsf(phase.field(6000000,raw,0)-q)<.00001f);
+      const int shifted=(raw+sign*16+4096)%4096;
+      assert(fabsf(phase.field(START_US+200000,shifted,0)-q-16*7.f/4096)<.00001f);
+      assert(fabsf(phase.field(6000000,raw,.01f)-q-.01f)<.00001f);
+    }
+    for(int profile=0;profile<5;++profile) {
+      Jog invalid=ready;
+      for(unsigned i=1;i<=START_US/1000;++i) {
+        Sample s=still;
+        int counts=int(shaft(i*1000)*4096/7);
+        if(profile==0) counts=0;                   // stuck
+        if(profile==1 && i>1550) counts=0;       // no return
+        if(profile==2 && i>1750) counts+=(i-1750)/2; // drifting
+        if(profile==3 && i>1750) counts+=int(fmin(60.,i-1750.)); // hysteresis
+        if(profile==4) counts*=4;                  // slipped pole
+        s.raw=(4090+4096+sign*counts)%4096;
+        const unsigned t=start+i*1000;
+        invalid.tick(t,s,i%35?Action::none:Action::hold,t,0,400+i);
+        if(i<START_US/1000) assert(invalid.state==State::running && !invalid.phase.locked);
+      }
+      assert(invalid.state==State::ended && !invalid.phase.locked && !invalid.volts);
+      assert(!strcmp(invalid.status,profile==2?"ALIGN_UNSTABLE":
+                                    profile==3?"ALIGN_RETURN":"ALIGN_TRAVEL"));
+    }
     Jog moved=ready;
     int wraps=0;
     for(unsigned i=1;i<=END_US/1000;++i) {
       Sample s=still;
-      // Independent seven-pair reference, including both encoder wrap directions.
-      const int runMs=i>1500 ? int(i)-1500 : 0;
-      int counts=i==70 || i>=1040 ? 16 : 0;
-      if(profile==0) counts=0; // stationary
-      if(profile==1) {
-        const double t=runMs/1000.;
-        const double turns=t<1.5 ? (2./3.+31.*t/18.)*t : 4.875+35./6.*(t-1.5);
-        counts+=int(turns*4096/7);
-      }
-      if(profile==2) counts+=(runMs<1500 ? runMs : 1500)*2/5; // stall
-      if(profile==3) counts+=(runMs<3000 ? runMs : 6000-runMs)*2/5; // reversal
-      if(profile==4) counts+=runMs*2/5 + (runMs>=200 && runMs<240 ? -int((runMs-200)/2) :
-                                          runMs>=240 && runMs<280 ? -int((280-runMs)/2) : 0);
-      s.raw=(4090+sign*counts+TRAVEL_COUNTS)%4096;
-      if(i==1040) { s.mv39+=14; s.mv36-=6; }
-      if(i>=150 && i!=1040) { s.mv39+=20; s.mv36-=20; }
+      s.raw=(4090+sign*int(shaft(i*1000)*4096/7)+TRAVEL_COUNTS)%4096;
       const unsigned t=start+i*1000;
       const float lastAngle=moved.radians;
       moved.tick(t,s,i%35?Action::none:Action::hold,t,0,400+i);
-      if(i==1050 && profile) assert(moved.confirmed && moved.state==State::running);
-      if(profile==1 && i==3200) {
-        // At the same time a different encoder position must change the
-        // field. Test the lead clamp, then freeze the rotor after capture.
-        auto phase=moved.phase;
-        const int actual=moved.travel-moved.rotation.base;
-        float nominal=0, lag=0;
-        assert(!phase.update(3200000,actual,nominal));
-        assert(!phase.update(3200000,actual-sign*16,lag));
-        assert(fabsf(nominal-lag-TWOPI_F*8*RotorPhase::turnsPerCount)<.0001f);
-        assert(!phase.update(3200000,actual-sign*160,lag));
-        assert(fabsf(phase.error)>.25f);
-        assert(fabsf(nominal-lag-TWOPI_F*(160*RotorPhase::turnsPerCount-1.f/12))<.01f);
+      if(i==1050) assert(moved.confirmed && !moved.phase.locked);
+      if(i==START_US/1000) {
+        assert(moved.phase.locked && moved.phase.direction==sign && moved.rotation.started);
+        assert(fabsf(moved.radians-lastAngle)<.0001f);
         Jog stuck=moved;
-        for(unsigned j=1;j<=100;++j)
+        assert(moved.velocity.requestV==moved.volts);
+        stuck.volts=.30f;
+        stuck.velocity.begin(stuck.volts);
+        for(unsigned j=1;j<=200;++j)
           stuck.tick(t+j*1000,s,j%25?Action::none:Action::hold,t+j*1000,0,400+i+j);
-        assert(!strcmp(stuck.status,"PHASE_LOST") && !stuck.volts);
-        assert(stuck.reset(fixture,true,true) && !stuck.phase.locked && !stuck.phase.samples);
+        assert(!strcmp(stuck.status,"STALL") && !stuck.volts);
+        assert(stuck.elapsed==START_US+160000 && stuck.velocity.requestV>.30f);
+        assert(stuck.reset(fixture,true,true) && !stuck.phase.locked && !stuck.phase.a.n);
+        assert(!stuck.velocity.requestV && !stuck.velocity.integralV && !stuck.velocity.peakAssistV && !stuck.velocity.feedforwardV);
       }
-      if(profile!=1 && i==3000) {
-        assert(!strcmp(moved.status,"PHASE_ACQUIRE") && !moved.volts && !moved.phase.locked);
-        break;
+      if(i==START_US/1000+200 || i==HANDOFF_US/1000+200) {
+        Jog reverse=moved;
+        Sample backwards=s;
+        backwards.raw=(s.raw-sign*16+4096)%4096;
+        reverse.tick(t+1000,backwards,Action::none,0);
+        assert(!strcmp(reverse.status,"REVERSED") && !reverse.volts);
       }
       if(i<END_US/1000) {
         assert(moved.state==State::running && moved.volts<=fixture.ceiling());
         const float ms=i<200 ? i*i/400.f : i-100.f;
-        assert(fabs(moved.volts-fminf(fixture.ceiling(),.24f*ms/1000))<.00001f);
+        assert(moved.volts<=moved.available && moved.volts<=.24f*ms/1000+.00001f);
+        if (i<=START_US/1000) assert(fabs(moved.volts-fminf(.175f,.24f*ms/1000))<.00001f);
         assert(moved.radians>=0 && moved.radians<TWOPI_F);
+        if(i<START_US/1000) continue;
         if (moved.radians<lastAngle) ++wraps;
         const float change=moved.radians-lastAngle+(moved.radians<lastAngle?TWOPI_F:0.f);
-        assert(change>0 && change<.041f);
-        if(i>3050) {
+        assert(change>=0 && change<.23f);
+        if(i>(START_US+RotorPhase::riseUs)/1000) {
           assert(moved.phase.locked && moved.phase.direction==sign);
-          assert(fabs(change-50.*7/60000*TWOPI_F)<.0036f);
+          assert(fabs(change-referenceRpm(i*1000)*7./60000*TWOPI_F)<.012f);
         }
       }
     }
-    if(profile!=1) continue;
     assert(moved.state==State::ended && !moved.volts && moved.elapsed==END_US);
-    assert(wraps==31 && moved.peakCommandUv==fixture.commandMv*1000 && moved.rotation.completed==WINDOWS);
-    assert(moved.log.count==151 && moved.log.points[150].us==END_US);
-    const auto &ph=moved.log.points[40];
-    assert(ph.delta39==20 && ph.delta36==-20 && ph.mrad>1630 && ph.mrad<1655);
-    assert(ph.rawMa==2*(abs(ph.delta39)+abs(ph.delta36)));
-    if (profile) {
-      assert(moved.log.onset.us==1040000 && moved.log.onset.counts==sign*16);
-      assert(moved.log.onset.rawMa==40 && moved.log.onset.medianMa==80);
-      assert(moved.log.onset.uv>225000 && moved.log.onset.uv<226000);
-    }
+    assert(wraps==230 && moved.peakCommandUv>=ALIGNMENT_MV*1000 && moved.peakCommandUv<=fixture.commandMv*1000 && moved.rotation.completed==WINDOWS);
+    assert(moved.log.count==179 && moved.log.points[178].us==END_US);
+    const auto &ph=moved.log.points[48];
+    assert(fabs(ph.mrad-1000*TWOPI_F*fmod(shaft(2399000)+2./3+.25,1.))<12);
+    assert(moved.log.onset.us==815000 && moved.log.onset.counts==-sign*16);
     assert(!strcmp(moved.status,"SUSTAINED"));
-    for (int n:moved.rotation.counts) assert(n*sign>=190);
-    const int prior=moved.rampRaw;
-    assert(moved.reset(fixture,true,true) && moved.seedDirection==sign);
+    for (unsigned j=0;j<6;++j)
+      assert(fabs(moved.rotation.counts[j]*sign-(j+1)*50.*4096/60)<1.);
+    assert(moved.reset(fixture,true,true) && !moved.phase.direction && !moved.phase.zero);
     assert(!moved.phase.locked && !moved.volts && !moved.active());
-    const float seed=moved.seedOffset+sign*prior*RotorPhase::turnsPerCount;
-    assert(fabsf(seed-.5f)<.00001f);
   }
-  assert(fabs(electricalTurns(START_US)-.5f)<1e-6f);
-  assert(electricalTurns(1000)<.000001f);
-  assert(fabsf((electricalTurns(START_US)-electricalTurns(START_US-1000))*1000.f-ENTRY_HZ)<.001f);
-  assert(fabs(electricalTurns(START_US+RAMP_US)-5.375f)<1e-6f);
-  assert(fabs(electricalTurns(END_US)-31.625f)<4e-6f);
+  assert(END_US==14400000 && referenceRpm(END_US)==300);
+  // No voltage step at lock, no hidden integral during slew or clipping.
+  VelocityLoop pi;
+  pi.begin(.2f);
+  assert(pi.requestV==.2f && !pi.feedforwardV && !pi.assistV);
+  const float entry=referenceRpm(START_US);
+  const float ff25=(25.f-entry)*.0016f, ff50=ff25+.050f;
+  assert(VelocityLoop::feedforward(0)==0 && VelocityLoop::feedforward(entry)==0);
+  assert(fabsf(VelocityLoop::feedforward(15)-(15-entry)*.0016f)<1e-6f);
+  assert(fabsf(VelocityLoop::feedforward(25)-ff25)<1e-6f);
+  assert(fabsf(VelocityLoop::feedforward(25.5f)-ff25-.001f)<1e-6f);
+  assert(fabsf(VelocityLoop::feedforward(300)-.58085714f)<1e-6f);
+  for (int i=1;i<=3000;++i) {
+    float at=VelocityLoop::feedforward(i*.1f);
+    float change=at-VelocityLoop::feedforward((i-1)*.1f);
+    assert(change>=0 && change<.000201f && at+.175f<.760f);
+  }
+  assert(!pi.update(50,50,20000,.2f,.36f) && fabs(pi.requestV-.2f-ff50)<1e-6f);
+  assert(!pi.update(50,70,20000,.27f,.36f) && fabs(pi.requestV-.176f-ff50)<1e-6f);
+  assert(!pi.update(50,30,20000,pi.requestV,.36f) && fabs(pi.requestV-.220f-ff50)<1e-6f);
+  const float pending=pi.integralV;
+  for(int i=0;i<100;++i) assert(!pi.update(50,30,20000,.28f,.36f));
+  assert(pi.integralV==pending);
+  for(int i=0;i<100;++i) assert(!pi.update(300,100,20000,.44f,.44f));
+  assert(pi.integralV==pending && pi.requestV==.44f && pi.recovery==1);
+  assert(!pi.update(50,100,20000,.44f,.36f) && pi.requestV<.25f && !pi.recovery);
+  assert(!strcmp(pi.update(300,361,20000,.4f,.76f),"OVERSPEED"));
+  // Allow feedback to cancel feedforward under sustained overspeed.
+  for(int i=0;i<100;++i) assert(!pi.update(300,350,20000,pi.requestV,.76f));
+  assert(!pi.requestV);
+  // A fresh low-speed deficit gets a bounded boost after lead blending.
+  VelocityLoop launch;
+  launch.begin(.175f);
+  assert(!launch.update(10,0,20000,.175f,.36f,false) && !launch.assistV && !launch.recovery);
+  assert(!launch.update(15,0,20000,.16f,.36f) && fabs(launch.assistV-.025f)<1e-6f);
+  assert(launch.recovery==1 && launch.requestV>.22f);
+  assert(fabs(VoltageControl::update(.16f,.36f,1000,true,&launch)-.16048f)<1e-6f);
+  assert(VoltageControl::update(.16f,.36f,1000,false,&launch)==.16f);
+  assert(!launch.update(16,6,20000,.17f,.36f) && fabs(launch.assistV-.0125f)<1e-6f);
+  assert(!launch.update(16,12,20000,.185f,.36f) && !launch.assistV);
+  assert(!launch.update(16,18,20000,.185f,.36f) && !launch.assistV && !launch.recovery);
+  assert(!launch.update(16,-1,20000,.185f,.36f) && !launch.assistV && !launch.recovery);
+  assert(!launch.update(50,2,20000,.185f,.36f) && !launch.assistV && launch.recovery==1);
+  for (float ref : {49.99f,50.f,50.01f}) {
+    assert(!launch.update(ref,ref-6,20000,.2f,.36f));
+    assert(fabsf(launch.recovery-.6f)<.001f && !launch.assistV);
+    assert(fabsf(VoltageControl::update(.2f,.36f,1000,true,&launch)-.200384f)<1e-6f);
+    assert(VoltageControl::update(.2f,.36f,1000,false,&launch)==.2f);
+  }
+  assert(!launch.update(50,51,20000,.2f,.36f) && !launch.recovery);
+  assert(!launch.update(100,90,20000,.36f,.424f) && fabsf(launch.recovery-.16f)<1e-6f);
+  assert(fabs(launch.peakAssistV-.025f)<1e-6f);
+  // Synthetic first-order speed response. Verify closed-loop correction
+  // after a load step at constant reference with unchanged shunt feedback.
+  {
+    VelocityLoop loop;
+    float volts=.2f, rpm=0;
+    loop.begin(volts);
+    for(unsigned i=1;i<=6000;++i) {
+      const float drag=i<=3000 ? .15f : .20f;
+      rpm+=(fmaxf(0.f,500*(volts-drag))-rpm)*.01f;
+      if(i%20==0) assert(!loop.update(100,rpm,20000,volts,.44f));
+      volts=VoltageControl::update(volts,.44f,1000,true,&loop);
+      assert(volts>=0 && volts<=.44f);
+      if (i==3000 || i==6000) {
+        assert(fabs(rpm-100)<1 && fabs(volts-(.2f+drag))<.002f);
+        printf("PASS synthetic 100 rpm, %.1f mV command, %.2f rpm feedback\n",volts*1000,rpm);
+      }
+    }
+  }
+  // The speed loop must back off above target and restore drive as the rotor lags.
+  // Then hold 80 rpm through the remaining steps. Lag alone cannot abort
+  // commutation, nor can persistent underspeed count as a successful run.
+  for (int sign:{-1,1}) {
+    Jog lagging=ready;
+    double turns=0;
+    float handoffVolts=0, reducedVolts=0;
+    for(unsigned ms=1;ms<=END_US/1000;++ms) {
+      if(ms<=HANDOFF_US/1000) turns=shaft(ms*1000)/7.;
+      else turns+=(ms<=3700 ? 65. : ms<=4900 ? 40. : 80.)/60000;
+      Sample s=still;
+      s.raw=(4090+TRAVEL_COUNTS+sign*int(turns*4096))%4096;
+      const unsigned t=start+ms*1000;
+      lagging.tick(t,s,ms%25?Action::none:Action::hold,t,0,400+ms);
+      if(ms<END_US/1000) assert(lagging.state==State::running);
+      if(ms==HANDOFF_US/1000) handoffVolts=lagging.volts;
+      if(ms==3700) {
+        const auto &last=lagging.log.points[lagging.log.count-1];
+        assert(last.requestMv<handoffVolts*1000 && last.rpmTenths*sign>630);
+        reducedVolts=lagging.volts;
+        assert(reducedVolts<handoffVolts-.02f);
+      }
+      if(ms==6400) assert(fabs(lagging.velocity.requestV-lagging.available)<.002f && lagging.phase.locked &&
+                         lagging.volts>reducedVolts+.02f);
+    }
+    assert(!strcmp(lagging.status,"OFF_SPEED") && !lagging.volts);
+    assert(lagging.highSpeed.total==10000000 && lagging.highSpeed.recovery && lagging.highSpeed.ceiling);
+    assert(lagging.reset(fixture,true,true) && !lagging.phase.direction);
+    assert(!lagging.highSpeed.total && !lagging.highSpeed.recovery && !lagging.highSpeed.ceiling);
+    assert(!lagging.velocity.integralV && lagging.speed.rpm==0);
+  }
+  assert(stepLimit(50,4000)==24 && stepLimit(300,1700)==46 && stepLimit(300,8000)==93);
+  Speed speed;
+  assert(speed.ceiling(300,1)==.36f);
+  speed.rpm=300;
+  assert(speed.ceiling(300,0)==.36f && speed.ceiling(300,-1)==.36f);
+  assert(speed.ceiling(50,1)==.36f && speed.ceiling(300,1)==.76f);
+  speed.rpm=-100;
+  assert(speed.ceiling(300,-1)==.44f && speed.ceiling(300,1)==.36f);
+  // Independent loop and encoder clocks. Repeated angles are the same
+  // observation until another 1.7 ms acquisition finishes 300 us later.
+  for(int sign:{-1,1}) {
+    Jog sampled=ready;
+    for(unsigned us=CONTROL_PERIOD_US;us<=END_US;us+=CONTROL_PERIOD_US) {
+      const unsigned stamp=(us-300)/1700*1700, age=us-stamp;
+      Sample s=still;
+      // Integrate the independent stepped reference on the encoder clock.
+      double turns=shaft(stamp);
+      s.raw=(4090+TRAVEL_COUNTS+sign*int(turns*4096/7))%4096;
+      const unsigned t=start+us;
+      sampled.tick(t,s,us%25000?Action::none:Action::hold,t,0,400+us/1000,age);
+      if(us<END_US) assert(sampled.state==State::running);
+      if(us==13500000) {
+        // Accurate speed needs no forced rise to the voltage ceiling.
+        assert(fabsf(sampled.speed.rpm*sign-300)<1 && sampled.available>.75f);
+        assert(sampled.volts>.74f && sampled.volts<=sampled.available && fabsf(sampled.volts-sampled.velocity.requestV)<.002f);
+        Jog delayed=sampled;
+        delayed.tick(t+LOOP_US+1,s,Action::none,0,0,0,age+LOOP_US+1);
+        assert(!strcmp(delayed.status,"LOOP_GAP") && !delayed.volts);
+        Jog jump=sampled;
+        s.raw=(s.raw+100)%4096;
+        jump.tick(t+500,s,Action::none,0);
+        assert(!strcmp(jump.status,"STEP") && !jump.volts);
+      }
+    }
+    assert(!strcmp(sampled.status,"SUSTAINED") && !sampled.volts);
+    for(unsigned j=0;j<6;++j)
+      assert(fabs(sampled.rotation.counts[j]*sign*60./4096-(j+1)*50.)<1.);
+  }
   for(int sign:{-1,1}) {
     Jog limit=ready;
-    for(int i=1;i<=TRAVEL_COUNTS/8;++i) {
-      Sample s=still;
-      s.raw=(4090+TRAVEL_COUNTS+sign*i*8)%4096;
-      s.mv39+=20; s.mv36-=20;
-      const unsigned t=start+i*1000;
-      limit.tick(t,s,i%35?Action::none:Action::hold,t,0,400+i);
-    }
-    assert(limit.travel==sign*20480 && !strcmp(limit.status,"TRAVEL") && !limit.volts);
+    limit.travel=sign*(TRAVEL_COUNTS-8);
+    Sample s=still;
+    s.raw=(4090+4096+sign*8)%4096;
+    limit.tick(start+1000,s,Action::none,0);
+    assert(limit.travel==sign*34*4096 && !strcmp(limit.status,"TRAVEL") && !limit.volts);
   }
   // A significant reversal inside a single positive window cannot pass.
   Rotation backtrack;
   backtrack.record(START_US,0);
   backtrack.record(START_US+100000,80);
   backtrack.record(START_US+200000,60);
-  for(unsigned i=1;i<=WINDOWS;++i) backtrack.record(START_US+i*WINDOW_US,i*100);
-  assert(!backtrack.sustained());
-  // A long-running attempt still stops on one raw 1200 mA pair or release.
+  for(unsigned i=0;i<2*WINDOWS;++i) backtrack.record(HANDOFF_US+i*WINDOW_US,100+i*100);
+  assert(backtrack.completed==6 && !backtrack.sustained());
+  // A long-running attempt still stops on encoder loss or Stop.
   for(int stop=0;stop<2;++stop) {
     Jog j=ready;
     for(unsigned i=1;i<=4000;++i) {
       const unsigned t=start+i*1000;
       Sample s=still;
       s.raw=trackingRaw(i);
-      if(i==4000 && !stop) s.mv39+=600;
-      else { s.mv39+=20; s.mv36-=20; }
+      if(i==4000 && !stop) s.valid=false;
       j.tick(t,s,i==4000 && stop?Action::stop:(i%35?Action::none:Action::hold),t,0,400+i);
     }
-    assert(!j.volts && !strcmp(j.status,stop?"STOPPED":"CURRENT_LIMIT"));
+    assert(!j.volts && !strcmp(j.status,stop?"STOPPED":"ENCODER"));
     assert(j.resettable() && !j.reset(fixture,true,false) && !j.reset(fixture,false,true));
     assert(j.reset(fixture,true,true) && j.state==State::checking && !j.resettable());
-    assert(!j.trace.count && !j.log.count && !j.elapsed && !j.peakSumMa && !j.regulator.filteredMa);
+    assert(!j.startup.loaded && !j.log.count && !j.elapsed && !j.maxLoopUs);
     // Recheck the entire stationary window. Held or replayed pulses cannot start.
     for (unsigned i=0;i<=200;++i) {
       unsigned t=start+4100000+i*10000;
@@ -959,10 +852,10 @@ static void testStage4() {
   Jog lateStop=ready;
   for(unsigned i=1;i<=1100;++i) {
     const unsigned t=start+i*1000;
-    lateStop.tick(t,{true,4090,1670,1630,{}},i==1100?Action::stop:(i%35?Action::none:Action::hold),t);
+    lateStop.tick(t,{true,4090},i==1100?Action::stop:(i%35?Action::none:Action::hold),t);
   }
   assert(!strcmp(lateStop.status,"STOPPED") && !lateStop.volts);
-  puts("PASS Stage 4A sustained rotation, wrap, stall, reversal, onset, timing, release and current trip");
+  puts("PASS Stage 4A sustained rotation, wrap, stall, reversal, onset, pacing, Stop and encoder faults");
 }
 
 static void testHistory(const char *root) {

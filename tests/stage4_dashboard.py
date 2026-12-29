@@ -19,12 +19,12 @@ def exercise(browser, event, source=PAGE):
       Object.defineProperty(window,'localStorage',{value:Object.assign(storage,{
         getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v})});
       let state='READY', reason='', attempt=1;
-      window.finish=(result='CURRENT_LIMIT')=>{state=result};
+      window.finish=(result='STALL')=>{state=result};
       window.resets=[];
       window.WebSocket=class {
         static OPEN=1;
         constructor(url){
-          if(!url.endsWith(':81/rotate-current'))throw Error(url);
+          if(!url.endsWith(window.jointTest?':81/joint':':81/rotate-current'))throw Error(url);
           window.channel=this;
           connections++;this.bufferedAmount=0;this.readyState=1;
         }
@@ -36,6 +36,7 @@ def exercise(browser, event, source=PAGE):
           calls.push([msg,performance.now()]);
           if(msg.startsWith('H')){
             if(state==='READY')state='HOLDING';
+            if(state==='HOLDING' && Number(msg.slice(1))>=400)state='RUNNING';
             if(!window.noAck)setTimeout(()=>this.onmessage({data:msg}),window.echoDelay||10);
           }
           else if(msg.startsWith('STOP '))state='STOPPED';
@@ -47,16 +48,16 @@ def exercise(browser, event, source=PAGE):
         if(url==='/telemetry' && window.drop)throw Error('missed display poll');
         if(url==='/telemetry')return {ok:true,json:async()=>({
           mode:'4A',test:'rotation',lease_ms:250,ms:Date.now(),state,stop_reason:reason,peak_delta_mv:[0,0],
-          attempt,can_reset:['CURRENT_LIMIT','STOPPED','BIAS'].includes(state),
-          boot:"0123456789abcdef",history_ready:true,inhibited:state!=='RUNNING',archived:state==='CURRENT_LIMIT',
-          phase_direction:state==='CURRENT_LIMIT'?1:0,phase_error_mrad:100,
-          bias_excursions:state==='BIAS'?2:0,
-          hold_adc:state==='BIAS'?{us:4100,delta_mv:[0,1],last_bias_us:2100,last_bias_delta_mv:[51,-12]}:null,
-          field:'OK',raw:1254,mv39:1631,mv36:1629,locked:false,
-          bus_upper_mv:12300,ceiling_uv:360000,trip_ma:1200,elapsed_us:2500000,travel:400,duration_ms:7500,target_rpm:50,cruise_mhz:5833,startup_ms:1500,run_counts:384,windows_done:2,
-          target_clarke_ma:470,control_period_us:0,watchdog_period_us:1000,raw_backoff_ma:800,feedback_ma:467,command_uv:['CURRENT_LIMIT','STOPPED','BIAS'].includes(state)?0:281250,
-          onset_us:1210000,onset_uv:47300,onset_ma:98,
-          peak_sum_ma:846,peak_median_ma:618,peak_command_uv:320600,max_pair_us:595
+          attempt,can_reset:['STALL','STOPPED','LINK_LOST'].includes(state),
+          boot:"0123456789abcdef",history_ready:true,inhibited:state!=='RUNNING',archived:state==='STALL',
+          phase_direction:state==='STALL'?1:0,lead_mrad:1571,zero_mrad:3142,request_mv:315,feedforward_mv:151,assist_mv:0,
+          field:'OK',raw:1254,locked:false,
+          bus_upper_mv:12300,ceiling_uv:760000,elapsed_us:6000000,travel:400,duration_ms:14400,
+          step_rpm:50,target_rpm:300,cruise_mhz:35000,startup_ms:1900,run_counts:384,windows_done:2,
+          reference_mrpm:100000,measured_mrpm:-99800,available_uv:440000,window_ms:1000,window_counts:[-3413,-6827,0,0,0,0],
+          commutation:'encoder_zero_velocity_voltage_pi',control_period_us:500,watchdog_period_us:1000,alignment_mv:175,command_uv:['STALL','STOPPED','LINK_LOST'].includes(state)?0:281250,
+          onset_us:1210000,onset_uv:47300,
+          peak_command_uv:320600,max_loop_us:595
         })};
         if(url!=='/bench')throw Error('Unexpected URL');
         if(opts.headers['X-Action']==='RESET'){
@@ -70,58 +71,109 @@ def exercise(browser, event, source=PAGE):
         return {ok:true};
       };
     }""")
+    if event=="position":
+        tab.evaluate("""() => {
+          window.jointTest=true;
+          const request=window.fetch;
+          let target=0;
+          window.fetch=async(url,opts)=>{
+            if(opts.headers?.['X-Action']==='HOME'){
+              if(opts.headers['X-Attempt']!=='1')throw Error('bad attempt');
+              target=Number(opts.headers['X-Degrees']);return {ok:true}
+            }
+            if(opts.headers?.['X-Action']==='RESET')target=0;
+            const r=await request(url,opts);
+            if(url!=='/telemetry')return r;
+            const s=await r.json();
+            return {ok:true,json:async()=>({...s,stage:5,mode:'5',ratio:60,test:'position',
+              homed:!!target,can_home:!target,target_rpm:120,excursion_deg:target,
+              position_mdeg:0,goal_deg:target,reached_us:0})}
+          };
+        }""")
     tab.set_content(html)
     tab.clock.run_for(100)
     tab.clock.run_for(5500)
     assert tab.evaluate("calls.length===0")
-    assert "1200 mA" in tab.locator("#note").text_content()
+    if event=="position":
+        assert tab.locator("#start").is_disabled()
+        assert tab.locator("#home").is_enabled()
+        tab.locator("#degrees").select_option("-5")
+        tab.locator("#home").evaluate("e=>e.click()")
+        tab.clock.run_for(300)
+        assert tab.evaluate("calls.length===0")
+        assert tab.locator("#start").is_enabled()
+        assert "-5° → 0°" in tab.locator("#start").text_content()
+        assert tab.locator("#stop").bounding_box()["y"]+tab.locator("#stop").bounding_box()["height"]<=675
+        tab.locator("#start").evaluate("e=>e.click()")
+        tab.clock.run_for(850)
+        assert tab.locator("#state").text_content()=="RUNNING"
+        tab.locator("#stop").evaluate("e=>e.click()")
+        tab.clock.run_for(400)
+        assert tab.evaluate("stops[0]==='STOP'")
+        tab.locator("#reset").evaluate("e=>e.click()")
+        tab.clock.run_for(2600)
+        assert tab.locator("#start").is_disabled() and tab.locator("#home").is_enabled()
+        assert not errors, errors
+        tab.close()
+        return
+    assert "Velocity → voltage · 175 mV alignment · Encoder only · No current protection" in tab.locator("#note").text_content()
     assert "250 ms link timeout" in tab.locator("#note").text_content()
-    assert tab.locator("#sum").text_content()=="846 / 618 mA"
-    assert tab.locator("#feedback").text_content()=="467 / 470 mA"
-    assert tab.locator("#onset").text_content()=="47.30 mV \u00b7 98 mA"
-    assert "Target 50 rpm · 7.5 s" in tab.locator("#link").text_content()
+    assert tab.locator("#gap").text_content()=="595 µs"
+    assert tab.locator("#sum,#feedback,#sense,#bias").count()==0
+    assert tab.locator("#demand").text_content()=="—"
+    assert tab.locator("#onset").text_content()=="47.30 mV"
+    assert "50 → 300 rpm · 14.4 s" in tab.locator("#link").text_content()
+    assert "100.0 / -99.8 rpm" in tab.locator("#speed").text_content()
+    assert "440 mV" in tab.locator("#cap").text_content()
     assert "2/6" in tab.locator("#run").text_content()
     assert tab.locator("#cmd").text_content()=="281.25 / 320.60 mV"
-    assert tab.locator("#hold").is_enabled()
+    assert tab.locator("#start").is_enabled()
     assert not tab.locator("#reset").is_visible()
-    box = tab.locator("#hold").bounding_box()
+    box = tab.locator("#start").bounding_box()
     assert tab.locator("#stop").bounding_box()["y"]+tab.locator("#stop").bounding_box()["height"]<=675
     tab.mouse.move(box["x"] + 12, box["y"] + 12)
     tab.mouse.down()
+    assert tab.evaluate("calls.length===0")
+    tab.mouse.up()
     tab.clock.run_for(15)
-    if event in ("reset", "bias"):
-        tab.evaluate("finish('BIAS')" if event=="bias" else "finish()")
+    assert tab.locator("#start").is_disabled()
+    tab.evaluate("document.getElementById('start').click()")
+    assert tab.evaluate("calls.length===1 && calls[0][0]==='H0'")
+    if event in ("reset", "lost"):
+        tab.evaluate("finish('LINK_LOST')" if event=="lost" else "finish()")
         tab.clock.run_for(400)
-        if event=="bias":
+        if event=="lost":
             assert 'Saved in this browser' in tab.locator("#result").text_content()
             assert tab.locator("#backup").is_visible()
-            assert tab.evaluate("JSON.parse(localStorage.getItem('j65-result:0123456789abcdef:1')).state")== "BIAS"
-            assert tab.locator("#timing").is_visible()
-            assert "2.1 ms · GPIO39 / 36 deviation 51 / -12 mV" in tab.locator("#timing").text_content()
-            assert tab.locator("#bias").text_content()=="2"
+            assert tab.evaluate("JSON.parse(localStorage.getItem('j65-result:0123456789abcdef:1')).state")== "LINK_LOST"
+            assert tab.locator("#state").text_content()=="LINK LOST"
         else:
+            assert tab.locator("#state").text_content()=="STALL"
             assert 'saved on controller' in tab.locator("#result").text_content()
             assert tab.locator("#history a").get_attribute("href")=="/history.jsonl"
-            assert "Encoder · 5.7°" in tab.locator("#phase").text_content()
-        assert tab.locator("#reset").is_visible() and not tab.locator("#hold").is_visible()
+            assert tab.locator("#ff").text_content()=="151 / 0 mV"
+            assert tab.locator("#demand").text_content()=="315 mV"
+            assert "Velocity PI · 90.0° lead · zero 180.0°" in tab.locator("#phase").text_content()
+        assert tab.locator("#reset").is_visible() and not tab.locator("#start").is_visible()
         assert tab.locator("#save").get_attribute("href").startswith("blob:")
         before=tab.evaluate("calls.length")
-        tab.mouse.up()
         tab.evaluate("document.getElementById('reset').click()")
         tab.clock.run_for(500)
         assert tab.locator("#state").text_content()=="CHECKING"
-        assert tab.locator("#bias").text_content()=="0" and tab.locator("#phase").text_content()=="—"
+        assert tab.locator("#phase").text_content()=="—"
         assert not tab.locator("#timing").is_visible()
         assert not tab.locator("#reset").is_visible()
         tab.clock.run_for(2300)
         assert tab.evaluate("connections===2 && resets.join()==='1' && !stops.length")
         assert tab.evaluate("calls.length")==before
-        assert tab.locator("#hold").is_enabled() and not errors
+        assert tab.locator("#start").is_enabled() and not errors
         tab.close()
         return
     if event == "other":
         tab.evaluate("window.dispatchEvent(new PointerEvent('pointerup',{pointerId:42}))")
         tab.evaluate("window.echoDelay=204")
+    elif event == "hidden":
+        tab.evaluate("Object.defineProperty(document,'hidden',{value:true});document.dispatchEvent(new Event('visibilitychange'))")
     elif event == "blur":
         tab.evaluate("window.dispatchEvent(new Event('blur'))")
     elif event == "disconnect":
@@ -134,14 +186,17 @@ def exercise(browser, event, source=PAGE):
         tab.evaluate("window.drop=true")
         tab.clock.run_for(700)
         assert tab.locator("#state").text_content()=="Telemetry delayed"
-        assert tab.locator("#hold").is_enabled() and tab.locator("#stop").is_visible()
+        assert tab.locator("#start").is_disabled() and tab.locator("#stop").is_visible()
         assert tab.locator("#angle").text_content()=="—"
         tab.evaluate("window.drop=false")
     elif event == "ack":
         tab.evaluate("window.noAck=true")
     if event != "early":
-        tab.clock.run_for((7400 if event=="telemetry" else 8100) if event in ("telemetry","other","brief") else 600)
-    tab.mouse.up()
+        tab.clock.run_for((14300 if event=="telemetry" else 15000) if event in ("telemetry","other","brief") else 600)
+    if event in ("other","telemetry","brief","early"):
+        assert tab.evaluate("stops.length===0")
+        assert tab.locator("#start").is_disabled()
+        tab.locator("#stop").click()
     tab.clock.run_for(300)
     calls = tab.evaluate("calls")
     assert tab.evaluate("connections===1 && JSON.stringify(stops)==='[\"STOP\"]'")
@@ -154,12 +209,14 @@ def exercise(browser, event, source=PAGE):
 if __name__ == "__main__":
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel="chrome", headless=True)
+        exercise(browser, "position")
+        print("PASS Stage 5 home, signed selection, stop and reset")
         exercise(browser, "reset")
-        exercise(browser, "bias")
-        print("PASS reset after current trip, no automatic restart")
-        for event, reason in [("other","POINTERUP"), ("telemetry","POINTERUP"),
-                              ("brief","POINTERUP"), ("ack","WS_ACK"), ("disconnect","WS_CLOSED"),
-                              ("backlog","WS_BACKLOG"), ("early","POINTERUP"), ("blur","BLUR")]:
+        exercise(browser, "lost")
+        print("PASS reset after stall, no automatic restart")
+        for event, reason in [("other","BUTTON"), ("telemetry","BUTTON"),
+                              ("brief","BUTTON"), ("ack","WS_ACK"), ("disconnect","WS_CLOSED"),
+                              ("backlog","WS_BACKLOG"), ("early","BUTTON"), ("blur","BLUR"), ("hidden","HIDDEN")]:
             calls, detail = exercise(browser, event)
             assert calls[0][0] == "H0"
             if event != "disconnect":
@@ -168,7 +225,7 @@ if __name__ == "__main__":
             beats = [t for _,t in calls]
             assert all(msg == f"H{t-beats[0]}" for msg,t in calls)
             if event in ("other","telemetry","brief"):
-                assert beats[-1]-beats[0] >= 8000
+                assert beats[-1]-beats[0] >= 14900
                 assert max(b-a for a,b in zip(beats, beats[1:])) == (75 if event=="brief" else 25)
             elif event=="ack":
                 assert beats[-1]-beats[0] == 350
