@@ -25,3 +25,15 @@ Do not launch additional reviewers or invoke Neon audits.
 Leave changes for the parent to review. Report what changed, checks run, relevant
 official links and remaining issues, with file locations. Keep it concise.
 """
+
+# Reviewers never dispatch other reviewers.
+[agents]
+enabled = false
+
+[[skills.config]]
+path = "../../.agents/skills/astra-harness-audit/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "../../.agents/skills/graphite-cloud-audit/SKILL.md"
+enabled = false

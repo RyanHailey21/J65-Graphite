@@ -76,4 +76,20 @@ Local time | File | SHA-256 | Event | Printer | Estimate | Filament | Last obser
 2026-12-27 16:03 -0600 | `J65-RevP-P06-Carrier-Retry-Brim4-PLA-Kate.gcode` | a4c68963933fe0fbe2933206edcfea965c60d9dc4a7f8b613eb9ff4b29644cd1 | Sent | Kate | 8m 2s | 0.31 g | Printing at 2026-12-27 16:03 -0600 |
 2026-12-27 17:31 -0600 | `J65-RevQ-P06-Carrier-PLA-Kate.gcode` | de9e66a96129297680cd9b46b1d3c6f53864f8225841ad6ec9f9716b996aeb60 | Sliced | - | 6m 40s | 0.27 g | - |
 2026-12-27 17:31 -0600 | `J65-RevQ-P06-Carrier-PLA-Kate.gcode` | de9e66a96129297680cd9b46b1d3c6f53864f8225841ad6ec9f9716b996aeb60 | Sent | Kate | 6m 40s | 0.27 g | Printing at 2026-12-27 17:31 -0600 |
+2026-12-28 15:24 -0600 | `ARC-07-Servo-Shafts-PETG-Steve.gcode` | 06752d0d8ad5b7c1646d1adff3b7aca62b3ab2f21bdc92d49385a4c5c4356e11 | Sliced | Steve | 4h 11m 25s | 42.07 g | - |
+2026-12-28 15:24 -0600 | `ARC-07-Servo-Left-PLA-Kate.gcode` | 7ab81a4f152571cb2ec80b9dca30c43eef4b17d4c4863a7f00c1b5e2ebb66c6d | Sliced | Kate | 5h 16m 19s | 77.57 g | - |
+2026-12-28 15:24 -0600 | `ARC-07-Servo-Right-PLA-Saed.gcode` | 39d25882bec93696c4622b776610127c83eb8638ea53bf92d82a4328e3508e24 | Sliced | Saed | 5h 1m 59s | 75.94 g | - |
+2026-12-28 15:25 -0600 | `ARC-07-Servo-Shafts-PETG-Steve.gcode` | 06752d0d8ad5b7c1646d1adff3b7aca62b3ab2f21bdc92d49385a4c5c4356e11 | Sent | Steve | 4h 11m 25s | 42.07 g | Printing at 2026-12-28 15:25 -0600 |
+2026-12-28 15:25 -0600 | `ARC-07-Servo-Left-PLA-Kate.gcode` | 7ab81a4f152571cb2ec80b9dca30c43eef4b17d4c4863a7f00c1b5e2ebb66c6d | Sent | Kate | 5h 16m 19s | 77.57 g | Printing at 2026-12-28 15:25 -0600 |
+2026-12-28 15:25 -0600 | `ARC-07-Servo-Right-PLA-Saed.gcode` | 39d25882bec93696c4622b776610127c83eb8638ea53bf92d82a4328e3508e24 | Sent | Saed | 5h 1m 59s | 75.94 g | Printing at 2026-12-28 15:25 -0600 |
+2026-12-29 09:07 -0600 | `ARC-07-Planetary-Journals-Sockets-Saddles-PETG-Steve.gcode` | 87952a3661971276d4f56ebe7b54bec7109b4aae28c525b8cbb2dbf36e107b0d | Sliced | Steve | 4h 45m 14s | 49.40 g | - |
+2026-12-29 09:07 -0600 | `ARC-07-Planetary-Journals-Sockets-Saddles-PETG-Steve.gcode` | 87952a3661971276d4f56ebe7b54bec7109b4aae28c525b8cbb2dbf36e107b0d | Sent | Steve | 4h 45m 14s | 49.40 g | Printing at 2026-12-29 09:07 -0600 |
+2026-12-29 09:07 -0600 | `ARC-07-Planetary-Lift-PLA-Kate.gcode` | e41c31fe2b5581942f2c768491c447d0a61955de3db8c2421fbbf7ff35ac0185 | Sliced | Kate | 2h 44m 38s | 31.12 g | - |
+2026-12-29 09:07 -0600 | `ARC-07-Planetary-Lift-PLA-Kate.gcode` | e41c31fe2b5581942f2c768491c447d0a61955de3db8c2421fbbf7ff35ac0185 | Sent | Kate | 2h 44m 38s | 31.12 g | Printing at 2026-12-29 09:07 -0600 |
+2026-12-29 09:07 -0600 | `ARC-07-Planetary-Reach-PLA-Saed.gcode` | 527aa2f88db035a243c618ded736dac398c5e6674eda19c76ca20bd24213ac1e | Sliced | Saed | 2h 1m 32s | 26.81 g | - |
+2026-12-29 09:07 -0600 | `ARC-07-Planetary-Reach-PLA-Saed.gcode` | 527aa2f88db035a243c618ded736dac398c5e6674eda19c76ca20bd24213ac1e | Sent | Saed | 2h 1m 32s | 26.81 g | Printing at 2026-12-29 09:07 -0600 |
+2026-12-29 11:12 -0600 | `ARC-07-Planetary-Lift-Retry-PLA-Kate.gcode` | ed3cc531d50d0572d391540fedcffa77a853564b22d29a42b037e38dc03f4a56 | Sliced | Kate | 3h 6m 59s | 31.12 g | - |
+2026-12-29 11:12 -0600 | `ARC-07-Planetary-Lift-Retry-PLA-Kate.gcode` | ed3cc531d50d0572d391540fedcffa77a853564b22d29a42b037e38dc03f4a56 | Sent | Kate | 3h 6m 59s | 31.12 g | Printing at 2026-12-29 11:12 -0600 |
+2026-12-29 11:25 -0600 | `ARC-07-Planetary-Reducers-x2-PLA-Saed.gcode` | 3a3d365eb14f114192c36ca3606761d5deaf24364902c9f90299a22c2ba7b7ac | Sliced | Saed | 11h 55m 57s | 79.97 g | - |
+2026-12-29 11:26 -0600 | `ARC-07-Planetary-Reducers-x2-PLA-Saed.gcode` | 3a3d365eb14f114192c36ca3606761d5deaf24364902c9f90299a22c2ba7b7ac | Sent | Saed | 11h 55m 57s | 79.97 g | Printing at 2026-12-29 11:26 -0600 |
 <!-- end standalone fit jobs -->

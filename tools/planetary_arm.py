@@ -1,0 +1,658 @@
+"""Stage and verify the ARC-07 planetary shoulder option with SolidCraft.
+
+Requires the servo-fit stage and the supplied ST3215 reducer in Downloads
+on the first build. Use --verify to inspect the existing assembly in place.
+"""
+
+import argparse
+import hashlib
+import json
+import math
+import shutil
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from cad.arm import assembly
+from cad.arm import command as c
+from Library.Arm.Prototypes.links import PETG, box, cylinder, prism
+from tools.arc import run
+from tools.printed_arm import compare_saved, configure, layout, prototype_commands
+from tools.servo_arm import OLD
+from tools.servo_arm import STAGE as OLD_STAGE
+
+S = ROOT / "build/arc-07/planetary/rounded"
+L = S / "Library/Arm/Planetary"
+M = S / "cad/ARC-07-Planetary.sc"
+RED = "ST3215 reducer"
+SIDES = [
+    (1, -1, "UPPER", "J1_Output_Hub", 52.15),
+    (2, 1, "CRANK", "J2_Output_Hub_Journal", 50.65),
+]
+POSTS = [(-40, 90), (40, 90), (0, 47)]
+FACE = 74.5
+AXIS = 90
+
+
+def finish(n, color):
+    return [
+        c("material.create", name=PETG, density_g_cm3=1.27),
+        c("material.assign", bodies=[n], material=PETG),
+        c("appearance.assign", bodies=[n], color=color),
+    ]
+
+
+def make(name, ops, src=None):
+    r = run(L, ops, S / (name + ".json"), src, L / (name + ".sc"), True)
+    if r["body_count"] != 1 or not r["bodies"][0]["closed"]:
+        raise ValueError(name)
+    print(name, round(r["bodies"][0]["volume_mm3"]), flush=True)
+
+
+def fillet(title, radius, edges, *, chain=False):
+    return c(
+        "solid.fillet", name=title, radius=radius, edges=edges, tangent_chain=chain
+    )
+
+
+def tower(t):
+    # Local X flips on the right. Local Y is up, Z is outward from the arm centreline.
+    n = "Lift tower" if t < 0 else "Reach tower"
+    x = -62 if t < 0 else -42
+    ops = [
+        box(n, "Deck shoe", x, 0, 54.5, 104, 8, 26, "new"),
+        fillet("Shoe corners", 4, [[u, 4, 80.5] for u in (x, x + 104)]),
+        fillet("Shoe ends", 2, [[x, 8, 66]], chain=True),
+    ]
+    ops += prism(
+        n,
+        "Tapered upright",
+        [(-39, 7), (39, 7), (23, 90), (-23, 90)],
+        54.5,
+        7,
+        "join",
+        False,
+    )
+    ops += [
+        cylinder(n, "Bearing crown", 0, 90, 44, 54.5, 7, "join"),
+        box(n, "Cross rail", -39, 84, 54.5, 78, 12, 7),
+    ]
+    for s in (-1, 1):
+        ops += prism(
+            n,
+            "Brace " + str(s),
+            [(s * 9, 46), (s * 43, 86), (s * 35, 90), (s * 6, 56)],
+            54.5,
+            7,
+            "join",
+            False,
+        )
+        ops += prism(
+            n,
+            "Foot web " + str(s),
+            [(s * 34, 6), (s * 39, 7), (s * 28, 44), (s * 22, 44)],
+            61.4,
+            5,
+            "join",
+            False,
+        )
+    ops += prism(
+        n, "Arch opening", [(-27, 8), (27, 8), (5, 40), (-5, 40)], 53, 17, "cut", False
+    )
+    ops += [
+        fillet(
+            "Arch returns",
+            3,
+            [[s * x, y, 58] for x, y in ((27, 8), (5, 40)) for s in (-1, 1)],
+        ),
+        cylinder(n, "Upper lightening window", 0, 58, 12, 53, 10),
+        fillet(
+            "Crown shoulders",
+            3,
+            [[s * math.sqrt(22**2 - 6**2), 96, 58] for s in (-1, 1)],
+        ),
+    ]
+    # Outer race shoulder with inner race clearance.
+    ops += [
+        cylinder(n, "Bearing stop", 0, 90, 39, 61, 1.6, "join"),
+        cylinder(n, "6804 seat", 0, 90, 32.15, 53, 8.5),
+        cylinder(n, "Race clearance", 0, 90, 29, 60, 5),
+    ]
+    for s in (-1, 1):
+        ops.append(cylinder(n, "Fixed lid stop", s * 29.6, 90, 6.5, 61, 17.55, "join"))
+    for u, v in POSTS:
+        ops += [
+            cylinder(n, "Carrier pillar", u, v, 12, 54.5, 40.5, "join"),
+            cylinder(n, "M3 thread pilot", u, v, 2.55, 81, 15),
+        ]
+    ops.append(fillet("Centre pillar root", 0.85, [[6, 47, 61.5]]))
+    for a in [-55, -25, 35]:
+        ops.append(
+            c(
+                "solid.cylinder",
+                name="Deck M3 clearance",
+                base=[-t * a, -1, 74.5],
+                axis=[0, 1, 0],
+                diameter=3.5,
+                height=12,
+                operation="cut",
+                targets=[n],
+            )
+        )
+    if t < 0:
+        # A 5 x 5 bevel gives the inclined tower a 7.07 mm wide first layer.
+        ops += prism(
+            n,
+            "45 degree print foot",
+            [(-1, 53), (6.5, 53), (-1, 60.5)],
+            x - 1,
+            106,
+            "cut",
+        )
+        a, b = -68.470332051366, 75.446181642757
+        ops += prism(
+            n,
+            "Level pivot strut",
+            [(a - 6, b - 2), (-61, 6), (-51, 6), (a + 6, b + 2)],
+            54.5,
+            6,
+            "join",
+            False,
+        )
+        ops += prism(
+            n,
+            "Level pivot tie",
+            [(a - 1, b + 4), (a + 1, b - 5), (-38, 82), (-38, 92)],
+            54.5,
+            6,
+            "join",
+            False,
+        )
+        ops += [
+            cylinder(n, "Pivot land", a, b, 18, 49.5, 11, "join"),
+            cylinder(n, "M4 nut access", a, b, 12, 52.5, 12),
+            # Keep the original G1 stack, but bear only on the MR105 inner race.
+            cylinder(n, "Integral G1 standoff", a, b, 9, 44.3, 5.3, "join"),
+            cylinder(n, "Inner race land", a, b, 6.3, 43.5, 0.9, "join"),
+            cylinder(n, "Pivot clearance", a, b, 4.4, 48, 8),
+            cylinder(n, "Shoulder bolt clearance", a, b, 5.2, 43, 6.5),
+            fillet("Standoff root", 1.4, [[a, b + 4.5, 49.5]]),
+        ]
+    make(n, ops + finish(n, "#247985"))
+
+
+def cradle():
+    n = "Servo saddle"
+    # Slide over case from rear. Open lower lead exit, rear horn relief, no case-top screws.
+    ops = [
+        box(n, "Case surround", -16, 51.5, 95, 32, 52.5, 30, "new"),
+        box(n, "Case opening", -12.65, 54.5, 94, 25.3, 46, 34, "cut"),
+        box(n, "Cable exit", -7, 50, 98, 14, 7, 31, "cut"),
+        box(n, "Back keeper", -16, 60, 124.95, 32, 44, 3.25),
+        fillet(
+            "Case corner radii",
+            3,
+            [[s * 16, y, 110] for s in (-1, 1) for y in (51.5, 104)],
+        ),
+        fillet("Cable edge relief", 1.5, [[s * 7, 51.5, 110] for s in (-1, 1)]),
+        cylinder(n, "Free rear horn", 0, 90, 22, 123, 7),
+    ]
+    for s in (-1, 1):
+        ops += prism(
+            n,
+            "Cradle arm " + str(s),
+            [(s * 14, 73), (s * 41, 85), (s * 41, 95), (s * 14, 98)],
+            95,
+            3.5,
+            "join",
+            False,
+        )
+        ops += prism(
+            n,
+            "Lateral web " + str(s),
+            [(s * 14, 75), (s * 33, 85), (s * 14, 82)],
+            98.4,
+            4,
+            "join",
+            False,
+        )
+    ops += [
+        fillet(
+            "Flange roots",
+            2.0,
+            [[s * 16, y, 96.7] for s in (-1, 1) for y in (73 + 24 / 27, 98 - 6 / 27)],
+        ),
+        box(n, "Lower ear", -6, 47, 95, 12, 6, 3.5),
+    ]
+    for a, b in POSTS:
+        ops += [
+            cylinder(n, "Clamp ear", a, b, 12, 95, 3.5, "join"),
+            cylinder(n, "M3 clearance", a, b, 3.4, 94, 6),
+        ]
+    ops.append(fillet("Rear rim", 1.2, [[0, 104, 128.2]], chain=True))
+    make(n, ops + finish(n, "#2A91A0"))
+
+
+def socket():
+    n = "Output socket"
+    ops = [
+        c(
+            "solid.cylinder",
+            name="Drive cup",
+            body_name=n,
+            diameter=27,
+            height=12.8,
+            base=[0, 0, 61.7],
+            operation="new",
+        ),
+        box(n, "Socket for clipped square", -8.4, -8.4, 60, 16.8, 16.8, 12, "cut"),
+        cylinder(n, "Output register", 0, 0, 5.75, 74.4, 1.3, "join"),
+    ]
+    for a in (-1, 1):
+        for b in (-1, 1):
+            ops.append(
+                cylinder(
+                    n,
+                    "14 mm PCD",
+                    a * 7 / math.sqrt(2),
+                    b * 7 / math.sqrt(2),
+                    3.4,
+                    71,
+                    5,
+                )
+            )
+    make(n, ops + finish(n, "#EB9239"))
+
+
+def hub(j, t, group, n, base, data):
+    new = f"J{j} square journal"
+    # Keep original arm-side flats, seats and tapped bores intact.
+    y = t * (54 - base)
+    ops = [
+        box(
+            n,
+            "Remove spur interface",
+            -20,
+            y - (25 if t < 0 else 0),
+            -20,
+            40,
+            25,
+            40,
+            "cut",
+        )
+    ]
+    for title, offset, d, h in [
+        ("Race land", 53.9, 22, 0.6),
+        ("6804 journal", 54.4, 19.94, 14.1),
+    ]:
+        ops.append(
+            c(
+                "solid.cylinder",
+                name=title,
+                base=[0, t * (offset - base), 0],
+                axis=[0, t, 0],
+                height=h,
+                diameter=d,
+                operation="join",
+                targets=[n],
+            )
+        )
+    # Index the square to the reduction unit at the saved STOW pose.
+    m = data["poses"]["STOW"]["frames"][group]
+    for i in range(4):
+        angle = i * math.pi / 2
+        u, v = math.cos(angle), math.sin(angle)
+        a, b = m[0] * u + m[8] * v, m[2] * u + m[10] * v
+        plane = dict(
+            origin=[0, t * (61.5 - base), 0], x_dir=[a, 0, b], y_dir=[t * b, 0, -t * a]
+        )
+        ops += [
+            c("sketch.create", name="Flat " + str(i), plane=plane),
+            c(
+                "sketch.line",
+                points=[[8.2, -12], [13, -12], [13, 12], [8.2, 12]],
+                closed=True,
+                ids=["e1", "e2", "e3", "e4"],
+                infer=False,
+            ),
+            c("sketch.constraint.fix", entities=["e1", "e2", "e3", "e4"]),
+            c("sketch.finish"),
+            c(
+                "solid.extrude",
+                operation="cut",
+                name="Drive flat",
+                distance=9,
+                targets=[n],
+            ),
+        ]
+    make(
+        new,
+        ops + [c("body.rename", body=n, name=new)] + finish(new, "#E99845"),
+        OLD_STAGE / "Library/Arm/Servo" / (n + ".sc"),
+    )
+
+
+def prepare():
+    d = layout()
+    configure(d)
+    prototype_commands(d)
+    d["parts"] = [p for p in d["parts"] if p["name"] not in OLD | {"Spacer_G1"}]
+    return d
+
+
+def parts(d):
+    with ThreadPoolExecutor(4) as pool:
+        jobs = [pool.submit(fn) for fn in [socket, cradle]]
+        for side in SIDES:
+            jobs.extend([pool.submit(tower, side[1]), pool.submit(hub, *side, d)])
+        for job in jobs:
+            job.result()
+
+
+def build(d):
+    seq = []
+
+    def place(parent, name, path, mat, **kw):
+        seq.append(
+            c(
+                "component.insert_design",
+                name=name,
+                parent=parent,
+                path=path,
+                matrix=mat,
+                **kw,
+            )
+        )
+
+    sx, sz = d["axes"]["SX"], d["axes"]["SZ"]
+    folder = "../Library/Arm/Planetary/"
+    for op in assembly(d):
+        p = op["params"]
+        if op["command"] == "component.insert_design":
+            if p["name"] in ("Shoulder L", "Shoulder R", "ARC sleeve"):
+                continue
+            if p["path"] == "J65.sc":
+                j, t, group, old, base = SIDES[int(p["name"][1]) - 1]
+
+                def frame(x, y, z):
+                    return [-t, 0, 0, sx - t * x, 0, 0, t, t * z, 0, 1, 0, sz + y]
+
+                disc = FACE + 18.5
+                place(
+                    "GROUND",
+                    f"Planetary {j}",
+                    folder + RED + ".sc",
+                    [0, -t, 0, sx, 0, 0, -t, t * disc, 1, 0, 0, sz],
+                    structure=True,
+                    flexible=True,
+                )
+
+                def custom(parent, n, m):
+                    place(parent, n, folder + n + ".sc", m, reuse=True)
+
+                custom(
+                    "GROUND",
+                    "Lift tower" if t < 0 else "Reach tower",
+                    frame(0, -AXIS, 0),
+                )
+                custom("GROUND", "Servo saddle", frame(0, -AXIS, 0))
+                custom(group, "Output socket", frame(0, 0, 0))
+                m = d["poses"]["STOW"]["frames"][group].copy()
+                m[7] = t * base
+                custom(group, f"J{j} square journal", m)
+                place(
+                    "GROUND",
+                    "6804 bearing",
+                    "../Library/Arm/Servo/Brg_6804_J1.sc",
+                    [1, 0, 0, sx, 0, 1, 0, t * 58, 0, 0, 1, sz],
+                    reuse=True,
+                )
+                for x, y in POSTS:
+                    place(
+                        "GROUND",
+                        "M3x16 saddle",
+                        "../Library/M3x16-socket-head.sc",
+                        frame(x, y - AXIS, 98.5),
+                        parameters={"shankDia": "2.55 mm"},
+                        reuse=True,
+                    )
+                for u in (-1, 1):
+                    for v in (-1, 1):
+                        a = 7 / math.sqrt(2)
+                        place(
+                            group,
+                            "M3x8 output",
+                            "../Library/M3x8-socket-head.sc",
+                            [
+                                0,
+                                -t,
+                                0,
+                                sx - t * a * u,
+                                0,
+                                0,
+                                -t,
+                                t * 72,
+                                1,
+                                0,
+                                0,
+                                sz + a * v,
+                            ],
+                            reuse=True,
+                        )
+                continue
+        if op["command"] == "joint.motion_link" and p["a"] in ("Lift", "Reach"):
+            left = p["a"] == "Lift"
+            op = c(
+                "joint.motion_link",
+                a=p["a"],
+                b="Output" if left else "Planetary 2:1: Output",
+                ratio=-1 if left else 1,
+            )
+        if (
+            op["command"] in ("view.set_home", "view.save")
+            and p.get("name", "Twin shoulder drives") == "Twin shoulder drives"
+        ):
+            p["camera"].update(
+                target=[sx, 0, sz - 20], yaw=-0.74, pitch=0.42, distance=690
+            )
+        seq.append(op)
+    for op in seq:
+        if op["command"] != "component.insert_design":
+            continue
+        path = op["params"]["path"]
+        if path.startswith(folder):
+            continue
+        dst = (M.parent / path).resolve()
+        if not dst.is_relative_to(S):
+            raise ValueError(path)
+        dst.parent.mkdir(exist_ok=True, parents=True)
+        src = (OLD_STAGE / "cad" / path).resolve()
+        if not src.is_file():
+            src = ROOT / "cad" / path
+        if not dst.exists() or src.read_bytes() != dst.read_bytes():
+            shutil.copyfile(src, dst)
+    r = run(S / "cad", seq, S / "solids.json", save=M, measure=True)
+    print(M, r["body_count"], flush=True)
+
+
+def verify(d):
+    from tools.parts import document
+
+    r = json.loads((S / "solids.json").read_bytes())
+    compare_saved(r, run(M.parent, [], S / "reopened.json", M, measure=True), 337)
+    print("Saved assembly matches 337 closed solids", flush=True)
+    names = {b["name"] for b in r["bodies"]}
+    internal = {
+        n + t
+        for f in document(L / (RED + ".sc"))["features"]
+        for n in f["body_names"]
+        for t in ("", " (2)")
+    }
+    if len(internal) != 70 or internal - names:
+        raise ValueError(internal - names)
+    mounts = {
+        n
+        for n in names
+        if n.startswith(
+            (
+                "J1 square",
+                "J2 square",
+                "M3x8 screw",
+                "M3x16 screw",
+                "Output socket",
+                "Servo saddle",
+                "Brg_6804",
+                "Lift tower",
+                "Reach tower",
+            )
+        )
+    }
+    if len(mounts) != 26:
+        raise ValueError(mounts)
+    checks = [
+        c("inspect.interference", bodies=sorted(mounts), against="*", budget_s=90),
+        c(
+            "inspect.interference",
+            bodies=sorted(internal),
+            against=sorted(names - mounts - internal),
+            budget_s=90,
+        ),
+    ]
+    seq = [c("component.links")]
+    for k in range(len(d["poses"])):
+        seq.extend(
+            [
+                c("motion.play", study="Inspection", step=k),
+                c("joint.solve"),
+                c("joint.list"),
+                *checks,
+            ]
+        )
+    results = run(M.parent, seq, S / "sweep.json", M)
+    links = results[0]["links"]
+    if len(links) != 87 or any(p["changed"] or not p["found"] for p in links):
+        raise ValueError("Review linked designs")
+    pairs = 0
+    for k, (key, frame) in enumerate(d["poses"].items()):
+        p, s, l, a, b = results[1 + 5 * k : 6 + 5 * k]
+        if (
+            p["conflicts"]
+            or p["stopped_by_loop"]
+            or p["stopped_by_contact"]
+            or s["errors"]
+            or s["conflicts"]
+        ):
+            raise ValueError(key)
+        pos = {item["occurrence"]: item["pose"] for item in p["positions"]}
+        angles = {item["name"]: item["values"][0]["value"] for item in l["joints"]}
+        for j, t, g, _, _ in SIDES:
+            out = pos[f"Reducer output:{j}"]
+            shaft = pos[f"M3x8 output:{1 + 4 * (j - 1)}"]
+            prefix = "" if j == 1 else "Planetary 2:1: "
+            if (
+                max(abs(a1 - b1) for v in "xyz" for a1, b1 in zip(out[v], shaft[v]))
+                > 1e-6
+            ):
+                raise ValueError((key, g, "coupling"))
+            if abs(angles[prefix + "Servo"] - 3 * angles[prefix + "Output"]) > 1e-5:
+                raise ValueError((key, g, "ratio"))
+            if (
+                abs(
+                    angles[prefix + "Output"]
+                    - t * (frame["q"][j - 1] - d["poses"]["STOW"]["q"][j - 1])
+                )
+                > 1e-5
+            ):
+                raise ValueError((key, g, "travel"))
+        for chk in (a, b):
+            if any(
+                chk[f]
+                for f in (
+                    "skipped_pairs",
+                    "pairs_not_checked",
+                    "budget_exceeded",
+                    "unchecked",
+                    "truncated",
+                    "pairs_excluded",
+                )
+            ):
+                raise ValueError((key, "incomplete"))
+            pairs += chk["pairs_candidate"]
+        # Four nominal M3 shanks per disc overlap only the matching tapped nuts.
+        hits = a["interferences"] + b["interferences"]
+        if (
+            len(hits) != 8
+            or len({i["a"] for i in hits}) != 8
+            or len({i["b"] for i in hits}) != 8
+            or any(
+                not (
+                    i["a"].startswith("M3x8 screw")
+                    and i["b"].startswith("M3 nut ")
+                    and 5.17 < i["volume_mm3"] < 5.20
+                )
+                for i in hits
+            )
+        ):
+            raise ValueError(
+                (key, [(i["a"], i["b"], round(i["volume_mm3"], 3)) for i in hits])
+            )
+    print(
+        "Verified",
+        len(links),
+        "links,",
+        len(d["poses"]),
+        "poses,",
+        pairs,
+        "candidate pairs",
+    )
+
+
+def package():
+    from tools.parts import document
+
+    files = {
+        M,
+        *((M.parent / v["path"]).resolve() for v in document(M)["links"].values()),
+    }
+    if len(files) != 87 or any(
+        not p.is_file() or not p.is_relative_to(S) for p in files
+    ):
+        raise ValueError("Missing planetary dependencies")
+    target = S / (M.stem + ".zip")
+    with ZipFile(target, "w", ZIP_DEFLATED) as z:
+        for p in sorted(files):
+            z.write(p, p.relative_to(S))
+    with ZipFile(target) as z:
+        if z.testzip() or len(z.namelist()) != len(files):
+            raise ValueError("Incomplete package")
+    print(target)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--verify", action="store_true")
+    parser.add_argument(
+        "--reducer", type=Path, default=Path.home() / "Downloads" / (RED + ".sc")
+    )
+    args = parser.parse_args()
+    d = prepare()
+    if not args.verify:
+        if any(M.parent.glob(".~ARC-07-Planetary.sc.lock")):
+            raise RuntimeError("Close the planetary model before rebuilding")
+        M.parent.mkdir(parents=True, exist_ok=True)
+        L.mkdir(parents=True, exist_ok=True)
+        reducer = L / (RED + ".sc")
+        if not reducer.exists():
+            shutil.copyfile(args.reducer, reducer)
+        if (
+            hashlib.sha256(reducer.read_bytes()).hexdigest()
+            != "99951ae9d03dc4688edb9052463000c5069d0e96cd97d122afc38c0862fac57b"
+        ):
+            raise ValueError("Review the changed reducer interface")
+        parts(d)
+        build(d)
+    verify(d)
+    package()

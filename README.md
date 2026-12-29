@@ -9,6 +9,17 @@ the crank. Both motors face outboard.
 
 [Documentation](docs/README.md) · [Actuator](cad/J65.sc) · [STEP](cad/J65.step) · [Parts and assembly](Print/README.md) · [Print log](Print/STATUS.md) · [Revision record](reports/Revision.json)
 
+## Standalone prototype · Rev S
+
+The compact 32:1 drive uses the Rev Q encoder stack, direct output pins
+and three 6805ZZ bearings. Rev M remains the 60:1 ARC baseline. The output
+mount and firmware position scale differ. Load capacity remains unverified.
+
+Run `python tools/rebuild.py --compact` to stage the linked assembly, six
+changed meshes, hardware inventory and comparison slices under `build/rev-S/`.
+To recheck a saved assembly without rebuilding or slicing, run
+`python check.py --review --compact --model <path-to-J65-RevS.sc>`.
+
 ## ARC-07 printed arm assembly guide
 
 [Illustrated PDF](https://github.com/RyanHailey21/J65-Graphite/releases/download/arc-07-guide-v2/guide.pdf) · [Offline guide (ZIP)](https://github.com/RyanHailey21/J65-Graphite/releases/download/arc-07-guide-v2/ARC-07-guide.zip) · [Parts by step (CSV)](https://github.com/RyanHailey21/J65-Graphite/releases/download/arc-07-guide-v2/inventory.csv) · [Hardware totals (CSV)](https://github.com/RyanHailey21/J65-Graphite/releases/download/arc-07-guide-v2/hardware.csv)
@@ -153,17 +164,11 @@ commit. The original checkout and previous proposals stay intact. Supply
 an authorized diff for unpublished work. Check progress and results in the
 same cloud thread. See [cloud setup](docs/cloud-maintenance.md).
 
-### Optional schedules and local tools
+### Scheduled reviews
 
-The [Remote Agents schedule](docs/cloud-maintenance.md#3-antigravity-remote-agents-producer-both-lanes)
+The [Remote Agents schedule](docs/cloud-maintenance.md#scheduled-proposals)
 uses a fresh conversation per run and can submit one bounded draft PR.
 Never enable competing schedules or merge proposals automatically.
-
-Local execution requires an explicit request. The [local runner instructions](.agents/skills/astra-harness-audit/SKILL.md#local-runner-only-by-explicit-request)
-cover its separate history, status command and archives. Windows-only options
-are the [Antigravity sidecar](.agents/skills/astra-harness-audit/references/antigravity-sidecar.md)
-and [Codex schedule](.agents/skills/astra-harness-audit/references/scheduled-maintenance.md).
-Neither monitors the cloud conversation.
 
 ## Controller selection
 

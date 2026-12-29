@@ -50,9 +50,9 @@ Run `uv run Controller/bench.py ACTION` from the repository root.
 |---|---|
 | `build` | Offline motor-capable build from the local approved profile |
 | `flash` | Authorized USB install, device match and USB/LAN idle verification |
-| `run` | Same install followed by four minutes of read-only monitoring |
+| `run` | Same install followed by four minutes of monitoring and idle log sync |
 | `watch` | Record one JSONL per attempt across resets. Options include `--once` and `--seconds 600` |
-| `history` | Import archived results while stopped |
+| `history` | Verify local copies and retain the latest 20 on the stopped controller |
 | `ota` | Separately authorized wireless update and idle check |
 
 For `flash` and `run`, use **USB only** with VIN, battery, motor leads and
@@ -125,13 +125,23 @@ archive, or `uv run Controller/bench.py history` while stopped to copy
 new records into `build/controller/results/`. Repeated imports skip
 identical records. Live polling adds PC timestamps separately.
 
-Storage uses LittleFS on the data partition labeled `spiffs`. Only a
-fully erased partition is initialized. History is finite and never
-automatically purged. If unavailable or full, the dashboard tries to save
-a browser-local backup when it receives the terminal frame. Download
-that backup from the same browser and address. If both stores fail, save
-the log manually before reset. Power loss before writing can lose the
-current attempt.
+The dashboard reports the saved run count and free LittleFS space. Below
+10% free, sync while stopped. `watch` syncs when idle and after a result.
+Successful `flash`, `run` and `ota` commands sync after idle verification.
+The browser's download link only copies files. No scheduled job is needed.
+
+Keep `build/controller/results/` backed up. The bench tool verifies the
+download against local bytes and signs the older file IDs and hashes.
+With M0 parked, the ESP32 checks each hash before deleting that copy.
+The latest 20 stay on board. New records carry a sequence across boots.
+Legacy records use flash receipts and attempt numbers. Ambiguous ties
+stay on board. Incomplete downloads and local conflicts block cleanup.
+
+When offline, unsynced runs accumulate. If storage fills or a write fails,
+the dashboard tries a browser backup on receipt of the terminal frame.
+Download it from the same browser and address or use **Save log** before
+reset. If sync was deferred, retry `uv run Controller/bench.py history`
+while stopped. Never reflash to retry a log transfer.
 
 Investigate faults before retrying. **Reset test** clears the
 attempt in RAM without rebooting the controller. It requires a stopped
@@ -200,7 +210,8 @@ The existing `watch` and `history` commands read both versions.
    tap **Start** once. Stay on the page. The rotor first moves for electrical
    alignment. The joint then moves to the selected angle and returns to zero.
    Stop requests immediate shutdown. The heartbeat lease is 250 ms.
-4. At POSITIONED check the physical marks before **Reset test** clears home.
+4. At POSITIONED check the physical marks. **Reset test** clears home and
+   restores the +5° selection. Set home again before starting another move.
    Repeat with −5° before trying ±15° or ±30°. For a speed test, clear the
    entire arc in both directions before selecting +90° or −90°. A fault
    ends the test without a powered return. Re-establish a known zero
@@ -209,23 +220,47 @@ The existing `watch` and `history` commands read both versions.
 [Stage5.h](src/Stage5.h) converts unwrapped motor counts to estimated joint
 degrees using −360/(4096 × 60). Alignment travel is included. Backlash and
 slip are invisible to the motor encoder. A position loop sets signed motor
-speed for the existing velocity PI. The speed test requests up to 300 motor
-rpm at 120 rpm/s (30°/s and 12°/s² at the joint). At this acceleration,
-speeding up and braking from 300 rpm requires at least 75° of ideal travel.
+speed for the existing velocity PI. Stage 5 requests up to 600 motor rpm
+at 480 rpm/s (60°/s and 48°/s² at the joint). The ideal acceleration and
+braking distance is 75°. The profile starts braking earlier to allow
+90 ms of estimated delay and coasting. Actual speed depends on drag.
+
+The voltage ceiling stays at 360 mV through 50 motor rpm. During acceleration
+the controller can use up to 150 rpm of headroom above measured forward
+speed, bounded by the requested speed. Headroom rises from zero at 50 rpm
+to 150 rpm at 200 rpm. The voltage curve reaches 760 mV at 300 rpm and
+1,360 mV at 600 rpm. At 263 rpm with a 600 rpm request this allows 986 mV.
+Alignment retains its original ramp. Above 50 rpm in both demand and
+forward motion, voltage may rise by 960 mV/s.
+
 The ±90° test allows 20 s including alignment and return. Short moves retain
 14.4 s. The controller stops if the estimate goes more than 2° outside
 the commanded interval. Allow clearance beyond the nominal endpoints.
 
+The encoder step check uses the larger of commanded and last measured
+speed, capped at 720 rpm, over the actual sample interval up to 8 ms.
+This allows for coasting during deceleration. USB and OTA idle checks
+require both speed peaks to be zero and the short cycle to be selected.
+
 The dashboard and logs show separate peak absolute speed demand
 (`peak_reference_mrpm`) and motor speed (`peak_measured_mrpm`) after
 alignment. Both use thousandths of an rpm. Check the time series for
-sustained tracking. [120 rpm baseline](Bench-log.md) results apply only
-to that firmware.
+sustained tracking. [Earlier results](Bench-log.md) apply only to the
+recorded firmware. A 600 rpm command does not establish 10 rpm at the output.
 
-Both endpoints require 400 ms within 0.30° at ≤3 motor rpm and zero voltage
-command. The outbound estimate and time are `reached_mdeg` and `reached_us`
+Within 0.30° of either endpoint, a slow approach already moving toward the
+goal above 3 and up to 12 motor rpm can continue toward 0.14° error.
+The finish requests at most 12 rpm and 175 mV for up to 200 ms, checked
+on velocity updates. Loss of approach speed, reversal or reaching the
+inner target ends this step. Once released, drive stays neutral until
+the error reaches 0.40° or the next leg begins. Completion requires
+400 continuous ms in the settling state at ≤3 motor rpm and zero voltage
+command. A final estimate can therefore differ by more than 0.30°.
+The outbound estimate and time are `reached_mdeg` and `reached_us`
 (zero time means unreached). `position_mdeg` is the last estimate at shutdown.
-POSITIONED describes the encoder result only. Check actual output travel
+`watch` reports settling from first band entry to acceptance on each leg
+using `out_band_us` and `return_band_us`. `settle_retries` counts exits
+across the round trip. POSITIONED describes the encoder result only. Check actual output travel
 and return error independently.
 
 ## Offline tests

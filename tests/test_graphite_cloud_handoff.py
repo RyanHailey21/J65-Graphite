@@ -1,8 +1,6 @@
 """Patch policy fixtures; no model, network, real CAD or GitHub credentials."""
 from pathlib import Path
-import json
 import os
-import re
 import subprocess
 import unittest
 from tests.git_fixture import GitFixture
@@ -12,16 +10,6 @@ from tools.graphite_cloud_handoff import allowed_path, validate_patch
 
 class PatchPolicyTests(GitFixture):
     files = {"docs/topic.md": "before\n", "check.py": "# trusted check\n"}
-
-    def test_cloud_handoff_does_not_require_a_second_reviewer(self):
-        github = Path(__file__).resolve().parents[1] / ".github"
-        schema = json.loads((github / "codex/prompts/neon-integration.schema.json").read_bytes())
-        self.assertEqual(set(schema["required"]), {"decision", "summary", "limitations"})
-        self.assertEqual(set(schema["properties"]), set(schema["required"]))
-        self.assertFalse(schema["additionalProperties"])
-        workflow = (github / "workflows/astra-neon-handoff.yml").read_text(encoding="utf-8")
-        self.assertNotIn("sol_review", workflow)
-        self.assertIn('d["decision"]=="accept"', workflow)
 
     def setUp(self):
         super().setUp()
@@ -56,7 +44,7 @@ class PatchPolicyTests(GitFixture):
 
     def test_workflow_and_native_paths_rejected(self):
         for path in (".github/workflows/ci.yml", "cad/J65.sc", "cad/drive.py",
-                     "Controller/src/main.cpp", "tools/neon_sidecar.py", "tools/arm_spares.py",
+                     "Controller/src/main.cpp", "tools/setup_graphite_cloud.sh", "tools/arm_spares.py",
                      "tools/build_storage.py", "tools/motion.py", "tools/prusa_release.py",
                      "tools/arm_slices.py", "tools/forearm.py", "tools/build_guide.py",
                      "tools/check_seats.py", "tools/new.py", "docs/assembly/arm.yaml",
@@ -65,15 +53,12 @@ class PatchPolicyTests(GitFixture):
                      "docs/.env", "docs/../README.md", "docs/bad\nname.md"):
             self.assertFalse(allowed_path(path), path)
 
-    def test_handoff_tracks_stable_channels(self):
-        workflow = Path(__file__).resolve().parents[1] / ".github/workflows/astra-neon-handoff.yml"
-        text = workflow.read_text(encoding="utf-8")
-        actions = re.findall(r"uses: (\S+)", text)
-        self.assertTrue(actions)
-        for action in actions:
-            self.assertRegex(action, r"@v\d+$")
-        self.assertNotIn("codex-version:", text)
-        self.assertIn("image=python:3\n", text)
+    def test_scheduled_handoff_preserves_patch_gate(self):
+        root = Path(__file__).resolve().parents[1]
+        skill = (root / ".agents/skills/graphite-cloud-audit/SKILL.md").read_text(encoding="utf8")
+        self.assertIn("tools/graphite_cloud_handoff.py", skill)
+        self.assertIn("**draft** PR", skill)
+        self.assertNotIn(" dispatch --pr", skill)
 
     def test_binary_rejected(self):
         (self.root / "docs" / "binary.json").write_bytes(b"\x00\x01\x02")

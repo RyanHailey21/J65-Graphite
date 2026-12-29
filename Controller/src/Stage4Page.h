@@ -17,6 +17,8 @@ button{border:0;padding:17px;background:#006954;border-radius:8px;color:white;fo
 #homeRow{margin-top:8px;display:flex;gap:8px}#homeRow[hidden]{display:none}
 #home{margin:0}select{font:600 17px system-ui;border:1px solid #687d85;border-radius:8px;padding:8px;color:#142e3a;background:white}
 #position{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+#storage{display:block;margin:0 0 7px;font-weight:600;font-variant-numeric:tabular-nums}
+#storage.low{color:#aa3426}#history a{color:#006954}
 button:disabled{background:#687d85}#stop{background:#aa3426}
 #again a{float:right;color:#006954;font-weight:600}
 #reset{margin-top:12px;background:#142e3a}#reset:disabled{opacity:.55}
@@ -58,12 +60,13 @@ h1{font-size:24px;margin-top:4px}p{margin-top:6px}dt,dd{padding:6px 0}button{pad
 <p id="result">Output disabled. Reset repeats the stationary checks.</p>
 <button id="reset" disabled>Reset test</button></section>
 <section id="history" hidden>
-<a href="/history.jsonl" download="j65-results.jsonl">Download controller history</a>
+<span id="storage"></span><a id="download" href="/history.jsonl" download="j65-results.jsonl">Download controller history</a>
 </section>
 <button id="backup" hidden>Download browser backup</button>
 <script>
 const el=id=>document.getElementById(id);
 const show=(id,v)=>el(id).textContent=v;
+const rotationInstructions=el('instructions').textContent;
 let joint=false;
 let startedAt=null,last=0,stamp=-1,generation=0;
 let socket=null,retry=0;
@@ -175,6 +178,7 @@ function offline(fatal=false){
     return;
   }
   if(startedAt!==null)stop('TELEMETRY');
+  el('history').hidden=true;
   ++generation;el('controls').hidden=true;el('timing').hidden=true;el('again').hidden=true;
   el('reset').disabled=true;
   show('state','Offline');show('note','Check the drive locally. Cut motor power if connected.');
@@ -188,19 +192,23 @@ async function poll(){
     const r=await fetch('/telemetry',{cache:'no-store',signal:AbortSignal.timeout(250)});
     if(!r.ok)throw Error();
     const s=await r.json();
+    const previousMode=joint;
     joint=s.stage===5 && s.mode==='5' && s.test==='position' && s.ratio===60;
     if((!joint && (s.mode!=='4A' || s.test!=='rotation')) || s.commutation!=='encoder_zero_velocity_voltage_pi' || !Number.isInteger(s.alignment_mv) ||
        !Number.isFinite(s.ms))return offline(true);
     if(s.ms===stamp)throw Error();
-    if(s.ms<stamp || s.attempt!==attempt){
+    if(s.ms<stamp || s.attempt!==attempt || previousMode!==joint){
+      el('degrees').value='5';
       detach();attempt=s.attempt;resetting=false;logged=null;
     }
     stamp=s.ms;last=performance.now();
     show('title',joint?'J65   /   STAGE 5   /   M0 JOINT':'J65   /   STAGE 4A   /   M0 ROTATION');
     if(joint){
       const longMove=Math.abs(s.homed?s.excursion_deg:Number(el('degrees').value))===s.long_deg;
-      show('instructions',longMove?'Clear the full 90° arc and return path. Alignment moves both ways. Keep this page open and stay at the cutoff.':s.homed?'Alignment moves both ways. Return to zero is automatic. Keep this page open and stay at the cutoff.':
-        'Secure the unloaded drive. Mark the current output angle as zero. Choose a target, then set home with the motor off.');
+      const instruction=s.homed?
+        'Alignment moves both ways. Return to zero is automatic. Keep this page open and stay at the cutoff.':
+        'Secure the unloaded drive. Mark the current output angle as zero. Choose a target, then set home with the motor off.';
+      show('instructions',(longMove?'Clear the full 90° arc and return path. ':'')+instruction);
       el('homeRow').hidden=s.homed;
       el('home').disabled=!s.can_home || s.state!=='READY' || !s.inhibited;
       el('position').hidden=false;
@@ -210,6 +218,11 @@ async function poll(){
       show('peaks',s.phase_direction?[s.peak_reference_mrpm,s.peak_measured_mrpm].map(v=>(v/1000).toFixed(1)).join(' / ')+' rpm':'—');
     }
     show('state',s.state==='HOLDING'?'STARTING':s.state.replaceAll('_',' '));
+    if(previousMode && !joint){
+      el('homeRow').hidden=el('position').hidden=el('peaks').hidden=el('peakLabel').hidden=true;
+      show('instructions',rotationInstructions);
+      show('runLabel','After startup');
+    }
     const stopped=s.state==='STOPPED' && s.stop_reason;
     el('timing').hidden=!s.limit_us && !stopped;
     if(stopped)show('timing','Stop request · '+s.stop_reason.replaceAll('_',' '));
@@ -238,11 +251,19 @@ async function poll(){
     const ended=!s.locked && s.can_reset===true && Number.isInteger(attempt) && s.command_uv===0;
     el('again').hidden=!ended;
     el('reset').disabled=!ended || resetting;
-    el('history').hidden=!s.history_ready || !s.inhibited || s.state==='HOLDING';
+    el('history').hidden=s.locked || !Number.isInteger(s.history_count);
+    el('download').hidden=!s.history_ready || !s.inhibited || s.state==='HOLDING';
+    const measured=s.history_ready && s.history_total>0;
+    const low=measured && s.history_free<s.history_total/10;
+    el('storage').classList.toggle('low',!measured || low);
+    show('storage',!s.history_ready?'Controller storage unavailable':
+        s.history_count+' saved · '+(measured?Math.floor(s.history_free/1024)+' / '+
+        Math.floor(s.history_total/1024)+' KiB free':'Space unknown')+
+        (low?' · Low space. Sync logs while stopped.':''));
     if(ended && logged!==attempt){
       detach();logged=attempt;
       show('trial','ATTEMPT '+attempt);
-      show('steps',joint?(s.homed?'Target '+s.excursion_deg+'° · Last estimate '+(s.position_mdeg/1000).toFixed(2)+'°':'Home unset'):s.windows_done?'Target → encoder rpm · '+s.window_counts.slice(0,s.windows_done).map(
+      show('steps',joint?(s.excursion_deg?'Target '+s.excursion_deg+'° · Last estimate '+(s.position_mdeg/1000).toFixed(2)+'°':'Home unset'):s.windows_done?'Target → encoder rpm · '+s.window_counts.slice(0,s.windows_done).map(
         (n,i)=>s.step_rpm*(i+1)+' → '+(n*60000/(4096*s.window_ms)).toFixed(1)).join(' · '):'No completed plateau');
       let message='Controller storage unavailable. Save the log before resetting.';
       if(s.archived)message='Output disabled. Result saved on controller.';

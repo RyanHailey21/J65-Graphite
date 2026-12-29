@@ -20,7 +20,8 @@ struct Bench {
   }
   constexpr float busVolts() const { return busUpperMv / 1000.f; }
   // Outer bound on regulator output, not a voltage setpoint.
-  static constexpr int baseMv = 360, commandMv = 760;
+  static constexpr int baseMv = 360, kneeMv = 760;
+  static constexpr int commandMv = stage5::enabled ? 1360 : kneeMv;
   constexpr float ceiling() const { return valid() ? commandMv / 1000.f : 0.f; }
 };
 constexpr Bench board = {};
@@ -105,12 +106,15 @@ inline float startupCeiling(uint32_t us) {
   return SLEW_V_PER_S*equivalent*1e-6f;
 }
 constexpr int TRAVEL_COUNTS = 34*4096; // 32.78 nominal motor turns, 204° output limit
-// The existing 24-count guard is below normal travel between encoder
-// updates at 300 rpm. Scale only the expected motion, using the actual
-// sample interval. Reject a growing jump even after a missing update.
-inline int stepLimit(float rpm,uint32_t dt) {
-  if (rpm<=STEP_RPM) return 24;
-  const float expected=rpm*4096.f/60000000.f*(dt>SAMPLE_US ? SAMPLE_US : dt);
+// Stage 5 can still be coasting when its reference drops to zero. Bound
+// plausible travel using the speed measured *before* the new encoder step.
+// Stage 4A retains its original 4 ms envelope.
+inline int stepLimit(float reference,uint32_t dt,float measured=0.f) {
+  if (!stage5::enabled && reference<=STEP_RPM) return 24;
+  const float rpm=stage5::enabled
+      ? fminf(stage5::Servo::overspeedRpm,fmaxf(reference,fabsf(measured))) : reference;
+  const uint32_t limit=stage5::enabled ? ENCODER_US : SAMPLE_US;
+  const float expected=rpm*4096.f/60000000.f*(dt>limit ? limit : dt);
   return int(fmaxf(24.f,expected+12.f));
 }
 struct Speed {
@@ -126,10 +130,18 @@ struct Speed {
     return dt;
   }
   float ceiling(float reference,int direction) const {
-    // Voltage headroom only. No feed-forward voltage or current increase.
-    const float forward=fminf(reference,direction*rpm);
+    // A bounded lead breaks the speed/voltage deadlock under drag.
+    // No lead at rest, in reverse or when demand is below measured speed.
+    const float measured=direction*rpm;
+    const float lead=stage5::enabled ?
+        fminf(stage5::Servo::headroomRpm,fmaxf(0.f,measured-STEP_RPM)) : 0.f;
+    const float forward=fminf(reference,measured+lead);
     const float fraction=fmaxf(0.f,fminf(1.f,(forward-STEP_RPM)/(MOTOR_RPM-STEP_RPM)));
-    return (Bench::baseMv+(Bench::commandMv-Bench::baseMv)*fraction)/1000.f;
+    if (stage5::enabled && forward>MOTOR_RPM) {
+      const float high=fminf(1.f,(forward-MOTOR_RPM)/(stage5::Servo::maxRpm-MOTOR_RPM));
+      return (Bench::kneeMv+(Bench::commandMv-Bench::kneeMv)*high)/1000.f;
+    }
+    return (Bench::baseMv+(Bench::kneeMv-Bench::baseMv)*fraction)/1000.f;
   }
 };
 constexpr int MOTION_COUNTS = 16;
@@ -161,7 +173,7 @@ struct VelocityLoop {
   void begin(float applied) { integralV=requestV=applied; }
   const char *update(float reference,float forward,uint32_t dt,float applied,float ceiling,
                      bool checkStall=true) {
-    if (forward > MOTOR_RPM*1.2f) return "OVERSPEED";
+    if (forward > (stage5::enabled ? stage5::Servo::overspeedRpm : MOTOR_RPM*1.2f)) return "OVERSPEED";
     slowUs=checkStall && forward<3.f ? slowUs+dt : 0;
     if (slowUs>=80000) return "STALL";
     const float error=reference-forward;
@@ -290,12 +302,16 @@ struct RegulationTimes {
 #endif
 struct VoltageControl {
   static constexpr int maxRiseMvS=480;
+  // Match the running feedforward slope to the servo acceleration.
+  static constexpr int servoRiseMvS=stage5::Servo::accelRpmS*VelocityLoop::ffRunUvPerRpm/1000;
   static float J65_CONTROL_CODE update(float volts, float ceiling, uint32_t dtUs,
-      bool freshAngle, const VelocityLoop *pi=nullptr, RegulationTimes *times=nullptr) {
+      bool freshAngle, const VelocityLoop *pi=nullptr, RegulationTimes *times=nullptr,
+      bool servoMoving=false) {
     const float dt=dtUs*1e-6f;
     const float request=pi ? pi->requestV : ALIGNMENT_MV*.001f;
     const float extra=pi ? (maxRiseMvS*.001f-SLEW_V_PER_S)*pi->recovery : 0.f;
-    const float rise=freshAngle ? SLEW_V_PER_S+extra : 0.f;
+    const float slew=stage5::enabled && servoMoving ? servoRiseMvS*.001f : SLEW_V_PER_S+extra;
+    const float rise=freshAngle ? slew : 0.f;
     const float next=fmaxf(volts-dt*4*SLEW_V_PER_S,fminf(request,volts+dt*rise));
     if (times) {
       times->total+=dtUs;
@@ -422,6 +438,7 @@ struct Rotation {
 class Jog {
   float ceiling;
   uint32_t last = 0, since = 0, lease = 0, priorStamp = 0;
+  uint32_t stepStamp = 0;
   int anchor = 0, previous = 0;
   bool idleRecovery = false, heldLongEnough = false;
   uint16_t stillSamples = 0;
@@ -588,7 +605,7 @@ class Jog {
       status = "RUNNING";
       previous = s.raw;
       if (stage5::enabled) travel=speed.base=servo.joint.motorCounts();
-      priorStamp=speed.start=stamp;
+      stepStamp=priorStamp=speed.start=stamp;
       since = now;
     }
     const int step = delta(s.raw, previous);
@@ -599,7 +616,10 @@ class Jog {
       return end("HOME_LOST");
     if (stage5::enabled && !servo.inRange()) return end("JOINT_LIMIT");
     const float reference=stage5::enabled ? fabsf(servo.reference) : referenceRpm(elapsed);
-    if (abs(step)>stepLimit(reference,stamp-priorStamp)) return end("STEP");
+    // Position consumes each sample even when too old for a new PI update.
+    const uint32_t stepDt=stamp-(stage5::enabled ? stepStamp : priorStamp);
+    if (abs(step)>stepLimit(reference,stepDt,speed.rpm)) return end("STEP");
+    stepStamp=stamp;
     if (abs(travel) >= TRAVEL_COUNTS) return end("TRAVEL");
     uint32_t speedDt=0;
     if (int32_t(stamp-priorStamp)>0 && angleAgeUs<=SAMPLE_US) {
@@ -638,9 +658,11 @@ class Jog {
       }
     }
     // Correlate displacement with the previous command, before advancing it.
-    const float next = VoltageControl::update(volts,fminf(available,startupCeiling(elapsed)),
+    const float rampLimit=stage5::enabled && phase.locked ? available : fminf(available,startupCeiling(elapsed));
+    const float next = VoltageControl::update(volts,rampLimit,
                                         elapsed ? gap : 0,angleAgeUs<=SAMPLE_US,direction ? &velocity : nullptr,
-                                        reference>STEP_RPM ? &highSpeed : nullptr);
+                                        reference>STEP_RPM ? &highSpeed : nullptr,
+                                        stage5::enabled && reference>STEP_RPM && forward*speed.rpm>STEP_RPM);
     const SweepLog::Point point{elapsed,int(volts*1e6f+.5f),travel,
                                 uint16_t(radians*1000+.5f),uint16_t(velocity.requestV*1000+.5f),
                                 int16_t(speed.rpm*10.f)};

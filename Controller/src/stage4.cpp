@@ -64,10 +64,19 @@ struct Frame {
   int excursion, goal, positionMdeg, reachedMdeg, referenceMilliRpm;
   uint32_t reachedUs;
   int peakReferenceMrpm, peakMeasuredMrpm;
+  uint32_t outBandUs, returnBandUs, settleRetries;
 };
 ResultStore history{"/benchfs/j65"};
 char bootId[17]={}, imageId[65]={};
 bool historyReady=false;
+std::atomic<unsigned> historyCount{0}, historyTotal{0}, historyFree{0};
+unsigned historySeq=0;
+void refreshSpace() {
+  size_t total=0,used=0;
+  if (esp_littlefs_info("spiffs",&total,&used)!=ESP_OK || used>total) total=used=0;
+  historyTotal=total;
+  historyFree=total-used;
+}
 void mountHistory() {
   uint8_t nonce[8];
   esp_fill_random(nonce,sizeof nonce);
@@ -91,7 +100,11 @@ void mountHistory() {
   cfg.partition_label="spiffs";
   cfg.format_if_mount_failed=blank;
   if (esp_vfs_littlefs_register(&cfg)!=ESP_OK) return;
-  historyReady=mkdir(history.root,0700)==0 || errno==EEXIST;
+  if (mkdir(history.root,0700)!=0 && errno!=EEXIST) return;
+  unsigned count=0;
+  historyReady=history.inventory(count,historySeq);
+  historyCount=count;
+  refreshSpace();
 }
 QueueHandle_t latest, commands;
 bool online = false, bus = false;
@@ -268,7 +281,7 @@ esp_err_t page(httpd_req_t *req) {
   return httpd_resp_sendstr(req,PAGE);
 }
 using ResultBuffer=char[4096+48*SweepLog::capacity];
-int encode(const Frame &f,ResultBuffer &buf);
+int encode(const Frame &f,ResultBuffer &buf,unsigned sequence=0);
 esp_err_t telemetry(httpd_req_t *req) {
   if (firmware.blocked()) {
     httpd_resp_set_status(req,"503 Service Unavailable");
@@ -290,28 +303,35 @@ esp_err_t telemetry(httpd_req_t *req) {
   return httpd_resp_send(req,buf,n);
 }
 
-int encode(const Frame &f,ResultBuffer &buf) {
+int encode(const Frame &f,ResultBuffer &buf,unsigned sequence) {
   const auto &onset = f.onset;
   static_assert(WINDOWS==6,"Update telemetry for changed rotation window count");
   const auto &bins = f.rotation.counts;
   const char *reason = stopReason.load();
   using stage5::Servo;
-  char details[512]={};
+  char details[640]={};
   if (stage5::enabled) {
     const int size=snprintf(details,sizeof details,
       "\"homed\":%s,\"can_home\":%s,\"ratio\":%d,\"excursion_deg\":%d,\"goal_deg\":%d,"
       "\"position_mdeg\":%d,\"reached_mdeg\":%d,\"reached_us\":%u,"
       "\"accel_rpm_s\":%d,\"settle_ms\":%d,\"tolerance_mdeg\":%d,"
+      "\"exit_mdeg\":%d,\"headroom_rpm\":%d,"
+      "\"finish_mdeg\":%d,\"finish_ms\":%d,\"finish_rpm\":%d,\"finish_mv\":%d,"
+      "\"out_band_us\":%u,\"return_band_us\":%u,\"settle_retries\":%u,"
       "\"long_deg\":%d,\"long_duration_ms\":%u,\"cycle_ms\":%u,"
       "\"peak_reference_mrpm\":%d,\"peak_measured_mrpm\":%d,",
       f.homed?"true":"false",f.canHome?"true":"false",RATIO,f.excursion,f.goal,
       f.positionMdeg,f.reachedMdeg,unsigned(f.reachedUs),Servo::accelRpmS,
-      Servo::settleMs,Servo::toleranceMdeg,Servo::longDegrees,unsigned(Servo::longUs/1000),
+      Servo::settleMs,Servo::toleranceMdeg,Servo::exitMdeg,Servo::headroomRpm,
+      Servo::finishMdeg,Servo::finishMs,Servo::finishRpm,Servo::finishMv,
+      unsigned(f.outBandUs),unsigned(f.returnBandUs),unsigned(f.settleRetries),
+      Servo::longDegrees,unsigned(Servo::longUs/1000),
       unsigned(cycleUs(f.excursion)/1000),f.peakReferenceMrpm,f.peakMeasuredMrpm);
     if (size<=0 || size>=int(sizeof details)) return ESP_FAIL;
   }
   int n = snprintf(buf,sizeof buf,
-    "{\"stage\":%d,\"mode\":\"%s\",%s\"locked\":%s,\"ms\":%llu,\"state\":\"%s\",\"field\":\"%s\","
+    "{\"history_seq\":%u,\"stage\":%d,\"mode\":\"%s\",%s\"locked\":%s,\"ms\":%llu,\"state\":\"%s\",\"field\":\"%s\","
+    "\"history_count\":%u,\"history_total\":%u,\"history_free\":%u,"
     "\"attempt\":%u,\"can_reset\":%s,\"inhibited\":%s,"
     "\"boot\":\"%s\",\"app_digest\":\"%s\",\"archived\":%s,\"history_ready\":%s,"
     "\"raw\":%d,\"travel\":%d,\"duration_ms\":%lu,"
@@ -336,9 +356,9 @@ int encode(const Frame &f,ResultBuffer &buf) {
     "\"max_angle_age_us\":%lu,\"read_at_max_us\":%lu,\"after_read_us\":%lu,\"pending_at_max_us\":%lu,"
     "\"elapsed_us\":%lu,\"fault_stage\":\"%s\",\"fault_us\":%lu,\"limit_us\":%lu,\"stop_reason\":\"%s\","
     "\"sweep_log\":[",
-    stage5::enabled ? 5 : 4,stage5::enabled ? "5" : "4A",details,
+    sequence,stage5::enabled ? 5 : 4,stage5::enabled ? "5" : "4A",details,
     authorized ? "false" : "true", (unsigned long long)f.ms, f.status,
-    f.sample.valid ? "OK" : "INVALID",
+    f.sample.valid ? "OK" : "INVALID",historyCount.load(),historyTotal.load(),historyFree.load(),
     unsigned(attempt.load()),f.canReset ? "true" : "false",inhibited() ? "true" : "false",
     bootId,imageId,f.archived ? "true":"false",historyReady ? "true":"false",
     f.sample.valid ? f.sample.raw : -1,
@@ -350,7 +370,7 @@ int encode(const Frame &f,ResultBuffer &buf) {
     authorized ? ALIGNMENT_MV : 0,VelocityLoop::kpMvPerRpm,VelocityLoop::kiMvPerRpmS,
     VelocityLoop::ffEntryUvPerRpm,VelocityLoop::ffKneeRpm,VelocityLoop::ffRunUvPerRpm,
     stage5::enabled ? 0 : VelocityLoop::maxAssistMv,f.feedforwardMv,f.assistMv,f.peakAssistMv,
-    stage5::enabled ? int(lroundf(SLEW_V_PER_S*1000)) : VoltageControl::maxRiseMvS,
+    stage5::enabled ? VoltageControl::servoRiseMvS : VoltageControl::maxRiseMvS,
     unsigned(f.highSpeed.total),unsigned(f.highSpeed.ceiling),unsigned(f.highSpeed.recovery),
     unsigned(PWM_SETTLE_US),unsigned(f.leadUs),f.enableTick,
     (unsigned long)(START_US/1000),stage5::enabled ? 0UL : (unsigned long)(RAMP_US/1000),
@@ -391,6 +411,9 @@ esp_err_t historyDownload(httpd_req_t *req) {
   }
   httpd_resp_set_hdr(req,"Cache-Control","no-store");
   httpd_resp_set_hdr(req,"Content-Disposition","attachment; filename=j65-results.jsonl");
+  char count[16];
+  snprintf(count,sizeof count,"%u",historyCount.load());
+  httpd_resp_set_hdr(req,"X-J65-Records",count);
   httpd_resp_set_type(req,"application/x-ndjson");
   if (!history.stream([&](const char *chunk,size_t n) {
     return inhibited() && httpd_resp_send_chunk(req,chunk,n)==ESP_OK;
@@ -526,6 +549,65 @@ esp_err_t stream(httpd_req_t *req) {
 }
 
 #ifdef J65_BENCH_OTA
+// A signed receipt covers every exact file name and SHA-256, including
+// the final newline. No wildcard, format, or unauthenticated delete API.
+esp_err_t pruneHistory(httpd_req_t *req) {
+  constexpr char tag[]="J65-PRUNE-1\n";
+  constexpr size_t prefix=105, offset=prefix+sizeof(tag)-1, row=27+32;
+  const size_t size=req->content_len;
+  Frame f;
+  if (!historyReady || firmware.blocked() || !inhibited() || resetPending.load() ||
+      !xQueuePeek(latest,&f,0) || f.commandUv ||
+      !(f.canReset || (!f.homed && !strcmp(f.status,"READY")) || !strcmp(f.status,"WAIT_ENCODER")) ||
+      size<=offset || size>offset+128*row || (size-offset)%row ||
+      historyCount.load()<ResultStore::keep+(size-offset)/row)
+    return FirmwareUpdate::conflict(req);
+  static uint8_t packet[offset+128*row];
+  const uint32_t start=millis();
+  for (size_t pos=0;pos<size;) {
+    const int n=FirmwareUpdate::receiveChunk(req,reinterpret_cast<char*>(packet)+pos,size-pos,start,5000);
+    if (n<=0) return ESP_FAIL;
+    pos+=n;
+  }
+  uint8_t hash[32];
+  if (memcmp(packet+prefix,tag,sizeof(tag)-1) ||
+      mbedtls_sha256(packet+prefix,size-prefix,hash,0) || memcmp(hash,packet,32) ||
+      !firmware.verify(packet))
+    return httpd_resp_send_err(req,HTTPD_403_FORBIDDEN,"Invalid archive acknowledgement");
+  // The control task must grant a fresh park. Never unlock an OTA park.
+  if (!firmware.requestPark(false)) return FirmwareUpdate::conflict(req);
+  unsigned retired=0;
+  for (size_t pos=offset;pos<size;pos+=row) {
+    char id[28]={};
+    memcpy(id,packet+pos,27);
+    if (!history.retire(id,historyCount.load(),[&](FILE *in) {
+      mbedtls_sha256_context ctx;
+      mbedtls_sha256_init(&ctx);
+      uint8_t chunk[1024];
+      int rc=mbedtls_sha256_starts(&ctx,0);
+      while (!rc) {
+        const size_t n=fread(chunk,1,sizeof chunk,in);
+        if (!n) break;
+        rc=mbedtls_sha256_update(&ctx,chunk,n);
+      }
+      if (!rc) rc=mbedtls_sha256_finish(&ctx,hash);
+      mbedtls_sha256_free(&ctx);
+      return !rc && !memcmp(hash,packet+pos+27,32);
+    })) break;
+    --historyCount;
+    ++retired;
+  }
+  refreshSpace();
+  xQueueReset(commands);
+  firmware.state.store(FirmwareUpdate::idle);
+  char response[128];
+  snprintf(response,sizeof response,
+      "{\"removed\":%u,\"history_count\":%u,\"history_free\":%u,\"history_total\":%u}",
+      retired,historyCount.load(),historyFree.load(),historyTotal.load());
+  httpd_resp_set_type(req,"application/json");
+  return httpd_resp_sendstr(req,response);
+}
+
 esp_err_t updateRequest(httpd_req_t *req) {
   Frame f;
   const bool stopped=inhibited() && !resetPending.load() &&
@@ -574,6 +656,9 @@ bool start() {
   r.handler = control;
   if (!add()) return false;
 #ifdef J65_BENCH_OTA
+  r.uri="/history/prune";
+  r.handler=pruneHistory;
+  if (!add()) return false;
   r.uri="/firmware";
   r.handler=updateRequest;
   if (!add()) return false;
@@ -795,7 +880,8 @@ void loop() {
           jog.servo.excursion,jog.servo.goal(),int(lroundf(jog.servo.position*1000.f)),jog.servo.reachedMdeg,
           int(lroundf((stage5::enabled ? jog.servo.reference : referenceRpm(jog.elapsed))*1000.f)),
           jog.servo.reachedUs,int(lroundf(jog.servo.peakRef*1000.f)),
-          int(lroundf(jog.servo.peakMeasured*1000.f))};
+          int(lroundf(jog.servo.peakMeasured*1000.f)),
+          jog.servo.firstBandUs[0],jog.servo.firstBandUs[1],jog.servo.settleRetries};
   // Record once, after the driver is parked and before publishing Reset.
   // No flash writes, file I/O or serialization during motion.
   if (jog.state==State::ended && !recorded && authorized && !out && inhibited() && !f.commandUv) {
@@ -805,8 +891,10 @@ void loop() {
       char id[32];
       snprintf(id,sizeof id,"%s-%010u",bootId,unsigned(attempt.load()));
       f.archived=true;
-      const int n=encode(f,record);
+      const int n=encode(f,record,historySeq+1);
       saved=f.archived=n>0 && history.append(id,record,size_t(n));
+      if (saved) { ++historySeq; ++historyCount; }
+      refreshSpace();
       f.ms=esp_timer_get_time()/1000;
     }
   }

@@ -17,6 +17,8 @@ from cad.drive import ACTIVE, ARC_PARTS, CHANGE, PARTS, REVISION
 def affected_tests(paths):
     """Return unittest modules for iteration, or None for full offline verification."""
     groups = {
+        "Library/compact.py": "parts",
+        "tools/compact.py": "parts",
         "tools/encoder.py": "parts arc",
         "Library/Arm/Prototypes/electronics.py": "parts arc",
         "tools/printed_arm.py": "parts arc arm_slices build_guide",
@@ -26,8 +28,7 @@ def affected_tests(paths):
         "tools/prusa_release.py": "prusa_release",
         "tools/build_guide.py": "build_guide",
         "tools/build_storage.py": "build_storage",
-        "tools/neon_audit.py": "neon_audit neon_sidecar",
-        "tools/neon_sidecar.py": "neon_sidecar",
+        "tools/test_duty.py": "revision",
         "Controller/bench.py": "bench",
         "Controller/platformio.ini": "controller bench",
         "tests/homing.cpp": "controller",
@@ -44,7 +45,8 @@ def affected_tests(paths):
             selected.add("tests."+Path(path).stem)
         elif path.startswith("docs/assembly/"):
             selected.add("tests.test_build_guide")
-        elif (path in ("README.md", "Print/README.md", "Library/README.md")
+        elif (path in ("README.md", "AGENTS.md", "Print/README.md", "Library/README.md",
+                       "Print/AGENTS.md", "cad/AGENTS.md")
               or re.fullmatch(r"Controller/[^/]+\.md", path)
               or path.startswith("docs/wiring/") and path.endswith((".md", ".png", ".tex", ".pdf", ".yaml"))):
             continue

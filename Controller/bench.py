@@ -34,9 +34,10 @@ PROFILE = dict(duration_ms=14400, startup_ms=1900, ramp_ms=1500, step_rpm=50, ta
                alignment_mv=175, start_mode="single_tap",
                parked_hold=True)
 SERVO = dict(PROFILE, stage=5, mode="5", test="position", ratio=60,
-             target_rpm=300, accel_rpm_s=120, long_deg=90, long_duration_ms=20000, settle_ms=400, tolerance_mdeg=300,
-             ramp_ms=0, step_rpm=0, window_ms=0, cruise_mhz=35000, max_assist_mv=0,
-             max_rise_mv_s=240)
+             target_rpm=600, accel_rpm_s=480, long_deg=90, long_duration_ms=20000, settle_ms=400, tolerance_mdeg=300,
+             ramp_ms=0, step_rpm=0, window_ms=0, cruise_mhz=70000, max_assist_mv=0,
+             max_rise_mv_s=960, ceiling_uv=1360000, exit_mdeg=400, headroom_rpm=150,
+             finish_mdeg=140, finish_ms=200, finish_rpm=12, finish_mv=175)
 IDLE = b"M0 INHIBITED | WAIT_ENCODER | EN_CMD=0 | DRIVING=0 | CTRL=0"
 LIVE = {"CHECKING", "WAIT_ENCODER", "WAIT_FRESH", "RECHECKING",
         "READY", "HOLDING", "RUNNING"}
@@ -135,7 +136,8 @@ static_assert(stage4::authorized && stage4::board.busUpperMv==12300 &&
               stage4::VelocityLoop::ffRunUvPerRpm=={PROFILE['ff_run_uv_per_rpm']} &&
               stage4::VelocityLoop::maxAssistMv=={PROFILE['max_assist_mv']} &&
               stage4::ALIGNMENT_MV=={PROFILE['alignment_mv']} &&
-              stage4::board.ceiling()=={EXPECTED_MV}/1000.f &&
+              stage4::Bench::kneeMv=={EXPECTED_MV} &&
+              stage4::board.ceiling()==(stage5::enabled ? {SERVO['ceiling_uv']//1000} : {EXPECTED_MV})/1000.f &&
               stage4::WATCHDOG_PERIOD_US==1000 &&
               stage4::VoltageControl::maxRiseMvS=={PROFILE['max_rise_mv_s']} &&
               stage4::SLEW_V_PER_S==.240f &&
@@ -149,7 +151,8 @@ def build(config, reference, receipt, *, offline=False, servo=False):
     if sha(approved) != receipt["source"]["Stage4.h"] or sha(reference / "firmware.bin") != receipt["image"]:
         raise ValueError("Reference does not match the approved flash receipt")
     env_name = "stage5" if servo else "stage4"
-    print(f"Motor-capable {env_name} (12.30 V, direct voltage PI, {EXPECTED_MV} mV cap, encoder only)", flush=True)
+    ceiling_mv = SERVO['ceiling_uv']//1000 if servo else EXPECTED_MV
+    print(f"Motor-capable {env_name} (12.30 V, direct voltage PI, {ceiling_mv} mV cap, encoder only)", flush=True)
     src = WORK / "src"
     src.mkdir(parents=True, exist_ok=True)
     files = [HERE / "platformio.ini", *(HERE / "src").glob("*.h"), HERE / "src/stage4.cpp"]
@@ -163,10 +166,18 @@ def build(config, reference, receipt, *, offline=False, servo=False):
                 text += f"""
 static_assert(stage5::enabled && RATIO=={SERVO['ratio']} &&
               stage5::Servo::maxRpm=={SERVO['target_rpm']} &&
+              stage4::VoltageControl::servoRiseMvS=={SERVO['max_rise_mv_s']} &&
+              stage5::Servo::maxRpm*stage4::ASSUMED_POLE_PAIRS*1000/60=={SERVO['cruise_mhz']} &&
               stage5::Servo::accelRpmS=={SERVO['accel_rpm_s']} &&
               stage5::Servo::longDegrees=={SERVO['long_deg']} &&
               stage5::Servo::longUs=={SERVO['long_duration_ms']}000 &&
+              stage5::Servo::finishMdeg=={SERVO['finish_mdeg']} &&
+              stage5::Servo::finishMs=={SERVO['finish_ms']} &&
+              stage5::Servo::finishRpm=={SERVO['finish_rpm']} &&
+              stage5::Servo::finishMv=={SERVO['finish_mv']} &&
               stage5::Servo::settleMs=={SERVO['settle_ms']} &&
+              stage5::Servo::exitMdeg=={SERVO['exit_mdeg']} &&
+              stage5::Servo::headroomRpm=={SERVO['headroom_rpm']} &&
               stage5::Servo::toleranceMdeg=={SERVO['tolerance_mdeg']}, "Check servo profile");
 """
             data = text.replace("\n", os.linesep).encode("utf8")
@@ -201,7 +212,7 @@ static_assert(stage5::enabled && RATIO=={SERVO['ratio']} &&
         raise ValueError("Staged files changed during compilation")
     meta = dict(created=now(), image=sha(image), source=hashes, address="0x10000",
                 reference=reference.name, equipment=receipt["equipment"], port=receipt["port"],
-                ceiling_uv=EXPECTED_MV*1000,
+                ceiling_uv=ceiling_mv*1000,
                 profile=SERVO if servo else PROFILE, digest=app_digest(data))
     save(archive / "build.json", meta)
     print(f"Built {meta['image'][:12]} in {archive.relative_to(HERE.parent)}", flush=True)
@@ -277,13 +288,31 @@ def frame(conn, profile=PROFILE):
         raise OSError(f"HTTP {response.status}")
     s = json.loads(body)
     required = dict(bus_upper_mv=12300,
-                    ceiling_uv=(EXPECTED_MV if "step_rpm" in profile else 360)*1000, **profile)
+                    ceiling_uv=(EXPECTED_MV if "step_rpm" in profile else 360)*1000)
+    required.update(profile)
     if profile.get("stage") != 5:
         required.update(stage=4, mode="4A", test="rotation")
     if s.get("trip_ma") != required.get("trip_ma") or s.get("locked") is not False or any(
             s.get(k) != v for k, v in required.items()):
         raise ValueError("Unexpected controller or bench settings")
     return s
+
+
+def verify_idle(s, profile, *, usb=False):
+    states = ("WAIT_ENCODER",) if usb else ("WAIT_ENCODER", "READY")
+    if (s["state"] not in states or s["inhibited"] is not True or s["attempt"] != 1
+            or s["can_reset"] or s["elapsed_us"] or s["command_uv"] or s["peak_command_uv"]
+            or s["request_mv"] or s["feedforward_mv"] or s["assist_mv"] or s["peak_assist_mv"]
+            or s["window_counts"] != [0]*6):
+        raise ValueError("M0 idle check failed")
+    if s["stage"] == 5:
+        if (s["homed"] is not False or s["excursion_deg"] or s["goal_deg"]
+                or s["position_mdeg"] or s["reached_us"] or s["reference_mrpm"]):
+            raise ValueError("Stage 5 did not start unhomed and idle")
+        # The original 120 rpm image predates peak telemetry and long moves.
+        if "long_deg" in profile and (s.get("cycle_ms") != profile["duration_ms"]
+                or s.get("peak_reference_mrpm") != 0 or s.get("peak_measured_mrpm") != 0):
+            raise ValueError("Stage 5 idle check failed for speed peaks or short cycle")
 
 
 def capture(archive, seconds, *, idle=False, follow=False):
@@ -298,11 +327,12 @@ def capture(archive, seconds, *, idle=False, follow=False):
     deadline = time.monotonic() + seconds
     current = None
     complete = False
+    synced = set()
     previous = stamp = None
     error = "no terminal frame"
     conn = None
     if not idle:
-        print(f"Read-only monitor · http://{hosts[0]}/", flush=True)
+        print(f"Telemetry and log sync · http://{hosts[0]}/", flush=True)
     try:
         while time.monotonic() < deadline:
             try:
@@ -322,17 +352,15 @@ def capture(archive, seconds, *, idle=False, follow=False):
                 continue
             if idle:
                 save(archive / "lan-idle.json", s)
-                if (s["state"] != "WAIT_ENCODER" or s["elapsed_us"] or s["peak_command_uv"]
-                        or s["command_uv"] or s["can_reset"] or s["attempt"]!=1
-                        or s["window_counts"] != [0] * 6):
-                    raise ValueError("LAN idle check failed")
+                verify_idle(s, profile, usb=True)
                 if receipt.exists():
                     installed = load(receipt)
                     info = ota_info(conn)
-                    if (s.get("inhibited") is not True or info["digest"]!=installed["digest"] or
-                            info["address"]!=int(installed["address"],16)):
-                        raise ValueError("Unexpected boot slot, firmware or M0 enable")
+                    if info["digest"]!=installed["digest"] or info["address"]!=int(installed["address"],16):
+                        raise ValueError("Unexpected boot slot or firmware")
                 print("USB and LAN idle verified. EN_CMD=0 DRIVING=0 CTRL=0", flush=True)
+                conn.close()
+                sync_if_idle(archive,s)
                 return
             state = s["state"]
             key = s.get("boot"), s["attempt"]
@@ -340,6 +368,10 @@ def capture(archive, seconds, *, idle=False, follow=False):
                 current, previous, stamp, complete = key, None, None, False
                 path = archive / f"jog-{time.time_ns()}-{s['attempt']}.jsonl"
                 print(f"Attempt {s['attempt']} · {path.name}", flush=True)
+            snapshot = (s.get("boot"),s.get("attempt") if s.get("can_reset") else None)
+            if snapshot not in synced and sync_if_idle(archive,s):
+                synced.add(snapshot)
+                synced.add((s.get("boot"),None))
             if complete:
                 time.sleep(.3)
                 continue
@@ -356,6 +388,12 @@ def capture(archive, seconds, *, idle=False, follow=False):
                               f"last estimate {s['position_mdeg']/1000}°" if s["stage"]==5 else f"windows={s['window_counts']}")
                     print(f"{s['elapsed_us']/1000:g} ms  {result}"
                           f"  {s['stop_reason'] or s['fault_stage']}\n{path}")
+                    if "settle_retries" in s:
+                        def settle_time(start, end):
+                            return f"{(end-start)/1e6:.3f}s" if start and end else "incomplete"
+                        out = settle_time(s["out_band_us"], s["reached_us"])
+                        back = settle_time(s["return_band_us"], s["elapsed_us"] if state=="POSITIONED" else 0)
+                        print(f"Settling from first entry: outbound {out}, return {back}, exits {s['settle_retries']}")
                     if "peak_reference_mrpm" in s:
                         print(f"Peak demand {s['peak_reference_mrpm']/1000:.1f} rpm, "
                               f"peak measured {s['peak_measured_mrpm']/1000:.1f} rpm")
@@ -414,9 +452,15 @@ def ota_packet(data, info, previous, key):
     if {info["address"], info["next"]} != {0x10000, 0x150000} or not len(data)<=info["size"]<=0x140000:
         raise ValueError("Unexpected slot or oversized image")
     digest = bytes.fromhex(app_digest(data))
-    nonce = bytes.fromhex(info["nonce"])
-    if len(nonce)!=16 or public_key(key) not in data:
+    if public_key(key) not in data:
         raise ValueError("Invalid challenge or wrong update key")
+    return signed_packet(key, info, digest, data)
+
+
+def signed_packet(key, info, digest, data):
+    nonce = bytes.fromhex(info["nonce"])
+    if len(nonce)!=16:
+        raise ValueError("Invalid challenge")
     from cryptography.hazmat.primitives import hashes
     from cryptography.hazmat.primitives.asymmetric import ec
     signature = key.sign(nonce + digest, ec.ECDSA(hashes.SHA256()))
@@ -465,9 +509,9 @@ def verify_ota(archive, previous):
     meta = load(archive / "build.json")
     old = load(previous / "receipt.json")
     data = (archive / "firmware.bin").read_bytes()
-    host = addresses(archive)[0]
+    hosts = addresses(archive)
     if ((archive / "receipt.json").exists() or meta["previous"] != previous.name
-            or host not in addresses(previous)
+            or not hosts or not set(hosts).issubset(addresses(previous))
             or {int(meta["address"],16), int(old["address"],16)} != {0x10000,0x150000}
             or hashlib.sha256(data).hexdigest().upper()!=meta["image"]
             or app_digest(data)!=meta["digest"]):
@@ -475,13 +519,14 @@ def verify_ota(archive, previous):
     deadline=time.monotonic()+35
     while time.monotonic()<deadline:
         time.sleep(1)
-        conn = http.client.HTTPConnection(host, timeout=2)
+        conn = http.client.HTTPConnection(hosts[0], timeout=2)
         try:
             s = frame(conn, meta["profile"])
             if s["state"] in ("CHECKING","WAIT_FRESH","RECHECKING"):
                 continue
             live = ota_info(conn)
-        except (OSError, http.client.HTTPException):
+        except (OSError, http.client.HTTPException, json.JSONDecodeError):
+            hosts.append(hosts.pop(0))
             continue
         finally:
             conn.close()
@@ -489,14 +534,8 @@ def verify_ota(archive, previous):
                 or s["app_digest"]!=meta["digest"]):
             raise ValueError("New application or slot not confirmed. Inspect before retrying")
         save(archive / "lan-idle.json", s)
-        if (s["state"] not in ("WAIT_ENCODER","READY") or s["inhibited"] is not True or
-                s["attempt"]!=1 or s["can_reset"] or s["elapsed_us"] or s["command_uv"] or
-                s["peak_command_uv"] or s["request_mv"] or s["feedforward_mv"] or
-                s["assist_mv"] or s["peak_assist_mv"] or s["window_counts"]!=[0]*6):
-            raise ValueError("New image booted but M0 idle not confirmed")
-        if s["stage"]==5 and (s["homed"] is not False or s["excursion_deg"] or s["goal_deg"] or
-                              s["position_mdeg"] or s["reached_us"] or s["reference_mrpm"]):
-            raise ValueError("Stage 5 did not start unhomed and idle")
+        verify_idle(s, meta["profile"])
+        save(archive / "network.json", {"hosts": hosts})
         save(archive / "receipt.json", dict(meta, flashed=now(), scope="OTA and idle",
              verification="ESP-IDF running app digest, changed slot and inhibited idle"))
         save(BASE / "latest.json", {"archive": archive.name})
@@ -505,7 +544,10 @@ def verify_ota(archive, previous):
     raise TimeoutError(f"Reboot unverified. Once idle run uv run Controller/bench.py verify-ota {archive.name}")
 
 
-def import_results(lines):
+KEEP_RESULTS = 20
+
+
+def import_results(lines, verified=None):
     folder = BASE / "results"
     folder.mkdir(exist_ok=True)
     added = total = 0
@@ -519,28 +561,130 @@ def import_results(lines):
             raise ValueError("Invalid bench history record")
         path = folder / f"jog-{boot}-{attempt:010}.jsonl"
         total += 1
-        if path.exists():
-            if load(path) != s:
-                raise ValueError(f"Conflicting record for {path.name}")
-            continue
-        tmp = path.with_suffix(".tmp")
-        tmp.write_bytes(line)
-        tmp.replace(path)
-        added += 1
+        if not line.endswith(b"\n"):
+            raise ValueError("Truncated result")
+        if not path.exists():
+            tmp = path.with_suffix(".tmp")
+            with tmp.open("wb") as out:
+                out.write(line)
+                out.flush()
+                os.fsync(out.fileno())
+            tmp.replace(path)
+            added += 1
+        if path.read_bytes() != line:
+            raise ValueError(f"Conflicting record for {path.name}")
+        if verified is not None:
+            if path in verified:
+                raise ValueError("Duplicate history record")
+            verified[path] = (s.get("history_seq"), digest, boot, attempt, hashlib.sha256(line).digest())
     return added, total
 
 
-def history(archive):
-    conn = http.client.HTTPConnection(addresses(archive)[0], timeout=10)
-    try:
-        conn.request("GET", "/history.jsonl")
+def retirements(verified):
+    """Only retire records definitively older than the latest 20."""
+    if len(verified)<=KEEP_RESULTS:
+        return []
+    legacy = {digest for seq,digest,*_ in verified.values() if seq is None}
+    flashes = {}
+    if legacy:
+        for path in BASE.glob("*/receipt.json"):
+            record = load(path)
+            digest = record.get("digest")
+            if digest in legacy and record.get("flashed"):
+                if digest in flashes:
+                    raise ValueError("Ambiguous firmware chronology. All results kept")
+                flashes[digest] = datetime.fromisoformat(record["flashed"]).timestamp()
+    boots = {}
+    for seq,digest,boot,_,_ in verified.values():
+        if seq is None:
+            boots.setdefault(digest,set()).add(boot)
+
+    def order(path):
+        seq,digest,boot,attempt,_ = verified[path]
+        if seq is not None:
+            if type(seq) is not int or seq<=0:
+                raise ValueError("Invalid history sequence")
+            return 1,seq,0
+        # A boot ID is random. Keep an entire tied group at the cutoff.
+        if digest not in flashes:
+            raise ValueError("Missing legacy receipt. All results kept")
+        return 0,flashes[digest],attempt if len(boots[digest])==1 else 0
+
+    ordered = sorted(verified,key=order)
+    cutoff = order(ordered[-KEEP_RESULTS])
+    return [path for path in ordered if order(path)<cutoff]
+
+
+def prune(archive, conn, verified):
+    paths = retirements(verified)
+    if not paths:
+        return
+    receipt = load(archive / "receipt.json")
+    key = signing_key()
+    # Verify again from disk immediately before signing. A failed batch
+    # never grants permission to remove any other record.
+    for i in range(0,len(paths),128):
+        batch = paths[i:i+128]
+        data = bytearray(b"J65-PRUNE-1\n")
+        for path in batch:
+            digest = hashlib.sha256(path.read_bytes()).digest()
+            if digest != verified[path][-1]:
+                raise ValueError(f"Local copy changed for {path.name}")
+            data.extend(path.stem.removeprefix("jog-").encode("ascii")+digest)
+        info = ota_info(conn)
+        if info["digest"]!=receipt["digest"] or info["address"]!=int(receipt["address"],16):
+            raise ValueError("Different controller image. No cleanup attempted")
+        packet = signed_packet(key,info,hashlib.sha256(data).digest(),bytes(data))
+        conn.request("POST","/history/prune",packet,{"Content-Type":"application/octet-stream"})
         response = conn.getresponse()
-        if response.status != 200:
-            raise ValueError(f"History unavailable (HTTP {response.status}). Check firmware and idle state")
-        added, total = import_results(response)
-        print(f"Saved {added} new results from {total} on device in {BASE / 'results'}")
-    finally:
-        conn.close()
+        body = response.read()
+        if response.status!=200:
+            raise ValueError(f"Cleanup refused (HTTP {response.status}). Local copies retained")
+        result = json.loads(body)
+        if result["removed"]!=len(batch) or result["history_count"]<KEEP_RESULTS:
+            raise ValueError("Partial cleanup. Reconcile on the next sync")
+        print(f"Removed {len(batch)} verified copies. {result['history_count']} on board, "
+              f"{result['history_free']//1024} / {result['history_total']//1024} KiB free")
+
+
+def sync_if_idle(archive, s):
+    if ("history_count" not in s or not s.get("history_ready") or not s.get("inhibited")
+            or s.get("command_uv") or not s.get("history_count")
+            or not (s.get("can_reset") or (s["state"] in ("READY","WAIT_ENCODER") and not s.get("homed")))):
+        return False
+    try:
+        history(archive)
+    except (OSError, ValueError, KeyError, http.client.HTTPException) as exc:
+        print(f"Log sync deferred. Run history while stopped. {exc}",file=sys.stderr)
+    return True
+
+
+def history(archive):
+    failure = None
+    for host in addresses(archive):
+        conn = http.client.HTTPConnection(host, timeout=10)
+        try:
+            conn.request("GET", "/history.jsonl")
+            response = conn.getresponse()
+        except (OSError, http.client.HTTPException) as exc:
+            failure = exc
+            continue
+        else:
+            if response.status != 200:
+                raise ValueError(f"History unavailable (HTTP {response.status}). Check firmware and idle state")
+            verified = {}
+            count = response.getheader("X-J65-Records")
+            added, total = import_results(response, verified)
+            print(f"Saved {added} new results from {total} on device in {BASE / 'results'}")
+            # Legacy firmware is download only. Never prune a partial stream.
+            if count is not None:
+                if int(count)!=total:
+                    raise ValueError("Incomplete history snapshot")
+                prune(archive, conn, verified)
+            return
+        finally:
+            conn.close()
+    raise OSError("No response from commissioned ESP32") from failure
 
 
 def main():
@@ -577,7 +721,9 @@ def main():
             return
         if args.action=="ota":
             signing_key()  # Never generate a replacement key for an OTA update.
-            wireless(build(config, reference, receipt, servo=args.stage5), archive)
+            target = build(config, reference, receipt, servo=args.stage5)
+            wireless(target, archive)
+            sync_if_idle(target,load(target / "lan-idle.json"))
             return
     else:
         if args.action != "build":

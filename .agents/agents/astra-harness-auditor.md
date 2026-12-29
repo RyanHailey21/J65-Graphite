@@ -103,12 +103,8 @@ justified fixes for the assignment together, including cross-module changes.
 Honor read-only requests and run the project checks below for edits.
 Report blocked prerequisites and continue independent checks. Respect denied
 permissions.
-For explicitly requested local runs, include the supplied completion
-line only after actually reviewing the requested sources.
 
 1. Read the supplied Git snapshot, project instructions and affected sources.
-   Only the local sandbox uses a parent-supplied snapshot in place of Git
-   checks when it cannot follow the detached Git pointer.
    Identify baseline revision, scope, runtime and pre-existing changes.
    Run documented offline baseline `python check.py -q` before edits;
    record failures or explain why a check cannot run safely.

@@ -9,6 +9,33 @@ from tools.parts import INDEX, MODEL, document, inventory, placements, sources, 
 
 
 class Parts(unittest.TestCase):
+    def test_compact_preview(self):
+        from cad.drive import COMPACT, COMPACT_PRINTED, ENCODER_EXTRA_BODIES
+        from Library.compact import INNER, OUTER, OUTPUT, OUTPUT_FACE, recipes
+        from tools.compact import inventory as comparison_inventory
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        generated = recipes()
+        self.assertEqual(set(generated), {*COMPACT_PRINTED.values(), INNER, OUTER})
+        parts = placements(compact=True)
+        for p in parts:
+            if p["name"] not in generated:
+                self.assertTrue((MODEL.parent / p["path"]).is_file(), p["path"])
+        for race in (INNER, OUTER):
+            z = [p["translate"][2] for p in parts if p["name"] == race]
+            self.assertEqual(len(z), 3)
+            self.assertEqual(z.count(OUTPUT), 1)
+        self.assertAlmostEqual(OUTPUT_FACE - OUTPUT, COMPACT.bearing_width + 1)
+        self.assertEqual(COMPACT.body_count + ENCODER_EXTRA_BODIES, 100)
+        with TemporaryDirectory() as tmp:
+            comparison_inventory(Path(tmp))
+            with (Path(tmp)/"Parts.csv").open(newline="") as f:
+                rows = list(csv.reader(f))[1:]
+        hardware = [int(row[-1]) for row in rows if row[1] == "COTS" and int(row[-1])]
+        self.assertEqual((len(hardware), sum(hardware)), (10, 74))
+        self.assertEqual(sum(int(row[-1]) for row in rows if row[1] == "Print"), 10)
+
     def test_encoder_preview(self):
         from tools.encoder import harness, layout, COLORS, station, ROWS, PITCH
         preview = placements(slotted=True)

@@ -1,24 +1,24 @@
 """J65 assembly layout. Every solid comes from an editable SolidCraft library file."""
-from math import cos, radians, sin
 from pathlib import Path
 import json
 
 if __package__:
-    from .drive import ACTIVE as D, PRINTED, SLOTTED_P03, P06_CARRIER, P06_KEEPER, V371, parameters
+    from .drive import ACTIVE as D, circle, PRINTED, SLOTTED_P03, P06_CARRIER, P06_KEEPER, V371, parameters
 else:
-    from drive import ACTIVE as D, PRINTED, SLOTTED_P03, P06_CARRIER, P06_KEEPER, V371, parameters
+    from drive import ACTIVE as D, circle, PRINTED, SLOTTED_P03, P06_CARRIER, P06_KEEPER, V371, parameters
 
 LAYERS = dict(Sensor=-335, Motor=-265, Cam=-196, Case=-90, Bridge=22,
               Cycloid=122, Carrier=216, Cover=307)
 
 
-def circle(diameter, count, offset=0):
-    for i in range(count):
-        t = radians(offset + i*360/count)
-        yield diameter/2*cos(t), diameter/2*sin(t)
-
-
-def assembly(*, slotted=False):
+def assembly(*, slotted=False, compact=False):
+    if compact:
+        if not __package__:
+            raise ValueError("Stage the standalone prototype through tools/rebuild.py")
+        from cad.drive import COMPACT as drive
+        slotted = True
+    else:
+        drive = D
     commands = []
     groups = {}
     def add(command, **params):
@@ -62,48 +62,80 @@ def assembly(*, slotted=False):
     place("Motor", "Crank", "Components/" + rotor)
     screws("Motor", "Frame", circle(69,3,90), 40, -30.3, down=True, tapped=True)
     screws("Motor", "Frame", [(8,0),(-8,0),(0,9.5),(0,-9.5)], 6, -30.3, down=True)
-    place("Cam", "Crank", "P07")
-    screws("Cam", "Crank", circle(12,4,45), 8, 1)
-    inner = "Components/Bearing-6005-inner"
-    outer = "Components/Bearing-6005-outer"
-    place("Cam", "Crank", inner)
-    place("Case", "Frame", outer)
-    place("Case", "Frame", "P01")
-    for x,y in circle(2*D.pitch_radius,D.lands):
-        place("Case", "Frame", f"Dowel-{2*D.track_radius:g}x{D.track_length}", (x,y,40))
+    if compact:
+        compact_placements(place, screws)
+    else:
+        place("Cam", "Crank", "P07")
+        screws("Cam", "Crank", circle(12,4,45), 8, 1)
+        inner = "Components/Bearing-6005-inner"
+        outer = "Components/Bearing-6005-outer"
+        place("Cam", "Crank", inner)
+        place("Case", "Frame", outer)
+        place("Case", "Frame", "P01")
+        for x,y in circle(2*D.pitch_radius,D.lands):
+            place("Case", "Frame", f"Dowel-{2*D.track_radius:g}x{D.track_length}", (x,y,40))
 
-    place("Bridge", "Load", "P11")
-    for x,y in circle(D.follower_pitch,6,30):
-        place("Bridge", "Load", f"Dowel-5x{D.axle_length}", (x,y,15+D.axle_length))
-        place("Bridge", "Load", "P12", (x,y,D.roller_base-D.spacer_length))
-        place("Bridge", "Load", "Bearing-625ZZ", (x,y,D.roller_base))
-        place("Bridge", "Load", "P12", (x,y,D.roller_base+D.roller_width))
-    seat = (D.eccentricity, 0, D.disc_base + (D.disc_width-D.bearing_width)/2)
-    place("Cycloid", "Crank", inner, seat)
-    place("Cycloid", "Disc", outer, seat)
-    place("Cycloid", "Disc", "P08")
-    place("Carrier", "Load", "P09")
-    screws("Carrier", "Load", circle(D.follower_pitch,6), 20, 44.6, tapped=True)
-    place("Cover", "Frame", "P04")
-    screws("Cover", "Frame", circle(117,6,30), 40, 71, tapped=True)
-    for z in (49,62):
-        place("Carrier", "Load", inner, (0,0,z))
-        place("Cover", "Frame", outer, (0,0,z))
+        place("Bridge", "Load", "P11")
+        for x,y in circle(D.follower_pitch,6,30):
+            place("Bridge", "Load", f"Dowel-5x{D.axle_length}", (x,y,15+D.axle_length))
+            place("Bridge", "Load", "P12", (x,y,D.roller_base-D.spacer_length))
+            place("Bridge", "Load", "Bearing-625ZZ", (x,y,D.roller_base))
+            place("Bridge", "Load", "P12", (x,y,D.roller_base+D.roller_width))
+        seat = (D.eccentricity, 0, D.disc_base + (D.disc_width-D.bearing_width)/2)
+        place("Cycloid", "Crank", inner, seat)
+        place("Cycloid", "Disc", outer, seat)
+        place("Cycloid", "Disc", "P08")
+        place("Carrier", "Load", "P09")
+        screws("Carrier", "Load", circle(D.follower_pitch,6), 20, 44.6, tapped=True)
+        place("Cover", "Frame", "P04")
+        screws("Cover", "Frame", circle(117,6,30), 40, 71, tapped=True)
+        for z in (49,62):
+            place("Carrier", "Load", inner, (0,0,z))
+            place("Cover", "Frame", outer, (0,0,z))
 
-    for name,a,b,x in [("Input","Frame","Crank",0),("Orbit","Crank","Disc",D.eccentricity),
+    for name,a,b,x in [("Input","Frame","Crank",0),("Orbit","Crank","Disc",drive.eccentricity),
                        ("Output","Frame","Load",0)]:
         add("joint.as_built", type="revolute", name=name, a=a, b=b,
             at=dict(occurrence=a,point=[x,0,0],z=[0,0,1]))
-    for name,ratio in [("Orbit",-D.lands/D.ratio),("Output",-1/D.ratio)]:
+    for name,ratio in [("Orbit",-drive.lands/drive.ratio),("Output",-1/drive.ratio)]:
         add("joint.motion_link",a="Input",b=name,ratio=ratio)
     add("joint.solve")
     add("motion.study",name="Joint",steps=200,keys=[dict(joint="Input",
-        points=[[0,-100*D.ratio],[100,0],[200,100*D.ratio]])])
+        points=[[0,-100*drive.ratio],[100,0],[200,100*drive.ratio]])])
     add("explode.create",name="Axial stack",moves=[
         dict(occurrence=name+":1",translate=[0,0,z]) for name,z in groups.items()])
     add("view.save",name="Assembly overview",
         camera=dict(target=[0,0,96],yaw=-.64,pitch=.45,roll=1.570796,distance=1920,fov=.19))
+    if compact:
+        add("view.set_home", camera=dict(target=[0,0,4], yaw=-.8, pitch=.55,
+                                         distance=295, fov=.52, up="z"))
     return commands
+
+
+def compact_placements(place, screws):
+    from cad.drive import COMPACT as drive, COMPACT_PRINTED as parts
+    from Library.compact import (AXLE_END, BOLTS, INNER, INPUT, OUTER, OUTPUT,
+                                 PIN_END, PINS, POSTS, SEAT, TIE_SEAT, TRACK)
+    place("Cam", "Crank", parts["P07"])
+    screws("Cam", "Crank", circle(12,4,45), 8, 1)
+    place("Cam", "Crank", INNER, (0,0,INPUT))
+    place("Case", "Frame", OUTER, (0,0,INPUT))
+    place("Case", "Frame", parts["P01"])
+    for x,y in TRACK:
+        place("Case", "Frame", f"Dowel-{2*drive.track_radius:g}x{drive.track_length}", (x,y,PIN_END))
+    place("Bridge", "Load", parts["P11"])
+    for x,y in PINS:
+        place("Bridge", "Load", f"Dowel-{drive.follower_diameter:g}x{drive.axle_length}", (x,y,AXLE_END))
+    seat = (drive.eccentricity,0,SEAT)
+    place("Cycloid", "Crank", INNER, seat)
+    place("Cycloid", "Disc", OUTER, seat)
+    place("Cycloid", "Disc", parts["P08"], (drive.eccentricity,0,0))
+    place("Carrier", "Load", parts["P09"])
+    screws("Carrier", "Load", POSTS, 16, TIE_SEAT, tapped=True)
+    place("Cover", "Frame", parts["P04"])
+    screws("Cover", "Frame", BOLTS, 16, OUTPUT, tapped=True)
+    place("Carrier", "Load", INNER, (0,0,OUTPUT))
+    place("Cover", "Frame", OUTER, (0,0,OUTPUT))
 
 
 if __name__ == "__main__":

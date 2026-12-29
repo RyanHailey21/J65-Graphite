@@ -25,7 +25,7 @@ column already includes both builds.
 Steps [42](../wiring/mks-install.pdf) and [43](../wiring/stage2.pdf) cover
 one ESP32 and MKS Dual FOC V3.2 PLUS on the bench. Check the unpowered board
 before seating the ESP32. Verify the USB power path before plugging it in.
-Use USB alone for flashing and 12 V alone for the [Wi-Fi check](../../Controller/README.md#stage-2--mks-dual-foc-v32-plus).
+Use USB alone for flashing and 12 V alone for the [Wi-Fi check](../../Controller/Commissioning.md#stage-2--mks-dual-foc-v32-plus).
 Keep motors unplugged during diagnostics. Use one existing encoder and motor. The bench
 stock is counted once and has blank CAD fields in the inventory.
 

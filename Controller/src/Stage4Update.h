@@ -90,6 +90,15 @@ struct FirmwareUpdate {
     return esp_ota_end(handle)==ESP_OK && esp_partition_get_sha256(target,actual)==ESP_OK &&
       !memcmp(actual,expected,sizeof actual) && esp_ota_set_boot_partition(target)==ESP_OK;
   }
+  bool requestPark(bool allowParked) {
+    State expected=idle;
+    if (!state.compare_exchange_strong(expected,requested))
+      return allowParked && expected==parked;
+    for (int i=0;i<100 && state.load()==requested;++i) delay(5);
+    expected=requested;
+    state.compare_exchange_strong(expected,idle);
+    return state.load()==parked;
+  }
   esp_err_t receive(httpd_req_t *req,bool stopped) {
     uint8_t packet[105];
     if (!target || !stopped || req->content_len<=sizeof packet ||
@@ -104,12 +113,7 @@ struct FirmwareUpdate {
       httpd_resp_send_err(req,HTTPD_403_FORBIDDEN,"Invalid or expired signature");
       return ESP_FAIL;
     }
-    State expected=idle;
-    state.compare_exchange_strong(expected,requested);
-    for (int i=0;i<100 && state.load()==requested;++i) delay(5);
-    expected=requested;
-    state.compare_exchange_strong(expected,idle);
-    if (state.load()!=parked) return conflict(req);
+    if (!requestPark(true)) return conflict(req);
     if (!write(req,req->content_len-sizeof packet,packet)) {
       httpd_resp_send_err(req,HTTPD_500_INTERNAL_SERVER_ERROR,"Update failed. M0 remains parked");
       return ESP_FAIL;

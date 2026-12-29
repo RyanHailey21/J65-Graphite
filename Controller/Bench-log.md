@@ -2,6 +2,77 @@
 
 [Rotation](README.md#stage-4a--unloaded-rotation-test) · [Joint positioning](README.md#stage-5--joint-positioning)
 
+### Stage 5 · 150 rpm headroom before endpoint tuning · A750A2B56A3F · 29 December 2026 UTC
+
+All three cycles on boot `c7eb9d35f9b4454f` finished POSITIONED with M0
+inhibited. Both long moves reached the 1.36 V ceiling. Angles are motor
+encoder estimates at 60:1.
+
+| Attempt | Target (°) | Outbound estimate (°) | Return estimate (°) | Cycle (s) | Peak motor rpm |
+|---:|---:|---:|---:|---:|---:|
+| 1 | +90 | +89.619 | +0.141 | 12.946 | 550.4 |
+| 2 | +30 | +29.646 | +0.123 | 11.286 | 357.1 |
+| 3 | +90 | +89.871 | +0.265 | 10.825 | 548.3 |
+
+In attempt 2 the first sampled error within 0.30° occurred at 4.40 s.
+The estimate then drifted back to about 0.42° error twice. The outbound
+leg was accepted at 7.72 s. First entry is approximate at 100 ms log spacing.
+
+Firmware SHA-256 `A750A2B56A3F3090C76620730ED5F880D2FDF16D783E4192B14888ED1DF64DE9`.
+
+### Stage 5 · 600 rpm with 75 rpm headroom · 930D14C5D474 · 29 December 2026 UTC
+
+All three cycles on boot `4317474be1411d5b` finished POSITIONED with M0
+inhibited. Settling began within 0.30° and continued below 0.40°. The
+600 rpm target was not reached. Angles are motor encoder estimates at 60:1.
+
+| Attempt | Target (°) | Outbound estimate (°) | Return estimate (°) | Cycle (s) | Peak motor rpm |
+|---:|---:|---:|---:|---:|---:|
+| 1 | +90 | +89.612 | +0.023 | 12.274 | 482.7 |
+| 2 | +90 | +89.660 | +0.145 | 11.812 | 485.7 |
+| 3 | −90 | −89.748 | −0.151 | 10.741 | 485.9 |
+
+Firmware SHA-256 `930D14C5D47416DBC36E3DD3269ADDC1C743431360008458AB581DDFE8999240`.
+
+### Stage 5 · 600 rpm before hysteresis · 18C07ADEAB52 · 29 December 2026 UTC
+
+All three 90° attempts on boot `a7430236cc1cb017` timed out at 20 s. The
+controller inhibited M0 after every attempt. Attempt 1 stopped before motion.
+
+| Attempt | Target (°) | Accepted outbound (°) | Last estimate (°) | Peak motor rpm | Result |
+|---:|---:|---:|---:|---:|---|
+| 2 | +90 | — | +89.656 | 333.8 | Timeout outbound |
+| 3 | +5 | +4.733 | +0.299 | 125.4 | Positioned |
+| 4 | −90 | −89.981 | −0.300 | 318.1 | Timeout returning |
+| 5 | −90 | — | −89.701 | 263.0 | Timeout outbound |
+
+On return in attempt 4 the error alternated between 204 and 205 motor
+counts around the 204.8-count threshold. The requested voltage repeatedly
+switched between zero and about 162 mV. Attempt 5 peaked at 690 mV against
+the 1,360 mV absolute ceiling. These are motor encoder estimates at 60:1.
+
+Firmware SHA-256 `18C07ADEAB52F71B3150A46386AEA7D6C0054EAC465A3BB61CF636269ACB0FD4`.
+
+### Stage 5 · 300 rpm command · B3046BBB5432 · 29 December 2026 UTC
+
+All five moves on boot `77db5b0b3be918ba` finished POSITIONED with M0
+inhibited. Attempt 1 ended NOT_STILL before motion. The motor encoder
+estimates below use the nominal 60:1 ratio.
+
+| Attempt | Target (°) | Outbound estimate (°) | Return estimate (°) | Cycle (s) | Peak motor rpm |
+|---:|---:|---:|---:|---:|---:|
+| 2 | +5 | +4.705 | +0.125 | 5.638 | 86.4 |
+| 3 | +15 | +14.896 | +0.212 | 7.633 | 135.5 |
+| 4 | +30 | +29.842 | +0.141 | 9.481 | 195.7 |
+| 5 | +90 | +89.952 | +0.198 | 14.500 | 313.7 |
+| 6 | +90 | +89.867 | −0.004 | 14.836 | 289.8 |
+
+Across the four 90° legs, the fastest 0.50 ± 0.01 s intervals averaged
+234.7–291.2 motor rpm from unwrapped counts and elapsed time. Peak commands
+were 727 and 700 mV. Output speed and angle were not measured directly.
+
+Firmware SHA-256 `B3046BBB5432C66B4F19050CD2FB483182A3ACF2E2D53FE9DDB6B4872C0749DE`.
+
 ### Stage 5 · 300 rpm command · 505E3401C042 · 29 December 2026 UTC
 
 All four unloaded cycles on boot `f70648f0851df05e` finished POSITIONED

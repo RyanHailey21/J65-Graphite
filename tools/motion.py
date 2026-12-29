@@ -6,19 +6,17 @@ from math import cos, degrees, radians, sin, atan2
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from cad.drive import ACTIVE as D
-from cad.make import assembly
+from tools.parts import placements
 from collections import Counter
 from math import dist
 
 
-def linked_placements(*, slotted=False):
+def linked_placements(*, slotted=False, compact=False):
     counts = Counter()
-    for command in assembly(slotted=slotted):
-        if command["command"] == "component.insert_design":
-            p = command["params"]
-            name = p["name"]
-            counts[name] += 1
-            yield f"{name}:{counts[name]}", p
+    for p in placements(slotted=slotted, compact=compact):
+        name = p["name"]
+        counts[name] += 1
+        yield f"{name}:{counts[name]}", p
 
 
 PLACEMENTS = list(linked_placements())

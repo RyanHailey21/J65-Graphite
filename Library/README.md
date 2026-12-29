@@ -40,8 +40,8 @@ Copy the reviewed assembly to `cad/ARC.sc` and run
 `python tools/arc.py --review` on the saved file. Keep the relative library paths.
 Any physical changes require a new revision and new evidence.
 
-[Source conversion](../tools/migration/README.md) is for reproducing the original
-import only. Normal editing and review use SolidCraft and Python.
+The [original ARC importer](https://github.com/RyanHailey21/J65-Graphite/tree/71098317ce6891001064673d99cfb47ac867d4e5/tools/migration)
+is archived with its source revision. Edit and review the converted arm in SolidCraft.
 
 ### ARC-01 · Arm fit plate
 

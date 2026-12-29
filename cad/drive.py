@@ -1,11 +1,17 @@
 """Shared design inputs. Lengths are millimeters."""
 from dataclasses import dataclass
+from math import cos, radians, sin
 from pathlib import Path
 from zipfile import ZipFile
 import json
 
 LIBRARY = Path(__file__).resolve().parents[1]/"Library"
 
+
+def circle(diameter, count, offset=0):
+    for i in range(count):
+        t = radians(offset + i*360/count)
+        yield diameter/2*cos(t), diameter/2*sin(t)
 
 
 @dataclass(frozen=True)
@@ -45,8 +51,8 @@ class Drive:
 
     @property
     def body_count(self):
-        # Fixed hardware and printed parts, plus the track and six roller stacks.
-        return 59 + self.lands + 6 * 3
+        # Before encoder extras. Direct pins omit six roller stacks and one split bearing.
+        return 59 + self.lands + (6 * 3 if self.roller_width else -2)
 
     @property
     def tool_radius(self):
@@ -59,9 +65,15 @@ class Drive:
 
 REVISION = "M"
 CHANGE = "Split each ARC frame into self-supporting screw seats and six removable 15 mm sleeves."
-# Unsealed prototype. The released links, inventory and physical records stay on M.
-NEXT_REVISION = "Q"
-NEXT_CHANGE = "Side-load the 4 x 2 mm magnet in a flat-based P06 and fit the V371 header pins."
+# Rev Q supplies the encoder stack. Rev S is the standalone prototype.
+ENCODER_REVISION = "Q"
+ENCODER_CHANGE = "Side-load the 4 x 2 mm magnet in a flat-based P06 and fit the V371 header pins."
+COMPACT_REVISION = "S"
+COMPACT_CHANGE = "Use one output 6805ZZ and shorten P04 and P09 by one bearing width."
+COMPACT = Drive(pitch_radius=35, eccentricity=0.8, disc_width=10, spacer_length=0,
+                roller_width=0, case_diameter=82, lands=33, track_radius=1.5,
+                relief=0.18, follower_pitch=51, follower_diameter=5,
+                follower_clearance=0.20, disc_base=17.1, bearing_width=7)
 SLOTTED_P03 = "J65-RevO-P03-encoder-mount"
 P06_CARRIER = "J65-RevQ-P06-magnet-carrier"
 P06_KEEPER = "J65-RevP-P06-keeper"
@@ -75,6 +87,14 @@ PARTS = {
     "P04": "front-cover", "P06": "magnet-boss", "P07": "eccentric",
     "P08": "cycloidal-disc", "P09": "output-carrier",
     "P11": "axle-bridge", "P12": "roller-spacer",
+}
+
+
+# The compact drive keeps the Rev R sources except for the shortened output.
+COMPACT_PRINTED = {
+    key: f"J65-Rev{revision}-{key}-{PARTS[key]}"
+    for key, revision in {"P01": "R", "P04": "S", "P07": "R", "P08": "R",
+                          "P09": "S", "P11": "R"}.items()
 }
 
 

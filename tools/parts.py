@@ -28,8 +28,8 @@ def document(path):
         return json.loads(archive.read("document.json"))
 
 
-def placements(*, slotted=False):
-    return [c["params"] for c in assembly(slotted=slotted) if c["command"] == "component.insert_design"]
+def placements(*, slotted=False, compact=False):
+    return [c["params"] for c in assembly(slotted=slotted, compact=compact) if c["command"] == "component.insert_design"]
 
 
 def print_quantities():
@@ -63,11 +63,11 @@ def inventory():
     return out.getvalue()
 
 
-def verify(model=MODEL, *, slotted=False):
+def verify(model=MODEL, *, slotted=False, compact=False):
     """Match every link, parent, transform and shank configuration to the layout."""
     saved = document(model)
     links = {int(k): v for k,v in saved["links"].items()}
-    expected = placements(slotted=slotted)
+    expected = placements(slotted=slotted, compact=compact)
     if len(links) != len({(p["path"], json.dumps(p.get("parameters"), sort_keys=True)) for p in expected}):
         raise ValueError("A library definition is missing or duplicated")
     features = {f["id"] for f in saved["features"] if f["type"] == "import"}

@@ -5,8 +5,8 @@
 #include <cstring>
 #include <sys/stat.h>
 
-// Publish one complete JSON line with a rename. Never rotate away a physical
-// result. A power failure before rename can only leave an unpublished .tmp.
+// Publish one complete JSON line with a rename. Only explicit, verified
+// acknowledgements may retire records. Ignore incomplete .tmp files.
 namespace stage4 {
 struct ResultStore {
   const char *root;
@@ -26,7 +26,10 @@ struct ResultStore {
     remove(tmp);
     return false;
   }
-  template<class Send> bool stream(Send send) const {
+  static constexpr unsigned keep=20;
+  // Recover order across boots without a counter write to flash. Legacy
+  // records have no sequence and are ordered by bench receipts on the PC.
+  template<class Visit> bool visit(Visit fn) const {
     DIR *dir=opendir(root);
     if (!dir) return false;
     bool ok=true;
@@ -41,14 +44,39 @@ struct ResultStore {
       if (snprintf(path,sizeof path,"%s/%s",root,name)>=int(sizeof path)) { ok=false; break; }
       FILE *in=fopen(path,"rb");
       if (!in) { ok=false; break; }
-      while (size_t len=fread(chunk,1,sizeof chunk,in)) {
-        if (!send(chunk,len)) { ok=false; break; }
-      }
-      if (ferror(in)) ok=false;
+      ok=fn(in,chunk,sizeof chunk) && !ferror(in);
       fclose(in);
     }
     closedir(dir);
     return ok;
+  }
+  bool inventory(unsigned &count,unsigned &last) const {
+    count=last=0;
+    return visit([&](FILE *in,char *chunk,size_t) {
+      if (!fgets(chunk,64,in)) return false;
+      unsigned seq=0;
+      if (sscanf(chunk,"{\"history_seq\":%u",&seq)==1 && seq>last) last=seq;
+      ++count;
+      return true;
+    });
+  }
+  template<class Send> bool stream(Send send) const {
+    return visit([&](FILE *in,char *chunk,size_t size) {
+      while (size_t len=fread(chunk,1,size,in)) {
+        if (!send(chunk,len)) return false;
+      }
+      return true;
+    });
+  }
+  template<class Matches> bool retire(const char *id,unsigned count,Matches matches) const {
+    if (count<=keep || strlen(id)!=27 || id[16]!='-' ||
+        strspn(id,"0123456789abcdef")!=16 || strspn(id+17,"0123456789")!=10) return false;
+    char path[96];
+    if (snprintf(path,sizeof path,"%s/%s.jsonl",root,id)>=int(sizeof path)) return false;
+    FILE *in=fopen(path,"rb");
+    if (!in) return false;
+    const bool ok=matches(in) && feof(in) && !ferror(in);
+    return fclose(in)==0 && ok && remove(path)==0;
   }
 };
 }

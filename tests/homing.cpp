@@ -870,7 +870,26 @@ static void testHistory(const char *root) {
   std::string lines;
   assert(reopened.stream([&](const char *p,size_t n) {lines.append(p,n);return true;}));
   assert(lines==first+"\n{}\n" || lines=="{}\n"+first+"\n");
-  puts("PASS terminal results survive reopen and cannot overwrite prior evidence");
+  unsigned count=0,last=0;
+  assert(reopened.inventory(count,last) && count==2 && last==0);
+  const char *newId="fedcba9876543210-0000000001";
+  const std::string seq="{\"history_seq\":42,\"attempt\":1}";
+  assert(reopened.append(newId,seq.c_str(),seq.size()));
+  assert(reopened.inventory(count,last) && count==3 && last==42);
+  auto verified=[&](FILE *in) {
+    char block[512];
+    std::string bytes;
+    while (const size_t n=fread(block,1,sizeof block,in)) bytes.append(block,n);
+    return bytes==first+"\n";
+  };
+  assert(!reopened.retire(id,20,verified));
+  assert(!reopened.retire("../bad",21,verified));
+  assert(!reopened.retire(newId,21,verified));
+  assert(!reopened.retire(id,21,[](FILE*){return true;}));
+  assert(reopened.retire(id,21,verified));
+  assert(!reopened.retire(id,21,verified));
+  assert(reopened.inventory(count,last) && count==2 && last==42);
+  puts("PASS terminal history, sequence recovery, unsynced retention and verified retirement");
 }
 
 int main(int argc,char **argv) {

@@ -47,10 +47,14 @@ mode.add_argument("--changed", action="store_true", help="Local iteration only. 
 mode.add_argument("--controller", action="store_true", help="Compile firmware and discard build files")
 mode.add_argument("--controller-isolated", action="store_true", help="Also discard the temporary PlatformIO toolchain")
 parser.add_argument("--model", type=pathlib.Path, help="Staged .sc file for --review")
-parser.add_argument("--encoder", action="store_true", help="Expect the slotted P03 in a staged motion review")
+variant = parser.add_mutually_exclusive_group()
+variant.add_argument("--encoder", action="store_true", help="Expect the slotted P03 in a staged motion review")
+variant.add_argument("--compact", action="store_true", help="Check a saved standalone compact drive")
 args = parser.parse_args()
 if args.encoder and not (args.model and args.review):
     parser.error("--encoder requires --review --model")
+if args.compact and not (args.model and args.review):
+    parser.error("--compact requires --review --model")
 require(sys.flags.optimize == 0, "validation requires Python assertions")
 if args.model and not args.review:
     parser.error("--model requires --review")
@@ -91,6 +95,11 @@ if args.review:
     drive = D
     model = args.model or assembly
     require(model.is_file(), f"missing {model}")
+    if args.compact:
+        from tools.compact import verify as verify_compact
+        with tempfile.TemporaryDirectory() as tmp:
+            verify_compact(root, model.resolve(), pathlib.Path(tmp))
+        sys.exit()
     verify(model.resolve(), slotted=args.encoder)
     live_links(model.resolve())
     commands = json.loads((root/"tests/J65-test.json").read_text())["commands"]

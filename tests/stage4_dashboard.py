@@ -49,7 +49,8 @@ def exercise(browser, event, source=PAGE):
         if(url==='/telemetry')return {ok:true,json:async()=>({
           mode:'4A',test:'rotation',lease_ms:250,ms:Date.now(),state,stop_reason:reason,peak_delta_mv:[0,0],
           attempt,can_reset:['STALL','STOPPED','LINK_LOST'].includes(state),
-          boot:"0123456789abcdef",history_ready:true,inhibited:state!=='RUNNING',archived:state==='STALL',
+          boot:"0123456789abcdef",history_ready:!window.noStorage,history_count:20,history_total:1441792,
+          history_free:window.full?4096:1228800,inhibited:state!=='RUNNING',archived:state==='STALL',
           phase_direction:state==='STALL'?1:0,lead_mrad:1571,zero_mrad:3142,request_mv:315,feedforward_mv:151,assist_mv:0,
           field:'OK',raw:1254,locked:false,
           bus_upper_mv:12300,ceiling_uv:760000,elapsed_us:6000000,travel:400,duration_ms:14400,
@@ -86,9 +87,9 @@ def exercise(browser, event, source=PAGE):
             if(url!=='/telemetry')return r;
             const s=await r.json();
             return {ok:true,json:async()=>({...s,stage:5,mode:'5',ratio:60,test:'position',
-              homed:!!target,can_home:!target,target_rpm:300,excursion_deg:target,
+              homed:!!target,can_home:!target,target_rpm:600,ceiling_uv:1360000,excursion_deg:target,
               long_deg:90,long_duration_ms:20000,cycle_ms:Math.abs(target)===90?20000:14400,
-              peak_reference_mrpm:300000,peak_measured_mrpm:288900,
+              peak_reference_mrpm:600000,peak_measured_mrpm:588900,
               position_mdeg:0,goal_deg:target,reached_us:0})}
           };
         }""")
@@ -101,15 +102,28 @@ def exercise(browser, event, source=PAGE):
         assert tab.locator("#home").is_enabled()
         assert tab.locator("#degrees").input_value()=="5"
         assert "14.4 s max" in tab.locator("#link").text_content()
+        assert tab.locator("#storage").text_content()=="20 saved · 1200 / 1408 KiB free"
+        tab.evaluate("window.full=true")
+        tab.clock.run_for(300)
+        assert "Low space" in tab.locator("#storage").text_content()
+        tab.evaluate("window.noStorage=true")
+        tab.clock.run_for(300)
+        assert "unavailable" in tab.locator("#storage").text_content()
+        assert tab.locator("#download").is_hidden()
+        tab.evaluate("window.noStorage=false;window.full=false")
+        assert "600 motor rpm" in tab.locator("#link").text_content()
         tab.locator("#degrees").select_option("-90")
         tab.clock.run_for(300)
         assert "20 s max" in tab.locator("#link").text_content()
         assert "90° arc" in tab.locator("#instructions").text_content()
+        assert "set home with the motor off" in tab.locator("#instructions").text_content()
         tab.locator("#home").evaluate("e=>e.click()")
         tab.clock.run_for(300)
         assert tab.evaluate("calls.length===0")
         assert tab.locator("#start").is_enabled()
         assert "-90° → 0°" in tab.locator("#start").text_content()
+        assert "90° arc" in tab.locator("#instructions").text_content()
+        assert "Return to zero is automatic" in tab.locator("#instructions").text_content()
         assert tab.locator("#stop").bounding_box()["y"]+tab.locator("#stop").bounding_box()["height"]<=675
         tab.locator("#start").evaluate("e=>e.click()")
         tab.clock.run_for(850)
@@ -120,6 +134,10 @@ def exercise(browser, event, source=PAGE):
         tab.locator("#reset").evaluate("e=>e.click()")
         tab.clock.run_for(2600)
         assert tab.locator("#start").is_disabled() and tab.locator("#home").is_enabled()
+        assert tab.locator("#degrees").input_value()=="5"
+        assert "14.4 s max" in tab.locator("#link").text_content()
+        assert "90° arc" not in tab.locator("#instructions").text_content()
+        assert tab.evaluate("calls.filter(([m])=>m==='H0').length===1")
         assert not errors, errors
         tab.close()
         return

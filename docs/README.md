@@ -2,6 +2,7 @@
 
 | Task | Start here |
 | --- | --- |
+| Build or review the compact standalone drive | [Rev S preview](../README.md#standalone-prototype--rev-s) |
 | Print the Rev M parts | [Print instructions](../Print/README.md) · [Build status](../Print/STATUS.md) |
 | Assemble both drives and the arm | [ARC-07 illustrated guide](https://github.com/RyanHailey21/J65-Graphite/releases/download/arc-07-guide-v2/guide.pdf) · [Guide sources](assembly/README.md) |
 | Wire the ESP32 and AS5600 | [Stage 1 wiring card](wiring/stage1.pdf) · [USB test](../Controller/Commissioning.md) · [Wiring sources](wiring/README.md) |
@@ -140,4 +141,4 @@ tests/physical.csv together. A print pass alone never qualifies the joint.
 Follow the [controller instructions](../Controller/README.md) to refresh dependencies and build with PlatformIO.
 Keep power disabled. Verify current sensing, protection and actual wiring.
 Use independent angle measurement. tests/Test-log.csv is a blank template.
-Run python tools/test-duty.py FILE.csv for each single-direction hold.
+Run python tools/test_duty.py FILE.csv for each single-direction hold.

@@ -6,7 +6,7 @@ import re
 import subprocess
 
 from cad.arm import command
-from cad.drive import NEXT_REVISION, NEXT_CHANGE, SLOTTED_P03, P06_CARRIER, P06_KEEPER, mesh_name
+from cad.drive import ENCODER_REVISION, ENCODER_CHANGE, SLOTTED_P03, P06_CARRIER, P06_KEEPER, mesh_name
 from Library.Arm.Prototypes.electronics import (
     PITCH, SOCKET, EYE, RAIL, ROWS, supports, controller, station,
 )
@@ -232,7 +232,7 @@ def inspection(original, report, parts, linked_count, *, fit_only=False):
 
 def build(folder, *, fit_only=False):
     """Regenerate every arm module here. Never consume an unkeyed or open arm stage."""
-    print(NEXT_CHANGE, flush=True)
+    print(ENCODER_CHANGE, flush=True)
     mount = folder/"Library"/(SLOTTED_P03+".sc")
     linked_count = stage_hardware(folder, mount)
     data = layout()
@@ -269,7 +269,7 @@ def route_arm(folder, base, data, mount, linked_count, cli, *, fit_only=False):
                  command("view.save", name="Controller", camera=dict(
                      target=[-148, 0, 147], yaw=-1.3, pitch=.58, distance=320, fov=.53)),
                  command("view.set_home", camera=camera)]
-    model = base.with_name(f"{base.stem}-Rev{NEXT_REVISION}.sc")
+    model = base.with_name(f"{base.stem}-Rev{ENCODER_REVISION}.sc")
     report = run(base.parent, commands, folder/"harness.json", base, model, measure=True)
     sample = inspect_cli(cli, model, [], folder/"reopened.json", True)
     compare_saved(report, sample, original["body_count"]+len(parts)+linked_count)

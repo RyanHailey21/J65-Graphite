@@ -2,8 +2,10 @@
 
 Read Controller/README.md. Keep USB isolated from motor power.
 For an authorized USB-only Stage 4A flash use `uv run Controller/bench.py flash`
-or `run` to continue into read-only monitoring. Use `watch` for read-only
-telemetry. For a separately authorized wireless update of a stationary
+or `run` to continue monitoring. `watch`, `history` and successful installs
+sync logs while stopped. Preserve `build/controller/results/` and the latest
+20 onboard runs. Use only signed, verified cleanup through the bench tool.
+Use GET /telemetry for a strictly read-only check. For a separately authorized wireless update of a stationary
 OTA-capable bench, use `uv run Controller/bench.py ota` for Stage 4A or
 `uv run Controller/bench.py ota --stage5` for joint positioning with M0 inhibited.
 After a Stage 5 update confirm home is unset. Only the operator sets home

@@ -92,7 +92,7 @@ for indentation, cracking and wear before considering powered tests.
 The actuator uses four 6005ZZ, six 625ZZ and 29 M3 screws.
 Under-head lengths and quantities are 6 mm × 8, 8 mm × 4, 16 mm × 2,
 20 mm × 6 and 40 mm × 9. Check all fits and fastener engagement.
-See [manual home](../Controller/README.md) before commissioning.
+See [manual home](../Controller/Commissioning.md#establish-zero-after-every-reset) before commissioning.
 
 ## Dispatch and tracking
 

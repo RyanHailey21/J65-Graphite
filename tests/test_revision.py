@@ -12,11 +12,30 @@ class Traceability(unittest.TestCase):
         self.assertEqual(affected_tests(["Library/Arm/Prototypes/electronics.py",
                                         "tools/encoder.py", "tests/test_arc.py"]),
                          ["tests.test_arc", "tests.test_parts"])
-        self.assertEqual(affected_tests(["Controller/bench.py"]), ["tests.test_bench"])
+        self.assertEqual(affected_tests(["AGENTS.md", "Controller/AGENTS.md", "cad/AGENTS.md",
+                                         "Print/AGENTS.md", "Controller/Commissioning.md"]), [])
+        self.assertEqual(affected_tests(["Controller/AGENTS.md", "Controller/bench.py"]), ["tests.test_bench"])
         self.assertEqual(affected_tests(["Controller/src/Stage4.h", "tests/homing.cpp", "tests/position.cpp"]),
                          ["tests.test_bench", "tests.test_controller"])
         for unknown in ("cad/drive.py", "check.py", "tests/test_deleted.py", "docs/wiring/script.py"):
             self.assertIsNone(affected_tests(["tools/arm_lab.py", unknown]))
+
+    def test_synthetic_hold_screen(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from tools.test_duty import screen
+        with TemporaryDirectory() as tmp, redirect_stdout(StringIO()):
+            path = Path(tmp) / "synthetic.csv"
+            data = "t_s,arm_m,force_N,uncertainty_Nm,faults,angle_deg,motor_C,seat_C,driver_C,ambient_C\n"
+            data += "".join(f"{t},0.5,11,0.5,0,0,40,30,40,20\n" for t in range(0,3601,10))
+            path.write_text(data)
+            screen(path)
+            for change, reason in [(data.replace(",11,", ",10,"), "torque"),
+                                   (data.replace(",40,30,", ",65,30,"), "motor_C"),
+                                   (data.split("3600,")[0], "short test")]:
+                path.write_text(change)
+                with self.assertRaisesRegex(ValueError, reason):
+                    screen(path)
 
     def test_fixed_base_scope(self):
         from tools.printed_arm import layout, configure, fixed_commands, DECK
