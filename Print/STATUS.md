@@ -98,4 +98,5 @@ Local time | File | SHA-256 | Event | Printer | Estimate | Filament | Last obser
 2026-12-29 14:08 -0600 | `J65-RevS-K1SE-PLA-PEO-3W10.gcode` | d55c5dd1140a1ce79b059bab01e6c70d80aa4c21b717ed48b8bb8bcf3c70703b | Sliced | K1 SE | 5h 36m 45s | 133.31 g | - |
 2026-12-29 14:09 -0600 | `J65-RevS-K1SE-PLA-PEO-3W10.gcode` | d55c5dd1140a1ce79b059bab01e6c70d80aa4c21b717ed48b8bb8bcf3c70703b | Sent | K1 SE | 5h 36m 45s | 133.31 g | - |
 2026-12-29 18:48 -0600 | `J65-RevS-Full-3W10-PLA-Kate.gcode` | 0fa3e53e12e8fd92293afc4d7b79335e026bbc924291bd5347e3dff28a4fe5c6 | Sliced | Kate | 14h 16m 42s | 134.65 g | - |
+2026-12-29 18:49 -0600 | `J65-RevS-Full-3W10-PLA-Kate.gcode` | 0fa3e53e12e8fd92293afc4d7b79335e026bbc924291bd5347e3dff28a4fe5c6 | Sent | Kate | 14h 16m 42s | 134.65 g | Printing at 2026-12-29 18:49 -0600 |
 <!-- end standalone fit jobs -->
