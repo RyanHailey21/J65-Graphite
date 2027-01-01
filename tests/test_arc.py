@@ -14,6 +14,43 @@ from tools.parts import document, placements
 
 
 class ArcInterfaces(unittest.TestCase):
+    def test_preview_handoff(self):
+        from tools.solidcraft_session import show
+
+        current = ROOT / "build/example/cad/arm.sc"
+        old, edited, other = (current.with_name(n + ".sc") for n in ("old", "edited", "other"))
+        link = dict(file=str(current), found=True, changed=False, component=3)
+        tabs = [
+            dict(document_id=i, path=str(p), dirty=p == edited, active=i == 0)
+            for i, p in enumerate((current, old, edited, other))
+        ]
+        calls = []
+
+        class Desktop:
+            def call_command(self, *, id, params=None, document=None):
+                calls.append(id)
+                if id == "document.list":
+                    return {"documents": tabs}
+                if id == "component.links":
+                    return {"links": [link]}
+                if id == "document.activate":
+                    for t in tabs:
+                        t["active"] = t["document_id"] == params["document_id"]
+                if id == "document.close":
+                    assert params == {"document_id": 1, "discard": False}
+                    assert tabs[1]["active"]
+                    tabs.pop(1)
+
+        for field, value in (("found", False), ("changed", True)):
+            link[field] = value
+            with self.assertRaises(ValueError):
+                show(Desktop(), current, {old, edited}, 1)
+            self.assertNotIn("document.close", calls)
+            link[field] = not value
+        self.assertIn("component.update_links", calls)
+        self.assertEqual(show(Desktop(), current, {old, edited}, 1), {current, edited, other})
+        self.assertTrue(tabs[0]["active"])
+
     def test_arm_fit_plate(self):
         from tools.arm_plate import plate
         data = json.loads(LAYOUT.read_bytes())

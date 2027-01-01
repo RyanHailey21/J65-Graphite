@@ -1,7 +1,8 @@
 """Stage and verify the ARC-07 planetary shoulder option with SolidCraft.
 
 Requires the servo-fit stage and the supplied ST3215 reducer in Downloads
-on the first build. Use --verify to inspect the existing assembly in place.
+on the first build. Use --verify to inspect the existing assembly in place,
+or --sync to reconnect the desktop without rebuilding.
 """
 
 import argparse
@@ -9,9 +10,11 @@ import hashlib
 import json
 import math
 import shutil
+import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,12 +22,15 @@ sys.path.insert(0, str(ROOT))
 from cad.arm import assembly
 from cad.arm import command as c
 from Library.Arm.Prototypes.links import PETG, box, cylinder, prism
+from tools import arm_hardware, build_storage, solidcraft_session
 from tools.arc import run
+from tools.forearm import require_clear
 from tools.printed_arm import compare_saved, configure, layout, prototype_commands
 from tools.servo_arm import OLD
 from tools.servo_arm import STAGE as OLD_STAGE
 
-S = ROOT / "build/arc-07/planetary/rounded"
+BASE = ROOT / "build/arc-07/planetary"
+S = BASE / "hardware"
 L = S / "Library/Arm/Planetary"
 M = S / "cad/ARC-07-Planetary.sc"
 RED = "ST3215 reducer"
@@ -186,7 +192,10 @@ def tower(t):
 
 def cradle():
     n = "Servo saddle"
-    # Slide over case from rear. Open lower lead exit, rear horn relief, no case-top screws.
+    # The reducer's simplified servo omits both rear three-pin sockets.
+    # Their combined mouth scales to about 20 mm on the 24.73 mm case.
+    # Carry the horn relief down to the open edge so plugged leads can slide in.
+    slot = 22
     ops = [
         box(n, "Case surround", -16, 51.5, 95, 32, 52.5, 30, "new"),
         box(n, "Case opening", -12.65, 54.5, 94, 25.3, 46, 34, "cut"),
@@ -198,7 +207,9 @@ def cradle():
             [[s * 16, y, 110] for s in (-1, 1) for y in (51.5, 104)],
         ),
         fillet("Cable edge relief", 1.5, [[s * 7, 51.5, 110] for s in (-1, 1)]),
-        cylinder(n, "Free rear horn", 0, 90, 22, 123, 7),
+        cylinder(n, "Free rear horn", 0, AXIS, slot, 123, 7),
+        box(n, "Twin plug slot", -slot / 2, 59, 123, slot, AXIS - 59, 7, "cut"),
+        fillet("Lead-in radii", 1.5, [[s * slot / 2, 60, 126.5] for s in (-1, 1)]),
     ]
     for s in (-1, 1):
         ops += prism(
@@ -306,9 +317,11 @@ def hub(j, t, group, n, base, data):
         angle = i * math.pi / 2
         u, v = math.cos(angle), math.sin(angle)
         a, b = m[0] * u + m[8] * v, m[2] * u + m[10] * v
-        plane = dict(
-            origin=[0, t * (61.5 - base), 0], x_dir=[a, 0, b], y_dir=[t * b, 0, -t * a]
-        )
+        plane = {
+            "origin": [0, t * (61.5 - base), 0],
+            "x_dir": [a, 0, b],
+            "y_dir": [t * b, 0, -t * a],
+        }
         ops += [
             c("sketch.create", name="Flat " + str(i), plane=plane),
             c(
@@ -375,9 +388,9 @@ def build(d):
             if p["name"] in ("Shoulder L", "Shoulder R", "ARC sleeve"):
                 continue
             if p["path"] == "J65.sc":
-                j, t, group, old, base = SIDES[int(p["name"][1]) - 1]
+                j, t, group, _, base = SIDES[int(p["name"][1]) - 1]
 
-                def frame(x, y, z):
+                def frame(x, y, z, t=t):
                     return [-t, 0, 0, sx - t * x, 0, 0, t, t * z, 0, 1, 0, sz + y]
 
                 disc = FACE + 18.5
@@ -416,7 +429,6 @@ def build(d):
                         "M3x16 saddle",
                         "../Library/M3x16-socket-head.sc",
                         frame(x, y - AXIS, 98.5),
-                        parameters={"shankDia": "2.55 mm"},
                         reuse=True,
                     )
                 for u in (-1, 1):
@@ -459,32 +471,53 @@ def build(d):
                 target=[sx, 0, sz - 20], yaw=-0.74, pitch=0.42, distance=690
             )
         seq.append(op)
+
+    def source_path(path):
+        src = (OLD_STAGE / "cad" / path).resolve()
+        return src if src.is_file() else ROOT / "cad" / path
+
+    arm_hardware.resolve(seq, S, source_path)
     for op in seq:
         if op["command"] != "component.insert_design":
             continue
         path = op["params"]["path"]
-        if path.startswith(folder):
+        if path.startswith((folder, arm_hardware.FOLDER)):
             continue
         dst = (M.parent / path).resolve()
         if not dst.is_relative_to(S):
             raise ValueError(path)
         dst.parent.mkdir(exist_ok=True, parents=True)
-        src = (OLD_STAGE / "cad" / path).resolve()
-        if not src.is_file():
-            src = ROOT / "cad" / path
+        src = source_path(path)
         if not dst.exists() or src.read_bytes() != dst.read_bytes():
             shutil.copyfile(src, dst)
     r = run(S / "cad", seq, S / "solids.json", save=M, measure=True)
     print(M, r["body_count"], flush=True)
 
 
-def verify(d):
+def check_plug_access(reports):
+    # Photo-based gauge for both sockets and the approach from below.
+    # Only add it to the in-memory inspection, never to the printable part.
+    result = run(
+        S,
+        [
+            box("Plug path", "Twin plug access", -10.25, 56, 122, 20.5, 24, 19, "new"),
+            c("inspect.interference", bodies=["Plug path"], against=["Servo saddle"]),
+        ],
+        reports / "plug-access.json",
+        L / "Servo saddle.sc",
+    )
+    require_clear(result[-1])
+
+
+def verify(d, reports):
     from tools.parts import document
 
+    check_plug_access(reports)
     r = json.loads((S / "solids.json").read_bytes())
-    compare_saved(r, run(M.parent, [], S / "reopened.json", M, measure=True), 337)
-    print("Saved assembly matches 337 closed solids", flush=True)
+    compare_saved(r, run(M.parent, [], reports / "reopened.json", M, measure=True), 335)
+    print("Saved assembly matches 335 closed solids", flush=True)
     names = {b["name"] for b in r["bodies"]}
+    arm_hardware.verify(M, names)
     internal = {
         n + t
         for f in document(L / (RED + ".sc"))["features"]
@@ -500,17 +533,17 @@ def verify(d):
             (
                 "J1 square",
                 "J2 square",
-                "M3x8 screw",
-                "M3x16 screw",
+                "M3x8 socket cap",
+                "M3x16 socket cap",
                 "Output socket",
                 "Servo saddle",
-                "Brg_6804",
+                "6804 bearing",
                 "Lift tower",
                 "Reach tower",
             )
         )
     }
-    if len(mounts) != 26:
+    if len(mounts) != 24:
         raise ValueError(mounts)
     checks = [
         c("inspect.interference", bodies=sorted(mounts), against="*", budget_s=90),
@@ -531,9 +564,13 @@ def verify(d):
                 *checks,
             ]
         )
-    results = run(M.parent, seq, S / "sweep.json", M)
+    results = run(M.parent, seq, reports / "sweep.json", M)
+    check_sweep(d, results)
+
+
+def check_sweep(d, results):
     links = results[0]["links"]
-    if len(links) != 87 or any(p["changed"] or not p["found"] for p in links):
+    if len(links) != 84 or any(p["changed"] or not p["found"] for p in links):
         raise ValueError("Review linked designs")
     pairs = 0
     for k, (key, frame) in enumerate(d["poses"].items()):
@@ -550,7 +587,7 @@ def verify(d):
         angles = {item["name"]: item["values"][0]["value"] for item in l["joints"]}
         for j, t, g, _, _ in SIDES:
             out = pos[f"Reducer output:{j}"]
-            shaft = pos[f"M3x8 output:{1 + 4 * (j - 1)}"]
+            shaft = pos[f"M3x8 socket cap:{1 + 4 * (j - 1)}"]
             prefix = "" if j == 1 else "Planetary 2:1: "
             if (
                 max(abs(a1 - b1) for v in "xyz" for a1, b1 in zip(out[v], shaft[v]))
@@ -581,24 +618,7 @@ def verify(d):
             ):
                 raise ValueError((key, "incomplete"))
             pairs += chk["pairs_candidate"]
-        # Four nominal M3 shanks per disc overlap only the matching tapped nuts.
-        hits = a["interferences"] + b["interferences"]
-        if (
-            len(hits) != 8
-            or len({i["a"] for i in hits}) != 8
-            or len({i["b"] for i in hits}) != 8
-            or any(
-                not (
-                    i["a"].startswith("M3x8 screw")
-                    and i["b"].startswith("M3 nut ")
-                    and 5.17 < i["volume_mm3"] < 5.20
-                )
-                for i in hits
-            )
-        ):
-            raise ValueError(
-                (key, [(i["a"], i["b"], round(i["volume_mm3"], 3)) for i in hits])
-            )
+        check_threads(key, a["interferences"] + b["interferences"])
     print(
         "Verified",
         len(links),
@@ -610,6 +630,41 @@ def verify(d):
     )
 
 
+def check_threads(pose, hits):
+    """SolidCraft's nominal screw shanks intersect engaged threads only.
+
+    Volumes in mm^3 include catalog tip chamfers. Require every coupling nut
+    and every retaining screw exactly once, in each pose.
+    """
+    expected = {
+        ("M3x6 button head", "J1 square journal"): (3, 6.072),
+        ("M4x8 socket cap", "J1 square journal"): (1, 24.117),
+        ("M4x8 socket cap", "J2 square journal"): (1, 24.117),
+        ("M3x16 socket cap", "Lift tower"): (3, 24.126),
+        ("M3x16 socket cap", "Reach tower"): (3, 24.126),
+        **{("M3x8 socket cap", f"M3 nut {i}"): (2, 4.986) for i in range(1, 5)},
+    }
+    screws, nuts = set(), set()
+    counts = {pair: 0 for pair in expected}
+    for hit in hits:
+        screw, mate = hit["a"], hit["b"]
+        if mate.partition(" (")[0] in {k[0] for k in expected}:
+            screw, mate = mate, screw
+        pair = screw.partition(" (")[0], mate.partition(" (")[0]
+        if (
+            pair not in expected
+            or screw in screws
+            or abs(hit["volume_mm3"] - expected[pair][1]) > 0.01
+        ):
+            raise ValueError((pose, screw, mate, hit["volume_mm3"]))
+        counts[pair] += 1
+        screws.add(screw)
+        if mate.startswith("M3 nut "):
+            nuts.add(mate)
+    if len(nuts) != 8 or any(counts[k] != v[0] for k, v in expected.items()):
+        raise ValueError((pose, "Unexpected thread engagement", counts))
+
+
 def package():
     from tools.parts import document
 
@@ -617,7 +672,7 @@ def package():
         M,
         *((M.parent / v["path"]).resolve() for v in document(M)["links"].values()),
     }
-    if len(files) != 87 or any(
+    if len(files) != 84 or any(
         not p.is_file() or not p.is_relative_to(S) for p in files
     ):
         raise ValueError("Missing planetary dependencies")
@@ -631,17 +686,61 @@ def package():
     print(target)
 
 
+def select_stage(build_new):
+    """Never overwrite a model still open or a previous successful build."""
+    global S, L, M
+    stages = sorted(BASE.glob("hardware-[0-9][0-9][0-9][0-9]"))
+    verified = [p for p in stages if (p / build_storage.MARK).is_file()]
+    if build_new:
+        number = int(stages[-1].name[-4:]) + 1 if stages else 1
+        S = BASE / f"hardware-{number:04d}"
+        BASE.mkdir(parents=True, exist_ok=True)
+        if BASE.resolve() != BASE:
+            raise ValueError("Unexpected planetary staging directory")
+        S.mkdir()
+    else:
+        S = verified[-1] if verified else BASE / "hardware"
+    if S.resolve() != S:
+        raise ValueError("Unexpected preview location")
+    L = S / "Library/Arm/Planetary"
+    M = S / "cad/ARC-07-Planetary.sc"
+    return [p for p in [BASE / "hardware", *verified] if p != S and p.is_dir()]
+
+
+def sync(older):
+    if older:
+        marker = S / build_storage.MARK
+        if build_storage.snapshot(S, live_model=M)[0] != marker.read_text(encoding="ascii"):
+            print("Preview changed since verification. Keeping older stages.")
+            older = []
+    models = {stage / "cad" / M.name for stage in older}
+    opened = solidcraft_session.handoff(M, models, 84)
+    for stage in older:
+        if not (stage / build_storage.MARK).is_file() or any(
+            path.is_relative_to(stage) for path in opened
+        ):
+            continue
+        try:
+            build_storage.prune_stage(ROOT, stage, apply=True)
+        except (ValueError, OSError, subprocess.CalledProcessError) as exc:
+            print(f"Kept {stage}: {exc}")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--verify", action="store_true")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--verify", action="store_true")
+    modes.add_argument("--sync", action="store_true")
     parser.add_argument(
         "--reducer", type=Path, default=Path.home() / "Downloads" / (RED + ".sc")
     )
     args = parser.parse_args()
+    previous = select_stage(not (args.verify or args.sync))
+    if args.sync:
+        sync(previous)
+        sys.exit()
     d = prepare()
     if not args.verify:
-        if any(M.parent.glob(".~ARC-07-Planetary.sc.lock")):
-            raise RuntimeError("Close the planetary model before rebuilding")
         M.parent.mkdir(parents=True, exist_ok=True)
         L.mkdir(parents=True, exist_ok=True)
         reducer = L / (RED + ".sc")
@@ -654,5 +753,15 @@ if __name__ == "__main__":
             raise ValueError("Review the changed reducer interface")
         parts(d)
         build(d)
-    verify(d)
-    package()
+        verify(d, S)
+        package()
+        build_storage.check_stage(ROOT, S)
+        stamp, _ = build_storage.snapshot(S)
+        (S / build_storage.MARK).write_text(stamp, encoding="ascii")
+        try:
+            sync(previous)
+        except OSError as exc:
+            print(f"Desktop unavailable, keeping both stages. Retry with --sync. {exc}")
+    else:
+        with TemporaryDirectory(dir=BASE) as tmp:
+            verify(d, Path(tmp))

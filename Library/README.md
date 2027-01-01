@@ -211,7 +211,13 @@ guides into the repo. Reuse discoveries within the same build.
 
 After an update, reconnect stale MCP sessions, verify `document.list`
 against the intended desktop and check the official release notes for
-affected features. For plugin work, inspect `plugin.list` and
+affected features. On Windows use the same installed CLI for both MCP entries.
+Run `powershell -File tools/solidcraft_update.ps1 -Register` once to check for
+stable releases at sign-in. Running clients defer installation. Windows may
+prompt for elevation. See `%LOCALAPPDATA%\SolidCraft\maintenance\last-check.txt`.
+Disable it by removing `SolidCraftMaintenance` from Startup Apps.
+
+For plugin work, inspect `plugin.list` and
 `plugin.tools` in the live app and compare the relevant Workshop or
 upstream release. For approved installs, register the GitHub source for
 update checks via URL or, for multi-archive releases, the verified plugin

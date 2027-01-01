@@ -84,11 +84,16 @@ def controller_build(root, *, isolated=False):
 
 def check_stage(root, stage):
     rev = stage.parent
-    if (
-        rev.parent != root / "build"
-        or not re.fullmatch(r"rev-[A-Z]+", rev.name)
-        or not re.fullmatch(r"(preview|cad|fit|release)-\d{3,4}", stage.name)
-    ):
+    if rev == root / "build/arc-07/planetary":
+        regular(root / "build")
+        valid = re.fullmatch(r"hardware(?:-\d{4})?", stage.name)
+    else:
+        valid = (
+            rev.parent == root / "build"
+            and re.fullmatch(r"rev-[A-Z]+", rev.name)
+            and re.fullmatch(r"(preview|cad|fit|release)-\d{3,4}", stage.name)
+        )
+    if not valid:
         raise ValueError(f"Unexpected build location: {stage}")
     for part in [rev.parent, rev, stage]:
         regular(part)
@@ -101,7 +106,7 @@ def digest(stream):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def snapshot(stage):
+def snapshot(stage, *, live_model=None):
     """The marker never supplies paths. Enumerate the actual tree without following links."""
     h = hashlib.sha256()
     entries = []
@@ -109,7 +114,9 @@ def snapshot(stage):
     while pending:
         for p in sorted(pending.pop().iterdir()):
             regular(p)
-            if p == stage / MARK:
+            if p == stage / MARK or (
+                live_model and p == live_model.with_name(f".~{live_model.name}.lock")
+            ):
                 continue
             if p.name.startswith(".") or p.name.endswith((".lock", ".bak")):
                 raise ValueError(f"Protected entry: {p}")
@@ -120,6 +127,41 @@ def snapshot(stage):
             else:
                 h.update(digest(p.open("rb")).encode())
     return h.hexdigest(), entries
+
+
+def prune_stage(root, stage, *, apply=False):
+    """Retire only a verified, unchanged, untracked generated preview."""
+    check_stage(root, stage)
+    if stage.name.startswith("release-"):
+        raise ValueError("Cannot remove a release")
+    marker = stage / MARK
+    regular(marker)
+    stamp, entries = snapshot(stage)
+    if marker.read_text(encoding="ascii") != stamp:
+        return 0
+    if subprocess.check_output(
+        ["git", "ls-files", "--", stage.relative_to(root)], cwd=root
+    ):
+        return 0
+    size = sum(p.stat().st_size for p in entries if p.is_file())
+    if apply:
+        check_stage(root, stage)
+        live_stamp, entries = snapshot(stage)
+        regular(marker)
+        if live_stamp != stamp or marker.read_text(encoding="ascii") != stamp:
+            return 0
+        for p in reversed(entries):
+            regular(p)
+            if p.resolve() != p:
+                raise ValueError(f"Unexpected resolved location: {p}")
+            if p.is_dir():
+                p.rmdir()
+            else:
+                p.unlink()
+        marker.unlink()
+        stage.rmdir()
+    print("Removed" if apply else "Would remove", stage, f"({size / 1e6:.1f} MB)")
+    return size
 
 
 def prune(root, *, apply=False):
@@ -157,39 +199,7 @@ def prune(root, *, apply=False):
         for group in groups.values():
             for _, _, stage in sorted(group)[:-2]:
                 try:
-                    stamp, entries = snapshot(stage)
-                    marker = stage / MARK
-                    if marker.read_text(encoding="ascii") != stamp:
-                        continue
-                    if subprocess.check_output(
-                        ["git", "ls-files", "--", stage.relative_to(root)], cwd=root
-                    ):
-                        continue
-                    size = sum(p.stat().st_size for p in entries if p.is_file())
-                    if apply:
-                        check_stage(root, stage)
-                        live_stamp, entries = snapshot(stage)
-                        if (
-                            live_stamp != stamp
-                            or marker.read_text(encoding="ascii") != stamp
-                        ):
-                            continue
-                        for p in reversed(entries):
-                            regular(p)
-                            if p.resolve() != p:
-                                raise ValueError(f"Unexpected resolved location: {p}")
-                            if p.is_dir():
-                                p.rmdir()
-                            else:
-                                p.unlink()
-                        marker.unlink()
-                        stage.rmdir()
-                    total += size
-                    print(
-                        "Removed" if apply else "Would remove",
-                        stage,
-                        f"({size / 1e6:.1f} MB)",
-                    )
+                    total += prune_stage(root, stage, apply=apply)
                 except (OSError, ValueError) as exc:
                     print(f"Skipped {stage}: {exc}")
     return total

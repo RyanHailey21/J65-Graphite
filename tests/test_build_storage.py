@@ -17,6 +17,28 @@ from tools import build_storage as storage
 
 
 class StorageTests(GitFixture):
+    def test_planetary_stage_guard(self):
+        stage = self.root / "build/arc-07/planetary/hardware-0001"
+        stage.mkdir(parents=True)
+        model = stage / "model.sc"
+        model.write_bytes(b"verified")
+        (stage / storage.MARK).write_text(storage.snapshot(stage)[0], encoding="ascii")
+        model.write_bytes(b"edited")
+        self.assertEqual(storage.prune_stage(self.root, stage, apply=True), 0)
+        model.write_bytes(b"verified")
+        lock = stage / ".~model.sc.lock"
+        lock.touch()
+        self.assertEqual(
+            storage.snapshot(stage, live_model=model)[0], (stage / storage.MARK).read_text()
+        )
+        with self.assertRaises(ValueError):
+            storage.prune_stage(self.root, stage, apply=True)
+        lock.unlink()
+        with self.assertRaises(ValueError):
+            storage.check_stage(self.root, stage.parent / "wired")
+        self.assertGreater(storage.prune_stage(self.root, stage, apply=True), 0)
+        self.assertFalse(stage.exists())
+
     def setUp(self):
         super().setUp()
         self.rev = self.root / "build/rev-M"

@@ -3,3 +3,4 @@ numpy
 scipy
 vtk
 PyYAML
+solidcraft>=0.79

@@ -8,6 +8,7 @@ Preserve the user's design constraints unless explicitly changed.
 - Aim below $60 for one unit using whole packs. Prefer Amazon and fast shipping to the destination. Separate supplied items, taxes and freight. Never present old prices as current.
 - Minimize whole-pack cost, distinct commercial off-the-shelf (COTS) specifications and material per joint. Prefer stocked sizes. Compare against the previous revision with the same slice settings and explain increases. Track purchased pieces separately from distinct specifications. A smaller quantity saves money only if it reduces the purchase.
 - Keep replies concise. Report evidence, assumptions and unresolved constraints.
+- Prefer SolidCraft Standard Parts when specification and fit match. Reuse one linked design per spec. Name components and bodies by size and type (`M3x6 button head`), record the standard or part number, and label custom fit models.
 
 ## Documents
 

@@ -15,6 +15,10 @@ Preserve existing links. See Library/README.md for fit-model limits.
 
 ## Integrated arm
 
+For the planetary arm run `python tools/planetary_arm.py`. After verification
+it opens the new stage, checks links and retires clean, unchanged previews.
+Use `--sync` to reconnect without rebuilding. Keep dirty or unrelated tabs.
+
 Keep cad/ARC.sc as the Rev M physical baseline. Use `python tools/printed_arm.py`
 for the current prototype or add `--wrist` for the two gripper plates.
 The builder owns placement, supports, analysis slices and packaging. Open
