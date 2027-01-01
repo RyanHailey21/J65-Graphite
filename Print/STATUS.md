@@ -103,4 +103,5 @@ Local time | File | SHA-256 | Event | Printer | Estimate | Filament | Last obser
 2026-12-30 15:18 -0600 | `ARC-07-Planetary-Slotted-Servo-Covers-x2-PETG-Steve.gcode` | a6cc502d43d65ff9fa4a4e588c6401c530ed6fc905433243de372e9c79a5b9f4 | Sent | Steve | 3h 16m 36s | 33.46 g | Printing at 2026-12-30 15:18 -0600 |
 2027-01-01 16:25 -0600 | `ARC-07-Planetary-J1-Lift-Journal-PLA-Kate.gcode` | c1090c063eb8ccf09fe8c00a5fb0670b729d2ac8c50e06dbd535d8a74b0b886d | Sliced | Kate | 58m 38s | 5.81 g | - |
 2027-01-01 16:25 -0600 | `ARC-07-Planetary-J1-Lift-Journal-PLA-Kate.gcode` | c1090c063eb8ccf09fe8c00a5fb0670b729d2ac8c50e06dbd535d8a74b0b886d | Sent | Kate | 58m 38s | 5.81 g | Printing at 2027-01-01 16:25 -0600 |
+2027-01-01 16:25 -0600 | `ARC-07-Planetary-J2-Reach-Journal-PLA-Saed.gcode` | 73a463f878b98d03640f9686f73659cffc0c8e41ed19a62d745d0077c7ac4077 | Sliced | Saed | 58m 40s | 5.58 g | - |
 <!-- end standalone fit jobs -->
