@@ -104,4 +104,5 @@ Local time | File | SHA-256 | Event | Printer | Estimate | Filament | Last obser
 2027-01-01 16:25 -0600 | `ARC-07-Planetary-J1-Lift-Journal-PLA-Kate.gcode` | c1090c063eb8ccf09fe8c00a5fb0670b729d2ac8c50e06dbd535d8a74b0b886d | Sliced | Kate | 58m 38s | 5.81 g | - |
 2027-01-01 16:25 -0600 | `ARC-07-Planetary-J1-Lift-Journal-PLA-Kate.gcode` | c1090c063eb8ccf09fe8c00a5fb0670b729d2ac8c50e06dbd535d8a74b0b886d | Sent | Kate | 58m 38s | 5.81 g | Printing at 2027-01-01 16:25 -0600 |
 2027-01-01 16:25 -0600 | `ARC-07-Planetary-J2-Reach-Journal-PLA-Saed.gcode` | 73a463f878b98d03640f9686f73659cffc0c8e41ed19a62d745d0077c7ac4077 | Sliced | Saed | 58m 40s | 5.58 g | - |
+2027-01-01 16:26 -0600 | `ARC-07-Planetary-J2-Reach-Journal-PLA-Saed.gcode` | 73a463f878b98d03640f9686f73659cffc0c8e41ed19a62d745d0077c7ac4077 | Sent | Saed | 58m 40s | 5.58 g | Printing at 2027-01-01 16:26 -0600 |
 <!-- end standalone fit jobs -->
