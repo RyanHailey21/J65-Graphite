@@ -11,6 +11,8 @@ from tools.arc import run
 from tools.parts import document
 
 FOLDER = "../Library/Arm/Hardware/"
+J1_WASHER = "J1 M4 washer 4.2x13.2x0.8"
+J2_WASHER = "M4 washer 4.2x12x0.8"
 
 
 # Catalog components are built once at the origin. These rigid transforms map
@@ -64,7 +66,7 @@ FIT = {
     "SB5x10_G1": "5x10 shoulder screw - M4x8 thread",
     "SB5x4_Ev1": "5x4 shoulder screw - M4x9 thread",
     "SB5x8_Ev2": "5x8 shoulder screw - M4x7 thread",
-    "Washer_M4_crankL": "M4 washer 4.2x12x0.8",
+    "Washer_M4_crankL": J2_WASHER,
     "Nyloc_M4_G1": "M4 nylon locknut 7 AF x 5",
     "Nyloc_M5_A": "M5 nylon locknut 8 AF x 5",
     "Brg_6700_Elbow_UA_L": "6700ZZ bearing 10x15x4",
@@ -161,6 +163,20 @@ def fit_commands(source, name, src):
     ]
 
 
+def retainer_commands():
+    """The standard M4 washer misses the 6701 inner ring. Keep the original midplane."""
+    return [
+        c("solid.cylinder", body_name=J1_WASHER, component_name=J1_WASHER,
+          new_component=True, diameter=13.2, height=0.8, base=[0, -0.4, 0],
+          axis=[0, 1, 0], operation="new"),
+        c("solid.cylinder", name="M4 clearance", diameter=4.2, height=2,
+          base=[0, -1, 0], axis=[0, 1, 0], targets=[J1_WASHER], operation="cut"),
+        c("material.assign", bodies=[J1_WASHER], material="Steel"),
+        c("component.metadata.set", component=1, part_number=J1_WASHER,
+          description="Custom steel retainer for J1 inner race", bom_type="normal"),
+    ]
+
+
 def resolve(seq, stage, source_path):
     """Retain the source placements and reuse a single local link per design."""
     folder = stage / "Library/Arm/Hardware"
@@ -172,7 +188,9 @@ def resolve(seq, stage, source_path):
         part = op["params"]
         key = Path(part["path"]).stem
         key, frame = ALIASES.get(key, (key, None))
-        if key in STANDARD:
+        if key == "Washer_M4_crankL" and part["parent"] == "UPPER":
+            name, src = J1_WASHER, None
+        elif key in STANDARD:
             name, frame = STANDARD[key]
             src = None
         elif key in FIT or key in CUSTOM:
@@ -194,7 +212,9 @@ def resolve(seq, stage, source_path):
 
     def generate(name):
         key, src = jobs[name]
-        if src:
+        if name == J1_WASHER:
+            ops = retainer_commands()
+        elif src:
             ops = fit_commands(key, name, src)
         else:
             args, _ = catalog_spec(name)
@@ -232,7 +252,7 @@ def verify(model, names):
         Path(item["path"]).stem for item in links if item["path"].startswith(FOLDER)
     )
     native = {name for name, _ in STANDARD.values()}
-    required = native | set(FIT.values()) | set(CUSTOM.values())
+    required = native | set(FIT.values()) | set(CUSTOM.values()) | {J1_WASHER}
     if hardware != Counter(required):
         raise ValueError(
             (
@@ -243,7 +263,7 @@ def verify(model, names):
         )
     if any(n.partition(" (")[0].isdigit() for n in names):
         raise ValueError("Unlabeled STEP body in arm")
-    for name in native | set(FIT.values()):
+    for name in native | set(FIT.values()) | {J1_WASHER}:
         part = document(model.parent / FOLDER / (name + ".sc"))
         (component,) = part["components"]
         meta = component["metadata"]
@@ -251,7 +271,7 @@ def verify(model, names):
         if (
             component["name"] != name
             or meta["part_number"] != expected
-            or meta["bom_type"] != "purchased"
+            or meta.get("bom_type", "normal") != ("normal" if name == J1_WASHER else "purchased")
             or (name in native and any(f["type"] == "import" for f in part["features"]))
         ):
             raise ValueError(f"Check hardware identity: {name}")

@@ -4,7 +4,8 @@
 | --- | --- |
 | Build or review the compact standalone drive | [Rev S preview](../README.md#standalone-prototype--rev-s) |
 | Print the Rev M parts | [Print instructions](../Print/README.md) · [Build status](../Print/STATUS.md) |
-| Assemble both drives and the arm | [ARC-07 illustrated guide](https://github.com/RyanHailey21/J65-Graphite/releases/download/arc-07-guide-v2/guide.pdf) · [Guide sources](assembly/README.md) |
+| Assemble the planetary servo arm | [ARC-07 planetary PDF](https://github.com/RyanHailey21/J65-Graphite/releases/download/arc-07-planetary-guide-v1/guide.pdf) · [Guide sources and J1 fit check](assembly/README.md#planetary-servo-arm) |
+| Assemble the Rev M cycloidal arm | [ARC-07 illustrated guide](https://github.com/RyanHailey21/J65-Graphite/releases/download/arc-07-guide-v2/guide.pdf) · [Guide sources](assembly/README.md) |
 | Wire the ESP32 and AS5600 | [Stage 1 wiring card](wiring/stage1.pdf) · [USB test](../Controller/Commissioning.md) · [Wiring sources](wiring/README.md) |
 | Prepare the MKS and 5010 | [42 · Install the ESP32](wiring/mks-install.pdf) · [43 · Wire encoder 0 and M0](wiring/stage2.pdf) · [Wi-Fi diagnostics](../Controller/Commissioning.md#stage-2--mks-dual-foc-v32-plus) |
 | Check the current loop with motors unplugged | [Stage 3 · Locked current-loop test](../Controller/Commissioning.md#stage-3--locked-current-loop-test) |

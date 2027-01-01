@@ -14,6 +14,28 @@ from tools.parts import document, placements
 
 
 class ArcInterfaces(unittest.TestCase):
+    def test_planetary_crank_retention(self):
+        from tools.arm_hardware import J1_WASHER, J2_WASHER
+        from tools.planetary_arm import check_retainers
+
+        def washer(name, y, diameter):
+            r = diameter / 2
+            return dict(name=name, material="Steel", volume_mm3=pi * (r*r - 2.1**2) * 0.8,
+                        bbox={"min": [-160-r, y-0.4, 215-r], "max": [-160+r, y+0.4, 215+r]})
+
+        parts = [
+            washer(J1_WASHER, -32.6, 13.2),
+            washer(J2_WASHER, 29.6, 12),
+            dict(name="J1 square journal", bbox={"max": [0, -33, 0]}),
+            dict(name="6701ZZ bearing 12x18x4 inner race (CRANK:1)", bbox={"max": [0, -33, 0]}),
+        ]
+        check_retainers(parts)
+        with self.assertRaisesRegex(ValueError, "washer size"):
+            check_retainers([washer(J1_WASHER, -32.6, 12), *parts[1:]])
+        parts[-1]["bbox"]["max"][1] -= 0.1
+        with self.assertRaisesRegex(ValueError, "retainer face"):
+            check_retainers(parts)
+
     def test_preview_handoff(self):
         from tools.solidcraft_session import show
 

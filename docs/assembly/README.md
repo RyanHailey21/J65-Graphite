@@ -1,5 +1,39 @@
 # Illustrated assembly guides
 
+## Planetary servo arm
+
+Download the [planetary guide, stock lists and J1 retainer](https://github.com/RyanHailey21/J65-Graphite/releases/tag/arc-07-planetary-guide-v1).
+Extract the offline ZIP and open `guide.html` for zoom and local check marks.
+
+Run `uv run --upgrade tools/build_guide.py --planetary` on the verified
+planetary stage. Open `build/guide-planetary/guide.pdf` or `guide.html`.
+The ZIP includes both plus inventories and the CAD record. Use `--model`
+to select a saved planetary assembly with its linked files. To stage a new
+assembly, see [the planetary builder](../../tools/planetary_arm.py).
+
+| Steps | Work |
+| --- | --- |
+| 1–5 | Build each reducer. Seat the disc before feeding 52 balls around the rim. |
+| 6–9 | Start here with two complete reducers. Fit the deck inserts, sockets, 6804 bearings and slotted saddles. |
+| 10–16 | Assemble the rails, cross members, cranks and journals. Check retention before closing the towers. |
+| 17–24 | Fit the drive links, forearm and leveling rods. The lift tower includes the G1 standoff. |
+| 25–35 | Assemble the pitch and roll joints, palm and jaws. |
+
+**Step 14 · two different M4 washers.** Make one custom steel retainer
+for J1, Ø4.2 ID × 13.2 OD × 0.8. Its radial overlap with the modeled 6701ZZ
+inner ring is 0.60 mm. The CAD clearances are 0.42 mm to the outer race
+and 0.90 mm to the crank. Check actual bearing contact, shield clearance,
+axial retention and free rotation by hand. Use the Ø12 washer only at J2.
+Both positions use M4 × 8 socket caps.
+
+Use *Arm only* in `hardware.csv` if the two reducers are already built.
+Custom parts including the J1 washer appear in `inventory.csv`.
+*Quantity* includes both groups. The [planetary recipe](planetary.yaml)
+shares linkage steps with [the original recipe](arm.yaml) and resolves
+hardware through [the CAD catalog](../../tools/arm_hardware.py).
+
+## Rev M cycloidal arm
+
 The [v2 release](https://github.com/RyanHailey21/J65-Graphite/releases/tag/arc-07-guide-v2)
 covers mechanical steps 1–41. Build locally for the complete 43-step guide.
 Open `guide.html` for keyboard navigation, zoom and local check marks.

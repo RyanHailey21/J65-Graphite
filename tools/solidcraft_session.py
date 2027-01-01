@@ -59,7 +59,11 @@ def handoff(model, older, expected_links):
 
     with socket.create_connection(("127.0.0.1", 27878), timeout=1):
         pass
+    # SolidCraft redacts tab paths outside allowed folders, hiding the old preview.
+    allowed = [str(model.parent.parent)]
+    allowed.extend(str(p.parent) for p in sorted(older) if p.parent.is_dir()
+                   and p.parent.resolve() == p.parent)
     with sc.connect(
-        "127.0.0.1:27878", cli=solidcraft_cli(), allow_paths=[str(model.parent.parent)]
+        "127.0.0.1:27878", cli=solidcraft_cli(), allow_paths=allowed
     ) as session:
         return show(session, model, older, expected_links)

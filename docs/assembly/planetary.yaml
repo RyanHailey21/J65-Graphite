@@ -1,0 +1,214 @@
+title: ARC planetary arm
+edition: ARC-07
+subtitle: Twin 3∶1 servo reducers · Mechanical assembly
+scope: Reducers assembled? Start at step 6. Keep power off and support the links. Prepare the custom Ø13.2 J1 washer before step 14. Dimensions are in millimeters.
+hardware_notes: >-
+  Skip this list if both reducers are assembled. Check the supplied horns, retainers and case screws. The J1 washer is custom. See step 14 for its dimensions and the separate J2 washer.
+modules: [GROUND/Planetary 1, GROUND/Planetary 2]
+reducer:
+  catalog:
+    - [ST3215 servo, Off-the-shelf, Feetech STS3215 · 12 V · 25T]
+    - [Housing with ring gear, Printed, Fixed ring · 36 teeth · module 1.45]
+    - [M2x6 case screw *, Off-the-shelf, M2 × 6 flush case screw, verify case thread]
+    - [Servo horn, Off-the-shelf, 25T disc Ø20 · 4 M3 on Ø14 PCD, check servo kit first]
+    - [Sun gear, Printed, 18 teeth · module 1.45]
+    - [M3x6 sun screw *, Off-the-shelf, M3 × 6 socket cap · sun]
+    - [Output disc, Printed, Four nut pockets · Ø6 pilot]
+    - [M3 nut *, Off-the-shelf, M3 hex nut · 5.5 AF × 2.4]
+    - [Planet gear *, Printed, 9 teeth · module 1.45]
+    - [M3x12 post screw *, Off-the-shelf, M3 × 12 socket cap]
+    - [Steel balls, Off-the-shelf, Ø3 loose steel ball]
+    - [Lid ring, Printed, Annular lid · zero pointer]
+    - [M3x12 lid screw *, Off-the-shelf, M3 × 12 socket cap]
+  steps:
+    - id: housing
+      section: Planetary reducers
+      title: Register the fixed ring
+      add:
+        - [ST3215 servo, 1, STS3215 servo, [0, 0, -13]]
+        - [Housing with ring gear, 1, Ring housing]
+        - [M2x6 case screw *, 4, M2 × 6 case screw, [0, 0, 19]]
+      do: Label one servo J1 lift and one J2 reach. Build each unit separately. Fit the housing slot over the raised case pad. Align the four case holes before starting the screws.
+      check: The ring sits flat. Confirm screw type and depth against the actual case. Leave the rear connectors accessible.
+    - id: sun
+      section: Planetary reducers
+      title: Center the sun on the horn
+      show: [housing.A, housing.B]
+      add:
+        - [Servo horn, 1, Servo disc, [0, 0, 14]]
+        - [Sun gear, 1, Sun gear, [0, 0, 27]]
+        - [M3x6 sun screw *, 4, M3 × 6 socket cap, [0, 0, 41]]
+      do: Seat the disc on the spline and secure it with the servo’s own center retainer. Register the sun over the horn. Start all four M3 screws, then seat opposite pairs evenly.
+      check: Verify the supplied retainer fits under the sun. All four heads sit below the gear face. Keep the sun concentric with the ring.
+    - id: planets
+      section: Planetary reducers
+      title: Load the output disc
+      view: {target: [0, 0, -7], yaw: 0.68, pitch: -0.34, distance: 240, fov: 0.70}
+      add:
+        - [Output disc, 1, Output disc]
+        - [M3 nut *, 4, M3 hex nut, [0, 0, -31]]
+        - [Planet gear *, 6, Planet gear, [0, 0, -54]]
+        - [M3x12 post screw *, 6, M3 × 12 socket cap, [0, 0, 24]]
+      do: Seat four nuts in the disc from the gear side. Slip a planet onto each post. Fit six post screws from the output face. Keep the nuts seated while turning the disc over.
+      check: Each planet spins independently. All six screw heads clear the output face. Check that the four center threads are open.
+    - id: race
+      section: Planetary reducers
+      title: Seat the disc, then fill the race
+      show: [housing.B, sun.B, planets]
+      add:
+        - [Steel balls, 1, Ø3 steel ball, [0, 0, 20]]
+      do: Work over a tray. With the ring facing up, lower the loaded disc until all six planets mesh with the sun and ring. Once the disc is seated, feed 52 loose balls around the rim, one at a time.
+      check: The orange circle shows the ball positions. Check the full track for a missing or displaced ball before fitting the lid.
+    - id: lid
+      section: Planetary reducers
+      title: Close and index each reducer
+      show: [housing, sun, planets, race.A]
+      add:
+        - [Lid ring, 1, Lid ring, [0, 0, 14]]
+        - [M3x12 lid screw *, 4, M3 × 12 socket cap, [0, 0, 29]]
+      do: Seat the lid over the ball track. Start all four outer screws and bring opposite pairs down evenly. Identify the disc notch and the lid pointer. They coincide at mechanical zero.
+      check: The disc clears the lid. Mark the index before fitting the socket. A full servo revolution corresponds to 120° at the output in the same direction.
+catalog:
+  - [Planetary 1, Kit, J1 lift · assembled in steps 1–5]
+  - [Planetary 2, Kit, J2 reach · assembled in steps 1–5]
+  - [Lift tower, Printed, Left · integral leveling boss]
+  - [Reach tower, Printed, Right · plain upright]
+  - [Servo saddle, Printed, Rear slot · 22 wide]
+  - [6804 bearing 20x32x7, Off-the-shelf, 6804 bearing · 20 × 32 × 7]
+  - [Output socket, Printed, PETG · Ø5.75 centering pilot]
+  - [J1 square journal, Printed, Lift · three M3 mounting holes]
+  - [J2 square journal, Printed, Reach · crank drive]
+  - [J1 M4 washer 4.2x13.2x0.8, Custom, Steel · Ø4.2 ID × 13.2 OD × 0.8]
+steps:
+  - deck
+  - id: sockets
+    section: Base
+    title: Bolt the sockets to the output discs
+    add:
+      - [GROUND/Planetary 1, 1, Lift reducer]
+      - [GROUND/Planetary 2, 1, Reach reducer]
+      - [UPPER/Output socket, 1, Lift socket, [0, 15, 0]]
+      - [CRANK/Output socket, 1, Reach socket, [0, -15, 0]]
+      - [UPPER/M3x8 socket cap, 4, Lift socket screws, [0, 43, 0]]
+      - [CRANK/M3x8 socket cap, 4, Reach socket screws, [0, -43, 0]]
+    do: Fit the small round pilot into the disc recess. Face the square pocket toward the arm. Drive four screws through the pocket floor into the captive nuts. Repeat on the other disc.
+    check: The 2.5 mm floor leaves 5.5 mm of screw reach. Check the 5.4–8.4 mm range. A longer screw can jam the gears.
+  - id: towers
+    section: Base
+    title: Seat the tower bearings from inside
+    add:
+      - [GROUND/Lift tower, 1, J1 lift tower]
+      - [GROUND/Reach tower, 1, J2 reach tower]
+      - ["GROUND/6804 bearing 20x32x7@*:1", 1, Lift bearing, [0, 32, 0]]
+      - ["GROUND/6804 bearing 20x32x7@*:2", 1, Reach bearing, [0, -32, 0]]
+    do: Identify J1 by its projecting leveling pivot. Face the three pillars on each tower outward. Seat each 6804 from the arm side, pressing only on its outer race.
+    check: Both bearings sit against their stops. The inner rings turn freely. Do not add loose sleeves to the pillars.
+  - id: saddles
+    section: Base
+    title: Route the leads and clamp the servos
+    show: [towers, sockets.A, sockets.B, sockets.C, sockets.D]
+    add:
+      - ["GROUND/Servo saddle@*:1", 1, Lift saddle, [0, -40, 0]]
+      - ["GROUND/Servo saddle@*:2", 1, Reach saddle, [0, 40, 0]]
+      - ["GROUND/M3x16 socket cap@*:[1-3]", 3, Lift clamp screws, [0, -72, 0]]
+      - ["GROUND/M3x16 socket cap@*:[4-6]", 3, Reach clamp screws, [0, 72, 0]]
+    do: Seat each lid against its tower stops with the servo body down. Plug in the leads. Slide each saddle over the case with both rear connectors in the slot. Fasten the three ears evenly.
+    check: Leads leave through the lower opening. Check actual plug clearance and rear horn movement before tightening. The CAD servo omits the plugs.
+  - rails
+  - id: ties
+    section: Upper arm
+    title: Key the cross members into the rails
+    show: [rails]
+    add:
+      - [UPPER/Keyed-tie, 2, Keyed cross member, [0, 0, 38]]
+      - [UPPER/9 mm cable P-clip, 2, Cable P-clip, [0, -25, 0]]
+      - [UPPER/M3x8 button head, 2, Left clip screws, [0, -45, 0]]
+      - ["UPPER/M3x6 button head@*:[45]", 2, Right tie screws, [0, 30, 0]]
+    do: Seat the keys on both cross members before closing the rails. At each tie use an M3 × 8 button head through the left P-clip and an M3 × 6 button head on the right.
+    check: Both rails stay parallel. Set aside three more M3 × 6 button heads for the lift journal.
+  - id: bearings
+    section: Upper arm
+    title: Fit the lift journal and rail bearings
+    show: [rails]
+    add:
+      - [UPPER/6700ZZ bearing 10x15x4, 2, Elbow bearing, [0, -22, 0]]
+      - [UPPER/6701ZZ bearing 12x18x4, 1, Shoulder bearing, [0, 36, 0]]
+      - [UPPER/J1 square journal, 1, J1 square journal, [0, -30, 0]]
+      - ["UPPER/M3x6 button head@*:[1-3]", 3, Lift journal screws, [0, 29, 0]]
+    do: Seat a 6700ZZ in each elbow eye and a 6701ZZ at the right shoulder. Fit the three-hole J1 journal from outside the left rail. Start all three button heads from inside.
+    check: The clipped square points out toward the lift tower. The rail sits flat against the journal flange.
+  - id: crank
+    section: Upper arm
+    title: Stack the cranks between the rails
+    show: [bearings.C]
+    add:
+      - [CRANK/Crank_L, 1, Left crank, [0, -18, 0]]
+      - [CRANK/Crank_R, 1, Right crank, [0, 18, 0]]
+      - [CRANK/6701ZZ bearing 12x18x4, 1, Left crank bearing]
+      - [CRANK/J2 square journal, 1, J2 square journal, [0, 54, 0]]
+    do: Fit the 6701ZZ in the left crank and slip it over the J1 journal. Feed J2 inward through the right rail bearing. Engage the right crank flats. Align the free eyes of both cranks.
+    check: The left crank rides on a bearing. The right crank follows J2. Leave access to both inboard ends.
+  - id: retain
+    section: Upper arm
+    title: Fit the two journal retainers
+    show: [crank, bearings.C]
+    cutaway:
+      plane: x=-160
+      caption: J1 · 0.60 mm radial overlap
+      camera: {target: [-160, -34, 221], yaw: -1.570796, pitch: 0, distance: 27, fov: 0.48}
+    add:
+      - [UPPER/J1 M4 washer 4.2x13.2x0.8, 1, J1 washer · Ø13.2, [0, 9, 0]]
+      - [UPPER/M4x8 socket cap, 1, Lift retainer, [0, 22, 0]]
+      - [CRANK/M4 washer 4.2x12x0.8, 1, J2 washer · Ø12, [0, -9, 0]]
+      - [CRANK/M4x8 socket cap, 1, Reach retainer, [0, -22, 0]]
+    do: Measure the outside diameters. Fit the larger custom washer A against the J1 bearing’s inner ring on the left. Use C on the right crank at J2. Secure each from inside with an M4 × 8 socket cap.
+    check: The Ø12 washer cannot capture the J1 bearing. Check that A seats against the inner ring, clears the shield and crank, and prevents axial escape. Both pivots must turn freely.
+  - id: engage
+    section: Upper arm
+    title: Slide both towers onto the journals
+    show: [rails, bearings.B, bearings.C, crank, deck.A]
+    view: {target: [-187, 0, 216], yaw: 0.72, pitch: 0.48, distance: 645, fov: 0.58}
+    move:
+      - [[towers.A, towers.C, sockets.A, sockets.C, sockets.E, saddles.A, saddles.C], Lift assembly, J1 · tower with leveling pivot, [0, -48, 0]]
+      - [[towers.B, towers.D, sockets.B, sockets.D, sockets.F, saddles.B, saddles.D], Reach assembly, J2 · plain tower, [0, 48, 0]]
+    do: Support the arm in its folded pose. Bring each tower in from its side. Pass the journal through the 6804 and align the square with the output socket before seating the foot.
+    check: The square can engage in four orientations. Check both index marks and the folded pose before tightening. Never use a screw to pull a misaligned drive into place.
+  - id: foot
+    section: Upper arm
+    title: Secure the tower feet to the deck
+    show: [deck.A, towers.A, towers.B]
+    add:
+      - [GROUND/M3x12 button head, 6, Foot screws, [0, 0, 23]]
+      - [GROUND/M4x12 socket cap, 4, Chassis screws, [0, 0, -20]]
+    do: Seat both feet flat on the deck. Start three M3 × 12 button heads per tower into the brass inserts. Reserve the four underside M4 × 12 socket caps for the chassis interface.
+    check: Check screw reach on the receiving chassis. Secure the deck and support the arm before adding the long links.
+  - rods
+  - drivepin
+  - forearm
+  - pivotb
+  - rocker
+  - elbow
+  - id: levelone
+    section: Leveling
+    title: Pin the first leveling rod
+    show: [rods.B, rocker.A, towers.A]
+    add:
+      - [GROUND/5x10 shoulder screw - M4x8 thread, 1, G1 pivot, [0, 53, 0]]
+      - [ROCKER/Level pivot shim 5.1x8x0.5, 1, Shim]
+      - [ROCKER/5x4 shoulder screw - M4x9 thread, 1, Rocker pivot, [0, -24, 0]]
+      - [GROUND/M4 nylon locknut 7 AF x 5, 1, G1 locknut]
+      - [ROCKER/M4 nylon locknut 7 AF x 5, 2, Rocker locknuts]
+    do: Seat the 340 mm leveling rod against the integral boss on the lift tower. Use the 10 mm shoulder there with no loose spacer. Shim the lower rocker eye and fit the 4 mm shoulder.
+    check: The boss touches only the bearing’s inner ring. Reserve the second rocker nut for the upper eye. Check free motion.
+  - leveltwo
+  - pitch
+  - coupler
+  - roll
+  - shaft
+  - palm
+  - horn
+  - grip
+  - shoe
+  - forks
+  - pivots
+  - jaws

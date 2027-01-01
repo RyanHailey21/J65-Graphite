@@ -70,6 +70,46 @@ def recipe():
 
 
 class BuildGuideTests(unittest.TestCase):
+    def test_planetary_sequence_and_hardware(self):
+        try:
+            import yaml
+        except ImportError:
+            self.skipTest("PyYAML required for guide builds")
+        from tools.planetary_guide import combine
+
+        spec = combine(*(yaml.safe_load((guide.ASSETS / file).read_bytes())
+                         for file in ("planetary.yaml", "arm.yaml")))
+        steps = spec["reducer"]["steps"] + spec["steps"]
+        guide.validate_sections(steps)
+        ids = [s["id"] for s in steps]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual(ids[5], "deck")
+        self.assertEqual(ids[13], "retain")
+        self.assertLess(ids.index("sockets"), ids.index("engage"))
+        self.assertLess(ids.index("retain"), ids.index("foot"))
+        from tools.arm_hardware import J1_WASHER, J2_WASHER
+        self.assertEqual(steps[13]["add"][0][0], "UPPER/" + J1_WASHER)
+        self.assertEqual(steps[13]["add"][2][0], "CRANK/" + J2_WASHER)
+        routes = {row[0]: row[1] for row in spec["catalog"]}
+        self.assertEqual((routes[J1_WASHER], routes[J2_WASHER]), ("Custom", "Off-the-shelf"))
+        self.assertNotIn("Spacer_G1", str(spec["steps"]))
+        self.assertEqual([row[1] for row in steps[10]["add"]], [2, 2, 2, 2])
+        self.assertEqual(steps[10]["add"][2][0], "UPPER/M3x8 button head")
+        self.assertTrue(steps[10]["add"][3][0].startswith("UPPER/M3x6 button head@"))
+        self.assertEqual(ids[-1], "jaws")
+
+    def test_compound_stock_and_built_groups(self):
+        data = recipe()
+        data["steps"].append(dict(id="join", move=[
+            [["start.A", "fasten.A"], "Frame", "Ready", [0, 0, 8]]],
+            do="Seat", check="Flush"))
+        pages = guide.plan(data, assembly())
+        self.assertEqual(len(pages[2]["items"][0]["parts"]), 3)
+        pages[1]["items"][0]["units"] = 52
+        pages[1]["repeat"] = 2
+        self.assertEqual(guide.hardware(pages, start=3),
+                         [dict(qty=104, spec="M4 × 12 socket cap", steps="4")])
+
     def test_production_recipe(self):
         try:
             import yaml

@@ -187,15 +187,15 @@ def sourcing(recipe, placements):
         raise ValueError(f"Unused catalog records: {sorted(unused)}")
 
 
-def hardware(pages, cards=()):
+def hardware(pages, cards=(), *, start=1):
     """Counts are installed quantities, independent of stock on hand or pack size."""
     totals = {}
-    for step, page in enumerate([*pages, *cards], 1):
+    for step, page in enumerate([*pages, *cards], start):
         for item in page["items"]:
             if item["route"] == STOCK:
                 spec = " · ".join(filter(None, (item["spec"], item["note"])))
                 row = totals.setdefault(spec, {"spec": spec, "qty": 0, "steps": []})
-                row["qty"] += item["qty"] if "qty" in item else len(item["parts"]) * page.get("repeat", 1)
+                row["qty"] += item["qty"] if "qty" in item else item.get("units", len(item["parts"])) * page.get("repeat", 1)
                 if step not in row["steps"]:
                     row["steps"].append(step)
     return [
@@ -264,16 +264,16 @@ def plan_rows(recipe, inventory_rows):
         name = step["id"]
         if name in prior or name.casefold() == "cover" or not name.isidentifier():
             raise ValueError(f"Invalid or duplicate step id {name}")
-        context = []
-        for ref in step.get("show", []):
+        def previous(ref):
             group, _, letter = ref.partition(".")
             if group not in prior:
                 raise ValueError(f"{name}: unknown or forward reference {ref}")
-            items = prior[group]
-            subset = [item for item in items if not letter or item["key"] == letter]
+            subset = [item for item in prior[group] if not letter or item["key"] == letter]
             if not subset:
                 raise ValueError(f"{name}: unknown row {ref}")
-            context.extend(p for row in subset for p in row["parts"])
+            return [p for row in subset for p in row["parts"]]
+
+        context = [p for ref in step.get("show", []) for p in previous(ref)]
         items = []
         for index, (selector, qty, label, *delta) in enumerate(step.get("add", [])):
             if len(delta) > 1 or (
@@ -299,7 +299,7 @@ def plan_rows(recipe, inventory_rows):
             if len({(p["route"], p["spec"], p["note"]) for p in selected}) > 1:
                 raise ValueError(f"{name}: split {selector} by specification")
             for p in selected:
-                ident = tuple(p["path"])
+                ident = (tuple(p["path"]), p.get("body"))
                 if ident in used:
                     raise ValueError(
                         f"{name}: {selector} already used by {used[ident]}"
@@ -317,9 +317,10 @@ def plan_rows(recipe, inventory_rows):
                 }
             )
         for group, label, spec, shift in step.get("move", []):
-            if group not in prior or len(shift) != 3 or not all(map(math.isfinite, shift)):
+            if not group or len(shift) != 3 or not all(map(math.isfinite, shift)):
                 raise ValueError(f"{name}: invalid subassembly move {group}")
-            parts = [p for row in prior[group] for p in row["parts"]]
+            refs = [group] if isinstance(group, str) else group
+            parts = [p for ref in refs for p in previous(ref)]
             items.append(dict(key=chr(65 + len(items)), label=label, spec=spec,
                               route="Built", parts=parts, shift=shift))
         if not 1 <= len(items) <= 7 or not step["do"] or not step["check"]:
@@ -332,7 +333,7 @@ def plan_rows(recipe, inventory_rows):
             )
         prior[name] = items
         pages.append(dict(step, items=items, context=context))
-    missing = {p["name"] for p in inventory_rows if tuple(p["path"]) not in used}
+    missing = {p["name"] for p in inventory_rows if (tuple(p["path"]), p.get("body")) not in used}
     if missing:
         raise ValueError(f"Unassigned parts: {sorted(missing)}")
     return pages
@@ -343,6 +344,16 @@ def scene(step, model, exploded):
     cmds = []
     colors = {}
     parts = step["context"] + [p for i in step["items"] for p in i["parts"]]
+    if step.get("by_body"):
+        cmds.append(command("browser.visibility", visible=True, isolate=True,
+                            items=[p["body"] for p in parts]))
+        colors = {p["body"]: CONTEXT for p in step["context"]}
+        for item in step["items"]:
+            bodies = [p["body"] for p in item["parts"]]
+            colors.update(dict.fromkeys(bodies, NEW))
+            if exploded and item["shift"]:
+                cmds.append(command("solid.move", bodies=bodies, translate=item["shift"]))
+        return model, cmds, colors, step.get("view", "iso")
     cmds.append(
         command(
             "browser.visibility",
@@ -393,13 +404,15 @@ def detail(step):
     )
 
 
-def snapshot(folder, name, setup, stamp, labels=False):
+def snapshot(folder, name, setup, stamp, labels=False, *, section=None):
     from PIL import Image
 
     model, cmds, colors, view = setup
     path = folder / (name + ".png")
     info = path.with_suffix(".json")
     fingerprint = key(stamp, model.name, cmds, colors, view, labels)
+    if section:
+        fingerprint = key(fingerprint, section)
     if (labels or path.is_file()) and info.is_file():
         cached = json.loads(info.read_bytes())
         if cached["id"] == fingerprint and (labels or cached["sha"] == digest(path)):
@@ -433,6 +446,8 @@ def snapshot(folder, name, setup, stamp, labels=False):
             args.extend(["--body", f"{body}:color={color}"])
         if labels:
             args.extend(["--labels", "bodies"])
+        if section:
+            args.extend(["--section", section])
         result = json.loads(invoke(args))
         if result.get("failed_features") or result.get("errors"):
             raise ValueError(
@@ -462,9 +477,14 @@ def snapshot(folder, name, setup, stamp, labels=False):
 
 
 def thumbnail(source, cache, version):
-    file = Path(source)
+    file, body = source if isinstance(source, tuple) else (source, None)
+    file = Path(file)
+    cmds = []
     stamp = key(version, digest(file))
-    return snapshot(cache, "item-" + stamp[:18], (file, [], {}, "iso"), stamp)
+    if body:
+        cmds.append(command("browser.visibility", visible=True, isolate=True, items=[body]))
+        stamp = key(stamp, body)
+    return snapshot(cache, "item-" + stamp[:18], (file, cmds, {}, "iso"), stamp)
 
 
 def render(page, model, cache, stamp):
@@ -474,7 +494,12 @@ def render(page, model, cache, stamp):
         setup = scene(page, model, True)
         hero = snapshot(cache, name, setup, stamp)
         anchors = snapshot(cache, name + "-points", setup, stamp, True)["labels"]
-        if "detail" in page:
+        if "cutaway" in page:
+            spec = page["cutaway"]
+            _, commands, colors, _ = scene(page, model, False)
+            inset = snapshot(cache, name + "-cut", (model, commands, colors, spec["camera"]),
+                             stamp, section=spec["plane"])
+        elif "detail" in page:
             inset = snapshot(cache, name + "-detail", detail(page), stamp)
         elif any(i["shift"] for i in page["items"]):
             inset = snapshot(cache, name + "-seat", scene(page, model, False), stamp)
@@ -505,6 +530,7 @@ def drawing(cache, shot, width, height, items=(), anchors=()):
                 continue
             if not any(
                 record["occurrence"][: len(path)] == path
+                and ("body" not in p or p["body"] == record["body"])
                 for p in item["parts"] for path in paths(p)
             ):
                 continue
@@ -560,6 +586,16 @@ def publish(
     appendix = [
         stock[i : i + HARDWARE_ROWS] for i in range(0, len(stock), HARDWARE_ROWS)
     ]
+    titles = []
+    if "reducer" in recipe:
+        split = len(recipe["reducer"]["steps"])
+        arm_stock = hardware(pages[split:], cards, start=split + 1)
+        drive_stock = hardware(pages[:split])
+        appendix, titles = [], []
+        for label, group in [("Arm only", arm_stock), ("Two reducers", drive_stock)]:
+            for i in range(0, len(group), HARDWARE_ROWS):
+                titles.append(label)
+                appendix.append(group[i : i + HARDWARE_ROWS])
     bundle = {
         "title": recipe["title"],
         "subtitle": recipe["subtitle"],
@@ -568,6 +604,7 @@ def publish(
         "hash": model_hash[:10],
         "pages": [],
         "hardware": appendix,
+        "hardware_titles": titles,
         "notes": recipe.get("hardware_notes", ""),
     }
     with tempfile.TemporaryDirectory(dir=target) as td:
@@ -586,8 +623,17 @@ def publish(
             "w", newline="", encoding="utf-8-sig"
         ) as dest:
             writer = csv.writer(dest)
-            writer.writerow(["Off-the-shelf specification (mm)", "Quantity", "Steps"])
-            writer.writerows((r["spec"], r["qty"], r["steps"]) for r in stock)
+            header = ["Off-the-shelf specification (mm)", "Quantity", "Steps"]
+            if titles:
+                header.extend(["Arm only", "Two reducers"])
+                counts = {row["spec"]: row["qty"] for row in arm_stock}
+            writer.writerow(header)
+            for r in stock:
+                row = [r["spec"], r["qty"], r["steps"]]
+                if titles:
+                    arm_qty = counts.get(r["spec"], 0)
+                    row.extend([arm_qty, r["qty"] - arm_qty])
+                writer.writerow(row)
         with (work / "inventory.csv").open(
             "w", newline="", encoding="utf-8-sig"
         ) as dest:
@@ -623,6 +669,7 @@ def publish(
                     parts = item["parts"]
                     ref = item["key"]
                     moved = item["route"] == "Built"
+                    quantity = item.get("units", len(parts))
                     source = None if moved else parts[0]["source"]
                     rows.append(
                         {
@@ -630,7 +677,7 @@ def publish(
                             "label": item["label"],
                             "route": item["route"],
                             "spec": item["spec"],
-                            "qty": 1 if moved else len(parts),
+                            "qty": 1 if moved else quantity,
                             "image": thumbs[source]["file"] + ".svg" if source else "",
                         }
                     )
@@ -641,7 +688,7 @@ def publish(
                             num,
                             ref,
                             item["label"],
-                            len(parts) * step.get("repeat", 1),
+                            quantity * step.get("repeat", 1),
                             item["route"],
                             item["spec"],
                             item["note"],
@@ -649,7 +696,7 @@ def publish(
                             ", ".join(sorted({p["number"] for p in parts})),
                             ", ".join(sorted({p["material"] for p in parts})),
                             "; ".join("/".join(map(str, path)) for p in parts for path in paths(p)),
-                            len(parts),
+                            quantity,
                             step.get("repeat", 1),
                         ]
                     )
@@ -664,7 +711,9 @@ def publish(
                         "parts": rows,
                         "chips": chips,
                         "detail": step.get("detail", {}).get("caption", ""),
-                        "inset": "Sleeve detail"
+                        "inset": step["cutaway"]["caption"]
+                        if "cutaway" in step
+                        else "Sleeve detail"
                         if "detail" in step
                         else "Seated view"
                         if inset
@@ -712,6 +761,7 @@ def publish(
             "pages": ["Overview"]
             + [p["title"] for p in bundle["pages"]]
             + [
+                "Hardware · " + titles[i] if titles else
                 "Hardware" if len(appendix) == 1 else f"Hardware {i + 1}"
                 for i in range(len(appendix))
             ],
@@ -823,8 +873,32 @@ def build(
     version = invoke(["--version"]).strip()
     model_hash = digest(model)
     metadata = inspect(model, cache, watch_links)
-    pages = plan(recipe, metadata)
     stamp = key(model_hash, version, 2)
+    if "reducer" in recipe:
+        from tools.planetary_guide import combine, reducer_pages
+
+        common = ASSETS / "arm.yaml"
+        if watch_links:
+            watch_links([common])
+        recipe = combine(recipe, yaml.safe_load(common.read_bytes()))
+        rows = inventory(metadata, recipe["modules"])
+        drive = Path(next(p["source"] for p in rows if p["name"] in recipe["modules"]))
+        drive_hash = digest(drive)
+        folder = cache / "reducer"
+        folder.mkdir(exist_ok=True)
+        units = inventory(inspect(drive, folder, watch_links), [])
+        first = reducer_pages(recipe, metadata, drive, units, rows)
+        for page in first:
+            page["stamp"] = key(drive_hash, version, 2)
+        pages = plan_rows(recipe, rows)
+        for page in pages:
+            for item in page["items"]:
+                if item["route"] == "Kit":
+                    item["route"] = "Built"
+        pages = first + pages
+        validate_sections(pages)
+    else:
+        pages = plan(recipe, metadata)
     if "drive" in recipe:
         models = {Path(p["source"]) for p in inventory(metadata, recipe["modules"])
                   if p["name"] in recipe["modules"]}
@@ -858,7 +932,7 @@ def build(
                 strict=True,
             )
         )
-    if digest(model) != model_hash or ("drive" in recipe and digest(drive) != drive_hash):
+    if digest(model) != model_hash or (("drive" in recipe or "reducer" in recipe) and digest(drive) != drive_hash):
         raise ValueError("Model changed during build. Retry.")
     publish(
         recipe,
@@ -912,10 +986,11 @@ def watch_build(run_build, files):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--planetary", action="store_true", help="Use the latest verified ARC planetary stage")
     parser.add_argument("--model", type=Path)
     parser.add_argument("--recipe", type=Path, default=ASSETS / "arm.yaml")
     parser.add_argument("--edition", help="Require an exact recipe revision")
-    parser.add_argument("--out", type=Path, default=ROOT / "build/guide")
+    parser.add_argument("--out", type=Path)
     parser.add_argument(
         "--watch",
         action="store_true",
@@ -923,6 +998,14 @@ def main():
     )
     parser.add_argument("--jobs", type=int, choices=range(1, 5), default=2)
     args = parser.parse_args()
+    if args.planetary:
+        args.recipe = ASSETS / "planetary.yaml"
+        if not args.model:
+            from tools import planetary_arm
+            planetary_arm.select_stage(False)
+            args.model = planetary_arm.M
+        args.out = args.out or ROOT / "build/guide-planetary"
+    args.out = args.out or ROOT / "build/guide"
     if not args.model:
         from Library.Arm.Prototypes.plates import REV
 

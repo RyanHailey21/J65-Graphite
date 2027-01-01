@@ -113,7 +113,9 @@
 #for (index, stock) in book.hardware.enumerate() {
   pagebreak()
   running("Hardware")
-  title("Off-the-shelf hardware")
+  title("Off-the-shelf hardware" + if book.hardware_titles.len() > 0 {
+    " — " + book.hardware_titles.at(index)
+  } else { "" })
   pos(0, 43, block(width: width, text(size: 10pt)[
     Installed quantities by specification. Dimensions are in mm. Bearings use bore × outside diameter × width.
     AF means across flats. PCD means pitch circle diameter.

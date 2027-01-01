@@ -22,6 +22,13 @@ To recheck a saved assembly without rebuilding or slicing, run
 
 ## ARC-07 printed arm assembly guide
 
+For the **planetary servo arm**, open the [35-step PDF](https://github.com/RyanHailey21/J65-Graphite/releases/download/arc-07-planetary-guide-v1/guide.pdf)
+or [download the offline guide, hardware lists and J1 washer](https://github.com/RyanHailey21/J65-Graphite/releases/tag/arc-07-planetary-guide-v1).
+Start at step 6 with assembled reducers. Step 14 uses a custom Ø13.2 steel
+washer at J1 and a Ø12 washer at J2. [Build instructions](docs/assembly/README.md#planetary-servo-arm).
+
+### Rev M cycloidal arm
+
 [Illustrated PDF](https://github.com/RyanHailey21/J65-Graphite/releases/download/arc-07-guide-v2/guide.pdf) · [Offline guide (ZIP)](https://github.com/RyanHailey21/J65-Graphite/releases/download/arc-07-guide-v2/ARC-07-guide.zip) · [Parts by step (CSV)](https://github.com/RyanHailey21/J65-Graphite/releases/download/arc-07-guide-v2/inventory.csv) · [Hardware totals (CSV)](https://github.com/RyanHailey21/J65-Graphite/releases/download/arc-07-guide-v2/hardware.csv)
 
 The published v2 guide has 41 mechanical steps. Steps 1–15 cover

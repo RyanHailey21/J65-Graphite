@@ -30,6 +30,7 @@ from tools.servo_arm import OLD
 from tools.servo_arm import STAGE as OLD_STAGE
 
 BASE = ROOT / "build/arc-07/planetary"
+LINK_COUNT = 85
 S = BASE / "hardware"
 L = S / "Library/Arm/Planetary"
 M = S / "cad/ARC-07-Planetary.sc"
@@ -509,6 +510,31 @@ def check_plug_access(reports):
     require_clear(result[-1])
 
 
+def check_retainers(bodies):
+    """Check both assignments and the nominal J1 annulus, not just edge contact."""
+    by_name = {b["name"]: b for b in bodies}
+    left = by_name[arm_hardware.J1_WASHER]
+    right = by_name[arm_hardware.J2_WASHER]
+    ring, = [b for b in bodies if b["name"].startswith("6701ZZ bearing 12x18x4 inner race")
+             and "CRANK:" in b["name"]]
+    for part, diameter, y in [(left, 13.2, -32.6), (right, 12, 29.6)]:
+        box = part["bbox"]
+        thickness = box["max"][1] - box["min"][1]
+        center = [(a + b) / 2 for a, b in zip(box["max"], box["min"])]
+        expected = math.pi * (diameter**2 - 4.2**2) * 0.8 / 4
+        if (math.dist(center, [-160, y, 215]) > 1e-5 or abs(thickness - 0.8) > 1e-5
+                or any(abs(box["max"][axis] - box["min"][axis] - diameter) > 1e-5
+                       for axis in (0, 2))
+                or abs(part["volume_mm3"] - expected) > 1e-4):
+            raise ValueError(f"Check washer size or placement: {part['name']}")
+    if left["material"] != "Steel":
+        raise ValueError("The J1 retainer must be steel")
+    face = left["bbox"]["min"][1]
+    if any(abs(face - b["bbox"]["max"][1]) > 1e-5
+           for b in (ring, by_name["J1 square journal"])):
+        raise ValueError("J1 bearing and journal must meet the retainer face")
+
+
 def verify(d, reports):
     from tools.parts import document
 
@@ -518,6 +544,7 @@ def verify(d, reports):
     print("Saved assembly matches 335 closed solids", flush=True)
     names = {b["name"] for b in r["bodies"]}
     arm_hardware.verify(M, names)
+    check_retainers(r["bodies"])
     internal = {
         n + t
         for f in document(L / (RED + ".sc"))["features"]
@@ -532,6 +559,7 @@ def verify(d, reports):
         if n.startswith(
             (
                 "J1 square",
+                arm_hardware.J1_WASHER,
                 "J2 square",
                 "M3x8 socket cap",
                 "M3x16 socket cap",
@@ -543,7 +571,7 @@ def verify(d, reports):
             )
         )
     }
-    if len(mounts) != 24:
+    if len(mounts) != 25:
         raise ValueError(mounts)
     checks = [
         c("inspect.interference", bodies=sorted(mounts), against="*", budget_s=90),
@@ -570,7 +598,7 @@ def verify(d, reports):
 
 def check_sweep(d, results):
     links = results[0]["links"]
-    if len(links) != 84 or any(p["changed"] or not p["found"] for p in links):
+    if len(links) != LINK_COUNT or any(p["changed"] or not p["found"] for p in links):
         raise ValueError("Review linked designs")
     pairs = 0
     for k, (key, frame) in enumerate(d["poses"].items()):
@@ -672,7 +700,7 @@ def package():
         M,
         *((M.parent / v["path"]).resolve() for v in document(M)["links"].values()),
     }
-    if len(files) != 84 or any(
+    if len(files) != LINK_COUNT or any(
         not p.is_file() or not p.is_relative_to(S) for p in files
     ):
         raise ValueError("Missing planetary dependencies")
@@ -714,7 +742,7 @@ def sync(older):
             print("Preview changed since verification. Keeping older stages.")
             older = []
     models = {stage / "cad" / M.name for stage in older}
-    opened = solidcraft_session.handoff(M, models, 84)
+    opened = solidcraft_session.handoff(M, models, LINK_COUNT)
     for stage in older:
         if not (stage / build_storage.MARK).is_file() or any(
             path.is_relative_to(stage) for path in opened
