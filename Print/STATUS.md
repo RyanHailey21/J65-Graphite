@@ -108,4 +108,5 @@ Local time | File | SHA-256 | Event | Printer | Estimate | Filament | Last obser
 2027-01-01 17:37 -0600 | `ARC-07-Gripper-Right-Light-PLA-Saed.gcode` | e03f94561467b4292ffd8cdfdb9f0ddc9405c41825274a641a18947abd8a9ca8 | Sliced | Saed | 2h 56m 37s | 30.03 g | - |
 2027-01-01 17:38 -0600 | `ARC-07-Gripper-Right-Light-PLA-Saed.gcode` | e03f94561467b4292ffd8cdfdb9f0ddc9405c41825274a641a18947abd8a9ca8 | Sent | Saed | 2h 56m 37s | 30.03 g | Printing at 2027-01-01 17:38 -0600 |
 2027-01-01 17:38 -0600 | `ARC-07-Gripper-Palm-Jaw-L-PLA-Kate.gcode` | 8d0a5a19f33f095451a91d1bb693e72c542ca84bfad6400435e05b293c3fbbde | Sliced | Kate | 2h 57m 24s | 36.67 g | - |
+2027-01-01 17:38 -0600 | `ARC-07-Gripper-Palm-Jaw-L-PLA-Kate.gcode` | 8d0a5a19f33f095451a91d1bb693e72c542ca84bfad6400435e05b293c3fbbde | Sent | Kate | 2h 57m 24s | 36.67 g | Printing at 2027-01-01 17:38 -0600 |
 <!-- end standalone fit jobs -->
