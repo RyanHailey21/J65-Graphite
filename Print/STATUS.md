@@ -115,4 +115,5 @@ Local time | File | SHA-256 | Event | Printer | Estimate | Filament | Last obser
 2027-01-01 21:00 -0600 | `ARC-Simple-3-Upper-Halves-PLA-Saed.gcode` | 3f1a3937e4f5f99b4217149a860a5ce475152d1b3f37524adb48be75db862276 | Sent | Saed | 9h 49m 15s | 129.62 g | Printing at 2027-01-01 21:00 -0600 |
 2027-01-01 21:00 -0600 | `ARC-Simple-1-Base-Wrist-PETG-Steve.gcode` | 9014190171f93e33b34c36c840d2f4bb19024eca1938e77f9e284e4ab1ff9756 | Sliced | Steve | 10h 28m 9s | 135.81 g | - |
 2027-01-01 21:00 -0600 | `ARC-Simple-1-Base-Wrist-PETG-Steve.gcode` | 9014190171f93e33b34c36c840d2f4bb19024eca1938e77f9e284e4ab1ff9756 | Sent | Steve | 10h 28m 9s | 135.81 g | Printing at 2027-01-01 21:00 -0600 |
+2027-01-01 21:01 -0600 | `ARC-Simple-2-Forearm-Palm-Jaw-Centered-PLA-Kate.gcode` | d93ae73790a87e5c3f3e3c2dd0aa26a119b0abccead3688b0b9aa3a169743ef0 | Sliced | Kate | 12h 4m 28s | 157.68 g | - |
 <!-- end standalone fit jobs -->
